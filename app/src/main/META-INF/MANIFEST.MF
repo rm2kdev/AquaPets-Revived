@@ -1,0 +1,5387 @@
+Manifest-Version: 1.0
+Created-By: 1.0 (Android)
+
+Name: assets/gfx/fish/goldfish05.png
+SHA1-Digest: +sShfzsXOrNCKvyAYqwK0gzfUlo=
+
+Name: res/drawable-xhdpi/fish_icon_anglers03.png
+SHA1-Digest: IORBPYEfoXcJZTw3tDuLvMpT5So=
+
+Name: res/drawable/com_facebook_picker_list_longpressed.9.png
+SHA1-Digest: /uU9+qqC9MjC0cwR3L+DskCy9xM=
+
+Name: res/xml/loot_rod_02.xml
+SHA1-Digest: iqXigVScQgCa+xOpfeHM1FnGK1I=
+
+Name: assets/gfx/fish/seahorse05.png
+SHA1-Digest: wry5g6nTBuydrNMsQYHWH/O7tR4=
+
+Name: res/layout/giftwidget.xml
+SHA1-Digest: DyXWutUzQI0dxC63f/ZZw1yp+FY=
+
+Name: assets/gfx/fish/anthias02.png
+SHA1-Digest: T8JwCh9PKe5D8RvPRsA065BDiAo=
+
+Name: res/drawable-xhdpi/icon_achievement135.png
+SHA1-Digest: abBQPatZise8sexzbAcVOThB7wg=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish14.png
+SHA1-Digest: 9goHxgSgRXxtZNtX7gSIE4xdr7M=
+
+Name: assets/gfx/fish/appliancesfish04.png
+SHA1-Digest: Vv6qyPNgMMSmzUgssMkLyYKMYPc=
+
+Name: res/drawable-xhdpi/fish_icon_clione03.png
+SHA1-Digest: uW4WV7yt/Whfdtw+RwI1C6fJU2A=
+
+Name: assets/gfx/fish/clione01.png
+SHA1-Digest: QL4gnTpXJeMKA6C0mdfLTaqd95U=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish01.png
+SHA1-Digest: ODUKrtNhHX94qmiyk04Y2uH6u0w=
+
+Name: res/drawable-xhdpi/notification_giftreceived_icon.png
+SHA1-Digest: Zny21aSa8/t2MYysWV4jV8HOtDs=
+
+Name: res/drawable/com_facebook_loginbutton_blue.xml
+SHA1-Digest: WT6E0KOQ6POxrTucXm0VubwhcRI=
+
+Name: res/drawable-xhdpi/fish_icon_shark09.png
+SHA1-Digest: SqfaPJNIbZKy5hqiVisyBw+QNqY=
+
+Name: assets/gfx/fish/swordfish03.png
+SHA1-Digest: DLZxb7RJXCw1QMv6fxv2MVh6Wts=
+
+Name: assets/gfx/fish/horseshoecrab01.png
+SHA1-Digest: jbc6pBdh3H+MombG0/hisbcJtuQ=
+
+Name: assets/gfx/fish/seal02.png
+SHA1-Digest: CXJt0Lg2JjQAahYdsmONCfa4nNI=
+
+Name: res/drawable-xhdpi/anim_throwing09.png
+SHA1-Digest: 75O1CzwmCxMRhEBaPTT1rWsdHw4=
+
+Name: assets/gfx/fish/christmasfish15.png
+SHA1-Digest: BL7dfxG3DZWjiWbL0sJJcJJd/5c=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish38.png
+SHA1-Digest: tPZKif+WyWALLLxVjOOlGRC2T7s=
+
+Name: res/drawable-xhdpi/icon_achievement62.png
+SHA1-Digest: hmZAGQhJaXFGzfZZLDzrYaogv1Q=
+
+Name: assets/gfx/fish/shrimp04.png
+SHA1-Digest: RuCUgejma5VNVol0oq2erC9LEpc=
+
+Name: res/drawable-xhdpi/icon_contact_facebook.png
+SHA1-Digest: lwsoq+8f8Lm70jtkYw85A5xq8Ac=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish38.png
+SHA1-Digest: PUTIUme7wVzG4y65vEjjuHu0od4=
+
+Name: res/drawable-xhdpi/fish_icon_goby02.png
+SHA1-Digest: jIx6Ey1o+qEgAGMmrtS5j3zSf6k=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish05.png
+SHA1-Digest: obHLYN4vkQYKHDo1v8AYP13HiBw=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish36.png
+SHA1-Digest: exkaMLe7GdZ178dIYkwQ9P3eLeg=
+
+Name: assets/gfx/fish/batfish02.png
+SHA1-Digest: ja17f0dfecFF6hnskhaWUV8hZlA=
+
+Name: assets/gfx/fish/seahorse01.png
+SHA1-Digest: +TSgef5Y8fhH/lqGDSJ7XhDNDp4=
+
+Name: assets/gfx/fish/halloweenfish08.png
+SHA1-Digest: nG9FZOA+jFrSp7KaYkkRkd7XAcs=
+
+Name: res/drawable-xhdpi/anim_throwing11.png
+SHA1-Digest: OYXp+UW+s+3CFP4S7bIKmvwrgA0=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish11.png
+SHA1-Digest: T9E6bmwvMJ9x++pKDqgKYs4sLpE=
+
+Name: res/drawable-xhdpi/icon_raft.png
+SHA1-Digest: 8qxmrdeSzNUCnAy6ZSiRYjdIvoY=
+
+Name: res/drawable-xhdpi/fish_icon_kappa02.png
+SHA1-Digest: qtQoFqzFEn9F15UqHmlF5Mb2Kes=
+
+Name: assets/gfx/fish/halloweenfish32.png
+SHA1-Digest: aKvqyo6QZRg6r5GeSDxmnilN/rk=
+
+Name: assets/gfx/fish/turtle07.png
+SHA1-Digest: VRjr1ZOqgFT50U0TWEjkY6yKiT4=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish11.png
+SHA1-Digest: QSq8iWm2vHEG6jOKMi2pT+JojrM=
+
+Name: res/drawable-xhdpi/icon_x_mark.png
+SHA1-Digest: xn1XDkN1FSjd9Zbi9Cn/B7CFR78=
+
+Name: assets/gfx/fish/vegefish01.png
+SHA1-Digest: Ljqxb3hNwwzcJiUVhgB5YpPgOW0=
+
+Name: res/layout/icon_selection.xml
+SHA1-Digest: vFIiRdsjHt1oILVxZ7bhBk1DFq0=
+
+Name: res/drawable-xhdpi/icon_achievement15.png
+SHA1-Digest: FytVmZrmTzET1zXk7pUaj8KHvxY=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish24.png
+SHA1-Digest: FFUrpSBRpKpDv6ruVISyAZZALE4=
+
+Name: res/drawable/com_facebook_button_check_on.png
+SHA1-Digest: ObcSDxnphDDTROHTniwThtnJVWk=
+
+Name: assets/gfx/fish/seahorse10.png
+SHA1-Digest: ZEUDv1kDtddPWAxLz30vlAqhG6g=
+
+Name: assets/gfx/fish/halloweenfish25.png
+SHA1-Digest: zcFuC9sUGx25V4Flu4hkSmMmzWc=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish08.png
+SHA1-Digest: gyq4pSZtNNmgMGkhPHH+QfsZcB0=
+
+Name: assets/gfx/backgrounds/tank12_top.png
+SHA1-Digest: K2IZ1vgz5FBhaG0YGOWn/6ZSPPA=
+
+Name: res/drawable-xhdpi/rod_icon_wand.png
+SHA1-Digest: 0kc/RGQ6aF+TAxKjagB6PpsnBnU=
+
+Name: res/raw/event_success_rare.mp3
+SHA1-Digest: 7h33IWRjcxWKwoRSIWNG0Z4Vglo=
+
+Name: res/xml/wallpaper.xml
+SHA1-Digest: V64/wCrAfTISNZwSotVN5A222Cc=
+
+Name: assets/gfx/fish/christmasfish38.png
+SHA1-Digest: P+5maeCk9ttqxqchmoUXpBUVHo8=
+
+Name: res/drawable-xhdpi/icon_achievement07.png
+SHA1-Digest: 0aJWLIzowZ6vIU4v0Q6liCKlEl8=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish26.png
+SHA1-Digest: Kfq6hjKliOLKs/DdfOKpPk8TEZM=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish33.png
+SHA1-Digest: C4Qc4iVDq2brQJPEU2ErPwwOwl4=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish15.png
+SHA1-Digest: a3Vnrm3XWgLy7B8IoVxjTBzPSzE=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid03.png
+SHA1-Digest: p1LURH7BtnRwf1krDBAsoW/7/wY=
+
+Name: assets/gfx/fish/ichthyosaurs01.png
+SHA1-Digest: Y4wYntdYoDxzMAWMN0N47NfMEXk=
+
+Name: res/drawable-xhdpi/icon_achievement151.png
+SHA1-Digest: tvColBe/2pBmjJDieuO2XyjXOno=
+
+Name: res/drawable-xhdpi/fish_icon_batfish01.png
+SHA1-Digest: RuIlDliLJ8OoA9FT5EiAccB+AgY=
+
+Name: res/drawable-xhdpi/fish_icon_penguin01.png
+SHA1-Digest: WQKZuuKg2o92av5b2VSZ8VsemQc=
+
+Name: res/drawable-xhdpi/fish_icon_basslets01.png
+SHA1-Digest: +mVj2/iAiuipu33RBWfAPIjpv/Y=
+
+Name: res/layout/com_facebook_usersettingsfragment.xml
+SHA1-Digest: SnXz5jfAxvK/rqs+3BgahpieY4E=
+
+Name: res/drawable-xhdpi/fish_icon_ribbonfish01.png
+SHA1-Digest: g7j1lpqyA+9AM/XBi96GeLHuMhs=
+
+Name: res/drawable-xhdpi/notification_message_pending.png
+SHA1-Digest: Lv65cvhB/a5vHkOJ3joephUqAJc=
+
+Name: assets/gfx/fish_food/food17.png
+SHA1-Digest: +1xvdY8rSM8gCm7A+wPUH8gbyrQ=
+
+Name: res/drawable-xhdpi/fish_icon_swellfish01.png
+SHA1-Digest: uV40GPYD9TFP8EWCxL0ty9EjqSY=
+
+Name: res/drawable-xhdpi/icon_achievement123.png
+SHA1-Digest: hXYIotv7v4YT4dF0/G1+hEpVbsk=
+
+Name: res/drawable-xhdpi/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: CKFnDef2GfRTaRgjuT6+/5YzUk4=
+
+Name: assets/gfx/fish/angelfishbaby01.png
+SHA1-Digest: q2JN4Q7sDVsIpSS2mD4+gPrEGF8=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish10.png
+SHA1-Digest: nMB2uMx4TPY5w/nT7bSekLsF0ok=
+
+Name: res/layout/com_facebook_picker_checkbox.xml
+SHA1-Digest: Ij+yL7VziKkcM9ZR7GbPb+U/gZA=
+
+Name: res/drawable-xhdpi/icon_achievement126.png
+SHA1-Digest: tk42pmY6w5bllR2nMjIVKjNf+Z4=
+
+Name: res/drawable-xhdpi/icon_achievement89.png
+SHA1-Digest: kfIsxnh6038rKfYT1kmWCTUArE4=
+
+Name: assets/gfx/fish/countryfish04.png
+SHA1-Digest: UdTsCr1mspX8m8u/ISInIZ/1c5I=
+
+Name: assets/gfx/fish/boxfish06.png
+SHA1-Digest: GbHOOFkC9YWhLxIvsPPCycP+ODk=
+
+Name: res/drawable-xhdpi/fish_icon_shark06.png
+SHA1-Digest: Vc2Gy6V4UB1MId4tYWLyXl1jegE=
+
+Name: res/raw/event_throw_minigame_end_good.mp3
+SHA1-Digest: 6zfOKbS2Q2tf7s0mUP+/+sMcZiM=
+
+Name: res/drawable-xhdpi/fish_icon_betta01.png
+SHA1-Digest: ZXOwRSSVuqKP+lN1/6pLj8rj4IU=
+
+Name: assets/gfx/fish/tang04.png
+SHA1-Digest: Y1vByYQ/dJf6aOkucpJ7ZwwmjyU=
+
+Name: res/drawable-xhdpi/anim_waiting04.png
+SHA1-Digest: UPeIOZtDOg/em90Eg4RiVRXlmC8=
+
+Name: res/drawable-xhdpi/fish_icon_grouper02.png
+SHA1-Digest: pReYbACTicdQBNvv1k8xFXyVpwM=
+
+Name: res/drawable/dialog_background_dark.xml
+SHA1-Digest: C+2g6Wg/BZsh4OsiaV4DbMiG2TU=
+
+Name: assets/gfx/fish/boxfish05.png
+SHA1-Digest: PZx9Q+N9yMv+eX2sFw6uMbW5GBw=
+
+Name: res/drawable-xhdpi/fish_icon_batteryfish02.png
+SHA1-Digest: p+ChFuUgz21fnK26VHGbvxgV+Lc=
+
+Name: assets/gfx/fish/shark05.png
+SHA1-Digest: 8KmL01tNKUj9FT9rKr4DGLUD2/M=
+
+Name: res/drawable-xhdpi/food_icon_09.png
+SHA1-Digest: GbP6Ukg6iyAhBKdWhJHQDf8Tmao=
+
+Name: assets/gfx/fish/blenny02.png
+SHA1-Digest: bdYoSp1DlaN/tleVrdwW6H59Plc=
+
+Name: res/drawable-xhdpi/food_icon_14.png
+SHA1-Digest: Q2P5fBNM7Zg4FyZx6bj3rRt80Sk=
+
+Name: assets/gfx/fish/lionfish05.png
+SHA1-Digest: Qbf8FlTgq4KU+ivrZLRd6Xwnxy4=
+
+Name: assets/gfx/fish/appliancesfish05.png
+SHA1-Digest: zVnSqr9sLaSpIlwjoA2MowTF234=
+
+Name: assets/gfx/fish/cardinal02.png
+SHA1-Digest: X5BLcxk0t3gBE6PejCrOEAe136Y=
+
+Name: assets/gfx/fish/shrimp03.png
+SHA1-Digest: HBU7Wtcth2mZbhmDZS1nE+mPb3Q=
+
+Name: assets/gfx/fish/butterflyfish05.png
+SHA1-Digest: FlwYlcLWi+9gjgynA4X6Bc7ipVU=
+
+Name: assets/gfx/fish/clown02.png
+SHA1-Digest: EKfqKy2jIzTmXdvfh8i1jglEohI=
+
+Name: res/layout/main_game_menu.xml
+SHA1-Digest: pgIrIScOJZeoYZB2MPTJLx2xyZg=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish09.png
+SHA1-Digest: MA2yxbJY4FcXdwXPiwkmef3tdBE=
+
+Name: res/drawable-xhdpi/icon_achievement27.png
+SHA1-Digest: RI8x7GCEmQT9mTMJDUkpuPR5D8o=
+
+Name: res/drawable-xhdpi/icon_achievement68.png
+SHA1-Digest: ggbusfA1Bcz4QFLMv9vhXr+tUDY=
+
+Name: res/drawable-xhdpi/fish_icon_icefish03.png
+SHA1-Digest: HtWBCxgcJbChP0rypy73pnnwzCw=
+
+Name: res/drawable-xhdpi/icon_achievement48.png
+SHA1-Digest: YEKa+zF1yk8Z8pMjkAXhID5s9BU=
+
+Name: assets/gfx/fish/dartfish01.png
+SHA1-Digest: ddBkn8cAgovWErCJP2MHD6IQFj0=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish01.png
+SHA1-Digest: EWvIW8LKvtu9h7T72J2LY6YuLQw=
+
+Name: res/drawable-xhdpi/icon_achievement129.png
+SHA1-Digest: F3OlvlL0P6Z3rB5VnRUP04U4f68=
+
+Name: res/drawable-xhdpi/fish_icon_clown04.png
+SHA1-Digest: qfHRsFpOmf7uROdjx/oiybuwj6g=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish03.png
+SHA1-Digest: Tr9G1m/N6VBI0k2B17sQF2iW/RM=
+
+Name: res/xml/baits.xml
+SHA1-Digest: +4pQHp6BpPQKKw9BbSpGmPZBOu8=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish12.png
+SHA1-Digest: As2PKtQ15mBoXZf+oL3jcFA4bA0=
+
+Name: res/drawable-xhdpi/icon_achievement23.png
+SHA1-Digest: 2Uv9EEAARuFShfiaxKGlZQGy+SA=
+
+Name: assets/gfx/fish/halloweenfish33.png
+SHA1-Digest: R9QdnNM2Al7GcK6pK5gDq3nriBc=
+
+Name: res/drawable-xhdpi/fish_icon_horseshoecrab01.png
+SHA1-Digest: JaisCnjfVS3aj++UR1QTo7qA9eI=
+
+Name: assets/gfx/fish/crab04.png
+SHA1-Digest: xRnq0Xs6FROPaXx6tK4HFLpTY7A=
+
+Name: assets/gfx/fish/halloweenfish35.png
+SHA1-Digest: MydR5LLc19hOKqosVk4r6144LzY=
+
+Name: res/drawable-xhdpi/fish_icon_icefish05.png
+SHA1-Digest: qcSg5gFnUMCzvbYZ0NYrvofdKCU=
+
+Name: res/raw/event_pull_minigame_end_amazing.mp3
+SHA1-Digest: EhAPTIYhNMj1t4WbjJ5fLhFeduo=
+
+Name: res/drawable-xhdpi/icon_achievement25.png
+SHA1-Digest: rL2JlJkYUTNK/NHVOy/9ljG5ErA=
+
+Name: assets/gfx/fish/ray03.png
+SHA1-Digest: 0lQ/D02pS3SXrjHOrE3WAS1jEXc=
+
+Name: res/drawable-xhdpi/fish_icon_ribbonfish04.png
+SHA1-Digest: FE0hOT73NnFhrO8JopLV8IL1t5Q=
+
+Name: res/drawable-xhdpi/fish_icon_betta02.png
+SHA1-Digest: 2Ub9HF/Pi1q4NiRTNFj7im2O7zw=
+
+Name: assets/gfx/fish/catfish04.png
+SHA1-Digest: 4AtTdqrzgFg1+eO5qNLsH0na0EI=
+
+Name: res/raw/event_throw_minigame_end_excellent.mp3
+SHA1-Digest: VkA0NuzchgCElS6rcSmz7JQsLMU=
+
+Name: assets/gfx/backgrounds/tank14_front.png
+SHA1-Digest: ZNsLvFCZYxfi5Q/bqlqQWKN6HtA=
+
+Name: res/drawable-xhdpi/fish_icon_eels05.png
+SHA1-Digest: KxQDOjvV2C6dKwXvjzfJXfkaooc=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp07.png
+SHA1-Digest: Y2KnvPLddFUug1mANMxtib5fC7w=
+
+Name: res/drawable-xhdpi/food_icon_11.png
+SHA1-Digest: XfnVPlYnvJaQmwYjZGvaI+FDGyw=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish05.png
+SHA1-Digest: Li0V3G+C84PrdqYfYb+ON+5Bivk=
+
+Name: res/drawable-xhdpi/icon_achievement10.png
+SHA1-Digest: WuHXoTl1hfHUn6YiFZcWAt0V2fo=
+
+Name: assets/gfx/fish/triggerfish03.png
+SHA1-Digest: fdz1ihAtwA2mFzpzzjB9QXfaCGI=
+
+Name: assets/gfx/fish/crab05.png
+SHA1-Digest: v51krrdRtW4BScoo/jQTaoPPR4M=
+
+Name: res/drawable-xhdpi/button_message_light.png
+SHA1-Digest: pk3+5X/L43pDsTHk/NkgmJD5jwI=
+
+Name: res/layout/socialtitle.xml
+SHA1-Digest: gqIL2TwJUN1daIfOa+Z0n0G8QEs=
+
+Name: assets/gfx/fish/goldfish02.png
+SHA1-Digest: 5Oy2BnACA25zgnfX4XAjcs3EYfQ=
+
+Name: res/drawable-xhdpi/icon_achievement87.png
+SHA1-Digest: pVfaCf4QiyEa1KwLuuQTsFAOrMs=
+
+Name: res/drawable-xhdpi/bait_icon_bug03.png
+SHA1-Digest: YgOr/goqpQXsJPpyBqQ8eJ1heY8=
+
+Name: res/drawable-xhdpi/fish_icon_seal04.png
+SHA1-Digest: FlcvA1wlQg6Z6yOSutFCEgaqNFE=
+
+Name: assets/gfx/fish/hermitcrab04.png
+SHA1-Digest: XqueS7/GuwYM8CYdiOe5P4y/I8Q=
+
+Name: res/drawable-xhdpi/icon_achievement137.png
+SHA1-Digest: Ixlig7cnmvNng9ATgJTFNjtdkFE=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish05.png
+SHA1-Digest: cvsM+3NYL63oUARD2hRGP3IVzd0=
+
+Name: assets/gfx/fish/anthias03.png
+SHA1-Digest: 7sZfyLT5MvR5R0I8iWTrJe6Gfc0=
+
+Name: res/layout/menu_options.xml
+SHA1-Digest: woGhmOfCgjuIkky8d8TFgpi8Lig=
+
+Name: res/drawable-xhdpi/fish_icon_dragonets03.png
+SHA1-Digest: ePlApzA5bws9QAk6YKcwXbJh6Oo=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse05.png
+SHA1-Digest: lQrJm1iDI2K6cnEaVY6LBB2wUKo=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish01.png
+SHA1-Digest: +vBnzQJK9NNokK0MjgqmujOEWY8=
+
+Name: assets/gfx/fish/shark06.png
+SHA1-Digest: Va7Yr7Tkbd5zIk3N52PzS8ujJ1o=
+
+Name: assets/gfx/fish/starfish01.png
+SHA1-Digest: I/T0yiCpVWEW5Uqb48PoV9Jb0Gw=
+
+Name: res/drawable-xhdpi/anim_idle04.png
+SHA1-Digest: 87FGNhLM9SkaE8wECIDRAdx1evc=
+
+Name: res/drawable-xhdpi/icon_tank_background15.png
+SHA1-Digest: Jwhj26Qa5vYNBfOmYDteifgXZ2U=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish07.png
+SHA1-Digest: UyomaiZCmaHC+wcFWIg7aXtbNOo=
+
+Name: res/drawable-xhdpi/icon_achievement155.png
+SHA1-Digest: XzsvQFh7B+KXmWJBOmHjQZ5i6DU=
+
+Name: res/xml/loot_rod_15.xml
+SHA1-Digest: SlIMex+Z10BE5z/V1zYGhkzPnRY=
+
+Name: res/drawable-xhdpi/icon_achievement116.png
+SHA1-Digest: ePHTxQMyIfg3uuGLnQ8xmUW2BWY=
+
+Name: assets/gfx/fish/puffer03.png
+SHA1-Digest: pOzDDCHayVmTltYDmbsGCKRY8o0=
+
+Name: assets/gfx/backgrounds/tank08_top.png
+SHA1-Digest: fVZFBIvGse2zAcgxQJUboMuIbmA=
+
+Name: res/raw/other_creature_sounds2.mp3
+SHA1-Digest: I2JhfrbM768DDBiQi9MBX+y0KM8=
+
+Name: assets/gfx/fish/christmasfish35.png
+SHA1-Digest: lcQgVc7RK7OAZhhuDAkGTJhAEI4=
+
+Name: res/drawable-xhdpi/fish_icon_catfish06.png
+SHA1-Digest: mBmeanQGUUlxZqUylVWUYeTLitE=
+
+Name: assets/gfx/backgrounds/tank13_front.png
+SHA1-Digest: WYgD/whJgFGGr9kWZBHyFCbzeB4=
+
+Name: res/drawable-xhdpi/icon_achievement20.png
+SHA1-Digest: nTU71H2UtAXPxKv5E78Mbyz6kt0=
+
+Name: assets/gfx/fish/musicfish15.png
+SHA1-Digest: fFmxlIAKlPnl/qMr02E/WZYmRPY=
+
+Name: assets/gfx/fish/fruitfish12.png
+SHA1-Digest: v6yKkyn/FOEWoGN7eKCMrlr7ws8=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish06.png
+SHA1-Digest: 9r0lSBH3YVsHd16Tfmwkqol/qHo=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish20.png
+SHA1-Digest: Uc+SbC4qUfldrpkPqPoQ0foOvbM=
+
+Name: assets/gfx/fish/ribbonfish02.png
+SHA1-Digest: TewwRPC86SU3eLkfKjtuBCIW3sc=
+
+Name: res/drawable-xhdpi/anim_idle07.png
+SHA1-Digest: ZwDCj5pATco0252XdGCVXe2jqtc=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish11.png
+SHA1-Digest: rdcWtMHURw1v1ScvLmKcR2lQmWk=
+
+Name: res/drawable-xhdpi/rod_icon_antenna.png
+SHA1-Digest: IY9OQnZTGTeVyzJxfTJwWT44Bsg=
+
+Name: res/drawable-xhdpi/fish_icon_guppy03.png
+SHA1-Digest: qp+He37xFa5nWE13DdBwfhC29bQ=
+
+Name: res/drawable-xhdpi/fish_icon_starfish01.png
+SHA1-Digest: qDl6Mn+6qWbXPuVZ8hapG4x1iI0=
+
+Name: assets/gfx/fish/foodfish03.png
+SHA1-Digest: Jt+k6Qd7A9fMILFkc7gWDBmfyFA=
+
+Name: res/drawable-ldpi/com_facebook_close.png
+SHA1-Digest: lg0izCnB1flsd2QqLisbxkcuGyU=
+
+Name: assets/gfx/fish_food/food04.png
+SHA1-Digest: V0Ug7Ao7uXMXRNtHAWheAvgJKys=
+
+Name: assets/gfx/backgrounds/tank14_top.png
+SHA1-Digest: cfHyMcBwE1LNx6fU8bLDteSjlEQ=
+
+Name: res/drawable-xhdpi/fish_icon_lionfish03.png
+SHA1-Digest: uupTgdlJ18YPmBUa/pIKqPPfR5I=
+
+Name: res/drawable-xhdpi/fish_icon_swordfish03.png
+SHA1-Digest: ckh9d04UVsBWt0V13IfikwkZz/c=
+
+Name: res/drawable-xhdpi/fish_icon_hippo03.png
+SHA1-Digest: Mam9WGkxCvW+s2WgTVsBKZqdJDk=
+
+Name: assets/gfx/fish/fruitfish15.png
+SHA1-Digest: Di9l10qPIaV7mT5rwQ3NKVEajiM=
+
+Name: res/drawable-xhdpi/icon_tank_background12.png
+SHA1-Digest: m0Z6ljaL3wjyqPIzU5ufpe4WCAM=
+
+Name: assets/gfx/fish/cloudfish02.png
+SHA1-Digest: jaxqKTn8ZUxJqKjdFzk893GbZEw=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish04.png
+SHA1-Digest: 0dxpw50MuoO1nA+u4xg6WSvRr18=
+
+Name: assets/gfx/fish/halloweenfish36.png
+SHA1-Digest: fa6vRslcqQllu3QIo7sak9EIAv8=
+
+Name: assets/gfx/fish/koalafish01.png
+SHA1-Digest: mNWQ+kY9c+UZmdLkNlqeNE0SucI=
+
+Name: res/drawable/com_facebook_profile_picture_blank_square.png
+SHA1-Digest: ii3g4mqHjQXtghNZE1cibJA1Jbs=
+
+Name: res/drawable-xhdpi/meter_pull_cursor.png
+SHA1-Digest: lOaC+zD/gwOok8mAU0gH46mKHhw=
+
+Name: assets/gfx/fish/turtle06.png
+SHA1-Digest: ptMleHwdJo7NkiqIABrtcWfXAuo=
+
+Name: res/drawable-xhdpi/fish_icon_plesiosaurus03.png
+SHA1-Digest: urfXEXwqqDHMyq94kuElEoC5QEo=
+
+Name: res/drawable-xhdpi/icon_pearl_big.png
+SHA1-Digest: X7A6CFuNWjwiKqShDCsn0AQnFko=
+
+Name: assets/gfx/fish/parrotfish01.png
+SHA1-Digest: WTwvbjCiIoJgMOeQV8Szl8y53Y4=
+
+Name: assets/gfx/fish/foodfish02.png
+SHA1-Digest: RlVsmWKSLFLyqpDwnvx3X57jYFU=
+
+Name: res/drawable-xhdpi/fish_icon_swordfish02.png
+SHA1-Digest: NyUiOPmdq76/zxwNOjqK+oUesiQ=
+
+Name: res/drawable-xhdpi/rod_icon_spoon.png
+SHA1-Digest: khshZzmBRjSHYHiXImsVsJIftNU=
+
+Name: res/drawable-ldpi/icon.png
+SHA1-Digest: 0g9iptKy8tFFK4JCrtfWZybqpmk=
+
+Name: res/drawable-xhdpi/fish_icon_umbrellafish02.png
+SHA1-Digest: 3x9/eZNn2nR4Qahp6rp2vLKezZA=
+
+Name: res/drawable-xhdpi/fish_icon_hermitcrab03.png
+SHA1-Digest: y2D7crQLg8ozBByrU4yNdQgyVuA=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish06.png
+SHA1-Digest: dnrxOfuo08wlH+htvmALyCj12mM=
+
+Name: res/drawable-xhdpi/bait_icon_worm02.png
+SHA1-Digest: XR2v4A1IoZVSRe8ZFnEpc6LFmZE=
+
+Name: res/drawable-xhdpi/front_new_icon.png
+SHA1-Digest: qSEN6gIRrmAOhtbGC2u2iZCZLUQ=
+
+Name: res/drawable-xhdpi/fish_icon_ray04.png
+SHA1-Digest: w1HgfIe4DQ6gNQne/21o3YG8QEU=
+
+Name: assets/gfx/fish/appliancesfish02.png
+SHA1-Digest: GoIZCNhArOWerwX13znyerhSOxk=
+
+Name: res/drawable-xhdpi/fish_icon_seal05.png
+SHA1-Digest: 5bEi2t9IyF8UoWxMctTGd32f4EQ=
+
+Name: assets/gfx/fish/halloweenfish16.png
+SHA1-Digest: G3dUKDhyl533cZnM/1VAvIU0iO8=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish11.png
+SHA1-Digest: abLWsmLKxwfRMdaaJgNpmX2J/ws=
+
+Name: res/xml/fishopedia.xml
+SHA1-Digest: H1baiAeqWMrLnEnkE1Uegj7c3bk=
+
+Name: res/drawable-xhdpi/fish_icon_grouper03.png
+SHA1-Digest: NJkfWMAjAftyvIquc/poQX8EZd4=
+
+Name: assets/gfx/fish/kappa02.png
+SHA1-Digest: 6IePhG5hj+1siD4dSHvyzcgTkuM=
+
+Name: res/layout/main_game_menu_admob.xml
+SHA1-Digest: PfB7t2bPwWKOblONY3FBPMxZfYk=
+
+Name: assets/gfx/fish/halloweenfish29.png
+SHA1-Digest: N7jH7g1r6/WVIg2Or1CpTonighM=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish05.png
+SHA1-Digest: 5GQIgh4SeFotNpB61lOl+cKreu8=
+
+Name: assets/gfx/fish_food/food07.png
+SHA1-Digest: 6+4OkA1Kmugmkb/vKL7F11gZPRI=
+
+Name: assets/gfx/fish/seahorse04.png
+SHA1-Digest: Lu02eOh7kcGhJ2OuyXmhscQZanM=
+
+Name: res/drawable-xhdpi/fish_icon_clione01.png
+SHA1-Digest: IYR33VmrlOqntagP8LQO8elRIxU=
+
+Name: assets/gfx/fish/halloweenfish20.png
+SHA1-Digest: yijGH5B4b7sKA1nQA3pUURTupnc=
+
+Name: res/drawable-xhdpi/fish_icon_crab04.png
+SHA1-Digest: gdAL56yMMkoOmhmrXBAJsmSzVpY=
+
+Name: res/drawable-xhdpi/icon_achievement01.png
+SHA1-Digest: pdyqBCj2izblVw17Pm4Cvjz6k0U=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid08.png
+SHA1-Digest: 1GXJtFQLx/owK5kWFzCFEqf2pfs=
+
+Name: assets/gfx/fish/countryfish08.png
+SHA1-Digest: QCN6kAN1B+dU+6yw2pYhDPqbIOw=
+
+Name: assets/gfx/fish/christmasfish28.png
+SHA1-Digest: dBfGUE6GSbrLsVQkkd5AR5vdhb0=
+
+Name: res/drawable-xhdpi/fish_icon_puffer04.png
+SHA1-Digest: 5GCsp4V/9AYJyUjmFqlrT3AgAD4=
+
+Name: assets/gfx/fish/christmasfish01.png
+SHA1-Digest: RlS4ZZ4JAo4FudDUVnLd//JFVjM=
+
+Name: res/drawable-xhdpi/icon.png
+SHA1-Digest: ySNZC0eug3sPbXN0YQtFMDwXkOo=
+
+Name: res/drawable-xhdpi/fish_icon_turtle01.png
+SHA1-Digest: qGN1lypnIwZkkTBFSmCPXD/r4sQ=
+
+Name: res/drawable-xhdpi/button_payment_buy.png
+SHA1-Digest: b7cMHCTrA4jrJFiCqvdVHEZHvgI=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse07.png
+SHA1-Digest: bT5e6jotmMxERfoZ2/55krsuRiU=
+
+Name: res/drawable-xhdpi/fish_icon_goby05.png
+SHA1-Digest: 6ssh6/ucxHfFm6szaltWwPDkGYI=
+
+Name: assets/gfx/fish/plantfish02.png
+SHA1-Digest: nuMV8jgAOSLn3eRmvaNndmi1U2w=
+
+Name: assets/gfx/fish/musicfish04.png
+SHA1-Digest: OoknLYeQWdLypeVJfRXZ+bBWM9w=
+
+Name: res/drawable-xhdpi/icon_achievement108.png
+SHA1-Digest: +s1+cAqED7j1G9UuRvF4KPEpL4A=
+
+Name: assets/gfx/fish/salmon01.png
+SHA1-Digest: 2OdkC0DmKAvjVSA3m2gSWB8qm9U=
+
+Name: res/drawable-xhdpi/icon_achievement150.png
+SHA1-Digest: 9q/abxYenY89AlIKYRqDPVh1M8U=
+
+Name: res/drawable-xhdpi/fish_icon_barracuda02.png
+SHA1-Digest: p0JjSLwxZ6XtW7iq8PZoYpHu94Q=
+
+Name: assets/gfx/fish/musicfish03.png
+SHA1-Digest: pl7w6PfgJUFlkM5X7rnKa5of1DY=
+
+Name: res/drawable-xhdpi/icon_pearl_xs.png
+SHA1-Digest: ONtqaKVB3fj9Q/ujj/C9uEy4rk4=
+
+Name: res/drawable-xhdpi/icon_achievement58.png
+SHA1-Digest: qjcfOqJgtQE4xMnzRqO3TJcIxxk=
+
+Name: assets/gfx/fish/christmasfish14.png
+SHA1-Digest: wsvWQ3uFwA2r4gHfhSA2B2Eo5qc=
+
+Name: res/drawable-xhdpi/fish_icon_piranha01.png
+SHA1-Digest: kofEhIS98+RsDEiaUdq7VHxmHgc=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear22.png
+SHA1-Digest: bfEhR8GqXB2uv0qaLYcSLNPxZTg=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish10.png
+SHA1-Digest: AEOskdWXCGKBMgcHS8xVO6tNjTE=
+
+Name: assets/gfx/fish/chinesenewyear23.png
+SHA1-Digest: JDSUCQq98vwqXDxEBz7re7jbMUc=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish20.png
+SHA1-Digest: 4+E9m48vJSeBPASn/FBXpjpYumA=
+
+Name: res/drawable-xhdpi/anim_pulling08.png
+SHA1-Digest: VvDLRaWdZry6d+qJE7W7zTYbmnE=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish02.png
+SHA1-Digest: K/rSSV6LegxUIEV6FbxCOIOa+BE=
+
+Name: res/layout/fish_achievements.xml
+SHA1-Digest: NFzTPvYOJzCnGPxFkkYsSVGVuXo=
+
+Name: res/layout/com_facebook_picker_image.xml
+SHA1-Digest: KVS0bjEksAbC2aPC+8oL414RjX8=
+
+Name: assets/gfx/fish/musicfish10.png
+SHA1-Digest: 1mc+JJ8VwzLhAJtkqv42IjEJbrE=
+
+Name: res/drawable/com_facebook_profile_default_icon.png
+SHA1-Digest: hnc7R7K+VpzIWKki/iGEw6AlfPw=
+
+Name: res/drawable-xhdpi/fish_icon_tang01.png
+SHA1-Digest: vUSMkSosaQ74uJDIi28RlTdacA0=
+
+Name: assets/gfx/fish/catfish15.png
+SHA1-Digest: /dPWpqW14A21hW7hwysHgwFeRPo=
+
+Name: res/drawable-xhdpi/icon_sendgift.png
+SHA1-Digest: jI1lw10bBOnKeaxOnrLb6Ur1Tr8=
+
+Name: assets/gfx/backgrounds/tank02_front.png
+SHA1-Digest: zCcbfGtW3Kh/Y7SkOKAOf05UNRU=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp06.png
+SHA1-Digest: gRf6Jkjhy/HblRTdSbXpTCNHGoY=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish09.png
+SHA1-Digest: oTryFbiquSUzLCVdhGh9bdJZNBc=
+
+Name: res/drawable-xhdpi/icon_achievement103.png
+SHA1-Digest: QQU9jqS+Hxnss2uIC6q6zcWLTF8=
+
+Name: res/drawable-xhdpi/fish_icon_puffer02.png
+SHA1-Digest: 8iWlN10az0ZmkLItyojkPiNPf2Q=
+
+Name: assets/gfx/fish/eels04.png
+SHA1-Digest: pKL7SyV/5Hk7wnM7aqaF/bZnWxQ=
+
+Name: res/xml/loot_rod_11.xml
+SHA1-Digest: pFNcgWp62REzFbTO1GpHgeaus/Y=
+
+Name: assets/gfx/fish/goldfish01.png
+SHA1-Digest: WIVQnaQW9/en+BGpR+6JXpUxDEc=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish15.png
+SHA1-Digest: fJRF8tPmzEkvKtdJ3o33MNiqHQY=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish06.png
+SHA1-Digest: REhQst6GW8erqpGTXMPQYswkckA=
+
+Name: res/drawable-xhdpi/icon_tip06.png
+SHA1-Digest: uI3yND3kDBrRPIeIyDDFdLTu3xs=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish16.png
+SHA1-Digest: dIft8WW7Du/KA0GDWIvuF0hOGjg=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish06.png
+SHA1-Digest: r/qtNcpcJlZ03PdnuYI19LiCmdU=
+
+Name: assets/gfx/fish/spotfish02.png
+SHA1-Digest: S6tn/thoebGSQXjl9fTvv8zqpt0=
+
+Name: res/drawable-xhdpi/fish_icon_swordfish01.png
+SHA1-Digest: 7Ei/mEUPJgG76MfCBL+3bTgLU5g=
+
+Name: res/drawable/stroke.png
+SHA1-Digest: E4cru/gTggXZ+XZj3mMZW72mjBs=
+
+Name: assets/gfx/backgrounds/tank13_mid.png
+SHA1-Digest: vk4pljON5IaJLVjLQYvwf+NJrh0=
+
+Name: res/drawable-xhdpi/icon_tip20.png
+SHA1-Digest: DCdy4P8YrWF8LHq0vittGThMrd0=
+
+Name: assets/gfx/fish/liopleurodon02.png
+SHA1-Digest: 73QnNkX8E+2UcMvbbbsqtNGBZzs=
+
+Name: assets/gfx/fish/boxfish07.png
+SHA1-Digest: Sp9KPebc5b/MZET74zBUbTXVGVs=
+
+Name: res/drawable-xhdpi/icon_achievement109.png
+SHA1-Digest: VU8zH9NYo6d2bVU9Y5kJyopOPGs=
+
+Name: res/drawable-xhdpi/icon_achievement50.png
+SHA1-Digest: /ZicQDGOxH9wDXeVjb51BIGGFpM=
+
+Name: assets/gfx/fish/halloweenfish14.png
+SHA1-Digest: fMk+Ovm7dK4fzD8ZajkmtQC6AzQ=
+
+Name: assets/gfx/backgrounds/tank06_mid.png
+SHA1-Digest: VwheKOBRQCcawONohHMFSkUZSio=
+
+Name: assets/gfx/fish/umbrellafish01.png
+SHA1-Digest: ZPCZuFkZ2Y/jjUgwMgAcWDVFlSw=
+
+Name: res/drawable-xhdpi/button_free.png
+SHA1-Digest: Uj04UV/ud8HclNABW3+ZZhh6/oE=
+
+Name: assets/gfx/fish/bionicpanda01.png
+SHA1-Digest: WJr23cMJ0HUArjgsdlLOSMW1JfU=
+
+Name: res/drawable-xhdpi/fish_icon_polarbear04.png
+SHA1-Digest: +wNRQcr5xkE3emV9mtjEzDhbklQ=
+
+Name: res/drawable-xhdpi/anim_pulling04.png
+SHA1-Digest: VvDLRaWdZry6d+qJE7W7zTYbmnE=
+
+Name: res/drawable-xhdpi/icon_share.png
+SHA1-Digest: HtvIPg4XqW4qzosrQPpkkUMUWrU=
+
+Name: res/drawable-xhdpi/fish_icon_valentine01.png
+SHA1-Digest: HuhEpdi2ZRz4/w8Pno3Avx13Jmk=
+
+Name: res/drawable-xhdpi/fish_icon_triggerfish01.png
+SHA1-Digest: I89zqz+phiHK7n8kzJ2Z8mMtgZI=
+
+Name: res/drawable-xhdpi/icon_achievement72.png
+SHA1-Digest: gSacV///MARLtSTJXCJ3OdbiJFw=
+
+Name: assets/gfx/fish/plantfish24.png
+SHA1-Digest: L/I5c5QBX1IWZ2hqSnCeq3f3X8g=
+
+Name: res/drawable-xhdpi/new_icon.png
+SHA1-Digest: U1zFRp1ozoJIh/oDmJlf4jEp6Yo=
+
+Name: assets/gfx/fish/christmasfish20.png
+SHA1-Digest: S1WAEw64m3G356EDTUdZ1drrk7g=
+
+Name: res/drawable-xhdpi/icon_magnifier.png
+SHA1-Digest: JoqF6nuuQCtu8PTGOKd4BIslI+U=
+
+Name: res/drawable-xhdpi/icon_achievement144.png
+SHA1-Digest: Sh78a6gtrFHoUhneDmmI2Jms0SE=
+
+Name: res/drawable-xhdpi/fish_icon_shark01.png
+SHA1-Digest: OppRa2/SIf7kUMaorkqA28Hn9eQ=
+
+Name: res/drawable-xhdpi/fish_icon_anthias04.png
+SHA1-Digest: wOal6aZx+OD3QKu0odXBmaP6gh4=
+
+Name: assets/gfx/fish/wrasse02.png
+SHA1-Digest: OQjryKMlgbb4bmg5sSSDelIGAxo=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish05.png
+SHA1-Digest: sFaPBiNiYmzX38PhocRi75UxgrM=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse02.png
+SHA1-Digest: LtyEOqhUhT0fFjQmAz498EO30F4=
+
+Name: res/layout/com_facebook_picker_activity_circle_row.xml
+SHA1-Digest: voPQKC+kcaqjQsDta16BnQKkPcQ=
+
+Name: assets/gfx/fish/musicfish16.png
+SHA1-Digest: xyPf2M+uewwv4l1gYcbz4eEYYTg=
+
+Name: res/drawable-xhdpi/fish_icon_basslets03.png
+SHA1-Digest: oubFbFcPS11l1hySX52wT4B8u6s=
+
+Name: assets/gfx/fish_food/food14.png
+SHA1-Digest: +RNQeC7KAJa3EdcxlJnPCOWkq9k=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish02.png
+SHA1-Digest: PacdP+NwE7id2r9/ooAleUBlUXg=
+
+Name: assets/gfx/fish/filefish02.png
+SHA1-Digest: /Ftbf4gfrgBmLAJR2SN41aGReow=
+
+Name: res/drawable/gray_button_skin.xml
+SHA1-Digest: BJUZ3PKqNZO2l1ZtxhCWZc5EjbI=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear23.png
+SHA1-Digest: W7AxKPPwcCNYpBfXZJQhnEoikws=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish22.png
+SHA1-Digest: edpwoAsWjvmjuHlxbvkBOf266Xo=
+
+Name: res/drawable-xhdpi/notification_food_icon_big.png
+SHA1-Digest: DV7JJJaH5M0tgUxndR/l/Hxqv7M=
+
+Name: res/drawable-xhdpi/fish_icon_catfish01.png
+SHA1-Digest: mzi6ci31QRyTSXm3+oMemx3qhaY=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish12.png
+SHA1-Digest: P1A4YvwXtBJ+gWAgHbTUjuDBOSA=
+
+Name: res/drawable-xhdpi/fish_icon_kappa03.png
+SHA1-Digest: zohuvI6nhwsmvH1qLAXDQMlYgJg=
+
+Name: res/drawable-xhdpi/com_facebook_button_grey_normal.9.png
+SHA1-Digest: ObpXSA4NH1YwVj8ZgzYz74kaDfE=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish30.png
+SHA1-Digest: jt9JczyBBqMB9jjYduZnhcJf/bg=
+
+Name: res/drawable-xhdpi/fish_icon_tang08.png
+SHA1-Digest: I8m2nDsbQOcRCsrDOXSHpd54Q/c=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish24.png
+SHA1-Digest: sY7czbd8vAFqNFUgwf3KlnaiOlk=
+
+Name: res/drawable-xhdpi/fish_icon_dolphin01.png
+SHA1-Digest: zgj6rRzhzqiEx0wXmCwneGjCeas=
+
+Name: res/drawable-xhdpi/title_page.png
+SHA1-Digest: ZVtxDG2OG7be2daLbqY0ah8gDiw=
+
+Name: res/drawable/game_fishing_bar_skin.xml
+SHA1-Digest: nk75Bafdu4AquVNiA/hFduZp+nY=
+
+Name: assets/gfx/fish/jellyfish01.png
+SHA1-Digest: vHKqSDWYl8jdrPGVlRyH4+jbqqE=
+
+Name: res/drawable-xhdpi/fish_icon_squid05.png
+SHA1-Digest: j0b3NxShmeCI54S7WzwGCRvuBFA=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish02.png
+SHA1-Digest: NJdKGlQAAjyKRdcTSZgKCxKDweA=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish05.png
+SHA1-Digest: xJxzAMV/G32KFqRI4RjRdjHE4c0=
+
+Name: assets/gfx/fish/anglers05.png
+SHA1-Digest: Au1ubCSfu3yV4cCUNXyJdXxx7SM=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse06.png
+SHA1-Digest: tJPSs09eipQ0T3dFb5egl544Now=
+
+Name: assets/gfx/fish/betta03.png
+SHA1-Digest: NmxFxaz7nGZe+/jurzwe7rGd5PU=
+
+Name: assets/gfx/fish/plantfish31.png
+SHA1-Digest: cl3qWitnnDIzQHL33FNkVvlZffo=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish04.png
+SHA1-Digest: whfUjZ3c82vzDVwbrdwk1eMrHVw=
+
+Name: res/drawable-xhdpi/icon_energy.png
+SHA1-Digest: Yp7KZo1rOdNQi5T3SyLD0xgyoRU=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish37.png
+SHA1-Digest: 04FUTnKdMLSUP0uCCT233i8QvNI=
+
+Name: assets/gfx/fish/shark07.png
+SHA1-Digest: NRxtZCrY5N+IkF/v05dV3AUFOOE=
+
+Name: assets/gfx/HUD/icon_level_star.png
+SHA1-Digest: v2dKAgeNxi4I0bAXuCCqWkZ+Z1Q=
+
+Name: assets/gfx/fish/rabbitfish06.png
+SHA1-Digest: OfXp45qFWetJCG6nLES1CgTLDzA=
+
+Name: res/drawable-xhdpi/fish_icon_hermitcrab01.png
+SHA1-Digest: 369A7FbkkGWdVNViP9CEI3eA/Yo=
+
+Name: res/drawable-hdpi/com_facebook_button_grey_normal.9.png
+SHA1-Digest: BvNuj0JM4dW1M5X/qZOU04aa9aQ=
+
+Name: res/drawable-xhdpi/icon_achievement57.png
+SHA1-Digest: z1T/dNDW4jxzin+TiDHG5drKv5g=
+
+Name: res/drawable-xhdpi/icon_achievement44.png
+SHA1-Digest: QrchnHoQc6SKCtIY765vdEX8Cfg=
+
+Name: res/drawable-xhdpi/fish_icon_hippo01.png
+SHA1-Digest: Q4iYdBrLTxp2ljEjK1Aj7ny1wMg=
+
+Name: res/drawable-xhdpi/fish_icon_octopus01.png
+SHA1-Digest: jDLglqhjoTinRQ+3g0YfewyyQlE=
+
+Name: res/drawable-xhdpi/fish_icon_catfish14.png
+SHA1-Digest: k7yIyyLBIo/5FD7zeHTelBmVr/k=
+
+Name: res/drawable-xhdpi/icon_achievement106.png
+SHA1-Digest: eYAqVigC9saXUi2lnqMESm5biKM=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish01.png
+SHA1-Digest: X8HB4Nic4n9/GHe0QGmsZm5C3cI=
+
+Name: res/drawable-xhdpi/fish_icon_molamola01.png
+SHA1-Digest: gU1Hlj1XBrtl1YkwQZlbG8Qt7k8=
+
+Name: assets/gfx/fish/anglers07.png
+SHA1-Digest: /6u0r/pJ4meHkpsCZE/DJxZ2W5Q=
+
+Name: res/xml/loot_rod_20.xml
+SHA1-Digest: lc6pK+ND6uDB9Vu0JLCteLFizIc=
+
+Name: assets/gfx/fish/sportsfish06.png
+SHA1-Digest: WM124/hWIegmn9SfWI8YMSvVoas=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish08.png
+SHA1-Digest: lcodKFvEGQgcEqZu7EqCSMvMwnE=
+
+Name: assets/gfx/fish/lightballfish02.png
+SHA1-Digest: ORQHLkr79FyIFO9TVUs7twXW3I4=
+
+Name: assets/gfx/fish/catfish09.png
+SHA1-Digest: MgnkpjShEqRtAkLisIrfxeyUJds=
+
+Name: res/drawable-xhdpi/background_main_night.png
+SHA1-Digest: Op6SnGN7elIwxvQOpt5IYL2xprY=
+
+Name: assets/gfx/fish/nautilus02.png
+SHA1-Digest: iToDfCzd4i4esfzr1ZFpaLWKW2Q=
+
+Name: assets/gfx/fish/koifish01.png
+SHA1-Digest: FCNI7Fs2ajpeyoxePqeXpfx8J9w=
+
+Name: assets/gfx/fish/catfish02.png
+SHA1-Digest: LZmZ34rxnJDxGhmb4pKmhgFQ9QQ=
+
+Name: res/layout/registration_retrieval.xml
+SHA1-Digest: 04uTPn7e6dlyk/8l31dQTZQwRt0=
+
+Name: res/drawable-xhdpi/icon_menu_soundoff.png
+SHA1-Digest: 1rjq2+NRuZLFRw67eVS4Zw0Si7s=
+
+Name: assets/gfx/fish/whale01.png
+SHA1-Digest: 3vQ9BrBhdAvmaR8VI74G5zLrUiM=
+
+Name: res/drawable-xhdpi/button_back_arrow2.png
+SHA1-Digest: 7Yt5c5Fz4iCoiqQppbZfWVgOg3M=
+
+Name: res/drawable-xhdpi/icon_pearl_small.png
+SHA1-Digest: 52Q+AgandsnwGCapfEU3N13qwYQ=
+
+Name: assets/gfx/fish/halloweenfish01.png
+SHA1-Digest: 3hkISX8ojyq6sSAZRMOcup/Xx2w=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish07.png
+SHA1-Digest: zxsK2OPt3bVBYODvMv5LNtcRcmA=
+
+Name: assets/gfx/fish/seahorse09.png
+SHA1-Digest: NU5tYoQcTkdGfaF76a/6NnxNGtQ=
+
+Name: assets/gfx/backgrounds/tank10_front.png
+SHA1-Digest: HHxbQmaLz+/VZYdNm6Gs/63/4rE=
+
+Name: assets/gfx/fish/plantfish09.png
+SHA1-Digest: Y7YKUPqcRValnzVUCDaYB8Vg17M=
+
+Name: assets/gfx/fish/countryfish07.png
+SHA1-Digest: uMZorT8xVeJaWB4rBKlZ32dJc04=
+
+Name: assets/gfx/fish/christmasfish25.png
+SHA1-Digest: dEbHMl3BMsAnfxjzCfjUuUFmqTc=
+
+Name: res/drawable-xhdpi/icon_achievement86.png
+SHA1-Digest: R4sHY82nKinlF4hxYa3lJjsKI/Y=
+
+Name: res/drawable-xhdpi/fish_icon_polarbear01.png
+SHA1-Digest: aJtZP+PqjShKxljI15bcvqyVA1g=
+
+Name: assets/gfx/fish/hermitcrab01.png
+SHA1-Digest: +oT/pbg7TIgFkIyC4YlbP6HwJtg=
+
+Name: assets/gfx/fish/polarbear04.png
+SHA1-Digest: hE6cFFhKwM4NETP/a0rvXjOv5dE=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish15.png
+SHA1-Digest: kGlFyKfF1prOVN2AmyQ8xuz/ZBQ=
+
+Name: assets/gfx/fish/turtle05.png
+SHA1-Digest: ilKDVGDm1sGdKZHn5u8JZZjoHx0=
+
+Name: res/drawable-xhdpi/fish_icon_ichthyosaurs01.png
+SHA1-Digest: PItKuYItQo8vVyWcaYDXw/0+iNg=
+
+Name: res/drawable-xhdpi/icon_menu_email.png
+SHA1-Digest: /w/2wdXYy4b9dw1DVLMjOOuc4GE=
+
+Name: res/drawable-xhdpi/fish_icon_betta03.png
+SHA1-Digest: pcL/cpaRNfL0dDarTsy5Pml11IM=
+
+Name: assets/gfx/backgrounds/tank16_top.png
+SHA1-Digest: DrRWaK9YLrjRO+XXwYCYE2hL3LU=
+
+Name: assets/gfx/fish/basslets01.png
+SHA1-Digest: swdxZR6xkwYXjhJhZ49XE+lyfhc=
+
+Name: res/xml/rods.xml
+SHA1-Digest: qGNbCpu8gpNHLYZEb5gNvdglvGA=
+
+Name: res/drawable-xhdpi/icon_achievement105.png
+SHA1-Digest: U1+F4XCoXTODjr5SKtOlJD+Nv7Y=
+
+Name: res/drawable-xhdpi/icon_achievement110.png
+SHA1-Digest: doPjKmzO5zyJlcM0iPuNR+nw5Lg=
+
+Name: assets/gfx/fish/penguin03.png
+SHA1-Digest: wD/2ZIrdzH5UrzBhjyZj/J4Nfn4=
+
+Name: assets/gfx/fish/dragonets02.png
+SHA1-Digest: yel8qhgaRa0+vmWKvDe1SKSPxS4=
+
+Name: assets/gfx/fish/ray01.png
+SHA1-Digest: qTn4K5LZ25DGQ7jO8fOkg0DxYCo=
+
+Name: res/drawable-xhdpi/fish_icon_nautilus03.png
+SHA1-Digest: 1Bmqfnfb+rPWj8h6WCRXsepjxYg=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish23.png
+SHA1-Digest: QkmBVtaA+VW2xs7/aNu0hmeT2tc=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish05.png
+SHA1-Digest: tY28uEJwnpLsHDlHTmx4sHSUdxk=
+
+Name: res/drawable-xhdpi/fish_icon_whale06.png
+SHA1-Digest: i3iCGvBiEduNKa6S+ElNsVql+kU=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish06.png
+SHA1-Digest: DkWL4smG5iA64eVbJwa6j+mlBMg=
+
+Name: res/drawable-xhdpi/icon_achievement122.png
+SHA1-Digest: Tpbszr9qlM/lLE9Ba7wyvtoiVUQ=
+
+Name: assets/gfx/fish/dogfish05.png
+SHA1-Digest: 7XG5FDw5N5kYdF/9xHnQqm2oPag=
+
+Name: res/layout/currencywidget.xml
+SHA1-Digest: iKcjGXF/z0EPHtU4lTtiLRoJ5QI=
+
+Name: assets/gfx/fish/mermaid03.png
+SHA1-Digest: Ei88glIhc5K8Z+Cuvy6pOQWgj7E=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish02.png
+SHA1-Digest: Emu8LS2m3bh+MQ/t8KfQ7bJJxtQ=
+
+Name: res/raw/aquapets1_v2.mp3
+SHA1-Digest: Kw21TFtE6AZsbLV+dT6XZ6MyMeA=
+
+Name: assets/gfx/fish/dogfish08.png
+SHA1-Digest: c9OAhzFLhFXaEalT94b4ZVAMp0A=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish25.png
+SHA1-Digest: 2yFBTYGosU3pJxXMlKeRCzMkO8M=
+
+Name: assets/gfx/fish/plantfish13.png
+SHA1-Digest: RuoutVD05s0SwJgp7WuiY7yrJEE=
+
+Name: assets/fonts/wonkers.ttf
+SHA1-Digest: Blh4KMbZIwGtpoSOPRBMHl319Es=
+
+Name: res/drawable-xhdpi/icon_achievement91.png
+SHA1-Digest: dKEf21fTeNC/sBkBEyHp0Zv9L78=
+
+Name: res/drawable-xhdpi/fish_icon_kappa01.png
+SHA1-Digest: 4PrpM8cO8ZbF7By63MJ5WA1yyOA=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish02.png
+SHA1-Digest: SAAmf09SvszRXC48CwnqjOQ5BgI=
+
+Name: res/drawable-xhdpi/icon_achievement131.png
+SHA1-Digest: NyMNvkKZv0ZHoGlGQR+lPseAGR0=
+
+Name: res/drawable-xhdpi/icon_achievement26.png
+SHA1-Digest: fxC6xb0lZSpetrueyK0i9gpQ+wo=
+
+Name: res/drawable-xhdpi/com_facebook_loginbutton_blue_focused.png
+SHA1-Digest: vaIikRMPOeSzfh5geLs840nHy5o=
+
+Name: res/drawable-xhdpi/icon_achievement16.png
+SHA1-Digest: uLyI1RMZBvwBl2zHyUS87WoV9U8=
+
+Name: assets/gfx/fish/chromis01.png
+SHA1-Digest: PmPxv/vbKmN6AfTQh2twOM4/Zrk=
+
+Name: res/drawable-xhdpi/fish_icon_eels03.png
+SHA1-Digest: 3wc3ZDgFtR59Thpk7SMjRe9nkDI=
+
+Name: assets/gfx/fish/dolphin03.png
+SHA1-Digest: vV18RPlivAUt79c0qZR4QmiFwUM=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish02.png
+SHA1-Digest: YqzXwiy/imPV8ji84270G/YKsIk=
+
+Name: assets/gfx/fish/batfish01.png
+SHA1-Digest: b0CDN/r7NOaHu4AKyHSbRrkBmF0=
+
+Name: res/drawable-xhdpi/anim_pulling06.png
+SHA1-Digest: VvDLRaWdZry6d+qJE7W7zTYbmnE=
+
+Name: res/drawable-nodpi/aa_dialog_plus_badge.png
+SHA1-Digest: qcAxPcqGX1cAlE+UXWyeIuHN/2o=
+
+Name: res/drawable-xhdpi/food_icon_05.png
+SHA1-Digest: bsVFXTWOvuwSvzP4qCxV9ihsfhI=
+
+Name: assets/gfx/fish/sportsfish09.png
+SHA1-Digest: glB2qD5C6YpRlvn9kaGrzVlS9yg=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish10.png
+SHA1-Digest: R2oiSG5QryjzyyMuP/D8T+QHUGk=
+
+Name: assets/gfx/fish/mummyfish01.png
+SHA1-Digest: SpSKhcT0NkgKk71K/eoPaRjeAQw=
+
+Name: assets/gfx/fish/dartfish04.png
+SHA1-Digest: S8jqHn245doFGqdPRnN02LKTZf8=
+
+Name: assets/gfx/fish/halloweenfish22.png
+SHA1-Digest: c18iJrpMEc3qrrIgXjatJCInA+8=
+
+Name: assets/gfx/fish/mermaid13.png
+SHA1-Digest: O4dPlBuJbMufh2QeGZ9L2lGnwj4=
+
+Name: assets/gfx/fish/molamola02.png
+SHA1-Digest: Rj3YZWdvieSRhBb0V17jU8/eBRc=
+
+Name: res/drawable-nodpi/aa_arrow.png
+SHA1-Digest: YK9Oar5/7lvtSugzOurXNzbRkl4=
+
+Name: res/layout/tankmanagement.xml
+SHA1-Digest: wckEUPr9kPwvNLAxtPXdy3JA/UQ=
+
+Name: assets/gfx/fish/sweetfish07.png
+SHA1-Digest: 2pAdiQjUl+VNY6//DxZm6TyHMcE=
+
+Name: res/drawable-xhdpi/icon_contact_phone.png
+SHA1-Digest: /9IgL368SsxHxMqocDcR5JDrA64=
+
+Name: res/drawable-xhdpi/anim_nibble02.png
+SHA1-Digest: McqLaRsPfjIjLSweSUaGqpgp6s4=
+
+Name: assets/gfx/fish/plantfish06.png
+SHA1-Digest: fuERCG1XRMRcygI/E59WE4Bd0dg=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear10.png
+SHA1-Digest: doiWIMRKE9xKgOBqwVJqHXIq/qc=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish31.png
+SHA1-Digest: bDiKyJBfOWjOEGF16JqC/UAmPzA=
+
+Name: assets/gfx/fish/christmasfish12.png
+SHA1-Digest: IQ6OAUgOqhH9aXcMiaKAMOusF6E=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish04.png
+SHA1-Digest: 0+BOhrHTU17zTNtTK/OgiOnRdrM=
+
+Name: res/drawable-xhdpi/icon_tip16.png
+SHA1-Digest: IHpsg0CAPj5c13XPETk4t3pJ7GQ=
+
+Name: assets/gfx/fish/tang08.png
+SHA1-Digest: BuD7tc8KgshBsNAPzWu7BopZkmU=
+
+Name: assets/gfx/fish/christmasfish09.png
+SHA1-Digest: z/37YlYpT99Y6QsNjJ/QhDAvXJg=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish08.png
+SHA1-Digest: tIz5l1ZvQIVCRu45tjDK/89pIVU=
+
+Name: assets/gfx/fish/ray06.png
+SHA1-Digest: IU6NsINJNHB2yGIGWKBbkjesTBQ=
+
+Name: assets/gfx/backgrounds/tank06_front.png
+SHA1-Digest: 07mjZMYDFWSJkVj9w3JciJLMJmc=
+
+Name: assets/gfx/fish/tang02.png
+SHA1-Digest: 9SW9XzDEsLVUQuEe808e1UABJCw=
+
+Name: res/raw/event_level_up.mp3
+SHA1-Digest: 9SDGgUJfvcz+5pHkl4m4djm5byk=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish29.png
+SHA1-Digest: MzDo8q0ptKBIp0etA1f6DTNNMdY=
+
+Name: res/drawable-xhdpi/fish_icon_triggerfish04.png
+SHA1-Digest: 4l+TvHUV+hd0y6QAiF/tnVtiv2Y=
+
+Name: assets/gfx/fish/beefish01.png
+SHA1-Digest: hufR3Lgn3YRPRx7urBtHLhca3jA=
+
+Name: assets/gfx/fish/goldfish03.png
+SHA1-Digest: mK67sO6eLQcLLNtXO7lzLro0xgM=
+
+Name: res/drawable-xhdpi/fish_icon_parrotfish02.png
+SHA1-Digest: lfn4yV6FYBspDZ5UADKtrhZLKqs=
+
+Name: assets/gfx/fish/arowana03.png
+SHA1-Digest: YtYtV1XWAr/S3QhVr+IYa86ZWvU=
+
+Name: assets/gfx/fish/manatee01.png
+SHA1-Digest: cfGgFWN5Y59rwPzr8VuJLBAOCgg=
+
+Name: assets/gfx/HUD/icon_camera.png
+SHA1-Digest: 2ONZUM5UC5kH6dLM3+rQomSiy4o=
+
+Name: assets/gfx/fish/icefish04.png
+SHA1-Digest: oCGNwJZ8VvwIdMBUU7Dc61Kz4og=
+
+Name: assets/gfx/fish/angelfish05.png
+SHA1-Digest: kQF1lX5FZv2qe58w7hbc7TYakLU=
+
+Name: assets/gfx/fish/grouper02.png
+SHA1-Digest: J0C8FduaaHuk0mHdf4G4d+3zYU0=
+
+Name: res/drawable-xhdpi/fish_icon_octopus05.png
+SHA1-Digest: JOrddYt81Vxz8Km80tJFWzDOuek=
+
+Name: assets/gfx/fish/appliancesfish03.png
+SHA1-Digest: PaQ349LhgQ1DfkfCmwkKKP6GdZA=
+
+Name: res/drawable-xhdpi/fish_icon_liopleurodon02.png
+SHA1-Digest: QpkOpHHxFwL/rJr9SAyY+shVBgg=
+
+Name: assets/gfx/fish/sweetfish05.png
+SHA1-Digest: 7uY63OfLD6xS1i0Pc6fTcfIwmoM=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish04.png
+SHA1-Digest: bxfBuvdxxukiBeh67cWXcCSj+Lo=
+
+Name: res/drawable-xhdpi/icon_achievement45.png
+SHA1-Digest: fgtOQQght3Fghad7unfa21uLF8M=
+
+Name: assets/gfx/fish/rabbitfish03.png
+SHA1-Digest: Q+A6Qw574oMrvnm2j6EkLs5gaKA=
+
+Name: res/drawable-xhdpi/fish_icon_goby04.png
+SHA1-Digest: WjdpP/thNaRNP5b0NF2xZlTh71o=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish04.png
+SHA1-Digest: HnJNIBkjfXGOrNPpahLbjIAnSDo=
+
+Name: res/drawable-xhdpi/icon_achievement148.png
+SHA1-Digest: o5LPVnmj0j+VoGRFmdkW0fbuptI=
+
+Name: res/drawable-xhdpi/icon_luck_shining.png
+SHA1-Digest: 7sN1K6uuGZiND1SiALAMCsJFIkE=
+
+Name: assets/gfx/fish/ray02.png
+SHA1-Digest: en/8lTj4AVVMCXllqtv0D29e8s8=
+
+Name: res/drawable-xhdpi/fish_icon_clown01.png
+SHA1-Digest: FqZHm/VpQdOlX0iqFD1JcGM1g8E=
+
+Name: assets/gfx/fish/dogfish11.png
+SHA1-Digest: 7rLSTQ8FO6SjMAfgQEYOHB/RTEI=
+
+Name: assets/gfx/fish/musicfish09.png
+SHA1-Digest: OWX0m7NcbOffrWZr4jNd0h9f0AI=
+
+Name: res/drawable-xhdpi/icon_level_lock.png
+SHA1-Digest: WoVYsWLR9Zx/NGyPz8/yPs4lgr4=
+
+Name: res/drawable-xhdpi/icon_achievement73.png
+SHA1-Digest: mZ4EYrXOKOZr7zvSLKb0xlJ+jjE=
+
+Name: res/xml/fishcategorylist.xml
+SHA1-Digest: ByjSSyqQ23i/G2k6fDXQg4umnTs=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish05.png
+SHA1-Digest: KQihjEtQJ5B1SdiUCMbNUEBRupk=
+
+Name: assets/gfx/fish/ray07.png
+SHA1-Digest: tIJsMeLSuxGC22Vu/kJbQvI+J4E=
+
+Name: res/drawable-xhdpi/fish_icon_icefish02.png
+SHA1-Digest: gKtVdBH1esnZXR4+szYdXyE5qrY=
+
+Name: res/drawable-xhdpi/icon_setting.png
+SHA1-Digest: zbvir/bKSkFKpWf4fgiBCcGJIs8=
+
+Name: res/drawable-xhdpi/icon_achievement24.png
+SHA1-Digest: 0vL9iyD399Qye9ipNDt+pyCYCO8=
+
+Name: res/drawable-xhdpi/status_bar_icon.png
+SHA1-Digest: +6aMcGu6gMohOmRdXaauJ1q0Klw=
+
+Name: res/drawable-xhdpi/icon_tip10.png
+SHA1-Digest: fADS3y+ie8GzvoZk3QZlRRRGu0Q=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish06.png
+SHA1-Digest: QIQgzJGw+t4rVvSdwWvx5ISwXCY=
+
+Name: res/drawable-xhdpi/fish_icon_clown03.png
+SHA1-Digest: ++BHd+90mxXhmAIk7dxyDlyffEk=
+
+Name: res/drawable-xhdpi/fish_icon_rainbowfish01.png
+SHA1-Digest: A8u306j1QmdiDnvYggJxlK/1pzc=
+
+Name: res/drawable-nodpi/aa_dialog_landscape_iphone.png
+SHA1-Digest: ePDGXo3UBpoIkZw/kj9uyDm+u4I=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish12.png
+SHA1-Digest: fh/RbFa+WVMsn0YMFsgUqEokcEQ=
+
+Name: assets/gfx/fish/seahorse03.png
+SHA1-Digest: 5aQ994cq0h68oltvlWJ1KEI/jNM=
+
+Name: assets/gfx/fish/christmasfish37.png
+SHA1-Digest: jlOAY3RvrRz5Nk/ba31STJRHD0o=
+
+Name: assets/gfx/fish_food/food15.png
+SHA1-Digest: hTSsBdPm+TVQDzxr2eV7DWmoFGk=
+
+Name: assets/gfx/fish/anglers04.png
+SHA1-Digest: RrfYoAKzDaD1QVqhPg9YXq7U+Ss=
+
+Name: res/xml/loot_rod_18.xml
+SHA1-Digest: 355h2g7TDP39ISw39yWB9QSlvgw=
+
+Name: res/drawable-xhdpi/icon_achievement138.png
+SHA1-Digest: U4iDcsAzbm7OHngfc8R+kbSbnSk=
+
+Name: assets/gfx/fish/plantfish07.png
+SHA1-Digest: Qk8yB00FO83jNaf8hXSGi23EZh4=
+
+Name: assets/gfx/fish/hermitcrab03.png
+SHA1-Digest: XAXNa2LhCkdUzfGj8VMLe3gNn0w=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish12.png
+SHA1-Digest: MVwEYNIhMJSOBkeANhansHW7wBU=
+
+Name: res/drawable-xhdpi/icon_achievement117.png
+SHA1-Digest: lLg84gEFrpsFpnxO/+VkFUeo9oc=
+
+Name: res/drawable-xhdpi/fish_icon_swellfish02.png
+SHA1-Digest: tAUgFtM70kGdNTSoiX+aYNg/IGg=
+
+Name: res/drawable-xhdpi/icon_achievement04.png
+SHA1-Digest: 4qYGOOAPBMLLVt1jNGi6vTNEkx8=
+
+Name: assets/gfx/fish/polarbear03.png
+SHA1-Digest: sO12vd+Bahl9EE0YwBNq26lYxKQ=
+
+Name: res/layout/contactwidget.xml
+SHA1-Digest: LZozOghrBVd4E1f4tPpgrVtUNiw=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish05.png
+SHA1-Digest: Ekne4o9ZrQaN5r1N8dTrTETTPQ8=
+
+Name: assets/gfx/fish/plantfish14.png
+SHA1-Digest: OCv63Stb93B43SkwM9SUogfE9Ms=
+
+Name: res/xml/achievements.xml
+SHA1-Digest: 9ozt4aRkYuLVlKiWspLs+AXUkj0=
+
+Name: res/drawable-xhdpi/button_paypal_press.png
+SHA1-Digest: ZTkztHB5AhyaN/vG6ESMVh/ytWc=
+
+Name: res/drawable-xhdpi/icon_achievement124.png
+SHA1-Digest: zlZvuxPzz3Q+L9adm+HOYWbDMsI=
+
+Name: res/drawable-xhdpi/bait_icon_pellet04.png
+SHA1-Digest: mK8DV/SMGbwcPCnQYy4YMdicxRM=
+
+Name: res/drawable-xhdpi/icon_tip07.png
+SHA1-Digest: vQ089p5ms55k0F+U08jUgv0iybI=
+
+Name: res/drawable-xhdpi/fish_icon_whale02.png
+SHA1-Digest: YaVy8K5kXwvtWmF/PWRc8IkuAAE=
+
+Name: assets/gfx/fish/blenny01.png
+SHA1-Digest: oxDbThOD+k+S6gDvm4YUN1iXHy8=
+
+Name: res/drawable-xhdpi/fish_icon_batteryfish01.png
+SHA1-Digest: szaG85C/5KnHqKfiiZGPPC85JlA=
+
+Name: res/drawable-xhdpi/fish_icon_silhouette.png
+SHA1-Digest: UtlbkXTDwrTFolclWNKHBrfNNyg=
+
+Name: res/drawable-xhdpi/fish_icon_mousefish01.png
+SHA1-Digest: iVfwR5tRU69i9g4Hfbm2ZpLVR6s=
+
+Name: res/drawable-xhdpi/fish_icon_ray05.png
+SHA1-Digest: Rw9rhnz0/u4GN7WQPpG3EaGoElo=
+
+Name: res/drawable-xhdpi/icon_achievement149.png
+SHA1-Digest: NAV5uBjnxgh1HqBNZkGfQTScbWQ=
+
+Name: assets/gfx/fish/seal01.png
+SHA1-Digest: 5ARPE9BDoSlFp/yHJiU4AWQtg8s=
+
+Name: res/drawable-xhdpi/fish_icon_octopus04.png
+SHA1-Digest: CGssPBI/5rpl2D7g7X4Df+bUT9M=
+
+Name: assets/gfx/fish/plantfish32.png
+SHA1-Digest: tOvK3+kZJtX0dby0vPMB39ajI+M=
+
+Name: assets/gfx/HUD/icon_coin.png
+SHA1-Digest: kprxjzo4F1SDXUmg6ryEN/DOprw=
+
+Name: res/drawable-xhdpi/intro_logo.png
+SHA1-Digest: EfVsFRY+LXMtmPNlyqpAk94mMFA=
+
+Name: assets/gfx/fish/triggerfish01.png
+SHA1-Digest: 3wv2zjKHWd1TrWUIGJa636yIvOw=
+
+Name: assets/gfx/fish/plantfish10.png
+SHA1-Digest: ryVQ7ggR+yG36h63HQZMx3HVOSg=
+
+Name: assets/gfx/fish/boxfish08.png
+SHA1-Digest: UExdBH/YIihND7j5V12iqcAbl10=
+
+Name: assets/gfx/fish/turtle08.png
+SHA1-Digest: vJGKLeAbQ0XLUHKknBOVWMGDQnU=
+
+Name: res/drawable-xhdpi/bait_icon_worm01.png
+SHA1-Digest: IkpaB+UyLYoulquJQNHvvajBqCQ=
+
+Name: res/drawable-xhdpi/fish_icon_catfish04.png
+SHA1-Digest: QYsIgsM/Arz4CoWe+JaGgMR+Bck=
+
+Name: res/layout/aquapets_dialog.xml
+SHA1-Digest: /e5WQuBhIXcMMOXautvBuIjcgRI=
+
+Name: res/drawable-xhdpi/icon_achievement93.png
+SHA1-Digest: PmF6MvpTWBabOk0lKpWHA6EkWHo=
+
+Name: res/raw/event_pull_minigame_end_perfect.mp3
+SHA1-Digest: r5ayw7J3BoTEHkd+g30NCkSCAgQ=
+
+Name: assets/gfx/fish/swordfish02.png
+SHA1-Digest: mrQoA7twyKN7iCaR4D4ZDN1mdoc=
+
+Name: assets/gfx/fish/spotfish03.png
+SHA1-Digest: bhuA3RBJyuPt097W1lxVmQKiTc0=
+
+Name: res/drawable-xhdpi/icon_achievement67.png
+SHA1-Digest: N627LetcQtTrIGY8ZEINTLiQJ+c=
+
+Name: res/drawable-xhdpi/icon_achievement111.png
+SHA1-Digest: fvsfP3RUC5IEzSSRAh3a52S7KNU=
+
+Name: res/drawable-xhdpi/icon_achievement61.png
+SHA1-Digest: fgoRk5CZH3Cw17ssGzICevF2Cas=
+
+Name: res/drawable-xhdpi/fish_icon_cloudfish01.png
+SHA1-Digest: z9At1Bo6lNc4U2U19NHL+4bf1+c=
+
+Name: res/drawable-xhdpi/fish_icon_catfish11.png
+SHA1-Digest: UOJVPCX2dI0e5KGKaBSNSAid0xo=
+
+Name: assets/gfx/fish/catfish14.png
+SHA1-Digest: gfZQw5qGKaCQXmB/ERh8SXDGCe8=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish02.png
+SHA1-Digest: UQbuHLFP2xucwS5ny6pRbFdlPrU=
+
+Name: res/drawable-nodpi/aa_buttons_red.png
+SHA1-Digest: L32O8p7yXE+4DdtngieiV/E2zQM=
+
+Name: res/drawable-xhdpi/icon_achievement18.png
+SHA1-Digest: OYwHYGx+UBpKnOMlCgVMYYb8Jcg=
+
+Name: assets/gfx/fish/butterflyfish09.png
+SHA1-Digest: 47fo0FTb9nb/4Q+XHGxmPDChN3g=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish04.png
+SHA1-Digest: W2gm4cjdOYKVMCTzOhnZ745DL+k=
+
+Name: res/drawable-xhdpi/fish_icon_batfish04.png
+SHA1-Digest: OGtMyS26k3uzuyh5beC52h+SqV4=
+
+Name: res/drawable-xhdpi/fish_icon_dragonets02.png
+SHA1-Digest: 6LCNnTYOxf78w68bJ01EAtsQbgg=
+
+Name: assets/gfx/fish/cloudfish01.png
+SHA1-Digest: Nt1NS9uLPRSBM2EnegcBQxvxaVQ=
+
+Name: assets/gfx/backgrounds/tank02_mid.png
+SHA1-Digest: cNSM+q25rgo/z5IfkFbM2XGq6Xs=
+
+Name: assets/gfx/fish/jellyfish05.png
+SHA1-Digest: Ocmz99iC9cbmLJ4pWNHUNy4omUI=
+
+Name: res/drawable-xhdpi/fish_icon_hermitcrab02.png
+SHA1-Digest: /5O+3ohQrG8fgcyIAZsKBnudUM4=
+
+Name: assets/gfx/fish/dartfish05.png
+SHA1-Digest: v5UYBvKq6PuFS0pKef6ETv2rxyY=
+
+Name: assets/gfx/fish/goby02.png
+SHA1-Digest: N6ik4spvwqXxbT+F4H4bn1RhMZE=
+
+Name: res/drawable-xhdpi/rod_icon_golf.png
+SHA1-Digest: 2mUwlyK7xmPzLV/1iSYCQ6lLmHI=
+
+Name: res/drawable-xhdpi/icon_achievement65.png
+SHA1-Digest: NQpEDRffoIBynaY5ryrgF2tIGCc=
+
+Name: res/drawable-xhdpi/fish_icon_squid04.png
+SHA1-Digest: uwzYG4oQEAszf0MlHgrEZnI3mR4=
+
+Name: res/drawable-xhdpi/rod_icon_skeleton.png
+SHA1-Digest: l46iSKawQ3SbVUaV7XZc4pNX97o=
+
+Name: res/drawable-xhdpi/icon_achievement19.png
+SHA1-Digest: dyNp+Ze4swxHnIZlUqxwsZ+gFV4=
+
+Name: assets/gfx/fish/sportsfish03.png
+SHA1-Digest: FChNTCH973v1d13bxc5vYpd0+og=
+
+Name: assets/gfx/fish/octopus03.png
+SHA1-Digest: Y/vA1/VxHctW3i3ObHLVP4G9OtI=
+
+Name: assets/gfx/fish/manatee03.png
+SHA1-Digest: EG+whXnni+3KeR7Qdf8+hA7erV4=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish09.png
+SHA1-Digest: FqKRz+HzK60DfZpQyk5DrN59cC0=
+
+Name: assets/gfx/fish/shark03.png
+SHA1-Digest: ttF1FbAiwJnBbMKxrLVaudY3NTs=
+
+Name: assets/gfx/fish/basslets02.png
+SHA1-Digest: I3r7Wfo24xXbzmOL/3xYf6elN2A=
+
+Name: assets/gfx/fish_food/food02.png
+SHA1-Digest: NVuMr2GGgZ++hw86+eGq1TQO1Wk=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish06.png
+SHA1-Digest: pz/ALaxE819bP8dByrylzcrmsiU=
+
+Name: assets/gfx/fish/dogfish09.png
+SHA1-Digest: VFhTam6ykzgVvyK829y9ozI2TY0=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse03.png
+SHA1-Digest: rT6AL5PF81ARW6nHSmj/JBq7BSg=
+
+Name: res/drawable-xhdpi/icon_achievement143.png
+SHA1-Digest: 7KfsavnzLSWIuI3Zr47ZHN23GIA=
+
+Name: res/drawable-xhdpi/fish_icon_cardinal01.png
+SHA1-Digest: jpHgpkE444HQHtjxdBqImMT73A8=
+
+Name: res/drawable-xhdpi/icon_achievement90.png
+SHA1-Digest: OfBRzGeXzESn67ohqAWsWiW2/xU=
+
+Name: res/drawable-xhdpi/icon_achievement69.png
+SHA1-Digest: 6oqDj5kKRKS2a50/2je0vcBnBcU=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse12.png
+SHA1-Digest: oczu0W83q139WYbNIf/9GLdWHV8=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish04.png
+SHA1-Digest: uAeutuALlvijupXZgslC9J7oTsY=
+
+Name: assets/gfx/fish/chromis04.png
+SHA1-Digest: d8JFX9E5x/Pw1AoPwtQPoXDfOjA=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish06.png
+SHA1-Digest: JD2C71kIfD+DUAH8s1FyKQ50vyo=
+
+Name: assets/gfx/fish/dogfish06.png
+SHA1-Digest: toIEtVcIkRnhW8K4CgXnVN0tuNE=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish31.png
+SHA1-Digest: OKax9nCVOhaYAxa+3mkkHppgHck=
+
+Name: assets/gfx/fish/goldfish04.png
+SHA1-Digest: Qv8wruxBFpcup+MIF3MV8Ws9c9A=
+
+Name: assets/gfx/fish/whale06.png
+SHA1-Digest: EYh5wssf3dPjAM8YX0EykoGW56w=
+
+Name: assets/gfx/backgrounds/tank09_top.png
+SHA1-Digest: ZEfF5x3bPr8ICY9XveqgAmQgKJQ=
+
+Name: assets/gfx/fish/dolphin04.png
+SHA1-Digest: QUI6W7wOj1TBffkSUXNhTHgkZeU=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish14.png
+SHA1-Digest: 4urYPmoTd9QZHrIXtUCKN1g5Dhw=
+
+Name: res/drawable-hdpi/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: tWUWjtTo3HxE/8a02qZ5QsaeyfM=
+
+Name: res/drawable-xhdpi/icon_checkmark.png
+SHA1-Digest: EEgjaOKmscTQ/xKTCL1a8yAN+ok=
+
+Name: assets/gfx/fish/sweetfish04.png
+SHA1-Digest: l7UZ8dZzUmMkw8j6n0bUs9R4Qh4=
+
+Name: assets/gfx/fish/mermaid08.png
+SHA1-Digest: PcvFO+wnobC3tr/d8u1DFwy3OA0=
+
+Name: res/raw/aquapets_tank_v2.mp3
+SHA1-Digest: IywmDAL9YXnLESBJP6zTDX1qBsg=
+
+Name: res/drawable-xhdpi/button_paypal.png
+SHA1-Digest: p9LnEld8nBdeBoCZsTIdFNp3JwE=
+
+Name: res/drawable-xhdpi/fish_icon_vegefish01.png
+SHA1-Digest: I8hWMz+UYGjGCtSSKFch0Sxd2Hc=
+
+Name: res/drawable-xhdpi/rod_icon_catteaser.png
+SHA1-Digest: i6cDBKewnlwQAsRAc320E0FFXKQ=
+
+Name: res/drawable-xhdpi/fish_icon_ray08.png
+SHA1-Digest: /mnoIyRxe1KlfSSDWmjLOFMnxMg=
+
+Name: assets/gfx/fish/pandafish01.png
+SHA1-Digest: UVPkf2EAW8QBpfrIfdmvGV0yw+A=
+
+Name: assets/gfx/fish/manatee02.png
+SHA1-Digest: JDO70Ic1ibrYm+q6b08iEnMr6Ow=
+
+Name: res/drawable-xhdpi/fish_icon_anglers04.png
+SHA1-Digest: H2rEqt+cFEEbBuXHBT5k94rkY2I=
+
+Name: assets/gfx/fish/puffer01.png
+SHA1-Digest: fnEgi3h1YyXs7A86+LDUanXyb7c=
+
+Name: res/drawable-xhdpi/rod_icon_sniper.png
+SHA1-Digest: u7uKe+VdF6CALOUEv9WLZBD0mDc=
+
+Name: res/drawable-xhdpi/notification_pearl_icon.png
+SHA1-Digest: +ke/BJcrX6GM1MYl4Pd5QxmVENk=
+
+Name: assets/gfx/fish/fruitfish11.png
+SHA1-Digest: 00pDoQ2dP5xXZa2siNdrk784JqI=
+
+Name: res/drawable-xhdpi/icon_achievement141.png
+SHA1-Digest: nMtcvWZf9BOmWwMVedbBcQAnhvM=
+
+Name: res/drawable-xhdpi/icon_achievement154.png
+SHA1-Digest: W7Bv7B7cpLbr42sonknSoI/p3AU=
+
+Name: res/drawable-xhdpi/background_main_morning.png
+SHA1-Digest: pRd+I/HRqPc0L2azGmHcY/Nz3QQ=
+
+Name: assets/gfx/fish/sportsfish04.png
+SHA1-Digest: +H1UN1a3f4J0xvnn3lBNP++288A=
+
+Name: res/drawable-xhdpi/fish_icon_whale01.png
+SHA1-Digest: w2Q0Ykc8cbTYSBzeyZEi2k87vAQ=
+
+Name: assets/gfx/fish/mermaid12.png
+SHA1-Digest: N5YB8BPy9wzOCsV1NRu3Z9PJhoY=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear20.png
+SHA1-Digest: VMAJr3kVWsX1zu3JWQv40KlBkEQ=
+
+Name: assets/gfx/fish/tang07.png
+SHA1-Digest: 9SPK4VnOxICFDbGT1rcvbmH/neY=
+
+Name: res/drawable-xhdpi/icon_achievement104.png
+SHA1-Digest: XgssTHJaVwyYg2bviuPhNUylKNA=
+
+Name: res/drawable-xhdpi/fish_icon_crab06.png
+SHA1-Digest: MFY6oHrcyAbgT/K0WbJjhHRoXR8=
+
+Name: res/drawable-xhdpi/fish_icon_pandafish01.png
+SHA1-Digest: Bl9XEv2qMfEU8e/XFCCgHZlv8co=
+
+Name: assets/gfx/fish/koifish02.png
+SHA1-Digest: eVvunOP6eKkt1+NzMI83aV190Wo=
+
+Name: assets/gfx/fish/halloweenfish41.png
+SHA1-Digest: rRhFA95Wq5tJJnlh0cSo0OniZ3E=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish02.png
+SHA1-Digest: kOcc+OV14wFXtNKA9YEAMaeFFnw=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp01.png
+SHA1-Digest: kfr3U0b8Yr3f9PJzcUojkjGXkq4=
+
+Name: assets/gfx/fish/foodfish01.png
+SHA1-Digest: KeyrNy5cBOdjzrhbaO/jde1hiPM=
+
+Name: res/drawable-xhdpi/icon_achievement81.png
+SHA1-Digest: RHYIQQR3zAuOK2mk4NHbyhW9QZg=
+
+Name: assets/gfx/fish/materpiscis01.png
+SHA1-Digest: BSf1+x6BkNDPS/V4c7KJaCkUJe8=
+
+Name: assets/gfx/fish/fruitfish16.png
+SHA1-Digest: Qc+tNPPWR4fL6VBhvFoKbnJNmXI=
+
+Name: assets/gfx/fish/angelfish02.png
+SHA1-Digest: o/ifSCSaKpQktiXByyDCMh2JL98=
+
+Name: res/drawable-xhdpi/button_free_press_small.png
+SHA1-Digest: 2PXg6JL28xwTPM9T73HG3EQ1iVE=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish24.png
+SHA1-Digest: 49xIfsbO4nwqgUduk0L0LdmIMKA=
+
+Name: res/drawable/com_facebook_place_default_icon.png
+SHA1-Digest: T6PfkzvzoTErI9HPUHhPTzYuaOw=
+
+Name: res/raw/event_wait_nibble.mp3
+SHA1-Digest: jOG9RbKeW4Ie/HsEpPoEskiEm/E=
+
+Name: assets/gfx/fish/mermaid06.png
+SHA1-Digest: rfoO/Qc6NCCbXKSv2VtI6G5VaIQ=
+
+Name: res/drawable-xhdpi/icon_achievement31.png
+SHA1-Digest: NzGATieXJ60uhjf8vp2LFJme8PA=
+
+Name: assets/gfx/HUD/icon_storage.png
+SHA1-Digest: ay9AjWKz56uEuvDSRRuVZ/jNtsU=
+
+Name: AndroidManifest.xml
+SHA1-Digest: T41C54fyfAvuLJ5kg2RckTPoffE=
+
+Name: res/drawable-xhdpi/fish_icon_catfish02.png
+SHA1-Digest: bs82IDq5+zEQKA7lpXyl/SB9VOo=
+
+Name: res/layout/com_facebook_picker_search_box.xml
+SHA1-Digest: blcjnR/Gy4u8jmc+I0pI8j/8BI4=
+
+Name: res/drawable/com_facebook_loginbutton_blue_normal.png
+SHA1-Digest: 5eqq9jxVF9PeVyf0iNJD0gmKE3g=
+
+Name: res/drawable-xhdpi/tap_to_start.png
+SHA1-Digest: RGbWOS23OVv1UFM47OTPa0UG/IU=
+
+Name: assets/gfx/fish/shrimp10.png
+SHA1-Digest: dXhwqoWzztRc0OaJUNyphwdf/fo=
+
+Name: res/drawable-xhdpi/icon_tank_background05.png
+SHA1-Digest: KNZW5+zDRYYLRbhRAnkRY246dMk=
+
+Name: assets/gfx/fish/swellfish02.png
+SHA1-Digest: bLiqkvktd1U/PgKPQyNm1+eyAMA=
+
+Name: assets/gfx/fish/angelfish06.png
+SHA1-Digest: +m4XPZu6HmseYtX55oQpdQpxPCg=
+
+Name: res/drawable-xhdpi/icon_coin_plus.png
+SHA1-Digest: 6Iii0TkxdaIwG6+a6smz7Iii70g=
+
+Name: assets/gfx/fish/butterflyfish08.png
+SHA1-Digest: YVYo66eNLDFLLfr//B5llxAHnEc=
+
+Name: res/drawable-xhdpi/icon_tank_background13.png
+SHA1-Digest: wOs8qFxB1fyHgUndhXRP/ehE1nk=
+
+Name: res/drawable-xhdpi/fish_icon_shark10.png
+SHA1-Digest: 8j9DPbvan5a0iizlh2qVN2GosBA=
+
+Name: res/drawable-xhdpi/fish_icon_shark08.png
+SHA1-Digest: l4hwXqjN/gwmzKCTkY4MOXF+tDQ=
+
+Name: assets/gfx/fish/cardinal01.png
+SHA1-Digest: qnn3kAaaG6tnA7+gW06XzeOpEC8=
+
+Name: assets/gfx/fish/guppy02.png
+SHA1-Digest: uBAdc025eIZ7TRdfyZVhTlKOO5w=
+
+Name: res/drawable-xhdpi/com_facebook_logo.png
+SHA1-Digest: 94ZTspodsrcPndjRFwq4Cqz6Wc4=
+
+Name: res/drawable-xhdpi/icon_achievement113.png
+SHA1-Digest: koSrP1akNZdIbZYGozb1QfyLu2I=
+
+Name: assets/gfx/fish/kappa01.png
+SHA1-Digest: Z+XJyq04PoMAHGNnrEOzv50SR5Y=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish01.png
+SHA1-Digest: ENr/kMyFWil9PhSNAYQYQK9tb94=
+
+Name: assets/gfx/fish/penguin01.png
+SHA1-Digest: NlhBhdkUcfH/NoqiPTNxebRatOc=
+
+Name: res/drawable-xhdpi/icon_achievement60.png
+SHA1-Digest: 9oewFPOPOUm9UUHNk6VLyX6qGic=
+
+Name: assets/gfx/fish/countryfish01.png
+SHA1-Digest: Hyffck/rlwr9k4ZkF45mEP5VjiA=
+
+Name: assets/gfx/backgrounds/tank09_mid.png
+SHA1-Digest: O7sG0dlqv/Kbkh3IQYo4fIKmJZw=
+
+Name: res/drawable-xhdpi/icon_achievement132.png
+SHA1-Digest: EL+/NiveSkIbd4YQVH74fJ/ksGA=
+
+Name: res/drawable-xhdpi/anim_throwing06.png
+SHA1-Digest: DdKP2cgoApCsMy3uMTHwpiFaOIQ=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish07.png
+SHA1-Digest: ZWeLeeMb7ZphXF6+KUScFm9RfKQ=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish10.png
+SHA1-Digest: gjh2/gg2KXRpEY9S8I+Ikw+MYs4=
+
+Name: res/drawable-xhdpi/anim_pulling02.png
+SHA1-Digest: jJA2K4Lm88uuvjt2IKj8Bdy158M=
+
+Name: res/drawable/com_facebook_button_check.xml
+SHA1-Digest: pyAfo4apfyNM+DvxYzrPgw0+Vwc=
+
+Name: assets/gfx/fish/ribbonfish01.png
+SHA1-Digest: HrbHB1uhH5a7yZQ8gs8lh3clFEc=
+
+Name: res/drawable-xhdpi/food_icon_04.png
+SHA1-Digest: tAR5ZkjRk4u/DZcX4pyMovlO+cw=
+
+Name: res/layout/social.xml
+SHA1-Digest: tgTK5TzBjNlLd9rE3wYSQ0Pwc5Y=
+
+Name: assets/gfx/fish/batfish04.png
+SHA1-Digest: Uhe1SNgjeKJb9bTm9b88kt9LWEo=
+
+Name: assets/gfx/fish/icefish03.png
+SHA1-Digest: xEf2eyuafybfSVWPV2Ut7ymO1NI=
+
+Name: assets/gfx/fish/penguin02.png
+SHA1-Digest: RZzT6SpCegqUpkbgWAl/oFPhAoY=
+
+Name: res/drawable-xhdpi/anim_waiting01.png
+SHA1-Digest: cvn4a6aR20er4prQ6h9ECCJjVQE=
+
+Name: assets/gfx/backgrounds/tank07_front.png
+SHA1-Digest: eE43ULzGl2BHiTclyzz50GT/J8Y=
+
+Name: assets/gfx/fish/shrimp02.png
+SHA1-Digest: BGS4mvKUNaWaf2HOBJIHi1nmtmk=
+
+Name: assets/gfx/fish/dragonets01.png
+SHA1-Digest: lvS2roEGcnk/QCKNoLolzLKsaG4=
+
+Name: assets/gfx/fish/barracuda02.png
+SHA1-Digest: 1Sbuoyt2Pxdc/bpkucKcZAldHkM=
+
+Name: res/xml/loot_rod_21.xml
+SHA1-Digest: xbCHLP+dVQeCPW2O5FQnMpEtQJw=
+
+Name: res/drawable-xhdpi/fish_icon_monkfish01.png
+SHA1-Digest: m+bttdMt77xLF7GhC6FHt2R5km8=
+
+Name: res/drawable-xhdpi/fish_icon_hippo02.png
+SHA1-Digest: R7F0/NhReCE3pPHZ06TLShfl6As=
+
+Name: res/layout/aquapets_dialog_tank_wall.xml
+SHA1-Digest: mnrwA581yGIASnBYMm5rpt3BIRI=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid06.png
+SHA1-Digest: tJLm3AERNRwtqATMxHBxRkd5C1g=
+
+Name: res/drawable-xhdpi/bait_icon_bug01.png
+SHA1-Digest: s2TTXfao2mpqMbE/sCV9hXeO8QA=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish03.png
+SHA1-Digest: hbaOlmF9xbliWCRjsUmzYptQqXY=
+
+Name: assets/gfx/fish/guppy01.png
+SHA1-Digest: JwHK7UJS3Fb425nJeZI5AgusVgA=
+
+Name: assets/gfx/fish/horseshoecrab03.png
+SHA1-Digest: TH1g4XXnTBSrTbcrgLA2V69z+74=
+
+Name: res/drawable-xhdpi/fish_icon_seal02.png
+SHA1-Digest: w/iTUimf/6f9YNPTKd12z1ZdCY4=
+
+Name: assets/gfx/fish/sheepfish01.png
+SHA1-Digest: mjS4WMDdq2XfQKbPm0RUIoTI5Co=
+
+Name: res/drawable-xhdpi/anim_throwing03.png
+SHA1-Digest: FdodeAp9V4PBOaxGh+IVfPZL+08=
+
+Name: res/drawable-xhdpi/notification_newversion_icon.png
+SHA1-Digest: GX7IVTbwAm1tZUdkqgwBr9IMD6Q=
+
+Name: res/drawable-xhdpi/fish_icon_jawfish02.png
+SHA1-Digest: GOKdGHBB7T5aHhyFlLfGY4sxGls=
+
+Name: res/drawable-xhdpi/button_submenu_blue.png
+SHA1-Digest: R4HcXLUE70hONEKLT2620XC0WQo=
+
+Name: res/drawable-xhdpi/icon_achievement32.png
+SHA1-Digest: Gkyi64nkXbTK6JzuqH/FqdVTqDk=
+
+Name: res/layout/registration_welcome.xml
+SHA1-Digest: dMI0sAT6+EHITRTlZjPoacR5N78=
+
+Name: res/drawable/com_facebook_profile_picture_blank_portrait.png
+SHA1-Digest: 9kGOeq/tVClWE7Lz9AgjtukRZnQ=
+
+Name: res/drawable-xhdpi/fish_icon_catfish15.png
+SHA1-Digest: Gd6UhJOCT/1GR2ELrq4cYCFWiJw=
+
+Name: assets/gfx/fish/hippo04.png
+SHA1-Digest: n4+mJ+UraznWot1i3eXZDS9kwiY=
+
+Name: assets/gfx/fish/fruitfish02.png
+SHA1-Digest: BIvPO9IcPalOwmxlNkSlPY7I3p0=
+
+Name: res/drawable-xhdpi/fish_icon_plesiosaurus05.png
+SHA1-Digest: p0N3hZ7G7UMsq8a0wgN6gxPihI4=
+
+Name: assets/gfx/fish/christmasfish04.png
+SHA1-Digest: bW15PUSstf3ANvUuXqWMuYNRwIA=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish01.png
+SHA1-Digest: o5fwuvhaDtBS4MP57Ohmrir3Q9I=
+
+Name: assets/gfx/fish/shonisaurus02.png
+SHA1-Digest: ziGUeE0jZEZr6EmvRlItkLfpb2U=
+
+Name: res/drawable-xhdpi/fish_icon_turtle02.png
+SHA1-Digest: 64JaAuvj2Lj++YC0kU2y90b3ESs=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid02.png
+SHA1-Digest: f4qw/kkHXc/+F0r/fZgk4YnUul4=
+
+Name: res/drawable-xhdpi/fish_icon_horseshoecrab03.png
+SHA1-Digest: Ck+v4aBh89mbayp2RSBmRhw81l0=
+
+Name: res/drawable/com_facebook_loginbutton_silver.xml
+SHA1-Digest: YPbb8itji4Vuxvv1raoYXusP1ys=
+
+Name: res/xml/loot_rod_08.xml
+SHA1-Digest: ihB2QyrEcBy1lDRX0LpkHxNeLuI=
+
+Name: res/drawable-xhdpi/anim_nibble05.png
+SHA1-Digest: wm97PhphqT6srp6SFkgTVNQFclY=
+
+Name: res/raw/aquapets_shopping_v1.mp3
+SHA1-Digest: FW+9f7ZqkcCV653TV2RHB4Gq/hc=
+
+Name: assets/gfx/fish/squid04.png
+SHA1-Digest: RH4DQWXJV8WDUKCBcTt+aEuqO2k=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish36.png
+SHA1-Digest: 73Xwnvm3xCZbyo5vI/TtMXjFFyo=
+
+Name: res/drawable-xhdpi/icon_achievement153.png
+SHA1-Digest: CzhFVlNl9Jm+0gXM5cttFdEjT3g=
+
+Name: assets/gfx/fish/ray05.png
+SHA1-Digest: Jbmn4wZKETgBq9Ie82GlcdUurn0=
+
+Name: res/drawable-xhdpi/icon_achievement47.png
+SHA1-Digest: +7KVpihIoqK3xt/iGOa2GR+dM2A=
+
+Name: res/drawable-xhdpi/fish_icon_spotfish03.png
+SHA1-Digest: fcYCqcrQ8099rSJxDirf8+u7l7k=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp12.png
+SHA1-Digest: 7hLK2MnucM9kH3fiYpv4UuGuowY=
+
+Name: assets/gfx/fish/halloweenfish15.png
+SHA1-Digest: vgu65qMhkc2es+Bur7x4mT0VTIw=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse04.png
+SHA1-Digest: PNqHp5dD82TPZfkxfIAP+qWBl9I=
+
+Name: res/drawable-xhdpi/icon_achievement107.png
+SHA1-Digest: OAEAvmmlGoKD7zq+D7jwHVyISsM=
+
+Name: res/drawable-xhdpi/icon_achievement39.png
+SHA1-Digest: nkcCpgjujLi0tonG/mjozSMWGJs=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish05.png
+SHA1-Digest: xRE5Y3/nqNPJNTSKirG2AoQC02g=
+
+Name: res/drawable-nodpi/aa_completed.png
+SHA1-Digest: PHf5qnd6DPcrjItWNR8sWCxMcno=
+
+Name: res/drawable-xhdpi/food_icon_03.png
+SHA1-Digest: DZvm1O51EUDN3s2dGpQGKDsTtvY=
+
+Name: assets/gfx/fish/halloweenfish17.png
+SHA1-Digest: n9of3siN/Udo1cp3d3n0abOtTBA=
+
+Name: assets/gfx/fish/platypus02.png
+SHA1-Digest: B9uv1bIsvoGaAAGBUugL1wrEMYo=
+
+Name: assets/gfx/fish/christmasfish23.png
+SHA1-Digest: HF2mIMH5PFWZNEqoeC2/qX1908o=
+
+Name: res/drawable-xhdpi/fish_icon_seal03.png
+SHA1-Digest: 0NUClfBYoPC/DDVy1/1+6VcUEk4=
+
+Name: assets/gfx/HUD/icon_wallpaper.png
+SHA1-Digest: uFEJFH0wYsWq17maQwptYbO7cYE=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish06.png
+SHA1-Digest: 1RGhplOMzuN69ij5lOAUjeK6+/Y=
+
+Name: assets/gfx/fish/guppy03.png
+SHA1-Digest: St0ScGNxfthPHL08oUvL7hZniNo=
+
+Name: assets/gfx/fish/christmasfish08.png
+SHA1-Digest: BgEsyujFzQinSoQ/BF4q1s2l2TE=
+
+Name: res/drawable-nodpi/aa_dialog_equals_badge.png
+SHA1-Digest: uCySRI9WLw84qQx43jY0ZjilqFw=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish02.png
+SHA1-Digest: g+sJ2k+dsnzHNmweHp44kM/ffpM=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish03.png
+SHA1-Digest: DKPcsX71CvW54AvHy2mh/7shIqc=
+
+Name: res/drawable-xhdpi/sale_icon.png
+SHA1-Digest: NwFpzJw9M/U9kabOhk5gh9+R/Ss=
+
+Name: res/drawable-hdpi/com_facebook_loginbutton_blue_normal.png
+SHA1-Digest: lSztBHFVRlPMsGcFT26oMQipfTQ=
+
+Name: res/raw/event_button_tap2.mp3
+SHA1-Digest: RrUZjF4O5X3xFRByUNhDtgWQz78=
+
+Name: res/drawable/dialog_background.xml
+SHA1-Digest: RRV+opUKfR6LzPvesK0PViHKHv4=
+
+Name: assets/gfx/fish/clione03.png
+SHA1-Digest: 0Lv+/V34+V0V/VAbhkqhPio2XHw=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish03.png
+SHA1-Digest: scK+sebMHseE9Z7BULF/KkHjGVU=
+
+Name: res/drawable-xhdpi/icon_achievement33.png
+SHA1-Digest: XcMTgpsoVH2rEuvPmbLA3FJ6/2I=
+
+Name: assets/gfx/fish/swordfish01.png
+SHA1-Digest: vCehoMfF4rPRgrUtfVs5lojB13o=
+
+Name: assets/gfx/fish/musicfish02.png
+SHA1-Digest: Q+TcPL54iwbfJ5+waUEgh5yx+P0=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish19.png
+SHA1-Digest: 8tZqzS+LEeqQDa9lAG+vokX0aMQ=
+
+Name: res/drawable-xhdpi/icon_achievement54.png
+SHA1-Digest: mWKEqvyWb7C06au4bgA0Pnkh/t8=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish05.png
+SHA1-Digest: whdD7GmSED8w7wJzrj+MmCq8ETM=
+
+Name: assets/gfx/fish/shrimp11.png
+SHA1-Digest: w+4oaOyTuko3CmdFlM2Hz8TwuQQ=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish04.png
+SHA1-Digest: mLf2ojbi5lowLHLXGsImgDhWn1Q=
+
+Name: res/raw/event_pull_minigame_end_good.mp3
+SHA1-Digest: IYhzhi6P5AIfDD8CWq0Sah95wws=
+
+Name: res/drawable-xhdpi/fish_icon_platypus02.png
+SHA1-Digest: nJy9LjLPu573+dk7X9X3YKGqKKo=
+
+Name: res/raw/reel_spinning_out.mp3
+SHA1-Digest: 9c9sKerHP9fq5EVJZ+RLhBUxEdY=
+
+Name: assets/gfx/fish/chinesenewyear08.png
+SHA1-Digest: V4FKBpISIMebjfeMjF6NZ3BV5YE=
+
+Name: assets/gfx/fish/christmasfish27.png
+SHA1-Digest: ABpCRQ3Vk6KnRf/SycOJMJ4Egms=
+
+Name: assets/gfx/fish/mermaid11.png
+SHA1-Digest: OhFSAKS07qxX6ViFkA3LD9tqUtI=
+
+Name: assets/gfx/HUD/icon_tank_shop.png
+SHA1-Digest: IHd8IY7sQY4w0JguIiFHTBmjcBM=
+
+Name: res/layout/com_facebook_login_activity_layout.xml
+SHA1-Digest: iV2kxgkVxKmucKblkA9q4foCBxw=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear06.png
+SHA1-Digest: TbkMU94gPxCAeP9B5cL31tudqpI=
+
+Name: assets/gfx/backgrounds/tank13_top.png
+SHA1-Digest: dnDcjkybNDSlwYKm0oxYU0SgVCE=
+
+Name: assets/gfx/fish/dogfish04.png
+SHA1-Digest: tgJMH1CylEUlGSOy9Dn3b4EcQSY=
+
+Name: res/drawable-xhdpi/fish_icon_whale03.png
+SHA1-Digest: Jv3RlvP9FcsLSfCJH1O2XoWCFTY=
+
+Name: res/drawable-xhdpi/fish_icon_foodfish01.png
+SHA1-Digest: pT000WavOsz2iRz/ifv2v0Uvx3U=
+
+Name: assets/gfx/fish/goby01.png
+SHA1-Digest: aDHKzxZOfseN4xCHoYhePaz7Hp4=
+
+Name: res/drawable-xhdpi/icon_socialize_mute.png
+SHA1-Digest: zUDQNmhAqEm+zIn5Z6uhfxRrRSI=
+
+Name: assets/gfx/fish/shrimp05.png
+SHA1-Digest: vfyxUybaTtsEwcsnqBeqizX+CwA=
+
+Name: res/drawable-xhdpi/fish_icon_ribbonfish02.png
+SHA1-Digest: o8KAUzXiNiltMmdzpCEX8T9bUzE=
+
+Name: res/drawable-xhdpi/icon_achievement118.png
+SHA1-Digest: haeXOnpYh1nadnM8owYCUuh5KXM=
+
+Name: res/drawable-xhdpi/icon_luck.png
+SHA1-Digest: CC8hdFdCjGVyYiEwHrZaKwkDz1I=
+
+Name: res/drawable-xhdpi/fish_icon_manatee02.png
+SHA1-Digest: ulTExP2y7oQpm3vC0BkrU70A3So=
+
+Name: assets/gfx/fish/hermitcrab02.png
+SHA1-Digest: mM2qkoT/Mu1IjjfJmKbAZJvuU8o=
+
+Name: res/drawable-xhdpi/icon_tank_background14.png
+SHA1-Digest: B7MaGREP7hqXcOR5DMFgggvqgwU=
+
+Name: assets/gfx/fish/rainbowfish01.png
+SHA1-Digest: nydOS65iw1S3+uBXKugShqlDEas=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish02.png
+SHA1-Digest: 8HLZs1ucwmuxsPen2uf68U+Xkxg=
+
+Name: assets/gfx/fish/crab06.png
+SHA1-Digest: Hf3DqlLQ7MQNFN62SyT9is+ky/0=
+
+Name: assets/gfx/fish_food/food09.png
+SHA1-Digest: xs1eJQV+UEbcZIUYJGG15HvlZog=
+
+Name: res/drawable-xhdpi/icon_achievement80.png
+SHA1-Digest: PyWR2L4VpwI+ryWAl5YQa5GwkQM=
+
+Name: res/drawable-xhdpi/food_icon_08.png
+SHA1-Digest: bOa/QunSOZQU6STrtRDiWmy7gLg=
+
+Name: assets/gfx/fish/chinesenewyear21.png
+SHA1-Digest: Pi7fD3KS+DoOspjKiHhSd+tPT8o=
+
+Name: res/drawable-xhdpi/fish_icon_nautilus02.png
+SHA1-Digest: ipKtPtQVt0JSdYX+J/3qAE+VyCA=
+
+Name: res/drawable/com_facebook_button_check_off.png
+SHA1-Digest: NDLFyRfWjBjm9xCkOlx9fqTCMug=
+
+Name: res/xml/loot_rod_03.xml
+SHA1-Digest: LqTMQaF93clMLq+S5hVRqvUnRu8=
+
+Name: assets/gfx/HUD/icon_next_tank.png
+SHA1-Digest: Ha05MOOeSIPXwnt7w+mRo60XN1M=
+
+Name: assets/gfx/fish/rabbitfish02.png
+SHA1-Digest: 4yfVBiVbQte+qCGp7W0Dpmfdl2Y=
+
+Name: assets/gfx/fish/goby05.png
+SHA1-Digest: uVYneVZ1MhYwtd++a1e0gofTp1g=
+
+Name: res/drawable-xhdpi/icon_tip13.png
+SHA1-Digest: gCk6231lYt5Q/b5jxC6fDB53QXc=
+
+Name: res/drawable-xhdpi/rod_icon_furry.png
+SHA1-Digest: 8t2QfhNMHkXVE7LnUF/sQIX8LRw=
+
+Name: res/drawable-xhdpi/fish_icon_manatee01.png
+SHA1-Digest: 8aEi22f7x1QUPqp8UswIyBKkplg=
+
+Name: res/drawable-xhdpi/icon_achievement08.png
+SHA1-Digest: R2ZEdzkpWQz4Gfc4DcKah1MbJ5w=
+
+Name: res/drawable-xhdpi/icon_achievement99.png
+SHA1-Digest: h6byMBrIcjrj1xdCV81XmqQA0AI=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear21.png
+SHA1-Digest: f2yKoVCkPLAhWSs5N8Hj+TOd7JM=
+
+Name: res/drawable-xhdpi/fish_icon_basslets02.png
+SHA1-Digest: 8QxlDOz7fTgVERLwdc9EQrozzss=
+
+Name: assets/gfx/fish_food/food05.png
+SHA1-Digest: ZgCBBGl9dOE1KiiLzZxGeW9MhiE=
+
+Name: assets/gfx/fish/valentine01.png
+SHA1-Digest: ihioUS6GVymexnZnNabVTggqMO0=
+
+Name: assets/gfx/fish/musicfish05.png
+SHA1-Digest: HJbGcg0aGIETI/Q4/yPq1NeHUGQ=
+
+Name: assets/gfx/fish/squid01.png
+SHA1-Digest: 81gUP7jgDCd9lkDHSzMIz7EqZQY=
+
+Name: res/drawable-xhdpi/fish_icon_puffer03.png
+SHA1-Digest: tdlbm2fmlBqEIscJ0wsH10smeG8=
+
+Name: res/drawable-xhdpi/fish_icon_batfish02.png
+SHA1-Digest: 4oyRYn3coAAA5gZXWs6o+R36VGc=
+
+Name: res/drawable-xhdpi/icon_tank_medium.png
+SHA1-Digest: 2ggFimmVOHminWZNbvGdGNR50HY=
+
+Name: res/drawable-xhdpi/fish_icon_chromis04.png
+SHA1-Digest: WhmchW3+QQRNeilf1UyysgA1kGw=
+
+Name: res/layout/settings.xml
+SHA1-Digest: WU2+DsCbuuIL76URTvyQeZVEoB8=
+
+Name: res/drawable-xhdpi/bait_icon_pellet03.png
+SHA1-Digest: 2FB6ZF3G4hHzSOnqg+X3A3y7cQI=
+
+Name: assets/gfx/fish/moorishidol01.png
+SHA1-Digest: 8BqtRkUsBmlOb/9ze54GnCht+RY=
+
+Name: assets/gfx/backgrounds/tank11_front.png
+SHA1-Digest: 7cb3YlUVhyAA2QE/UH2IC90//aw=
+
+Name: assets/gfx/fish/fruitfish10.png
+SHA1-Digest: YPoZnrbAweySeWmlgcSHY13GJNc=
+
+Name: res/raw/other_creature_sounds1.mp3
+SHA1-Digest: Sboa39+3GCkwgK5QS82fk1CYFMI=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid11.png
+SHA1-Digest: zG2UTe+CPzPZbHvH/Ri/i51K0X4=
+
+Name: assets/gfx/fish_food/food10.png
+SHA1-Digest: OJsfUHBsLZ3uy90L38QBBPlKFpI=
+
+Name: res/drawable-xhdpi/fish_icon_penguin04.png
+SHA1-Digest: gDHMYKPiNfnHGl+TjJosFSl8AIg=
+
+Name: res/drawable-xhdpi/anim_idle05.png
+SHA1-Digest: Jc+S1M43uYFDTahz/18CulNwi+U=
+
+Name: assets/gfx/fish/robotfish01.png
+SHA1-Digest: +Wbs4UwU1in7K3xQl9OhOk4alUY=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish23.png
+SHA1-Digest: A3cuwEPQqkqfnct6j7wsBgkcsyk=
+
+Name: assets/gfx/fish/kappa03.png
+SHA1-Digest: FQf2yZeiM0oMKxEsG3xxVeDbT6g=
+
+Name: assets/gfx/fish/tang01.png
+SHA1-Digest: gJNCm4SgI7tVSyQCkXySZGP6wpM=
+
+Name: res/drawable-xhdpi/button_dialog_press.9.png
+SHA1-Digest: 8RisXLFxELAT+Hw6/kRQdRzrl4U=
+
+Name: assets/gfx/fish/christmasfish10.png
+SHA1-Digest: 47bGql4TQfS3wOaeU5nnW3Z+1m8=
+
+Name: res/drawable/com_facebook_list_section_header_background.9.png
+SHA1-Digest: UlppTzQMf0S8p04nUqt4qCBKRF0=
+
+Name: res/drawable-xhdpi/fish_icon_seal01.png
+SHA1-Digest: VLTQE08Ec8JEqr5e7AEDMsHLWG0=
+
+Name: assets/gfx/fish/sportsfish10.png
+SHA1-Digest: Y2KX/2crgcvj2oK5NZdjmG+oPdk=
+
+Name: res/drawable-xhdpi/icon_achievement92.png
+SHA1-Digest: 1HxKMs9g3YrQkMdYz533oOIbOa8=
+
+Name: assets/gfx/fish/butterflyfish01.png
+SHA1-Digest: sfEBYkpe5rAhbkS4S7MSXC/Waak=
+
+Name: res/drawable-xhdpi/fish_icon_batfish03.png
+SHA1-Digest: UxAhW0XviY3nxFWhrEHoqonOz+8=
+
+Name: assets/gfx/fish/materpiscis02.png
+SHA1-Digest: Zr3Q7juSMVg+EGqSoVSIXcnmV/8=
+
+Name: assets/gfx/HUD/icon_add_as_friend.png
+SHA1-Digest: FpigtUI07VXWsEByT7QnNK70sb4=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish06.png
+SHA1-Digest: 2yLS2nm41PFetoZbxLHPnVB50Gs=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish02.png
+SHA1-Digest: 3++Rzwnxcf2tO7iD4mmpjc65AiM=
+
+Name: res/drawable-xhdpi/icon_new_item.png
+SHA1-Digest: X67/qa0CJthGeQrRAOEQYRtWF3Q=
+
+Name: assets/gfx/fish/plesiosaurus03.png
+SHA1-Digest: GF87HvLBQp3IY7OjQcGv7e+fFBU=
+
+Name: assets/gfx/fish/jellyfish06.png
+SHA1-Digest: NLRFA3gk57eUDyExjAIXg3hrbc8=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish03.png
+SHA1-Digest: bSHJAs21Xhh8QpNUV/Uc0+EvVfo=
+
+Name: assets/gfx/fish/crab01.png
+SHA1-Digest: 1wWet9moEEGN4uLZ6N3s7Y+YjeE=
+
+Name: res/drawable-xhdpi/icon_achievement42.png
+SHA1-Digest: f7DgmvlmjQ1k2pxG6euzcjM7DMs=
+
+Name: assets/gfx/fish/seahorse06.png
+SHA1-Digest: urz2LNk5bsmcAV6Yo9BlYBpXLtU=
+
+Name: res/drawable-xhdpi/fish_icon_hermitcrab04.png
+SHA1-Digest: YWcqOGjW2NZIME+FwvC5KfS1AvE=
+
+Name: res/drawable-xhdpi/com_facebook_loginbutton_blue_pressed.png
+SHA1-Digest: vaIikRMPOeSzfh5geLs840nHy5o=
+
+Name: res/drawable-xhdpi/icon_character_crying.png
+SHA1-Digest: xOzDgy7SflqEwLujYyxojMAOjiM=
+
+Name: res/drawable-xhdpi/icon_achievement147.png
+SHA1-Digest: vDuFcQpZu4Jo/mR9IKNPWC1knVY=
+
+Name: res/drawable-xhdpi/fish_icon_filefish02.png
+SHA1-Digest: grXPvMgYs0eau7ZWCTspsPG4zjE=
+
+Name: assets/gfx/backgrounds/tank05_front.png
+SHA1-Digest: zWnzI6Qv/7Pc2INRsH5fGeNsmrc=
+
+Name: res/drawable-xhdpi/fish_icon_chromis01.png
+SHA1-Digest: E/Iw7ZvFZMki0iuxVLk2BFGMJnE=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish07.png
+SHA1-Digest: NMZO7H+L8U/FT6FbQpxj+CHz9qk=
+
+Name: assets/gfx/fish/crab02.png
+SHA1-Digest: MPuajV8OnUBGdCEN1C0o4h+n69Y=
+
+Name: res/drawable-xhdpi/fish_icon_clione02.png
+SHA1-Digest: CJ/2ZEjfB23EcDMjcsE7T383cXw=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish01.png
+SHA1-Digest: 6DJIMAROiIa6QrnMLMHTuCuoszo=
+
+Name: assets/gfx/HUD/icon_message.png
+SHA1-Digest: tdkpcujbZKPoXEBzzrq2gf99fv4=
+
+Name: res/drawable-xhdpi/fish_icon_catfish09.png
+SHA1-Digest: d9PwPuXELDxtzL8+J3Ngg2b3Kxs=
+
+Name: res/drawable-xhdpi/fish_icon_robotfish01.png
+SHA1-Digest: NX7NpKqFx7swFLOEoIePTkdNllA=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish21.png
+SHA1-Digest: gv/95wi68rZaSMXKc5OgfDTxOvY=
+
+Name: assets/gfx/fish/catfish08.png
+SHA1-Digest: Ks/0GJ6KaU1zQIuySNksCJwvzbo=
+
+Name: assets/gfx/fish/monkfish01.png
+SHA1-Digest: rKKfMrEn61jsRPmFM+wKuVNLcxI=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish11.png
+SHA1-Digest: 5PWSweGBqXWM4BCFdzQqw87Vdxo=
+
+Name: res/xml/loot_rod_19.xml
+SHA1-Digest: 240uzDGwIsJ/zqfvQ10/Fud6BoE=
+
+Name: res/drawable-xhdpi/fish_icon_lionfish04.png
+SHA1-Digest: 1W7P6lmlTNoGeRk3vHXWzh73lXQ=
+
+Name: res/drawable-xhdpi/tick_icon.png
+SHA1-Digest: qL6KgIGtl5Kxp8qw+VYJNE6HV3c=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish01.png
+SHA1-Digest: lDLYAyuGnri1l/kQg2bj4dkfl5k=
+
+Name: res/raw/event_item_purchased.mp3
+SHA1-Digest: GIiKjtl1YjNTVT0T0yS0NcrDci0=
+
+Name: res/xml/loot_rod_05.xml
+SHA1-Digest: Y/EfRjn+i4Id6fV8Z4M9PL8T5TE=
+
+Name: assets/gfx/HUD/icon_send_gift.png
+SHA1-Digest: F61IYWAy/RLg1cuZ5TS5Cl8Y8Os=
+
+Name: res/drawable-xhdpi/icon_gray_square.png
+SHA1-Digest: GFkV/iCmBl4HC5YfvJlRJcaofrI=
+
+Name: assets/gfx/fish/boxfish03.png
+SHA1-Digest: WezsF6JM1MDJjP67h7qgRos6NJ0=
+
+Name: assets/gfx/backgrounds/tank04_top.png
+SHA1-Digest: 4tcVLVdg7A2VvhNMsN9CVUQcauQ=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid01.png
+SHA1-Digest: joZknonQ6EIC52Ve0qwoyKBnjlE=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish11.png
+SHA1-Digest: lf30c0Dg3Ay1vMoY4o7iPj8VAjI=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish07.png
+SHA1-Digest: tEANsgV6qUR1XQeYnca7zYd90W0=
+
+Name: assets/gfx/fish/fruitfish19.png
+SHA1-Digest: AknY6YdB5mBmiSqRxNkkQKVfGB8=
+
+Name: assets/gfx/fish/halloweenfish21.png
+SHA1-Digest: GGuZG/HV/vLKFrBJgITZN6oZWIs=
+
+Name: res/drawable-xhdpi/anim_pulling03.png
+SHA1-Digest: R+r8uyyOpeMF34LFYZmnYpOn8SQ=
+
+Name: assets/gfx/fish/countryfish06.png
+SHA1-Digest: Pawwg7zrXNvc4dJT3skweY0A3Gs=
+
+Name: res/drawable-xhdpi/fish_icon_dolphin02.png
+SHA1-Digest: hldzNDKwgQcAx5hL3d7rInup3dw=
+
+Name: assets/gfx/fish/halloweenfish31.png
+SHA1-Digest: BebkQIZped9zKbPDQYKk5uC/AK4=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish05.png
+SHA1-Digest: LoXhTg8At+dB5JFeLb/IMsQlKVs=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish08.png
+SHA1-Digest: IQPFfyaPaJNgIXsQAQ7OmjlzBIc=
+
+Name: res/drawable-xhdpi/fish_icon_eels04.png
+SHA1-Digest: 3eVt5+cSwMUKEqDUtqK4XeunQMM=
+
+Name: res/drawable-xhdpi/icon_achievement38.png
+SHA1-Digest: 5k569KekNorQnlgr6RgSTnd4/Sc=
+
+Name: assets/gfx/fish_food/food11.png
+SHA1-Digest: raTb4l75GdOCUj3yHV0n2Iq5d14=
+
+Name: assets/gfx/fish/octopus04.png
+SHA1-Digest: 0n+cjXZT3+/j7ulgrTFLGa7cOuQ=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish11.png
+SHA1-Digest: dMTZUWXFzPKzYEPhUOjEznhsdro=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish26.png
+SHA1-Digest: 9+SUCbq+VGGzZeJP9bNlxFTvle8=
+
+Name: assets/gfx/fish/wrasse03.png
+SHA1-Digest: rZAMhntgBwwuP02ArsovtCeHumw=
+
+Name: res/drawable-xhdpi/fish_icon_triggerfish02.png
+SHA1-Digest: cQ+gPy0uDoFA/qh3npaJcqrruDs=
+
+Name: assets/gfx/backgrounds/tank16_front.png
+SHA1-Digest: Ny6TJkLmMgUUXYzoe77VI8BDoYg=
+
+Name: res/drawable-xhdpi/icon_achievement71.png
+SHA1-Digest: BjXIz1UxV5awGsNpMZ43THdcjcc=
+
+Name: assets/gfx/fish/sportsfish08.png
+SHA1-Digest: TX66MQuSFkQGD/IhxHCr/VlA0Cw=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish03.png
+SHA1-Digest: z4QBnre+eSJXPGLlibVCWfHW9l8=
+
+Name: res/drawable-xhdpi/icon_achievement02.png
+SHA1-Digest: HX1Nr363X3CnD2fCb8CcNWrIo98=
+
+Name: res/drawable-xhdpi/icon_achievement125.png
+SHA1-Digest: Uwv3sXOo7mPAhN4Ke9/UPDeq9vA=
+
+Name: assets/gfx/fish/clown01.png
+SHA1-Digest: fR68dG3qZMlUGF2FLLchniBJ5FE=
+
+Name: assets/gfx/fish/butterflyfish10.png
+SHA1-Digest: tV3kewTiG39kwHb1Mc+2vBEEl4E=
+
+Name: res/xml/loot_rod_14.xml
+SHA1-Digest: SfWe31CT9N/Bs7vglfsRmbDiFMM=
+
+Name: res/drawable/com_facebook_loginbutton_blue_pressed.png
+SHA1-Digest: /l9r0DHSIj4WdudFxA18dCfnfec=
+
+Name: res/drawable-xhdpi/fish_icon_hippo04.png
+SHA1-Digest: FrU05dq9jwEWST3DH0aEptdLfDc=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish12.png
+SHA1-Digest: Hk/r2NUsCP+2IC9D/nm3/QdZPBQ=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish01.png
+SHA1-Digest: jpWjLSIFuXv3lr1FHw67DhYxsOw=
+
+Name: res/drawable-xhdpi/fish_icon_mousefish12.png
+SHA1-Digest: Cf5rz58AqSUel+lTwUe/haqR0l0=
+
+Name: assets/gfx/fish/grouper01.png
+SHA1-Digest: bA75D92FIdq1QV+K7v98xBf0Nps=
+
+Name: res/drawable-xhdpi/fish_icon_sheepfish01.png
+SHA1-Digest: SZSthZaX80vBsD3MHskxhk9MZ5U=
+
+Name: res/drawable-xhdpi/fish_icon_eels02.png
+SHA1-Digest: tu/RqMrhn98OfW66cgHenLC+n9g=
+
+Name: assets/gfx/fish/plantfish04.png
+SHA1-Digest: 11JxomGrbrPhecl0FlLxhp7YaKQ=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp11.png
+SHA1-Digest: DTUk1PSxP6TeIMn2W9PlgI94zak=
+
+Name: assets/gfx/fish/molamola03.png
+SHA1-Digest: 2GSCcfG4ZzQEsUIZXLQaro8dHs8=
+
+Name: assets/gfx/backgrounds/tank06_top.png
+SHA1-Digest: 0/tiNLrzXrhiP7z92wMh0FVGbSI=
+
+Name: res/drawable-xhdpi/icon_tank_background04.png
+SHA1-Digest: WX/je5OyCDaDZeINbEFOrR2LK4M=
+
+Name: res/drawable-xhdpi/fish_icon_molamola02.png
+SHA1-Digest: BrJFybD21oKH5O4RJSyVE6+9WDs=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish32.png
+SHA1-Digest: TegzBFd8Yc795x3pvLi29/6mENE=
+
+Name: res/drawable-xhdpi/fish_icon_targetfish01.png
+SHA1-Digest: G/kiiC+bdGIoBF9pScihFzmZ5pA=
+
+Name: res/drawable/energy_progress_bar_skin.xml
+SHA1-Digest: Ix+uhV7UT2hJzZjjiI0UG70lXhM=
+
+Name: res/drawable-xhdpi/fish_icon_arowana01.png
+SHA1-Digest: fHHCw6OW2++QuTmc5fDzCDgYdo4=
+
+Name: assets/gfx/fish/christmasfish19.png
+SHA1-Digest: TcVcCS4oOpWR3ULyvhX0LP85FfQ=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish07.png
+SHA1-Digest: HWzfnNUqW5oUi4wj1I9+OZcrANw=
+
+Name: res/drawable-xhdpi/fish_icon_tang02.png
+SHA1-Digest: x7m6rexzPVvWZm1qz+OTkVphK0Y=
+
+Name: assets/gfx/fish/liopleurodon01.png
+SHA1-Digest: 79tkf5xYvfobbbPRqz+02vJDOFs=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish17.png
+SHA1-Digest: 42GI4PVei9K5wKXQ/EpfE6I6i/A=
+
+Name: res/drawable-xhdpi/icon_tip08.png
+SHA1-Digest: rdGNZEydeTxetkOSM7Z1M8dlnOQ=
+
+Name: assets/gfx/fish/halloweenfish26.png
+SHA1-Digest: CV9W3Zyz7jrITyngmtdCxQq+PBc=
+
+Name: assets/gfx/fish/barracuda01.png
+SHA1-Digest: cLQYl2IBsY1g5dgSdGYADNJLbus=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish29.png
+SHA1-Digest: KTS0Y0Kq4yjBhBo7cv7VGXo0E0o=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish13.png
+SHA1-Digest: /isvfbkBoxvhxWZQDRKYVK6muvg=
+
+Name: res/drawable-xhdpi/icon_achievement102.png
+SHA1-Digest: 3/3qMc8Ehc5YLdoyN+pWBVXY4Jg=
+
+Name: res/drawable-xhdpi/icon_achievement75.png
+SHA1-Digest: swfPX9qJTmDhlTFBP1fkurgjfx8=
+
+Name: res/drawable-xhdpi/rod_icon_red.png
+SHA1-Digest: fNkDUl+gn20OnYF3ztPis8W0FcI=
+
+Name: res/drawable-xhdpi/icon_tip15.png
+SHA1-Digest: iUM9/5pQ6REK0CrplE8tguqwVX0=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish16.png
+SHA1-Digest: atE94/i2mu0LaTg+jBB0DSXuEyg=
+
+Name: res/layout/registration_link_account.xml
+SHA1-Digest: 1fj1OKxy8yzIpNXLAZCoeD8ANuY=
+
+Name: assets/gfx/fish/eels02.png
+SHA1-Digest: 21f8YN64Bay7LJVNoG78Dld//3I=
+
+Name: res/drawable-xhdpi/fish_icon_ray06.png
+SHA1-Digest: cYPLPTAW3iykR4TFeKvO1zBY2is=
+
+Name: res/drawable-xhdpi/icon_tank_background09.png
+SHA1-Digest: cGUuj9m9rHpOLjdjSMQxzB0JQis=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp04.png
+SHA1-Digest: guXHFAkbuk0uWMbmpzOM9CCbft0=
+
+Name: assets/gfx/fish/clione02.png
+SHA1-Digest: uW7RKkgtt8RphkVNuexZQqcoGSc=
+
+Name: assets/gfx/fish/clown06.png
+SHA1-Digest: I6XVi48HlncUvUHqiXdX//hT1Hc=
+
+Name: assets/gfx/fish/ray08.png
+SHA1-Digest: aSfWTOuwiMSLqHr4t6dYGba8R6A=
+
+Name: res/drawable-xhdpi/icon_achievement56.png
+SHA1-Digest: dR7DPKw+ol76WWhFvF4b4qxwx6M=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish05.png
+SHA1-Digest: 071+N6ymX4LCFvny+YbwUjMrTGE=
+
+Name: assets/gfx/fish/jellyfish07.png
+SHA1-Digest: JRcBeFsBFewuM8YRK74O26gqbE8=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish02.png
+SHA1-Digest: HqdxS+vLINFLf6jBz/b5/J1fKkk=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish14.png
+SHA1-Digest: bc65hobu5AzdDYT4UOYzRlnmb/s=
+
+Name: res/drawable-xhdpi/rod_icon_bone.png
+SHA1-Digest: bU0Ut+NAOOwF9MRFZUszdmA7NX0=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish13.png
+SHA1-Digest: ttrvP9bXqWI/fmoXwNyUQiOqUxM=
+
+Name: assets/gfx/fish/lionfish01.png
+SHA1-Digest: Lz8QXbsiUSYHAOZhxbPrOaruaJM=
+
+Name: assets/gfx/fish/plantfish05.png
+SHA1-Digest: YNPMJNAUdtCEnBVlVK9l1C2WPdg=
+
+Name: assets/gfx/fish/butterflyfish03.png
+SHA1-Digest: Nqa7ZtRmNAE703PVqifT2YKf6e4=
+
+Name: res/drawable-xhdpi/icon_achievement29.png
+SHA1-Digest: +xczAOj0zcCiEGCkfGkMKzDR18I=
+
+Name: res/drawable-xhdpi/icon_achievement21.png
+SHA1-Digest: rpspujYq3XbT9F5b9Zno1HMZNsk=
+
+Name: assets/gfx/fish/icefish01.png
+SHA1-Digest: RiOwF3zwMgofpdV6widkVAHF/dM=
+
+Name: assets/gfx/fish/dogfish02.png
+SHA1-Digest: vmtcY/fXN07f9TlVKjvoEtlFX2k=
+
+Name: res/drawable-xhdpi/icon_achievement74.png
+SHA1-Digest: XLfGxlEncf42eH7cCTA3d/i7ahM=
+
+Name: res/drawable/com_facebook_picker_list_pressed.9.png
+SHA1-Digest: ughAWBlhb5fxIgHli8NgEiGGjGY=
+
+Name: res/drawable-xhdpi/icon_achievement140.png
+SHA1-Digest: AwlVuN9PkmwLaGLbbDY9R9/7CI8=
+
+Name: assets/gfx/fish/puffer02.png
+SHA1-Digest: pDyHbeT/7rMMEPPihT3r88LXtXU=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish03.png
+SHA1-Digest: KLBeBRvXDV3V9apbTgiVTvGliUA=
+
+Name: res/drawable-xhdpi/fish_icon_anthias05.png
+SHA1-Digest: 9lu7iRj3DfWuF4eESREB3Ab9tT8=
+
+Name: assets/gfx/fish/lionfish04.png
+SHA1-Digest: pk69SEwu5RZS9bIhGakmWyv9bFY=
+
+Name: res/drawable-xhdpi/icon_tip01.png
+SHA1-Digest: c30owQKTfpk3Tr7ZlKEgNfFToDY=
+
+Name: res/drawable-xhdpi/icon_contact_email.png
+SHA1-Digest: NFSALo1wLe9/1PbkHNdDeOHDf+E=
+
+Name: res/raw/event_success_common.mp3
+SHA1-Digest: JcmM5LpkpGTSzyXrsIwOXofkflg=
+
+Name: res/drawable-xhdpi/fish_icon_shonisaurus01.png
+SHA1-Digest: VfZXdKxh+hI2jSUDiZ4LiH3uPwY=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish32.png
+SHA1-Digest: 2YylSTqeBotR0PQnMnNu4LYoVk8=
+
+Name: assets/gfx/backgrounds/tank14_mid.png
+SHA1-Digest: /Cl6BdObSPOiTpNP8lqOQ7a07h0=
+
+Name: assets/gfx/fish/platypus01.png
+SHA1-Digest: fpoZV+Tgu5YJRPKKDtHF6yOp82Q=
+
+Name: assets/gfx/fish/christmasfish22.png
+SHA1-Digest: ipmxZ00yzF/v8VY/cfXJ/2LzFI0=
+
+Name: res/drawable-xhdpi/icon_achievement35.png
+SHA1-Digest: z49w3uluew+Seq2KM3uLUpbeMhU=
+
+Name: assets/gfx/fish/shonisaurus01.png
+SHA1-Digest: QtXs37WgMWpPcsc3GPe0IoHMX3w=
+
+Name: assets/gfx/fish/dolphin01.png
+SHA1-Digest: l1jsMKiUhQ9qLAMauNdTe2qrGvk=
+
+Name: res/drawable-xhdpi/fish_icon_arowana02.png
+SHA1-Digest: dBtwGnlam+scwswKE1p2rDznYMc=
+
+Name: assets/gfx/fish/hippo02.png
+SHA1-Digest: P9Iq1rjtoKQl6yikfJ7S1zY/Tdw=
+
+Name: assets/gfx/fish/christmasfish18.png
+SHA1-Digest: j2LmB3zSD2P6K/3KLADjwxwucdI=
+
+Name: res/drawable-xhdpi/anim_bite04.png
+SHA1-Digest: NzPCMRbZPYO2eRYExrT/rLcJRa0=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish07.png
+SHA1-Digest: zIDwALpKx7flgcEluSJKu62UsQY=
+
+Name: assets/gfx/fish/parrotfish03.png
+SHA1-Digest: odxH5nGRU/+ZyJQAxlO7mHAafD8=
+
+Name: res/drawable-xhdpi/fish_icon_phonefish01.png
+SHA1-Digest: vuQjQUYtl/kNzh0wHl4c2gxM/eg=
+
+Name: res/layout/debug.xml
+SHA1-Digest: FUzzcWkgldZLFsWrGnCwr25UeRg=
+
+Name: res/drawable-xhdpi/fish_icon_lionfish01.png
+SHA1-Digest: 77U7EBCZ3RWse+S/YEEX0sVSspc=
+
+Name: res/drawable-xhdpi/fish_icon_dragonets01.png
+SHA1-Digest: JcUAjYZcYbHON/2oTpHmjWVIiBw=
+
+Name: res/drawable-xhdpi/fish_icon_dunkleosteus01.png
+SHA1-Digest: 5jg+/Iug9zc3+6sIUrBL122MZyk=
+
+Name: res/drawable-xhdpi/icon_menu_musicon.png
+SHA1-Digest: oCJpMZD9oPNg+FVmgUT+TU1nUvs=
+
+Name: res/drawable-xhdpi/fish_icon_koalafish01.png
+SHA1-Digest: 0EOkCiZvCumki0Iib9oE60szH8Y=
+
+Name: res/drawable-xhdpi/fish_icon_blenny01.png
+SHA1-Digest: JIq+9Y2jB381Cvd+nFPiwLIRr0Q=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid05.png
+SHA1-Digest: UTdUdzbLNijpR1cl+QtE1S47V98=
+
+Name: res/drawable-xhdpi/fish_icon_squid03.png
+SHA1-Digest: 2ic7MfHa/IBtEizIPdji1Mzib/A=
+
+Name: res/drawable-xhdpi/bait_icon_pellet02.png
+SHA1-Digest: EmBLFmEtVBE48/Z/eO2PA+mGHdk=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish03.png
+SHA1-Digest: HXCuWXundX17Fvs7/gxx5aV/ntU=
+
+Name: assets/gfx/fish/turtle01.png
+SHA1-Digest: q5ehqeaVK6JwpecdWQgHB5Hvw30=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish09.png
+SHA1-Digest: AaVNwy/In4zB7cg5rCYr6lb/kr4=
+
+Name: res/anim/throw_meter_needle_anim.xml
+SHA1-Digest: U/vFTm3IiDmpUPX4555oSs+ZdVU=
+
+Name: assets/gfx/fish/rabbitfish01.png
+SHA1-Digest: N110pppySlOQ1URf0LXj1Po4HJ4=
+
+Name: res/layout/com_facebook_placepickerfragment.xml
+SHA1-Digest: 8uOLgQHmDtikwDgH8I24l777k8A=
+
+Name: res/drawable-xhdpi/icon_message_board.png
+SHA1-Digest: LTgfN4F2fc9V5OeLoA9Wkw4oPEU=
+
+Name: res/drawable-xhdpi/icon_achievement121.png
+SHA1-Digest: KAJ+zKvDGFVChcdJ2WUApii+xZY=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish01.png
+SHA1-Digest: XLJBltZok0WgcrKNfi9SvlaRSJI=
+
+Name: res/drawable-xhdpi/anim_idle03.png
+SHA1-Digest: Jc+S1M43uYFDTahz/18CulNwi+U=
+
+Name: res/drawable-xhdpi/icon_tank.png
+SHA1-Digest: spw+lm+viQjOur+YH6XkYRHbZ84=
+
+Name: res/drawable-xhdpi/icon_coin.png
+SHA1-Digest: j0JSavnAniqLKPyyHxxJf8wJwQ4=
+
+Name: res/drawable-xhdpi/fish_icon_ribbonfish03.png
+SHA1-Digest: SWvy4gjLuKMb/CGfDlCGxEkuz7s=
+
+Name: res/drawable-xhdpi/rod_icon_snowflake.png
+SHA1-Digest: pb/aqh2EurpZd14itrZAJcPl1aQ=
+
+Name: assets/gfx/fish/halloweenfish04.png
+SHA1-Digest: hcN9c1qOcfMoz+jqETV5x+QgWx0=
+
+Name: res/raw/event_fail.mp3
+SHA1-Digest: Gh5nZLymoPcF+hYrr7B4X9J6tPo=
+
+Name: assets/gfx/fish/penguin04.png
+SHA1-Digest: nlCwXaV7XjDlNIJUSADf0V719ps=
+
+Name: assets/gfx/fish/chinesenewyear20.png
+SHA1-Digest: sbtgZ3auFgTrjpzBbEBwMtDKHYA=
+
+Name: assets/gfx/fish/grouper04.png
+SHA1-Digest: k/VezgDEiaSpHjuD7gu2mJzH+x4=
+
+Name: assets/gfx/fish/shrimp01.png
+SHA1-Digest: hDKJyKOGcu5sRcHgbVxvLbH3SqU=
+
+Name: assets/gfx/fish/musicfish20.png
+SHA1-Digest: 4J1MAFB8FpESTM+QjZc+fyW8yck=
+
+Name: assets/gfx/fish/christmasfish31.png
+SHA1-Digest: N+oPD94SWAVnz1R7P52Gdqv7vKQ=
+
+Name: res/drawable-xhdpi/rod_icon_green.png
+SHA1-Digest: lJfyd6bw1WgI/q4qNl2ZVpupLw4=
+
+Name: res/drawable-xhdpi/icon_achievement63.png
+SHA1-Digest: Abwt1LmCsMaCNNDgp0J5zmNywz8=
+
+Name: res/layout/registration_new_device.xml
+SHA1-Digest: ZovpdZdhAyiMeKjHKDZfA9Kka7M=
+
+Name: res/drawable-xhdpi/food_icon_07.png
+SHA1-Digest: M/dprsfPdmPhF/1ocp/lC27Ry9M=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish01.png
+SHA1-Digest: dEW73apLDH89EXaHZiYTjuYUy+0=
+
+Name: assets/gfx/backgrounds/tank10_top.png
+SHA1-Digest: fE2+U4qfaElbXS3MKv/+vi83tco=
+
+Name: assets/gfx/fish/salmon03.png
+SHA1-Digest: cceN3pgzPuZWkqRcqoeiePkjqD4=
+
+Name: res/drawable-xhdpi/fish_icon_catfish05.png
+SHA1-Digest: BBMd6sdtHNz+PRsYF/ANI+fq1R0=
+
+Name: res/drawable-xhdpi/fish_icon_goby03.png
+SHA1-Digest: ZtwXgY/sSWXnUBMmQij6YxMAF3M=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish13.png
+SHA1-Digest: cpXUAlPyrWz9SKVLpssy2TT9eEs=
+
+Name: res/drawable-xhdpi/icon_achievement37.png
+SHA1-Digest: XaZ0DBAHbHBdhu0FV4kj6XTRgis=
+
+Name: res/drawable-xhdpi/fish_icon_hippo05.png
+SHA1-Digest: BPX5EoDEXgVedE/ffVZjADxaWEk=
+
+Name: res/xml/loot_rod_17.xml
+SHA1-Digest: OQBrOAZes+fMjJf0gyaRAc5pgG8=
+
+Name: res/drawable-xhdpi/fish_icon_ray07.png
+SHA1-Digest: rwbUorLhuzEsnCO80PB6slyQD/Q=
+
+Name: assets/gfx/fish/angelfish01.png
+SHA1-Digest: sTn2KstE6V4ltB2pcF3L+Snyazk=
+
+Name: res/drawable-xhdpi/fish_icon_turtle09.png
+SHA1-Digest: b/smb4KEywaEWh9V66vUyoTO+Qs=
+
+Name: res/drawable-xhdpi/icon_achievement82.png
+SHA1-Digest: SoLqjZVO1SCUTv/OSHGhSL/4pSA=
+
+Name: res/drawable-xhdpi/icon_achievement14.png
+SHA1-Digest: jDmTX+u2hZSr2iqf1AlWrrfEWqw=
+
+Name: res/drawable-xhdpi/fish_icon_icefish04.png
+SHA1-Digest: JMxyE626i4tfyyBjxd+UjR5+pcw=
+
+Name: res/drawable-xhdpi/rod_icon_vine.png
+SHA1-Digest: zidfkxBzBVSyRWjQQjmr3GGOQ44=
+
+Name: res/drawable-nodpi/aa_generic_appicon.png
+SHA1-Digest: 8fDqQoyBjZXJl1S1mnAXXevy7xY=
+
+Name: assets/gfx/fish/shrimp09.png
+SHA1-Digest: tVNdqJi6+nWphoMlmLz9snGok+0=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish15.png
+SHA1-Digest: gKWyqrHKGufthqPF5Bycg61K3lI=
+
+Name: res/drawable-xhdpi/rod_icon_candycane.png
+SHA1-Digest: 7pz12IKxhGV3ZUYY/nG0nZzIYPI=
+
+Name: res/drawable-xhdpi/fish_icon_platypus01.png
+SHA1-Digest: gYSK/6q914Vs3J0OGmiKCszVoCI=
+
+Name: assets/gfx/fish/angelfish04.png
+SHA1-Digest: BYsSg7UCL44ak5l+mOEEsmm2pkg=
+
+Name: assets/gfx/fish/christmasfish07.png
+SHA1-Digest: 7srmkDtHDsMiWOyDhg/spDuVCTU=
+
+Name: res/drawable-xhdpi/fish_icon_spotfish02.png
+SHA1-Digest: AK6XcA3FRd0u9Bn5CIAvOypfIQU=
+
+Name: res/drawable-xhdpi/fish_icon_tang04.png
+SHA1-Digest: bunrqXgxAlTC4Rm3dozsQ2A8rHU=
+
+Name: res/drawable-xhdpi/icon_tank_background10.png
+SHA1-Digest: zgwbdCaMIhDDlKAy+5QDzQzvhoY=
+
+Name: res/drawable-xhdpi/fish_icon_shark04.png
+SHA1-Digest: IccW4lDYQXEEa+zma5f+wAwgqsw=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish06.png
+SHA1-Digest: iXDtPbV8vkFlKpdRcLXM304HG3M=
+
+Name: assets/gfx/fish/icefish05.png
+SHA1-Digest: S1XurzTLABogTsQj/Cf3wlEsJOg=
+
+Name: res/drawable-xhdpi/fish_icon_anglers07.png
+SHA1-Digest: 96TxImyVpvNjtTfPVaj8dqC3ZHQ=
+
+Name: res/drawable-xhdpi/fish_icon_anthias01.png
+SHA1-Digest: UYpUwsbOpzxyLvY81PO9IgYTHBU=
+
+Name: res/drawable-xhdpi/fish_icon_cardinal03.png
+SHA1-Digest: sZxYAc+FhB5tpu4TgBwGcnffjVA=
+
+Name: assets/gfx/fish/christmasfish30.png
+SHA1-Digest: cAsL5CdBkwv7x1qgoe/QeVTjWNQ=
+
+Name: res/drawable-xhdpi/fish_icon_squid01.png
+SHA1-Digest: 74tzssgqXtazZ8rNbLDEuIXcjPQ=
+
+Name: res/drawable-xhdpi/icon_achievement85.png
+SHA1-Digest: Ph1/iDxWOfO06UWJsYivp80H32g=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp09.png
+SHA1-Digest: pA1u2+KPxkf68POakM6CisuIIHs=
+
+Name: assets/gfx/fish/angelfish03.png
+SHA1-Digest: 0+nkVXPYTWegTlusRbpQynGYJXQ=
+
+Name: res/drawable-xhdpi/food_icon_16.png
+SHA1-Digest: 44Lc0aXeLnnzqVYo5Ek5cPpcWXA=
+
+Name: assets/gfx/backgrounds/tank08_mid.png
+SHA1-Digest: M4FGFapXz0wdBX1QPcV4hFnuI3w=
+
+Name: assets/gfx/fish/plantfish15.png
+SHA1-Digest: QQ+1B0LOZeGBGWV2gzytqWPxQTQ=
+
+Name: res/drawable-xhdpi/icon_lightbulb.png
+SHA1-Digest: tzzG/BfSDIl+5LKu3Pry9MWuft0=
+
+Name: assets/gfx/fish/arowana01.png
+SHA1-Digest: R0wp9b9xZnoZWO8gjOd9oAGTFA0=
+
+Name: res/drawable-xhdpi/fish_icon_turtle06.png
+SHA1-Digest: 9v1QZa4DeS67OjAyk7r67KpGUA8=
+
+Name: assets/gfx/fish/molamola01.png
+SHA1-Digest: oO/EnE4xiSn+CZ5qJB+j+Y1m3+c=
+
+Name: assets/gfx/fish/christmasfish33.png
+SHA1-Digest: UM9VhOZvG3PqW0v+fdvg3qUp6Js=
+
+Name: assets/gfx/fish/whale03.png
+SHA1-Digest: A9S9Nhye1xhEPOtGsBpl7upIf0c=
+
+Name: assets/gfx/fish/musicfish01.png
+SHA1-Digest: RDp2InZRLaR7ajpQVyFyqIyk/Pg=
+
+Name: assets/gfx/fish/plesiosaurus02.png
+SHA1-Digest: aTuz6SM29P6V+77ZMqeELh1mLF4=
+
+Name: assets/gfx/fish/butterflyfish12.png
+SHA1-Digest: 8cW+5XjgHbMhLm01Y/VWsaWnku0=
+
+Name: res/drawable-xhdpi/icon_storagebox.png
+SHA1-Digest: fI57r/uYLui6JjxOXNf3ntCC2TI=
+
+Name: res/drawable-hdpi/com_facebook_loginbutton_blue_focused.png
+SHA1-Digest: V27iDxNqPIzkdIgA+0DIi/AfQYY=
+
+Name: res/drawable/luck_progress_bar_skin.xml
+SHA1-Digest: aQzNKuhsnqwTBmRC2QaCd8lFq9Q=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish25.png
+SHA1-Digest: EuAo04pErd2W4icryJc0NeGTbtE=
+
+Name: assets/gfx/fish/lobster02.png
+SHA1-Digest: DJYX/5rFHQPBg8qDCjEIB13CLyg=
+
+Name: res/drawable/creditcard_button_skin.xml
+SHA1-Digest: grLmmgP5AMShsh7lEGPhuyIofC0=
+
+Name: res/drawable-xhdpi/button_creditcards.png
+SHA1-Digest: sc0XZCDe42ZI7qXKGbWQ5dCFUzg=
+
+Name: assets/gfx/fish/dogfish01.png
+SHA1-Digest: I0lo5iWuQO2UUl1inJsUc99a+kw=
+
+Name: assets/gfx/fish/musicfish08.png
+SHA1-Digest: gkso4pr4Irj/kPS6LMKxyxFfZPc=
+
+Name: res/drawable-xhdpi/icon_achievement101.png
+SHA1-Digest: EZCagSDAfsXR/46fEchW12+UyAI=
+
+Name: res/drawable-xhdpi/icon_achievement76.png
+SHA1-Digest: y35frILYg4uj5iIsARpzhCSlQk4=
+
+Name: res/drawable-xhdpi/notification_news_icon.png
+SHA1-Digest: ayOmlkez3xTaC5wW/SEZ8/TEKCQ=
+
+Name: assets/gfx/fish/cardinal04.png
+SHA1-Digest: FXClA1sWL7BsoO1zpleVHBOY7Ig=
+
+Name: assets/gfx/fish/dartfish02.png
+SHA1-Digest: R1rD0mu7RnK8d4kaHVVLL5G3fyw=
+
+Name: assets/gfx/fish/wrasse01.png
+SHA1-Digest: DEcvhFQt9vT42e3zNDtJk7HLhRs=
+
+Name: assets/gfx/fish/chromis03.png
+SHA1-Digest: 52v8yuyHj/Sby2Z6tQpnmp90GY4=
+
+Name: res/drawable-xhdpi/fish_icon_turtle07.png
+SHA1-Digest: uhVPida/anYDAbYsJzptnhKwi9s=
+
+Name: res/drawable-xhdpi/fish_icon_foodfish02.png
+SHA1-Digest: /dohM2i+MYANfw8zxUdE14ol3tU=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish01.png
+SHA1-Digest: zjJqACv2S4IOn+JOMnzECL4o3XU=
+
+Name: res/raw/event_success_uncommon.mp3
+SHA1-Digest: Trv1Fbu55+LzxMFBGvZCWiNEO7Y=
+
+Name: assets/gfx/fish/valentine02.png
+SHA1-Digest: gr+lF72GQJ/SXUnmuFMdJED5GzA=
+
+Name: res/drawable/com_facebook_picker_list_focused.9.png
+SHA1-Digest: wq1XBihYEP7fT9hT55vx2S7+KDQ=
+
+Name: jsr305_annotations/Jsr305_annotations.gwt.xml
+SHA1-Digest: UBXHoAGmseBGDwjR6/MFHfcIK7g=
+
+Name: res/layout/registration_retrieval_success.xml
+SHA1-Digest: lbbLKumXa11hj9hIrBu/jcnbvPI=
+
+Name: assets/gfx/fish/halloweenfish24.png
+SHA1-Digest: LFNIAq3piKtDlIZiTvP4s2o2pqU=
+
+Name: assets/gfx/fish/dartfish06.png
+SHA1-Digest: pg8dnLBb5GmuPCht3b2cuh73PzI=
+
+Name: assets/gfx/fish/goby03.png
+SHA1-Digest: SQhRSSsCra+hNBwcL6L4r8wn3QU=
+
+Name: assets/gfx/fish/batfish03.png
+SHA1-Digest: TFWkBRjhLkLq/PJLmFFnwR+1APY=
+
+Name: res/drawable-xhdpi/anim_pulling05.png
+SHA1-Digest: R+r8uyyOpeMF34LFYZmnYpOn8SQ=
+
+Name: res/drawable-xhdpi/icon_tip02.png
+SHA1-Digest: bZ7U/Ium7TSQi7Jqum9iTOk9fs8=
+
+Name: res/drawable-hdpi/com_facebook_icon.png
+SHA1-Digest: V2LEVKYg2PFb0nYYOBnKjQliS/s=
+
+Name: res/drawable-xhdpi/fish_icon_eels01.png
+SHA1-Digest: BQJZcnMy9QBBDXwXoHD1pFvklyE=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish07.png
+SHA1-Digest: krPXTTq0g6HzFsGwO1mggsU3ZUE=
+
+Name: res/drawable-xhdpi/button_buy_or_sell.png
+SHA1-Digest: 1bxtTdbOUDxAcoU5Ji4fHhJCxiU=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish01.png
+SHA1-Digest: CYWfhitSb4PGmZsgUCTs/G+sfLI=
+
+Name: res/drawable-xhdpi/icon_tank_background01.png
+SHA1-Digest: F8YzXf+MddLt3xKCkhLPMu2ov88=
+
+Name: assets/gfx/fish/plantfish30.png
+SHA1-Digest: F629cu3cYV1Zp8aECMveGXYWsOU=
+
+Name: assets/gfx/fish/dolphin05.png
+SHA1-Digest: +dCi6JsReGYO0N0ywyGUdQu+5Ds=
+
+Name: res/drawable-xhdpi/food_icon_15.png
+SHA1-Digest: FVNVHhGLq8o6Q3l6j+u93hIXgwg=
+
+Name: res/drawable-xhdpi/icon_pearlcoin.png
+SHA1-Digest: ds43tmZc5iJ5i4rTcswFcMjp6r8=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish03.png
+SHA1-Digest: WjYH3W89CwGU+og8wV5n3z6z+GI=
+
+Name: res/drawable-xhdpi/fish_icon_wrasse02.png
+SHA1-Digest: tbfx50Z+hdACUkxh8mngEOT+EUM=
+
+Name: assets/gfx/fish/halloweenfish34.png
+SHA1-Digest: hQzEdjJdbEelmSKuaCAzx1MBL3U=
+
+Name: res/drawable-xhdpi/icon_achievement94.png
+SHA1-Digest: XNj7TZXTN0IeZOaOm12CUHhBD8A=
+
+Name: assets/gfx/fish/plesiosaurus01.png
+SHA1-Digest: J7o2VrZ/RVh2UQd7ffUxwxAJjHQ=
+
+Name: assets/gfx/fish/octopus02.png
+SHA1-Digest: ArCViV9CiAytKCf9TQkK6n7tgW4=
+
+Name: res/drawable-xhdpi/fish_icon_salmon02.png
+SHA1-Digest: 4dyDSlmsDKik6I5mfSao4X681eM=
+
+Name: assets/gfx/fish/manatee04.png
+SHA1-Digest: ZyREvMYAIk5jJMjWZ8yOTZDQJAY=
+
+Name: res/drawable-xhdpi/icon_achievement96.png
+SHA1-Digest: IsxQEJcvi0Z4rvhXP/M7175xjcg=
+
+Name: assets/gfx/fish/mermaid05.png
+SHA1-Digest: 7A2ADDiRq5D8N1jBfwe5kT2PVHM=
+
+Name: res/drawable-xhdpi/fish_icon_blenny03.png
+SHA1-Digest: e4otZrQBcP9y/GiixSUl99yctmE=
+
+Name: res/drawable-xhdpi/fish_icon_crab02.png
+SHA1-Digest: USbbFnFjhbAmVsUJDbgXswXVLH0=
+
+Name: assets/gfx/fish/butterflyfish04.png
+SHA1-Digest: 2QpjuohC1BWTv4t3XvSO1fyMBRo=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish04.png
+SHA1-Digest: DCNAUCxT/S7DX2axrmZVX8l5mOQ=
+
+Name: res/drawable-xhdpi/fish_icon_lobster02.png
+SHA1-Digest: D2JeS0OyXs2y7Lw6MgG0cMLQpZo=
+
+Name: res/drawable-xhdpi/icon_achievement142.png
+SHA1-Digest: vxkqyeUcrTzkXxFxJeXXO7Kv910=
+
+Name: res/drawable-xhdpi/fish_icon_turtle03.png
+SHA1-Digest: leJqa1zPIy6o+tDLsK8xNYJ6iUA=
+
+Name: assets/gfx/fish/musicfish06.png
+SHA1-Digest: ml1Z8CgdFNnBifAJCKc140EXuAc=
+
+Name: res/drawable-xhdpi/icon_achievement98.png
+SHA1-Digest: MLvkqrGOb8p8lXQfhjACEyQr7OM=
+
+Name: res/drawable-xhdpi/icon_lock.png
+SHA1-Digest: 66cip7EEyPEkS5PsWt7N0o280qY=
+
+Name: res/drawable-xhdpi/icon_achievement41.png
+SHA1-Digest: m5+wIwblB93b2T6JbTVNd/a3Fek=
+
+Name: assets/gfx/fish/salmon02.png
+SHA1-Digest: Kk04wPVeN4VmQ+pGtUgjGKhHhiE=
+
+Name: res/drawable/custom_progress_bar_horizontal.xml
+SHA1-Digest: b4wA5QA9iHtyCsAUZGOEjemhK6s=
+
+Name: res/drawable/com_facebook_button_grey_focused.9.png
+SHA1-Digest: oegkN07TNc6Ko8z3qqCgUGgnvRw=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish01.png
+SHA1-Digest: Ttuh0sZemUgj4LAXRePVGk98AGE=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish01.png
+SHA1-Digest: DXQzSrFuFSyV2RzeKaILMFLeu0Y=
+
+Name: res/drawable-xhdpi/fish_icon_tang09.png
+SHA1-Digest: pTfF3OYEmnnQ/ZZX0E1m7wzkNmk=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish08.png
+SHA1-Digest: DGI+rNaLv5GCTIRhWL/HPRePKZU=
+
+Name: assets/gfx/fish_food/food12.png
+SHA1-Digest: NoG8Ap5qXqzw9mEHeO418Blimbg=
+
+Name: res/xml/loot_rod_06.xml
+SHA1-Digest: qMdhyC6idX7X4HccK/9p0+SUuSY=
+
+Name: assets/gfx/fish/squid05.png
+SHA1-Digest: AagudnVMYXSVXo1nbkXoXdOfA/U=
+
+Name: res/drawable-xhdpi/button_creditcards_press.png
+SHA1-Digest: lap8CleXTbW443mJoHQnx1WFyOY=
+
+Name: res/drawable-xhdpi/anim_waiting05.png
+SHA1-Digest: cvn4a6aR20er4prQ6h9ECCJjVQE=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish04.png
+SHA1-Digest: ThsgidGXPzoDwq5ZEHuvMhny6HU=
+
+Name: res/drawable-xhdpi/fish_icon_plesiosaurus01.png
+SHA1-Digest: MfP+vozNX2CXmYf+zcE33lc3urI=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish21.png
+SHA1-Digest: hTTv+Jg3hth8URXyv1GH6yEEqlU=
+
+Name: assets/gfx/fish/ribbonfish03.png
+SHA1-Digest: ziyhlgC1Dx3ZAzJMzj6t1GXtYXE=
+
+Name: res/drawable-xhdpi/dialog_pop_out_fishinfo.png
+SHA1-Digest: dkF2SB88X8BlSutfmnlKXd06k7c=
+
+Name: res/raw/event_achievement_reached.mp3
+SHA1-Digest: BYiJNzDrateWHUt3sLcFAbAxiBY=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish03.png
+SHA1-Digest: tc5rHl8f+FcE5C7RxMK9f684vhs=
+
+Name: res/drawable-xhdpi/fish_icon_shark07.png
+SHA1-Digest: MWb+H5krsAulRaO6JzEMH+tMM9k=
+
+Name: res/drawable-xhdpi/fish_icon_anglers05.png
+SHA1-Digest: ueeS2z1WiGmIw39NGI0Qh8/uZbY=
+
+Name: res/drawable-xhdpi/icon_achievement05.png
+SHA1-Digest: C0Irb9RDF2tnVkMQV3TCbwm0yEI=
+
+Name: res/drawable-xhdpi/icon_facebook.png
+SHA1-Digest: qWJz7NF7Rz788dL7NQRiNMW/XOQ=
+
+Name: res/layout/rodshop.xml
+SHA1-Digest: aYrcQ/5g5V2AFFmAhwvtQxJvf/c=
+
+Name: res/drawable-xhdpi/icon_blue_shop_square.png
+SHA1-Digest: 0V+7zjxV6B4W54ntMPAG+nFJJ34=
+
+Name: res/drawable-nodpi/aa_tier_line.png
+SHA1-Digest: erJdU9ALZL2RQFOgjoDTKdPftts=
+
+Name: assets/gfx/fish/christmasfish36.png
+SHA1-Digest: RRAhyDannBrCk/CtTtyssCcr4GI=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish26.png
+SHA1-Digest: P6UveHwdYete/wfbRqsrbk58aI8=
+
+Name: assets/gfx/fish/sportsfish05.png
+SHA1-Digest: 25X0+nkZj9qbzXAHxPROjcJry+0=
+
+Name: res/drawable-xhdpi/rod_icon_gray.png
+SHA1-Digest: zGGkiNHGrIbmADHPLSZsqlVCy+Q=
+
+Name: res/drawable-xhdpi/icon_level_star.png
+SHA1-Digest: eIrKPT9IbEIqrvmuNcsiRAk5RI8=
+
+Name: res/drawable-xhdpi/icon_achievement97.png
+SHA1-Digest: 3sx7gDzxzGqVpV8jFRc+NVlR/Yg=
+
+Name: res/drawable-xhdpi/icon_tip21.png
+SHA1-Digest: 9jLQjBmmQwLnnh0Fx3hpFUwE5CA=
+
+Name: assets/gfx/fish/halloweenfish40.png
+SHA1-Digest: +3F9W7SX4I9V1JxI8ZZOxggGwxc=
+
+Name: assets/gfx/fish/polarbear02.png
+SHA1-Digest: 9E+o+S7hxeIdhIT6isK3O7m9Qik=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish04.png
+SHA1-Digest: HPzBVKQeg56sX0zD1eQ3Fip0/LI=
+
+Name: res/drawable-xhdpi/fish_icon_ichthyosaurs02.png
+SHA1-Digest: SqWJouwk5LuZfA0nRps3/03HB64=
+
+Name: res/drawable-nodpi/aa_i_play.png
+SHA1-Digest: a0bAqTI2MPeUUyR9WCkr3gXxzOI=
+
+Name: res/drawable-xhdpi/fish_icon_parrotfish03.png
+SHA1-Digest: JS4Ax65xlnaMiPANemSkAMqppR0=
+
+Name: res/drawable-xhdpi/fish_icon_foodfish03.png
+SHA1-Digest: wBDuMqBlqcyqgJYZSjNwZlXgeBs=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish09.png
+SHA1-Digest: FKRh/HwPz5Bf5xrNoWmdSdxZ2MM=
+
+Name: assets/gfx/fish/goby06.png
+SHA1-Digest: Bq82EEy/w3lUlyUUbYSWt0iShRQ=
+
+Name: res/drawable-xhdpi/fish_icon_lightballfish02.png
+SHA1-Digest: 9V9CIircGK/RYu1cPt7eOeuvak0=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish06.png
+SHA1-Digest: FIx8wLjYBEW674vScJhTAca0JEI=
+
+Name: res/drawable-xhdpi/fish_icon_anthias03.png
+SHA1-Digest: e7uRTTPj+lMFGK3pVMgU6WbitIE=
+
+Name: res/drawable-xhdpi/fish_icon_dolphin03.png
+SHA1-Digest: xXvuxF6jdBQUOp0lpYMW+BVhOuk=
+
+Name: assets/gfx/fish/sportsfish01.png
+SHA1-Digest: TJvXZciwTT/N+ttRlym7eVHEP1k=
+
+Name: res/drawable-xhdpi/icon_achievement55.png
+SHA1-Digest: wH2mYOqQP+NOQkjIPLUzaR/sMFw=
+
+Name: assets/gfx/fish_food/food06.png
+SHA1-Digest: EarcmSOq3rdnVHsIluwjJC3XCSk=
+
+Name: res/drawable-xhdpi/food_icon_02.png
+SHA1-Digest: 7d80M8y5Lk9qiMIWaw/pJDqFQUM=
+
+Name: assets/gfx/backgrounds/tank01_front.png
+SHA1-Digest: laQwoIyDnF4uFHUOB6wmWYngbn4=
+
+Name: assets/gfx/fish/glassfish01.png
+SHA1-Digest: SgMh8rFozassNr8Cg74YAXDyedY=
+
+Name: assets/gfx/fish/hippo01.png
+SHA1-Digest: s0lk98/fvOIbpHI5a3THd//hQgY=
+
+Name: res/drawable-xhdpi/icon_socialize_visit.png
+SHA1-Digest: mwWJ4chQDdrXUUfaijEFqxAW/40=
+
+Name: res/drawable-xhdpi/icon_achievement78.png
+SHA1-Digest: BNqEblKE5ESEgvLBInJ0YT9gSWI=
+
+Name: res/drawable-xhdpi/fish_icon_angelfishbaby02.png
+SHA1-Digest: 77DNh2CKkhWYwLaiT/eQwspU/Jo=
+
+Name: res/drawable-xhdpi/icon_achievement11.png
+SHA1-Digest: T1H6QR/6DIAVvwFjOzEROUrI+90=
+
+Name: res/raw/event_pull_minigame_end_excellent.mp3
+SHA1-Digest: SiNqh3AIr53vnjgRZ7/jMQs6Gsw=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish35.png
+SHA1-Digest: HZUWhoZMCOM1DlfXxeVo8PBAQNI=
+
+Name: assets/gfx/fish/chromis02.png
+SHA1-Digest: zEZQjwBRJiELZLRg64fE/5T27v8=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish12.png
+SHA1-Digest: qqMYqmwGvuvT2xWBSFrgefjpZ7k=
+
+Name: assets/gfx/fish_food/food01.png
+SHA1-Digest: jA40kFet4Wi1KqsbMjGcww602Fw=
+
+Name: assets/gfx/fish/octopus05.png
+SHA1-Digest: SlknnSZ1DNpfVh4+X6smd81DorI=
+
+Name: res/drawable-xhdpi/fish_icon_plesiosaurus04.png
+SHA1-Digest: A43xyF1XgZ4vR7ZFDHGc1EV4quk=
+
+Name: res/layout/aquapets_dialog_dark.xml
+SHA1-Digest: +VyHD0FLSQUs5D45t/+T5WIia08=
+
+Name: res/drawable-xhdpi/icon_pearl_plus.png
+SHA1-Digest: mmmtMl7KJlXj1VHNn+XDjTMh6fU=
+
+Name: assets/gfx/fish/sweetfish06.png
+SHA1-Digest: EuUA8lGBBuCV+auXEqxxpawaDNk=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish13.png
+SHA1-Digest: amyU2yK8RDfEtVonQHxfMSl647I=
+
+Name: assets/gfx/fish/boxingfish01.png
+SHA1-Digest: pPd52cmLVV0NX1HxlLz+CZ0xPDc=
+
+Name: assets/gfx/fish/butterflyfish11.png
+SHA1-Digest: lbVWd7wUY86GjSGEYwu2T/QPWF0=
+
+Name: assets/gfx/fish/seahorse07.png
+SHA1-Digest: M0B9EQxQIZASJ57ywNA+jM6/nAw=
+
+Name: assets/gfx/fish/plantfish29.png
+SHA1-Digest: gOQGGaHWeQTWJa5pFXs4wJnk4wo=
+
+Name: res/drawable-xhdpi/rod_icon_bamboo.png
+SHA1-Digest: /cuK7mbHQRn4b3U9r320Xh33KHw=
+
+Name: res/drawable-xhdpi/icon_tip12.png
+SHA1-Digest: DDM7mifvLS6dMunUnwCHHoZDsus=
+
+Name: assets/gfx/fish/halloweenfish23.png
+SHA1-Digest: 3+HR3wL6b9hRRvJRJCgEFPOI604=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish07.png
+SHA1-Digest: rc4yOCKHCehU/60+cn2SlRGCkHc=
+
+Name: res/drawable-xhdpi/fish_icon_manatee03.png
+SHA1-Digest: pABVqWeZrnIvMB43+wRPhVLP8OU=
+
+Name: assets/gfx/fish/eels03.png
+SHA1-Digest: TH3WzP8VfER+OWaxBf3ZlvsGpHw=
+
+Name: assets/gfx/fish/parrotfish02.png
+SHA1-Digest: fk6lZfJ8XOx7BhJI7zqGJYj0mnI=
+
+Name: res/raw/other_creature_sounds3.mp3
+SHA1-Digest: WLwdJOKO2V3D32AYtTZSr9EviLU=
+
+Name: assets/gfx/fish/plesiosaurus05.png
+SHA1-Digest: sm66NkjoccwjtJ3GX0qlwXgugj4=
+
+Name: res/drawable-xhdpi/icon_tip23.png
+SHA1-Digest: FIaWVrSQEQZdu1dBRsm+l6DtuVI=
+
+Name: assets/gfx/fish/shark08.png
+SHA1-Digest: 8XLSM4+fUWhYG5P1HwjNIvTl+3k=
+
+Name: assets/gfx/fish/sweetfish02.png
+SHA1-Digest: P0Fa6LHjStDRl0JvydfnOlucr1E=
+
+Name: assets/gfx/fish/catfish06.png
+SHA1-Digest: H9dWtZqs2kF/DrK+gm+zVNFUrwc=
+
+Name: res/drawable-xhdpi/button_free_small.png
+SHA1-Digest: 2aUenz6yXMa/HYzg7jf7YnUBr+Y=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish10.png
+SHA1-Digest: ah9DwfF3hcb4/6YUQV0nM31+AOY=
+
+Name: res/drawable-xhdpi/icon_message_unmute.png
+SHA1-Digest: 3epaGVZBV9J5Y8lMzNJaF/NJ27Y=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear19.png
+SHA1-Digest: oVi+w0S+wJUl33RLZZ2AqPLdOOo=
+
+Name: assets/gfx/fish/squid03.png
+SHA1-Digest: W0LRMH32CKoxwkALzm/9RKBSv4Y=
+
+Name: assets/gfx/fish/halloweenfish19.png
+SHA1-Digest: UV5Z6n16IB7rv4J8Tq7oP3++ZP4=
+
+Name: assets/gfx/fish/shark01.png
+SHA1-Digest: ekKdu3LWVoVG9rNS8vfl2HiPOFM=
+
+Name: res/layout/com_facebook_picker_list_section_header.xml
+SHA1-Digest: 0/ILXNoqZCluof4jCt0GxRXAaKI=
+
+Name: assets/gfx/backgrounds/tank05_mid.png
+SHA1-Digest: 3QIhhhDWB15iWb3hYxYTH7UQlr0=
+
+Name: res/drawable-xhdpi/fish_icon_ray02.png
+SHA1-Digest: CJTnJ3mNhSMBYPJYd8fd89FdobM=
+
+Name: res/drawable-xhdpi/icon_achievement64.png
+SHA1-Digest: hoKmcOxp/QIry1Uck383Lp3S2k8=
+
+Name: res/drawable-xhdpi/icon_achievement146.png
+SHA1-Digest: PUF9MX/y2wIJBknius4BFIbPa7Q=
+
+Name: res/drawable-xhdpi/fish_icon_barracuda01.png
+SHA1-Digest: cYHCFXZ7o9jV2t5KvCDhYbsqp3U=
+
+Name: assets/gfx/fish/jellyfish09.png
+SHA1-Digest: JYwxkfxAyZqKGPdV8ppUOniGRkk=
+
+Name: assets/gfx/backgrounds/tank16_mid.png
+SHA1-Digest: EWdN/l+h+U/cULiPp1lgiPV7Qb4=
+
+Name: res/drawable-xhdpi/anim_throwing07.png
+SHA1-Digest: C1NgHTE+RKUovYjyCcQfnTaRmTw=
+
+Name: res/layout/com_facebook_picker_title_bar.xml
+SHA1-Digest: GxEqxZ7e5d3Cqf0XKu8Nb/3Smew=
+
+Name: assets/gfx/fish/countryfish03.png
+SHA1-Digest: Xlh8tfISJ3IBM91aXuUwF6NNIY0=
+
+Name: assets/gfx/fish/dogfish15.png
+SHA1-Digest: iJspWns+KtVNzhu9BklUJMXYhMI=
+
+Name: res/drawable-xhdpi/com_facebook_loginbutton_blue_normal.png
+SHA1-Digest: xGQtABb1AitSeN8uVNWHd/+8MQ0=
+
+Name: res/layout/aquapets_dialog_brag.xml
+SHA1-Digest: n/QzQlbm97X/wUmWJ8ZH1O67Uc0=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish17.png
+SHA1-Digest: WreL+JmhBbo94Mfb4XrwU2rYVfY=
+
+Name: res/drawable-xhdpi/anim_waiting02.png
+SHA1-Digest: UPeIOZtDOg/em90Eg4RiVRXlmC8=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish08.png
+SHA1-Digest: qYnNnG+kdDcbfRUdTGr/yFfiELw=
+
+Name: assets/gfx/fish/halloweenfish11.png
+SHA1-Digest: CaMpDCB+mj3V4/uyZ14bvqZRYBI=
+
+Name: assets/gfx/fish/anglers02.png
+SHA1-Digest: dheo0KaL4neHaRPS7ZUHc/p9CuE=
+
+Name: res/drawable-xhdpi/anim_throwing01.png
+SHA1-Digest: 12qXqqp82GCCqmOf1fFpZMb99YM=
+
+Name: assets/gfx/fish/mermaid02.png
+SHA1-Digest: R7EgtfK5m141iIdioZSBCzn0jC8=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse08.png
+SHA1-Digest: V7nK9f1YVw/pHtYrSouwUM17vmU=
+
+Name: res/drawable-xhdpi/anim_bite01.png
+SHA1-Digest: S89l9TP+PeKz9dIWgmyzIjMuK9g=
+
+Name: assets/gfx/backgrounds/tank12_front.png
+SHA1-Digest: 3Nsc7PmKpM0iisSvy06fUJNiys4=
+
+Name: res/drawable-ldpi/com_facebook_icon.png
+SHA1-Digest: lPHIYoqZ+2OpY0LPumyDkUdNdoc=
+
+Name: res/drawable-xhdpi/fish_icon_tang06.png
+SHA1-Digest: JGedW5KcVS8irLHPyik+yRKNP5I=
+
+Name: assets/gfx/backgrounds/tank01_top.png
+SHA1-Digest: aoZrz+p8R1ajC8zTk9QOitGNJ3A=
+
+Name: res/drawable/com_facebook_picker_item_background.xml
+SHA1-Digest: J+75jjuFGfXC65ogNJl0vnWQNy0=
+
+Name: res/drawable/paypal_button_skin.xml
+SHA1-Digest: NnPVPZxjJeAI24kc5oPnCY217AE=
+
+Name: assets/gfx/fish/halloweenfish03.png
+SHA1-Digest: 6B1LijlfNgB87YWyVNlUVvq+xqU=
+
+Name: res/drawable-xhdpi/icon_coin_big.png
+SHA1-Digest: W3YRwMoamOeTmHDWPpxSRwRAodI=
+
+Name: res/raw/event_gift_claimed.mp3
+SHA1-Digest: Yb58cL5MpBYZfEmVDfXS1vY2cXY=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish04.png
+SHA1-Digest: qnbbpGLEShThBZ96SbYjqhRex04=
+
+Name: assets/gfx/fish/countryfish05.png
+SHA1-Digest: VpfmMpcJOaVHxKNYTqKp429CHmo=
+
+Name: res/xml/loot_rod_07.xml
+SHA1-Digest: hwIdiDM3xptwJJvhQnstwq9sBI0=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish35.png
+SHA1-Digest: ao0JWhHQeTTxVQwhXNbWPxdsH8E=
+
+Name: res/drawable-xhdpi/icon_tank_background11.png
+SHA1-Digest: 3x0EvFovDuHSiZ5GX/GNb0nNdgs=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp02.png
+SHA1-Digest: 2Ji+G8cDWioHqvo85sUgxHTtAcc=
+
+Name: res/drawable-xhdpi/fish_icon_ray03.png
+SHA1-Digest: bVANW98w6Aez9frW/cyGAoX9mrA=
+
+Name: COPYING.LESSER
+SHA1-Digest: F4oFgxtJsJ45rD6BC76gGwjLimQ=
+
+Name: res/drawable-xhdpi/icon_tank_background06.png
+SHA1-Digest: YE8j6EVOoLjpn3+Zrzve0hxPG6k=
+
+Name: res/layout/account.xml
+SHA1-Digest: EAtSOotG3gXjHvonAhnpYGI9miA=
+
+Name: res/drawable-xhdpi/fish_icon_moorishidol01.png
+SHA1-Digest: luV8vLJtHmAQLWf7jbJCSHdr2m4=
+
+Name: res/drawable-xhdpi/icon_message_mute.png
+SHA1-Digest: Z5RY9UabVM695dBSaq+vbt6o5Po=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish03.png
+SHA1-Digest: jUMwU9uJItBWUY2nJCw6T3qg0f4=
+
+Name: res/drawable-xhdpi/button_submenu_yellow.png
+SHA1-Digest: nPcZmY6NVonJOPu+mfZGdTXA+bg=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish30.png
+SHA1-Digest: eG8WSx0ptzOnzdKGXQvkcK6/W4o=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish10.png
+SHA1-Digest: VXlu/qxPmc69aoAp0UC9m0fv4/g=
+
+Name: res/drawable-xhdpi/fish_icon_shark02.png
+SHA1-Digest: bkU7EZ8SKYpqUjtHA131U0FYs6M=
+
+Name: assets/gfx/fish/plantfish08.png
+SHA1-Digest: XYC7WtAiOOWo2xEcUHglN55ElXs=
+
+Name: res/drawable-xhdpi/fish_icon_catfish07.png
+SHA1-Digest: PlPbu8De3WdOn0Tz0q1thnIF88U=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish07.png
+SHA1-Digest: vV7fiSZffh6WrKhwORRbLX5CQfY=
+
+Name: res/drawable-xhdpi/icon_achievement.png
+SHA1-Digest: FuQ1fF9Z/r8L9E/0Y4CV+rDmvbA=
+
+Name: assets/gfx/fish/christmasfish13.png
+SHA1-Digest: p3HF4iIrDrbMi4V9xc9rjEFUGZs=
+
+Name: res/drawable-xhdpi/anim_bite02.png
+SHA1-Digest: NzPCMRbZPYO2eRYExrT/rLcJRa0=
+
+Name: res/drawable-xhdpi/fish_icon_goby01.png
+SHA1-Digest: kQi8CxFDV6JrG+RAtkec/25Kcww=
+
+Name: res/drawable-xhdpi/food_icon_10.png
+SHA1-Digest: bwlVC/6LdkMzdPX0YSqabGbopq0=
+
+Name: res/layout/com_facebook_picker_title_bar_stub.xml
+SHA1-Digest: OMuuneJHT/U9gn1kYkDMZJqq72Y=
+
+Name: res/drawable-xhdpi/icon_achievement127.png
+SHA1-Digest: rtaCRc6jcBy7enhOF9nOtwIPWIU=
+
+Name: assets/gfx/fish/silhouette.png
+SHA1-Digest: vmc5RQ9rjquwjTEnTlbyWbJ4Zi8=
+
+Name: assets/gfx/fish/shark09.png
+SHA1-Digest: f50oCefhOE6xmqPPyIAev/aTwSk=
+
+Name: assets/gfx/fish/christmasfish16.png
+SHA1-Digest: iA0JCoJ8Nv+GsVSZhQknfGQrsxI=
+
+Name: res/drawable-xhdpi/fish_icon_horseshoecrab02.png
+SHA1-Digest: 5tTTR2vimbQlLlbISE4KnJhd6Lw=
+
+Name: res/drawable-xhdpi/fish_icon_icefish01.png
+SHA1-Digest: O0F8qrBCHLTjTDzluIvjr1GcTdE=
+
+Name: assets/gfx/fish/betta01.png
+SHA1-Digest: 9h31FWtx/H1gmKEPsTbSoPnkQD8=
+
+Name: res/drawable-xhdpi/fish_icon_glassfish01.png
+SHA1-Digest: gtq2N9RHn/JA8pSIdpnyD8KpmI0=
+
+Name: assets/gfx/fish/angelfishbaby02.png
+SHA1-Digest: T/UTjkyFOcuAFpgqYpFoQigyda0=
+
+Name: res/drawable-xhdpi/fish_icon_grouper01.png
+SHA1-Digest: IxTy0vrIoda/wUmtE+Z+Wczz2LU=
+
+Name: assets/gfx/fish/mermaid01.png
+SHA1-Digest: VzNyuwJYtou8fTxwdHz+d6jkiIA=
+
+Name: assets/gfx/fish/jellyfish03.png
+SHA1-Digest: wOx8uyH+ZnWvHoWq0bLLyg0cH64=
+
+Name: res/drawable-xhdpi/rod_icon_musicnote.png
+SHA1-Digest: VD0aoOb1fxRF9SBA4sZyEkVtkow=
+
+Name: assets/gfx/fish/jawfish02.png
+SHA1-Digest: JpCOPSekXsWizeWIC09liAHRL7w=
+
+Name: res/drawable-xhdpi/fish_icon_guppy02.png
+SHA1-Digest: cNhkJZthomhzRapLbsoxb3pH+lc=
+
+Name: res/drawable-xhdpi/fish_icon_foxfish01.png
+SHA1-Digest: MhfpQE9u0uRjzy5mVn9mtz6vP/4=
+
+Name: res/xml/gifts.xml
+SHA1-Digest: +kyjAzYb90sm+WZNp3kCxicJtTE=
+
+Name: res/drawable-xhdpi/fish_icon_koifish02.png
+SHA1-Digest: iZPitst8rgzVYLcNCC789pBm3hg=
+
+Name: assets/gfx/fish/musicfish13.png
+SHA1-Digest: 1RTcWGiqvDsGCUUcQ/IowxUBt6U=
+
+Name: assets/gfx/fish/halloweenfish09.png
+SHA1-Digest: kmU3EPgPMhc5wtEsklItmhaSkRk=
+
+Name: assets/gfx/fish/crab03.png
+SHA1-Digest: wwZRlVA/UmULevIoILcvNnsZmKk=
+
+Name: res/drawable-xhdpi/icon_tip17.png
+SHA1-Digest: UGEz/dCtvGDfVCBLbFw+IPe4wPs=
+
+Name: assets/gfx/fish/spotfish01.png
+SHA1-Digest: aJSaIOclHOXMbo3ghiPMYTuA1zg=
+
+Name: res/drawable-xhdpi/fish_icon_materpiscis01.png
+SHA1-Digest: bio3K0e2y+CodUPX+6iAquHD42Y=
+
+Name: res/layout/registration_retrieval_fail.xml
+SHA1-Digest: TiTwh0//AGrzC6v+hKEMEMYeDik=
+
+Name: assets/gfx/fish/piranha01.png
+SHA1-Digest: 4iTbtKb2jDJcXJYL238gH78pzkw=
+
+Name: assets/gfx/fish/anglers01.png
+SHA1-Digest: IqPFUm3va0brw6RxWh2Hv7wTnrk=
+
+Name: assets/gfx/HUD/icon_prank.png
+SHA1-Digest: Xrz/f17twy0LCRt18iDXP/IlKXE=
+
+Name: res/drawable-xhdpi/rod_icon_scarybranch.png
+SHA1-Digest: OHBhNn9Q6feLdiV2VHdJkt1/taQ=
+
+Name: assets/gfx/backgrounds/tank15_mid.png
+SHA1-Digest: BYTXeuJz/FyhD3UfMSmOHDIyfkA=
+
+Name: res/xml/dailytips.xml
+SHA1-Digest: yq9CvQIXwDEnYjuuM2OtxJMvXGs=
+
+Name: res/drawable-xhdpi/icon_tip19.png
+SHA1-Digest: co53TBlDgqhK5nkp69NggLyd5/8=
+
+Name: assets/gfx/fish/seal04.png
+SHA1-Digest: py9YU30p6xRHqrHKVqvvj2pbwq4=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish06.png
+SHA1-Digest: BIFtfSTuhPdjhtpM5ZmJmch47rU=
+
+Name: assets/gfx/backgrounds/tank09_front.png
+SHA1-Digest: i4Z8GodnULGlcuk/PmZTV8V40ts=
+
+Name: res/drawable-xhdpi/icon_tank_background03.png
+SHA1-Digest: DHpRSWAmmKaYjb9bUNWRPgYdb30=
+
+Name: res/drawable/com_facebook_picker_list_selector_disabled.9.png
+SHA1-Digest: cKGQg8jgT0IkOi1RPo5Y+TSnQb4=
+
+Name: assets/gfx/fish/musicfish12.png
+SHA1-Digest: eMKJjdmABzod3BF4ThkGtOgBM4w=
+
+Name: assets/gfx/fish/triggerfish04.png
+SHA1-Digest: qArrZQTIjp8fXBYG2hGZLRrBSxk=
+
+Name: res/drawable-xhdpi/fish_icon_clown05.png
+SHA1-Digest: 6A6JOOrNFSKpThgmtLrEkzxxyCw=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish13.png
+SHA1-Digest: 1vwOyBC4Z2ZVhuaijcPz6wU+gsg=
+
+Name: res/drawable-xhdpi/fish_icon_manatee04.png
+SHA1-Digest: 5WNbXqz+oLArqiGPgKCNzMoN2No=
+
+Name: assets/gfx/fish/walrus01.png
+SHA1-Digest: mSRtt2eWzM7AYarmx6D8K1dqhBs=
+
+Name: assets/gfx/fish/mousefish01.png
+SHA1-Digest: 4qE8jq7FjmtpdAXsQkP1TKPFavY=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish19.png
+SHA1-Digest: d7fUUa1g2FFgnz8pE5Xx+ublk1c=
+
+Name: assets/gfx/fish/goldfish07.png
+SHA1-Digest: INVHSqrzJk28qSLnWW/fHi+gX18=
+
+Name: res/drawable-xhdpi/anim_pulling07.png
+SHA1-Digest: R+r8uyyOpeMF34LFYZmnYpOn8SQ=
+
+Name: res/raw/event_wait_bite.mp3
+SHA1-Digest: 7EZAAuKspUQpokyidb2nUMZ4NCU=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish02.png
+SHA1-Digest: 3Aq+S8IU5jKDLZmtTg2QL2jqHpY=
+
+Name: res/drawable-xhdpi/rod_icon_purple.png
+SHA1-Digest: U3icOYO1xnEYNwwfAbjkwMEZL+Q=
+
+Name: res/drawable-xhdpi/fish_icon_tang03.png
+SHA1-Digest: Ve1V6JaMSLeYo2lo5b8b/pCanHo=
+
+Name: res/xml/loot_rod_04.xml
+SHA1-Digest: iRG4gwn6uKvABZRIMzL5RXAvels=
+
+Name: assets/gfx/fish/basslets03.png
+SHA1-Digest: 5p36AF72668+QGRm8OTzFHi1GfM=
+
+Name: assets/gfx/backgrounds/tank05_top.png
+SHA1-Digest: ErbwXe4q/ehmZK1quGhjknjj9T4=
+
+Name: assets/gfx/fish/hippo03.png
+SHA1-Digest: hP7aXLekwMg42XVTOtDNRZkXdMc=
+
+Name: res/layout/main.xml
+SHA1-Digest: 2ICBkQu/BvatP2PNUUJ8PLJ5yBk=
+
+Name: assets/gfx/fish/arowana02.png
+SHA1-Digest: hXDdPMPWugktWXcJKJaKM2b/o3Q=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish01.png
+SHA1-Digest: fz0lTo2TLNUaNdZQvW8Gibp0nKc=
+
+Name: res/drawable-xhdpi/icon_achievement120.png
+SHA1-Digest: QnqIs0RSPvKSFYQYl9O53g9efho=
+
+Name: res/drawable-xhdpi/fish_icon_ray01.png
+SHA1-Digest: 7bZiR9AzQHPzUgirzEbLNv9qVZU=
+
+Name: res/drawable-xhdpi/fish_icon_polarbear03.png
+SHA1-Digest: 3IqXkFhfQ3eIOmKbwG6jJmDXrOw=
+
+Name: assets/gfx/fish/butterflyfish06.png
+SHA1-Digest: OpUtkehapOgJK45viXS6YAZC3Og=
+
+Name: res/drawable-xhdpi/fish_icon_cloudfish02.png
+SHA1-Digest: LdNP3FtMIhaCof7fVk3FHvXtArE=
+
+Name: res/drawable-xhdpi/fish_icon_bionicpanda01.png
+SHA1-Digest: bVF50G54j/52/81giJx0CSIA/Qw=
+
+Name: assets/gfx/fish/plantfish03.png
+SHA1-Digest: XFMoU+JCat+cMFoQpRDwMS+4wHA=
+
+Name: res/drawable-xhdpi/fish_icon_catfish10.png
+SHA1-Digest: c6IojroYL4vnewlN/Cp9kG+tj/0=
+
+Name: res/layout/com_facebook_placepickerfragment_list_row.xml
+SHA1-Digest: 5EpPyTtjJ7+iTFt5PSvlmWYcVao=
+
+Name: res/drawable-xhdpi/fish_icon_chromis03.png
+SHA1-Digest: 6g7NpfBOT49KlyDdsMkHWQ5R0og=
+
+Name: res/drawable-xhdpi/button_dialog_blue.9.png
+SHA1-Digest: CTEJxaaKzv9fuAdjmHU17uGXI/A=
+
+Name: res/drawable-xhdpi/icon_socialize_unmute.png
+SHA1-Digest: U+AWjsiCEtGOAldlVDpfs2S6FN0=
+
+Name: res/drawable/level_progress_primary.xml
+SHA1-Digest: OLru0TsPu+/fpOdepa4rFelPEKo=
+
+Name: res/drawable-xhdpi/icon_achievement43.png
+SHA1-Digest: SETuh2bmrjsyfNulBXDOJNOTS+k=
+
+Name: assets/gfx/fish/rabbitfish05.png
+SHA1-Digest: 6U5lG74bX4SoI+84bMZ+YpqdnyI=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp10.png
+SHA1-Digest: PzyxIhI+kDSz85XPVSpPCTfhqfw=
+
+Name: res/drawable-xhdpi/fish_icon_anglers02.png
+SHA1-Digest: r8GGvRmkaVUrdIoicmzCslE1f1k=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish03.png
+SHA1-Digest: fLxI5qZQtSqCBETSXvjlHv/yv9E=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish27.png
+SHA1-Digest: uxZ8A6ej/ViVPVQMasmNIDz0f8Y=
+
+Name: assets/gfx/fish/butterflyfish02.png
+SHA1-Digest: rhvooWVPLjLENZq+wtxIVN0aRrw=
+
+Name: res/drawable-xhdpi/anim_waiting03.png
+SHA1-Digest: +AmzlrqI4imXSo0ybslWHhS2GHE=
+
+Name: assets/gfx/backgrounds/tank15_top.png
+SHA1-Digest: AdYYXa0HSSWUCh3M1hKiJ+w3Umw=
+
+Name: res/drawable/free_button_skin.xml
+SHA1-Digest: MRuuZedDgqUpcCAtCeJMStt74W0=
+
+Name: res/drawable-xhdpi/icon_achievement03.png
+SHA1-Digest: 2lcxrapYlp9EnT6kVdbxLA9WNZo=
+
+Name: assets/gfx/fish/seahorse12.png
+SHA1-Digest: dKSlPNc4+2xVagWTUts2U3O9ACM=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish39.png
+SHA1-Digest: fw4vUPVLX2BodLNZ37gCg3s5W8c=
+
+Name: res/drawable-xhdpi/fish_icon_lionfish05.png
+SHA1-Digest: M1UTAO5AIqKpGHqd2AnVSZdaX+8=
+
+Name: res/layout/registration_set_nickname.xml
+SHA1-Digest: U8D9io2KoxKsRFX8ocJ8mkodSYI=
+
+Name: res/drawable-xhdpi/anim_idle06.png
+SHA1-Digest: 6T/P+OuQsHz4em2pK/wnfMCfGJk=
+
+Name: res/drawable-hdpi/com_facebook_close.png
+SHA1-Digest: vzoVwUXnEtJQCL4582EeDreqvIA=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish27.png
+SHA1-Digest: U8WnDZyRdtQdn4BG6fkoI0/vcFo=
+
+Name: res/layout/tankshare.xml
+SHA1-Digest: kuDuNpkm41QqDfg0ic29zAyVT24=
+
+Name: assets/gfx/fish/halloweenfish27.png
+SHA1-Digest: Tqg+T/og+Lg5Ayu0sZyjUYuzXxs=
+
+Name: res/drawable-xhdpi/background_shops.png
+SHA1-Digest: 8ExJVIPvxtOHm6DqRm/W4o6mmBc=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish16.png
+SHA1-Digest: AtRmWG2rHwViCH+0WkS9C0yxQug=
+
+Name: assets/gfx/fish/shrimp13.png
+SHA1-Digest: NQIKdn9b+s2ooiswmImq6EocmSc=
+
+Name: assets/gfx/fish/christmasfish05.png
+SHA1-Digest: 2NcRYlGE0J3ZmJMdKHUX3MH93CM=
+
+Name: res/drawable-xhdpi/fish_icon_shark03.png
+SHA1-Digest: ncxn1Cf1lhtOZYMKZWqDJdjdqMc=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp05.png
+SHA1-Digest: i9x2T2rTwBWEEJ2wfAVJxeM7Vsc=
+
+Name: res/drawable-xhdpi/fish_icon_walrus01.png
+SHA1-Digest: 3hLfx8cdWEaPLMiaLugonnk+TCI=
+
+Name: res/drawable-xhdpi/fish_icon_turtle05.png
+SHA1-Digest: SLGZs+YdY6ZQczH/aNAXSa532nM=
+
+Name: assets/gfx/fish/halloweenfish12.png
+SHA1-Digest: u+tShzF85Q7zeoGfWAtSwfBYw4Q=
+
+Name: assets/gfx/fish/batteryfish01.png
+SHA1-Digest: q664shJpp4OKwMsuPBrGOuJ9z5o=
+
+Name: assets/gfx/backgrounds/tank04_front.png
+SHA1-Digest: TFDzB2czD5ae0vNo5CqWFFZ+ko4=
+
+Name: res/drawable-xhdpi/meter_throw_cursor.png
+SHA1-Digest: 02B/Ih6HTHrYq08WuttXvRGpTJs=
+
+Name: jsr305_annotations/v0_r47/V0_r47.gwt.xml
+SHA1-Digest: /f34xYwskAvrKqRB+jFPzJ8rPJg=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish05.png
+SHA1-Digest: uOYbj6kyN/YeoIUM8XAPZHUBH3M=
+
+Name: res/drawable-xhdpi/icon_twitter.png
+SHA1-Digest: p2aOpXn+m+AqhB2eb7JC3z3hQ3A=
+
+Name: res/drawable-xhdpi/fish_icon_turtle08.png
+SHA1-Digest: ITv4vO2Ia2RajPAzWXjxFu1fNK0=
+
+Name: res/drawable-hdpi/com_facebook_logo.png
+SHA1-Digest: +F9i6TennSQx3Unl/q4mPr3itE8=
+
+Name: res/drawable-xhdpi/fish_icon_penguin02.png
+SHA1-Digest: KxSPqbu3kh+K8cmZAfbdhaYZyZ4=
+
+Name: assets/gfx/fish/jawfish01.png
+SHA1-Digest: 22WVOPUqzoQqy4wOU67orLGdYxI=
+
+Name: assets/gfx/fish/seahorse08.png
+SHA1-Digest: EGszHVnJO9yOqYe9G4gQyzDdkSo=
+
+Name: assets/gfx/fish/halloweenfish07.png
+SHA1-Digest: 5YPzjrFHxEM3FJhmx32FYTEvoJs=
+
+Name: res/drawable-nodpi/aa_buttons_green.png
+SHA1-Digest: ZAawmDuUcB2MQagU13Wpg44CVKI=
+
+Name: res/drawable-xhdpi/anim_idle08.png
+SHA1-Digest: 6T/P+OuQsHz4em2pK/wnfMCfGJk=
+
+Name: assets/gfx/fish/squid02.png
+SHA1-Digest: Ct9vQfwI4YLz/AnLDQ1uryzYL0Y=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish37.png
+SHA1-Digest: QwGpuXYduxHa81JeSHOG7tPyX1s=
+
+Name: assets/gfx/backgrounds/tank04_mid.png
+SHA1-Digest: Go8AxMikXM3F9ChLmg832cQRmIU=
+
+Name: res/drawable-xhdpi/icon_achievement130.png
+SHA1-Digest: 0HRwLOH6sFcaXGa7RrPKuMFWObw=
+
+Name: res/drawable-xhdpi/fish_icon_dartfish04.png
+SHA1-Digest: MU38Lw2EKpJjkngFkwfO0Wvx/Nk=
+
+Name: res/drawable-xhdpi/icon_tip05.png
+SHA1-Digest: j8zJFhdUxzGsedbKUQxheZK8I5c=
+
+Name: res/drawable-xhdpi/anim_throwing10.png
+SHA1-Digest: kMy+ilEQTv2VUowwsIWLBZ1d3Bk=
+
+Name: res/drawable-xhdpi/icon_achievement53.png
+SHA1-Digest: 48BrLdbsp3DIIgcXU8Ovhi+pGjg=
+
+Name: res/drawable-xhdpi/fish_icon_angelfish06.png
+SHA1-Digest: I+1JUhNBPSCdra0lfgzr9MSouC4=
+
+Name: res/drawable-xhdpi/icon_achievement114.png
+SHA1-Digest: QIZuV2DxbTSUJOJKEjX4e81AsAg=
+
+Name: assets/gfx/fish/musicfish14.png
+SHA1-Digest: LAeLlLmyPUflVyveayJqV8u8YoU=
+
+Name: assets/gfx/fish/mousefish11.png
+SHA1-Digest: d53sMl5cdCoSTsTxi1OnedrW1k0=
+
+Name: res/xml/loot_rod_10.xml
+SHA1-Digest: 5bVV8zQZEuOlO4TmtRHupQtSBaI=
+
+Name: res/xml/loot_rod_13.xml
+SHA1-Digest: wYFF29iReXA8N38kP61MM+/oRzI=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish04.png
+SHA1-Digest: XzT87d6MKap+9nebfL7usdikOqM=
+
+Name: assets/gfx/fish/shark10.png
+SHA1-Digest: Iz5YE9tnqXYauZg0LPb57WlXyyI=
+
+Name: assets/gfx/fish/dogfish07.png
+SHA1-Digest: IBtSpjddBmn96VkTNkOoXS993DM=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish14.png
+SHA1-Digest: LTmuPHsLTPGGX7Kr+u1Kox465WI=
+
+Name: res/drawable-xhdpi/icon_achievement06.png
+SHA1-Digest: ZAXGezMRiThINxPQ1/s2XmSPZzc=
+
+Name: assets/gfx/fish/ichthyosaurs02.png
+SHA1-Digest: pS2Bp3CfRgZE93QEv4+GdJoYuCo=
+
+Name: res/xml/tankstore.xml
+SHA1-Digest: 6+3zpxn0MWH0mPVZ+rjSa+GQyRU=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish33.png
+SHA1-Digest: xzKKp/TJ6+vQyKKlxV7cGzL0siQ=
+
+Name: res/drawable/com_facebook_logo.png
+SHA1-Digest: COOFdQDqXjvNdi+5TMPa3bPhaEQ=
+
+Name: assets/gfx/fish/sweetfish01.png
+SHA1-Digest: oDru5QsroQ3Cejmf+73B9soXi3E=
+
+Name: assets/gfx/fish/halloweenfish37.png
+SHA1-Digest: SfVUR5itIpE73wZSl6D4We9LkOk=
+
+Name: res/drawable-xhdpi/fish_icon_mummyfish01.png
+SHA1-Digest: FvntGFYPH+GB454TP0vP5veDMgA=
+
+Name: assets/gfx/fish/christmasfish17.png
+SHA1-Digest: IKKNM8DJaGRsKAYmRH93zbOSlqw=
+
+Name: assets/gfx/fish/catfish10.png
+SHA1-Digest: 4VjmwPcKFaMQ2BIx5K4HsJ6O26c=
+
+Name: res/drawable-xhdpi/icon_achievement51.png
+SHA1-Digest: HGLOOI3y4Vex579/M8m/AVMKnUA=
+
+Name: assets/gfx/fish/lightballfish01.png
+SHA1-Digest: 35j7a27ojTDt5KYhre3xoS5ZvuM=
+
+Name: res/drawable-xhdpi/bait_icon_pellet01.png
+SHA1-Digest: bXxW2I6QuOlJvB+Bjjrnyzr+B9w=
+
+Name: assets/gfx/fish/nautilus01.png
+SHA1-Digest: chf8wXk94cN9CALYwydXFtUCzVM=
+
+Name: assets/gfx/fish/hippo05.png
+SHA1-Digest: M4AKYWXkxD3Bn/qe2dS26ySToVo=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish04.png
+SHA1-Digest: JASHS8zUAKnuU/Beyrubel1UUTs=
+
+Name: assets/gfx/fish/seahorse02.png
+SHA1-Digest: 1r08vszfzAiYrx4gHWtWLnorXP8=
+
+Name: res/drawable-xhdpi/fish_icon_salmon03.png
+SHA1-Digest: otyOFIIUBVjcG8z1Pt3C6jFk3hE=
+
+Name: assets/gfx/fish/dogfish03.png
+SHA1-Digest: nwTCsLFCfVBPB6dK2csnvqg2XYE=
+
+Name: res/drawable-xhdpi/food_icon_17.png
+SHA1-Digest: N6zLQd+hm2H+/p489bXDWFsafYM=
+
+Name: assets/gfx/backgrounds/tank07_mid.png
+SHA1-Digest: 51ooLsAn/2KA/1MWLX8W5kriEh0=
+
+Name: res/drawable-xhdpi/fish_icon_penguin03.png
+SHA1-Digest: xtGlHdkB3dWGpaMT6364Mf/4Mfs=
+
+Name: assets/gfx/fish_food/food08.png
+SHA1-Digest: 5rqEZQVgXN0F3znc5/cUu/8CLuU=
+
+Name: assets/gfx/fish/seal05.png
+SHA1-Digest: /CaWewy/eve3PFg9iUg41z3DTKM=
+
+Name: assets/gfx/fish/halloweenfish28.png
+SHA1-Digest: lx6pfiJRcJXUkv+T/SzB2ncsvmM=
+
+Name: res/drawable/com_facebook_picker_list_selector_background_transi
+ tion.xml
+SHA1-Digest: pPYaOBxZSHeOe5qRsTxAoBFj8BQ=
+
+Name: res/drawable-xhdpi/fish_icon_nautilus01.png
+SHA1-Digest: fgCQgnRIr3A8h4Tf7dkVQ1Q46wo=
+
+Name: assets/gfx/fish/dunkleosteus01.png
+SHA1-Digest: 1hn/2sLtAmeJvu05+FREizndIY8=
+
+Name: res/layout/currencyshop.xml
+SHA1-Digest: 3NVKIj690An0c6Lh0Ii5gF+BYdc=
+
+Name: res/xml/food.xml
+SHA1-Digest: YSp5Yxntlp1D6Us8Eq0Iw5rCd5c=
+
+Name: res/drawable-xhdpi/fish_icon_swellfish03.png
+SHA1-Digest: OHgUjC3Jo30oWMHGZea5DsqLuJo=
+
+Name: res/drawable-xhdpi/food_icon_01.png
+SHA1-Digest: 9/qRP0eVf17QoSqYKg7qvNRk238=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish08.png
+SHA1-Digest: qwjSdiXhtGE/kOAAuhbGN5uoVPE=
+
+Name: res/drawable-xhdpi/bar_filler.png
+SHA1-Digest: 5tF8VP4eyfkYvez9F4tZrQsFN/8=
+
+Name: assets/gfx/backgrounds/tank01_mid.png
+SHA1-Digest: +ncN8fbmWezlIuZhv1qkKEKfrKE=
+
+Name: res/drawable-xhdpi/anim_pulling01.png
+SHA1-Digest: fWCFa1vfaxqb5zaPazpnKqhGcrA=
+
+Name: assets/gfx/fish/halloweenfish30.png
+SHA1-Digest: skTlno+hjxc/b5UXPKV9rDxiPM0=
+
+Name: assets/gfx/fish/plantfish38.png
+SHA1-Digest: j9756BPjGqcUFp4O0FMieBSKPEE=
+
+Name: assets/gfx/fish/goby04.png
+SHA1-Digest: 5CqYMp+XdtaEjhozRM6bCFIMFAI=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish41.png
+SHA1-Digest: pGoPceVeNl1EpWptcXt6BHtvPF4=
+
+Name: res/drawable-xhdpi/fish_icon_tang05.png
+SHA1-Digest: +SWTNLtAUxlcQsUtGKxPmZhRBsw=
+
+Name: assets/gfx/fish/christmasfish02.png
+SHA1-Digest: meeT1BHc647Uu+pzVH19ikYFHxo=
+
+Name: res/drawable-xhdpi/com_facebook_close.png
+SHA1-Digest: 0IaTuYpHdwNgyn8PrCfM4P1LSUM=
+
+Name: res/drawable-xhdpi/icon_achievement40.png
+SHA1-Digest: UmlDfo7ju0iZh8VtkiNi0LQXMfs=
+
+Name: assets/gfx/fish/christmasfish26.png
+SHA1-Digest: z3LAUlhKPzJj1ZlrHg3hg1PAWVs=
+
+Name: res/drawable-xhdpi/fish_icon_squid02.png
+SHA1-Digest: czxSDyhl7BiqfYMQiEqeTXehKl0=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish03.png
+SHA1-Digest: hUclMykuvfSTDi+c/wXntE6tmKI=
+
+Name: res/drawable-xhdpi/fish_icon_materpiscis02.png
+SHA1-Digest: oJMrnXziTSH+2YgIC9Dnf8qvcYM=
+
+Name: assets/gfx/fish/boxfish01.png
+SHA1-Digest: 2aFYyxajX2MiOHH5quwpAySFEOk=
+
+Name: res/drawable-nodpi/aa_help_icon.png
+SHA1-Digest: 83NUAHrnJOwmI00Rdi1p+d/2KUs=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish32.png
+SHA1-Digest: CCFn917giZVSolgS7wsq3qRJ104=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish22.png
+SHA1-Digest: /tUGw1zybTwnwaTEfHex4fs0JcQ=
+
+Name: res/drawable-xhdpi/anim_bite05.png
+SHA1-Digest: S89l9TP+PeKz9dIWgmyzIjMuK9g=
+
+Name: res/drawable-xhdpi/icon_question_mark.png
+SHA1-Digest: tBBtxaSt7SEJdPZrj7311F7PeAo=
+
+Name: assets/gfx/fish/horseshoecrab02.png
+SHA1-Digest: RzH2fPA8C3t+hxOKFlgtfScjQlw=
+
+Name: res/drawable-xhdpi/icon_achievement12.png
+SHA1-Digest: b0lN0SELKqxbsF0rfW5IGulspVw=
+
+Name: assets/gfx/fish/plantfish35.png
+SHA1-Digest: W4lDi+OeQ1aiIpDN4I7+BCIvvzs=
+
+Name: assets/gfx/fish/appliancesfish06.png
+SHA1-Digest: kQG/w+OgasoqFpN+dHqiQ2ne/IA=
+
+Name: res/drawable-xhdpi/anim_nibble03.png
+SHA1-Digest: EsNlN2VtHiXm32BLHVKCdpAqShc=
+
+Name: assets/gfx/fish/polarbear01.png
+SHA1-Digest: HclVtZW11a5AdHFYVZXUM7RWcdQ=
+
+Name: assets/gfx/fish/halloweenfish18.png
+SHA1-Digest: 3PYrTHXKzruVApyfuhs/ln8x8vw=
+
+Name: assets/gfx/HUD/icon_pearl.png
+SHA1-Digest: 9boCWqrdswgw4FTndkIwkNAjEvg=
+
+Name: assets/gfx/fish/tang03.png
+SHA1-Digest: DCPsBtoHhCFp2TZ7WaQfYlhp/mA=
+
+Name: assets/gfx/fish/cardinal03.png
+SHA1-Digest: Jq36bMymN+3OS3h/K7Z8Fs3RBmM=
+
+Name: res/drawable-xhdpi/meter_throw.png
+SHA1-Digest: qjsGbNEvO9xArSFpPhVoCmHZfXY=
+
+Name: res/drawable-xhdpi/fish_icon_umbrellafish01.png
+SHA1-Digest: IgAqWPBNSq8FdE55C22bMfPuw6E=
+
+Name: assets/gfx/fish/boxfish04.png
+SHA1-Digest: ohGq1gA9qGl3toZbNs4HS/BD1Tk=
+
+Name: assets/gfx/fish/chinesenewyear06.png
+SHA1-Digest: kHztK1QgcKnfEdFO4NgKwH3BoQM=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish18.png
+SHA1-Digest: nWv4HdUd9br/IpaOkEf/wNBVmVI=
+
+Name: res/drawable-nodpi/aa_pd_close_button.png
+SHA1-Digest: cyNcl9YJM79PqmF4jBObYFl/JDg=
+
+Name: assets/gfx/HUD/button_back_arrow.png
+SHA1-Digest: pPHzgLfFvcbYfUDRi+mOYi88SbE=
+
+Name: assets/gfx/fish/dogfish14.png
+SHA1-Digest: 0yJCobs1TBHac/rA0f7pJeJ+d1s=
+
+Name: res/drawable-xhdpi/dialog_newversion.png
+SHA1-Digest: 99ZRSWkPBBqRYXLyCPtVmi8+S54=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish03.png
+SHA1-Digest: VyWEkOfxx4PlfAVO4miRyosNV9s=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid13.png
+SHA1-Digest: qDzqfjHypTXh4binYq0a9WGfXkI=
+
+Name: res/drawable-xhdpi/fish_icon_goby06.png
+SHA1-Digest: J6x2IcD0n0LhcGCQZBs+WMY0gcc=
+
+Name: res/drawable-xhdpi/icon_tip18.png
+SHA1-Digest: DXcQVaIUaFBou941BTihcHE0aNc=
+
+Name: assets/gfx/fish/christmasfish06.png
+SHA1-Digest: fG8Gstaz0ul/0/nsyub6PiKyC9Y=
+
+Name: assets/gfx/backgrounds/tank02_top.png
+SHA1-Digest: 1VfXXTtxvbl3NIs3rEC25ZttU7I=
+
+Name: res/drawable-xhdpi/icon_achievement52.png
+SHA1-Digest: i+TuJw3xYXilsBYCwDMpfro9Asw=
+
+Name: res/drawable-xhdpi/fish_icon_cardinal02.png
+SHA1-Digest: mfzTe36k+C4p1Lutq23uXO+G6BE=
+
+Name: res/drawable-xhdpi/rod_icon_blue.png
+SHA1-Digest: my6h3KSpT5vuVvv8IEj2BcBVSLw=
+
+Name: assets/gfx/fish/sweetfish08.png
+SHA1-Digest: TZAc2p/IyNFbDh6Lzg1Ioe0s8rw=
+
+Name: res/drawable-xhdpi/icon_arrow_2sided.png
+SHA1-Digest: IaknI0jii+p4n3LJKW+L1ehwgc8=
+
+Name: res/drawable-xhdpi/fish_icon_dolphin05.png
+SHA1-Digest: o3w1YENBsHJS8qkbVG9Jwd2eNQE=
+
+Name: assets/gfx/fish/plantfish25.png
+SHA1-Digest: pOLg3ReeX+J+5c8dxjCCzGMKl8s=
+
+Name: assets/gfx/fish/ribbonfish04.png
+SHA1-Digest: o9x6w20n2Iy41kjP8i7nhZLbbOk=
+
+Name: assembly-descriptor.xml
+SHA1-Digest: 1S+kj47zhHaLAfkRSEqWJ4uOaCs=
+
+Name: res/layout/com_facebook_friendpickerfragment.xml
+SHA1-Digest: SlMICuuW9oYGVTdgrC1G5CPeKYQ=
+
+Name: res/drawable-xhdpi/fish_icon_beefish01.png
+SHA1-Digest: f/sZZJAXgExXdwF8OiIoY8ahBFk=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish28.png
+SHA1-Digest: TLJy4T+3+dXG7vlgaUwqZef1eI0=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish29.png
+SHA1-Digest: mC4U/Kfuhf7drzPnJo7epZqQ5OE=
+
+Name: res/drawable-xhdpi/fish_icon_crocodile01.png
+SHA1-Digest: SFWBctYzr/HdTjE/utV9ZDx5Xjk=
+
+Name: assets/gfx/fish/boxfish02.png
+SHA1-Digest: oT3ESDOV3eEzq+SnytqsIds3nyY=
+
+Name: res/drawable-xhdpi/button_free_square.png
+SHA1-Digest: SEzj3gHih/QfuxoiPPF/442zW5c=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish22.png
+SHA1-Digest: sjGwyIAtaAYxT1LhquPoJIEvDBU=
+
+Name: res/drawable-xhdpi/fish_icon_goldfish06.png
+SHA1-Digest: 5cV4AIfzNkuXhhwN2sVnX+MmRTA=
+
+Name: assets/gfx/fish/sweetfish03.png
+SHA1-Digest: ffUshZTZwgQyPzjCQiQGHuOEFek=
+
+Name: res/drawable-xhdpi/icon_achievement95.png
+SHA1-Digest: d9lHmm2RgJhfMqNhFzUBAtU4I4s=
+
+Name: assets/gfx/fish/christmasfish34.png
+SHA1-Digest: 3zfE9JIVjiIz4LoFfgmpMAsDFKs=
+
+Name: res/drawable-xhdpi/com_facebook_button_grey_focused.9.png
+SHA1-Digest: wx0FTcs+RGcIb3fC9wYKpWawDgI=
+
+Name: assets/gfx/fish/octopus01.png
+SHA1-Digest: gOc+b/RZuqhfku1NKOSwhkDTxi4=
+
+Name: assets/gfx/fish/mermaid04.png
+SHA1-Digest: zsLjjlMLP8dCD8R+kimllMCI52E=
+
+Name: assets/gfx/fish/musicfish07.png
+SHA1-Digest: uUSe3+d2MtFi9nQJEu7uSC+3PfA=
+
+Name: res/drawable-xhdpi/fish_icon_clown06.png
+SHA1-Digest: qyvDH59ElFGvf/5B+EeH9vyNXiE=
+
+Name: assets/gfx/fish/musicfish11.png
+SHA1-Digest: rK7MZi95iftz/phk6b6oZoQ4L1k=
+
+Name: res/drawable-xhdpi/fish_icon_crab05.png
+SHA1-Digest: xgfGovDQsa82aXJt0YLMyObYuKs=
+
+Name: res/raw/event_hooked.mp3
+SHA1-Digest: 4mOXGwp4Uk5qAHGxoHBZ2mbhUF4=
+
+Name: assets/gfx/fish/fruitfish14.png
+SHA1-Digest: RlpR5RsUWvb6dQ6crk5MrrFQ060=
+
+Name: assets/gfx/fish/plesiosaurus04.png
+SHA1-Digest: 84pVvx/wEFoCIPoUQgjDr7H5Sko=
+
+Name: res/layout/com_facebook_picker_list_row.xml
+SHA1-Digest: cyAruW6eXQTrmlbMbkl6zOTZEn8=
+
+Name: res/drawable-xhdpi/fish_icon_mousefish11.png
+SHA1-Digest: ohCkXyfIoovIaLZJatGR9hrgAKc=
+
+Name: assets/gfx/HUD/icon_trading.png
+SHA1-Digest: tTth2peALdUyFbGSHmgSCpOt7NQ=
+
+Name: res/drawable-xhdpi/icon_tank_background16.png
+SHA1-Digest: G8SSqbpciKWzECrsjVRud42DhtU=
+
+Name: res/drawable-xhdpi/icon_achievement156.png
+SHA1-Digest: o+zWnvU6TrMKrUKQBB8fqIP0KjM=
+
+Name: res/raw/event_throw_minigame_end_perfect.mp3
+SHA1-Digest: Ph6WAMoqvAK2g80wiGEnVH3LAHs=
+
+Name: res/drawable-xhdpi/icon_popup_gift.png
+SHA1-Digest: UnZSXh0tWzZZGgPg58XONWYz9N0=
+
+Name: res/drawable-xhdpi/button_submenu_gray.png
+SHA1-Digest: TGQy+jo5hz1BCvDCuylebvzsat4=
+
+Name: res/layout/tankwall.xml
+SHA1-Digest: ijOxAfGL8QbpOF2FqaZmJ7okNQ4=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse10.png
+SHA1-Digest: JIFYL10aScXdpWtOxT0HSHjzPeo=
+
+Name: res/xml/loot_rod_12.xml
+SHA1-Digest: ms8wB/0flYg9PulQzbJtHFL6cV0=
+
+Name: assets/gfx/fish/halloweenfish39.png
+SHA1-Digest: QPoyqp3FSr+Ml1YzhjazeM72Y1c=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish25.png
+SHA1-Digest: cRodQ4Y65IAwTfUnQB2H4n7C50s=
+
+Name: assets/gfx/fish/clown05.png
+SHA1-Digest: exvaTaqhkupZntZ9VrZ6zgeaMgU=
+
+Name: res/drawable-xhdpi/rod_icon_key02.png
+SHA1-Digest: UsMG2Ylbc24739c7G9e25geAkpA=
+
+Name: assets/gfx/fish/plantfish11.png
+SHA1-Digest: efwCWgSGte6c183QDS9L3b8+MFI=
+
+Name: res/drawable-xhdpi/icon_social.png
+SHA1-Digest: tp8UO/mZ931u4nMbT7L+4ZeyFD8=
+
+Name: assets/gfx/fish/christmasfish21.png
+SHA1-Digest: C7OovtxX+m9lDpaR5oz50wEcqfY=
+
+Name: assets/gfx/fish/swellfish03.png
+SHA1-Digest: HlatUtnX04kaSvrJt4eMgqpc+EE=
+
+Name: assets/gfx/fish/nautilus03.png
+SHA1-Digest: DtzbnN4QPbHR4FvrUge/cmru4rs=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish15.png
+SHA1-Digest: Ow9rfktegS/DqD3TO9Sw+I7K2HU=
+
+Name: assets/gfx/fish/halloweenfish05.png
+SHA1-Digest: NNiUJQswW1+Rppbx3T2rZw03DKw=
+
+Name: res/drawable-xhdpi/fish_icon_puffer01.png
+SHA1-Digest: 2fKR17KWclQsouOXvb9reMlnT7A=
+
+Name: res/drawable-xhdpi/icon_achievement84.png
+SHA1-Digest: drIRJxs/J1FV9dDqYjZdsjboz6o=
+
+Name: assets/gfx/fish/chinesenewyear22.png
+SHA1-Digest: /U7o5K2Wj3oFf+fM+nB9eUdPDs0=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid04.png
+SHA1-Digest: gHfY/+gxqdTs8q8HO4hcRwRFP8c=
+
+Name: assets/gfx/fish_food/food03.png
+SHA1-Digest: b8xuIrpu2nHS4JjcSVuEJBTEiEU=
+
+Name: res/drawable-xhdpi/fish_icon_molamola03.png
+SHA1-Digest: qKbpN+xtLMUy3ZWvIavRSKj6siw=
+
+Name: classes.dex
+SHA1-Digest: khlBx/H5xqT+c2grg5o6FbxiI1s=
+
+Name: res/drawable-xhdpi/fish_icon_anglers01.png
+SHA1-Digest: HofYOFjay8CSt6i127+ELF3ZEFw=
+
+Name: res/drawable/launcher_button_skin.xml
+SHA1-Digest: MMIkU07ZwzK6JHYiHl9KgST1CrA=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish08.png
+SHA1-Digest: V7kwYKyil3VVwC3F4//6Wyr9CSE=
+
+Name: res/drawable-xhdpi/icon_menu_musicoff.png
+SHA1-Digest: yxS6HlsHDdpshHXJVHLIzAR3XLY=
+
+Name: assets/gfx/fish/sweetfish09.png
+SHA1-Digest: tDi0R9fqU8/cUmqe+DnmMAr/IQA=
+
+Name: res/drawable-xhdpi/background_main_evening.png
+SHA1-Digest: P/Wh9x3vf0HXKorYiohpw27UTEs=
+
+Name: res/drawable-xhdpi/bar_back.png
+SHA1-Digest: 9lyokzzbY+/YRtap9jlDasCbtpU=
+
+Name: res/drawable-xhdpi/icon_achievement88.png
+SHA1-Digest: AFtjP3krTZHesFZQ7ybBJs64/eI=
+
+Name: res/layout/aquapets_dialog_note.xml
+SHA1-Digest: 3wYq/gJ7cgi/aqNrjfe6tFL2u6A=
+
+Name: res/raw/event_throw_minigame_end_amazing.mp3
+SHA1-Digest: 7kZPzcRjQA0xe3W+03/rv3RVrNA=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish30.png
+SHA1-Digest: CKnk8DE15wb1p4vOXgdrjZagjsw=
+
+Name: assets/gfx/fish/plantfish01.png
+SHA1-Digest: fTq4wnw4F06V+gC2wIgTmsVx9cw=
+
+Name: assets/gfx/fish/chinesenewyear19.png
+SHA1-Digest: zfrK1cUGfvTpINfrnh0auVEM7tU=
+
+Name: res/drawable-xhdpi/fish_icon_dunkleosteus02.png
+SHA1-Digest: h9ff1VFhQZW3Zm4AqExZVX4eLzw=
+
+Name: res/drawable-xhdpi/fish_icon_wrasse03.png
+SHA1-Digest: vfAFfzXQwLsOOgqJ8P0GgxUP2mc=
+
+Name: assets/gfx/fish/anglers03.png
+SHA1-Digest: RNcUf1dmnPlwrFE739zkvHNHuHg=
+
+Name: res/drawable-xhdpi/icon_achievement49.png
+SHA1-Digest: aGNdJIcYKwea8aidjMh97DZJ5zE=
+
+Name: res/drawable/level_progress_bar_skin.xml
+SHA1-Digest: oCkoObXxbhwh/JLPL8oVgw8y3yk=
+
+Name: assets/gfx/fish/shark02.png
+SHA1-Digest: zd2WZogvqVXFQ1blhd7SlUESeRs=
+
+Name: assets/gfx/fish/sportsfish07.png
+SHA1-Digest: pDTb/xV2ueUzTQM6etgKg5xVhiw=
+
+Name: res/layout/baitshop.xml
+SHA1-Digest: IAxIyntSPmdtiQDWQFUbyeI/fsc=
+
+Name: assets/gfx/fish/lionfish02.png
+SHA1-Digest: ytVBRM0ofpbfbsY6epnZbTlbtf8=
+
+Name: res/drawable-xhdpi/background_main_day.png
+SHA1-Digest: vd1vLLc9MhVkvckUxIdQ7SrDxOg=
+
+Name: res/drawable-xhdpi/notification_friends_request_icon.png
+SHA1-Digest: wTEYP5k98088u3bxpx9htiAlzXE=
+
+Name: res/drawable-xhdpi/anim_throwing05.png
+SHA1-Digest: JeqGd+XjXBNDZRuUDaT6yviZy0E=
+
+Name: assets/gfx/fish_food/food16.png
+SHA1-Digest: fpHnc3DeyWSslEVcPSBTXJ6w9es=
+
+Name: res/drawable-xhdpi/fish_icon_angelfishbaby01.png
+SHA1-Digest: KAcTWbtiEyMnwu9I+xSVSnM2Si0=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp03.png
+SHA1-Digest: P18IRjW+jHZ6n34ymv9he+3fjM4=
+
+Name: res/drawable-xhdpi/icon_achievement22.png
+SHA1-Digest: fVJo2K+CH1UR3DYx+9vnSXIe1+8=
+
+Name: res/drawable-xhdpi/icon_social_lock.png
+SHA1-Digest: ps/1D7eggpgJdX4XE1H+/QpiqPs=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish04.png
+SHA1-Digest: /NrfixmJstcI5VCiJq7DcGvoSug=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish09.png
+SHA1-Digest: vAPuWUUdHH8nFDQa0jGhXYeUYkA=
+
+Name: assets/gfx/fish/icefish02.png
+SHA1-Digest: bEDPai52DFwmZaAEJay1WvLA0tE=
+
+Name: res/drawable-xhdpi/food_icon_06.png
+SHA1-Digest: b4kBPvvswPMig9JQ8i7/K24DabQ=
+
+Name: res/drawable-xhdpi/fish_icon_lightballfish01.png
+SHA1-Digest: bjlSmVgmlgZYlGhExuCQ+KIsRhU=
+
+Name: assets/gfx/fish/tang09.png
+SHA1-Digest: vuJsUl4C4wvsZtqGDDq6Lwh7bX4=
+
+Name: res/drawable-xhdpi/anim_bite03.png
+SHA1-Digest: a+VGk9OpkGe0mOm9aJJRFnnOsvg=
+
+Name: assets/gfx/fish/halloweenfish38.png
+SHA1-Digest: 2/Xtgz7tx1LZn/HSR9upGehDnBQ=
+
+Name: res/drawable-xhdpi/icon_achievement09.png
+SHA1-Digest: InRDZy/B4atdclpDgSg13rL4mm0=
+
+Name: assets/gfx/backgrounds/tank15_front.png
+SHA1-Digest: koUCXEgR3E9g9DUXlfpjo0fgwm0=
+
+Name: assets/gfx/fish/ray04.png
+SHA1-Digest: FA/bOavJx0i1SlIKL1rCDnBpRQM=
+
+Name: assets/gfx/fish/appliancesfish01.png
+SHA1-Digest: oJ8z/IDvFXxasjlDN2HoE53b69s=
+
+Name: assets/gfx/fish/dogfish16.png
+SHA1-Digest: 5jMZGyLYmUhgEXLPcEEBu5GGmAg=
+
+Name: res/drawable-xhdpi/fish_icon_koifish01.png
+SHA1-Digest: l02n1gn/s33zTgN/b98uZpXRBsY=
+
+Name: res/drawable-xhdpi/fish_icon_tang07.png
+SHA1-Digest: eMtzEcl9+NK4ZdGMA6Js6gbXSo4=
+
+Name: res/drawable/com_facebook_picker_top_button.xml
+SHA1-Digest: FpCN68q2eV+3WjoqLCPZ0C/7pGQ=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish31.png
+SHA1-Digest: rM2DuUfBFvJseXmIeFvTrKRJJko=
+
+Name: res/drawable-xhdpi/anim_nibble01.png
+SHA1-Digest: wm97PhphqT6srp6SFkgTVNQFclY=
+
+Name: res/drawable-xhdpi/rod_icon_wood.png
+SHA1-Digest: DH/gyrO0sM7KwiFjp6MkS0eINHI=
+
+Name: res/drawable/com_facebook_top_background.xml
+SHA1-Digest: 2jGeRfgb5Xm7OmXOYRKQWRbaaUw=
+
+Name: res/drawable-xhdpi/fish_icon_wrasse01.png
+SHA1-Digest: tDxz62eq6cGZUCaJaKbMnDm8FUQ=
+
+Name: res/drawable-xhdpi/icon_achievement112.png
+SHA1-Digest: g+9G5bidCbIRsVHQbEz6i1JpIls=
+
+Name: res/drawable-xhdpi/icon_tip14.png
+SHA1-Digest: hQNg7T/ZqKUWl+BWquKhOyxRTjA=
+
+Name: assets/gfx/fish/crocodile01.png
+SHA1-Digest: Utzfp76daFDjdMRad94BBFZSEj4=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish09.png
+SHA1-Digest: Tivly5fnye2+gu3mbN16bZk/vC0=
+
+Name: assets/gfx/fish/shrimp08.png
+SHA1-Digest: I+3tj9Y2tgo9/zwdcx6bsnbRaEw=
+
+Name: res/drawable-xhdpi/anim_nibble04.png
+SHA1-Digest: McqLaRsPfjIjLSweSUaGqpgp6s4=
+
+Name: res/raw/other_creature_sounds4.mp3
+SHA1-Digest: ydfNVM9YdwoGvR/JMPUMZY6Upew=
+
+Name: assets/gfx/fish/turtle03.png
+SHA1-Digest: QR8KmqWFCvLymtxuglIToKP8tmE=
+
+Name: assets/gfx/backgrounds/tank03_mid.png
+SHA1-Digest: vW2KhrnHEOCh4bhBAd15OLxcI3A=
+
+Name: assets/gfx/HUD/gift_chest.png
+SHA1-Digest: xhaIu5bNipNVWc2jbB3mt2Lu3DY=
+
+Name: res/drawable-xhdpi/icon_achievement145.png
+SHA1-Digest: lzksL5fUiBCkR0Lk/9fFB3cmyE8=
+
+Name: res/drawable-xhdpi/fish_icon_elephantfish01.png
+SHA1-Digest: 2imbOGhvyS58JtPJGyABZxcBSNE=
+
+Name: res/drawable-xhdpi/icon_achievement79.png
+SHA1-Digest: jaxD+ewsxoS7itiAdDZgCFdqqtc=
+
+Name: res/drawable/com_facebook_picker_list_selector.xml
+SHA1-Digest: 9LYTQXKlFLNmfN5yKMZo49Bwbg0=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish05.png
+SHA1-Digest: ICHmYHoXuyQ+4dHrCZdhyjsQzuc=
+
+Name: assets/gfx/fish/dragonets03.png
+SHA1-Digest: Ee/KcVEO2mPiDePeLzR1bFKu8tU=
+
+Name: res/drawable-xhdpi/icon_achievement128.png
+SHA1-Digest: E+e2yOCU1ctSXR7cMNEUlMkbceg=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish16.png
+SHA1-Digest: QJCWZ+RgsOsINOtBGsWqXlkqlPA=
+
+Name: res/drawable-xhdpi/fish_icon_jawfish01.png
+SHA1-Digest: +zLwKu0ga7uFfB4a9Mh7vZhN1aI=
+
+Name: res/drawable/com_facebook_list_divider.9.png
+SHA1-Digest: 45BAgKtOkC0fHYqIunSXrQ8YubM=
+
+Name: assets/gfx/fish/shrimp06.png
+SHA1-Digest: H6tX1srGfTp3FgdZOMpvfhRjwrQ=
+
+Name: assets/gfx/fish/betta02.png
+SHA1-Digest: MOnAq91D9/hn8SM62DRwvLpHfDQ=
+
+Name: res/drawable-xhdpi/icon_tip03.png
+SHA1-Digest: 3RQYUjdliKxGKxke2CkoEFuw23s=
+
+Name: res/drawable/com_facebook_close.png
+SHA1-Digest: FDOOYcRoxfXB5QdY1YikzqT7kx8=
+
+Name: assets/gfx/fish/dolphin02.png
+SHA1-Digest: gM8xi23YSxDYwr8jvuDb8troClY=
+
+Name: assets/gfx/fish/turtle02.png
+SHA1-Digest: NRAACKDe1KEZwa9iYrAIiOwfnrU=
+
+Name: res/drawable-xhdpi/icon_achievement17.png
+SHA1-Digest: lbspIZoRqG02m2CFRxIbryrn5p8=
+
+Name: assets/gfx/fish/christmasfish03.png
+SHA1-Digest: cAa/WYJHtz+pSnCIqfG2oI57Ydk=
+
+Name: res/drawable-xhdpi/icon_tank_background08.png
+SHA1-Digest: Aylqxupzqcm2OKA/WZ26LhTwqfk=
+
+Name: assets/gfx/fish/umbrellafish02.png
+SHA1-Digest: t2GVIPd3h1/3gnAO8BTrO+iIimk=
+
+Name: res/drawable-xhdpi/icon_achievement59.png
+SHA1-Digest: vNXiUJ3W+yYCpyBL0Er5FNkG7c8=
+
+Name: res/drawable-xhdpi/fish_icon_boxingfish01.png
+SHA1-Digest: aLtuTsU1NlnSb3oD2pnfIPz/NQI=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish28.png
+SHA1-Digest: XFdR8XlBnSue/veWdm6zJTeToG4=
+
+Name: assets/gfx/fish/halloweenfish13.png
+SHA1-Digest: f9lCaYgYMsnGqEVRzeZIwIwIYt0=
+
+Name: res/drawable-xhdpi/anim_idle09.png
+SHA1-Digest: Jc+S1M43uYFDTahz/18CulNwi+U=
+
+Name: res/drawable-xhdpi/fish_icon_octopus03.png
+SHA1-Digest: x/fHtW9pot6pT/CtGoolMxUjAY8=
+
+Name: assets/gfx/backgrounds/tank11_top.png
+SHA1-Digest: drVquX51Y9sxnkSapA3BUBcuzLQ=
+
+Name: res/drawable-xhdpi/icon_arrow_small_left.png
+SHA1-Digest: SCJbhU2fkMrvgXIaeOnvmOzlryA=
+
+Name: assets/gfx/fish/plantfish22.png
+SHA1-Digest: YZROy1WHanlP00K/NeuXuZHKq/o=
+
+Name: res/drawable-xhdpi/icon_achievement36.png
+SHA1-Digest: CChTEFeoJSKXoag5K6OTqW9BeqM=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish19.png
+SHA1-Digest: T31HXB4nswfIHIuMoXrgi2qTRs8=
+
+Name: res/drawable-xhdpi/anim_idle01.png
+SHA1-Digest: Jc+S1M43uYFDTahz/18CulNwi+U=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse09.png
+SHA1-Digest: LBMA2pxCC94X+OfkyismKCxQxpc=
+
+Name: res/drawable-xhdpi/icon_achievement13.png
+SHA1-Digest: 9C/m5JPhSHgu4Fy5xPCndGGfQxU=
+
+Name: assets/gfx/fish/dartfish03.png
+SHA1-Digest: SjTk32vukMEtRBS0TBWSnPhFLh8=
+
+Name: res/drawable-xhdpi/fish_icon_anthias02.png
+SHA1-Digest: 52qHoY6SAzCNzdHzELsDF7Y17/o=
+
+Name: assets/gfx/fish/puffer04.png
+SHA1-Digest: sXO6oMakRj8l/wmJog3+SqkmZWk=
+
+Name: assets/gfx/fish/elephantfish01.png
+SHA1-Digest: eCxLVChR+OugArFq60fu60e0hfk=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish35.png
+SHA1-Digest: i3TUl6/S2TGWcc6Ma8nM5hx+5NI=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish02.png
+SHA1-Digest: /4tEYKT/KbQwpLHGlljY3uONTSs=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish14.png
+SHA1-Digest: P2cuJmX/MclPGLk/9yq/Bcf2x1o=
+
+Name: res/drawable-xhdpi/fish_icon_polarbear02.png
+SHA1-Digest: KaOj5b+mchvHOniq4EG5E/2ANCU=
+
+Name: res/drawable-xhdpi/icon_socialize_message.png
+SHA1-Digest: +UkTom4ibFnpmc+LsyhewBy1zGw=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish14.png
+SHA1-Digest: LLpn8WMjY+xjidk1wElCL4pXN0c=
+
+Name: assets/gfx/fish/mousefish12.png
+SHA1-Digest: ANtkMxmoni3Ik37740+7wVLenhU=
+
+Name: res/drawable-xhdpi/fish_icon_crab01.png
+SHA1-Digest: Eeulo+gk5cw7RqLp5WzoWRDFILs=
+
+Name: assets/gfx/fish/anthias04.png
+SHA1-Digest: 4+PcH4TGGvkLkkyDT11PIzv32uk=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish05.png
+SHA1-Digest: KAKAJQa/izR2b0xvOanN4YF8Umc=
+
+Name: assets/gfx/fish/shrimp07.png
+SHA1-Digest: LJp+WRBzt6MgEegGL2mOkaFsuq0=
+
+Name: res/drawable-xhdpi/icon_achievement100.png
+SHA1-Digest: aBYPiF+xFgTDNt9fdVS98gVclZ4=
+
+Name: assets/gfx/fish/seal03.png
+SHA1-Digest: YoOtP0bnkToHlqRTrleIf7QV0d4=
+
+Name: assets/gfx/fish/catfish01.png
+SHA1-Digest: sNYzR4uXY0//WXkU+SPvGgc+YGY=
+
+Name: res/drawable-xhdpi/button_gray_dialog_press.9.png
+SHA1-Digest: 1gF0fVyMhs0DtOlTmAeHJR+s5Kc=
+
+Name: res/drawable-xhdpi/icon_tank_background02.png
+SHA1-Digest: C8iVrfNXZvpvmKJ310XyLSG6T7U=
+
+Name: assets/gfx/fish/triggerfish02.png
+SHA1-Digest: J7E/dRfjEuh55jJWUzhFsZ/5oV0=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish16.png
+SHA1-Digest: MjeWtmQNvAAK2IDkTB0OcFf9eAk=
+
+Name: assets/gfx/fish/lionfish03.png
+SHA1-Digest: ER9aQ20W3UYVj16AhMmjMqYRD2Y=
+
+Name: res/drawable-xhdpi/icon_achievement133.png
+SHA1-Digest: ekXB/L7Y2ivu5GIpDq+0Y43iLJw=
+
+Name: assets/gfx/fish/plantfish12.png
+SHA1-Digest: jEatlV1tBRm/W6OzA7A+0Cbr/Z4=
+
+Name: res/drawable-xhdpi/fish_icon_chinesenewyear08.png
+SHA1-Digest: s0WzjR0JIsLtxHDtVI7amc5DrWI=
+
+Name: assets/gfx/fish/dunkleosteus02.png
+SHA1-Digest: fHvQseBBcoIsl4enaUlaELLhTho=
+
+Name: res/drawable-xhdpi/food_icon_12.png
+SHA1-Digest: 21ghevsE4U53X9TKzwnvab9d0fw=
+
+Name: res/drawable-xhdpi/icon_achievement136.png
+SHA1-Digest: EycqRUWAp6VjKuZ/3n0EEuvLJHc=
+
+Name: res/raw/reel_reeling_in.mp3
+SHA1-Digest: yVrnu6vwar0SIH4wdpWPyAqpwNk=
+
+Name: res/raw/event_success_legendary.mp3
+SHA1-Digest: FMmbsjZhZdqGatzovnuRy2ReErM=
+
+Name: assets/gfx/fish/seahorse11.png
+SHA1-Digest: LgmY7eP3ylHinNpmK3KVDZSah9c=
+
+Name: res/drawable-xhdpi/anim_throwing04.png
+SHA1-Digest: QdVnUFPCQwfhkv6Oj+psbRyYZh4=
+
+Name: assets/gfx/fish/appliancesfish07.png
+SHA1-Digest: o0JSkWEBaj6uWIvYhzDcfCgGOrc=
+
+Name: res/drawable-xhdpi/button_dialog.9.png
+SHA1-Digest: elTTHv5oeGr+FBEhJZWee6CmwZQ=
+
+Name: res/xml/loot_rod_16.xml
+SHA1-Digest: 2lBCPPMBp077/jIksEn5+aUw4F8=
+
+Name: res/drawable-xhdpi/icon_achievement115.png
+SHA1-Digest: /JSZjCy1lsHrmrUzUvG2o02LC0U=
+
+Name: res/drawable-xhdpi/notification_food_icon.png
+SHA1-Digest: i0Q1yD8KWXUj0ejHwe3e+EsEP28=
+
+Name: assets/gfx/fish/turtle09.png
+SHA1-Digest: 28cflaSXbQWS1vPAIwIq4kuR0MU=
+
+Name: res/drawable-xhdpi/icon_contact_whitebox.png
+SHA1-Digest: nU+Dp3WsN81zRdIPjjpTnx9QuBs=
+
+Name: res/drawable-xhdpi/fish_icon_spotfish01.png
+SHA1-Digest: nC/8caZZD9PITouigcjNhS+daLc=
+
+Name: res/drawable-xhdpi/fish_icon_octopus02.png
+SHA1-Digest: qfm/F9cyxIfIXPbzNYSa2+hQd7M=
+
+Name: assets/gfx/fish/phonefish01.png
+SHA1-Digest: 9mGgUt7qHAhcQRgC8rM0XVM1FII=
+
+Name: res/drawable-xhdpi/fish_icon_guppy01.png
+SHA1-Digest: BkPIFXgKY1NnOxI4gHSJ+uq04/0=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish38.png
+SHA1-Digest: 4xw6FiDwB6p6TI8VM6RATLeLYlc=
+
+Name: assets/gfx/fish/halloweenfish06.png
+SHA1-Digest: HkNEDbHFg4ZZkwDsN6nE/0Jx2lY=
+
+Name: assets/gfx/fish/halloweenfish10.png
+SHA1-Digest: ADa1oz0zCQYj0800vLrTuuyfDEk=
+
+Name: res/drawable-xhdpi/icon_achievement66.png
+SHA1-Digest: FxlaSvR9Cbtn+5SL/RqWXSq6oew=
+
+Name: assets/gfx/backgrounds/tank10_mid.png
+SHA1-Digest: XA7UwTDbImUgvznVBW1znI+fX+s=
+
+Name: res/drawable-hdpi/com_facebook_loginbutton_blue_pressed.png
+SHA1-Digest: V27iDxNqPIzkdIgA+0DIi/AfQYY=
+
+Name: assets/gfx/fish/rabbitfish04.png
+SHA1-Digest: kBH25ZJGmxMaAUqXnLA22dQmuP0=
+
+Name: assets/gfx/fish/christmasfish11.png
+SHA1-Digest: wgIZLNNT3EofDP0UEi0wc0BSO20=
+
+Name: res/drawable-xhdpi/icon_achievement83.png
+SHA1-Digest: IRw90lHzXFuliL9NI3CEOib4LdA=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish34.png
+SHA1-Digest: /XfeunTifZA/Bz/6vRUdLJNUgXQ=
+
+Name: assets/gfx/fish/butterflyfish07.png
+SHA1-Digest: qdYkgSa0KSQjZBSkYJOEhMpE3J8=
+
+Name: res/drawable-xhdpi/fish_icon_chromis02.png
+SHA1-Digest: nq7LmIAGLcf1RtYe9PSzQ/xi568=
+
+Name: res/drawable-xhdpi/icon_menu_vibrateon.png
+SHA1-Digest: om4JYTg07J3X/7qbNXbIT4RIHAE=
+
+Name: res/drawable-xhdpi/button_back_arrow.png
+SHA1-Digest: fGhYKstlVfQ8PxADM4V3iHCCwg4=
+
+Name: res/drawable/rounded_edittext.xml
+SHA1-Digest: NSqjlokmwUZHLTxbCf6TMVkMlxE=
+
+Name: res/drawable-xhdpi/fish_icon_boxfish07.png
+SHA1-Digest: NPdTC9kVyd/+bwPVRFaPcvWa/8I=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish09.png
+SHA1-Digest: N2CQw2SWDXZ2zveNJeDJk2AUB3M=
+
+Name: res/drawable-xhdpi/icon_tip11.png
+SHA1-Digest: IZh5cQ14SCQD8bNFqrlMlW2/HHg=
+
+Name: res/drawable-xhdpi/fish_icon_grouper04.png
+SHA1-Digest: U+8IcdauIt8FT0bNpIE/adT+Obk=
+
+Name: res/drawable-xhdpi/fish_icon_fruitfish15.png
+SHA1-Digest: FHE+PYpNTv4EW63nhhu275N0gpI=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse11.png
+SHA1-Digest: Lr9YO2C1+5ylEfnnURxUdfaPR+M=
+
+Name: assets/gfx/fish/tang06.png
+SHA1-Digest: FqKxQFwIAAR/q6uRKPFKXDUn+Pg=
+
+Name: res/drawable-xhdpi/icon_arrow_small_right.png
+SHA1-Digest: QdAnzilyHfDFJQJkiwmGOgXqs4M=
+
+Name: res/drawable-xhdpi/fish_icon_plesiosaurus02.png
+SHA1-Digest: o58m0UAsFz2PRiaSj3H3OfBb5eY=
+
+Name: res/drawable-xhdpi/icon_menu_soundon.png
+SHA1-Digest: BIXcaoUziCLGw7M0DqtjmnoI2sc=
+
+Name: res/drawable-xhdpi/fish_icon_countryfish07.png
+SHA1-Digest: 1qF9B7ht26qWMVR1q8sFI6pU4mA=
+
+Name: res/layout/friendlistwidget.xml
+SHA1-Digest: RBg0o43Otyq9qAsFX646LNXgYAs=
+
+Name: res/drawable-xhdpi/icon_achievement46.png
+SHA1-Digest: wm6SF47i4om9J7d7S28AJalP/b0=
+
+Name: res/drawable-xhdpi/fish_icon_blenny02.png
+SHA1-Digest: YE37lbY20T3oXNpYH5aJNif8Z2I=
+
+Name: res/drawable-xhdpi/icon_tank_alternate.png
+SHA1-Digest: w6Q9BSsY5zm7qeKJPAJMlfT5WVs=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp13.png
+SHA1-Digest: Z1n1+A8i/EnHezQjKr/ZcF5tHEw=
+
+Name: res/drawable-xhdpi/icon_achievement119.png
+SHA1-Digest: DIylRb6jwVA36vyWrWmWad9pwxc=
+
+Name: assets/gfx/fish/chinesenewyear10.png
+SHA1-Digest: rZVLXhNZMDH2utrCjtaAePohEQQ=
+
+Name: res/drawable-xhdpi/fish_icon_jellyfish10.png
+SHA1-Digest: RQeO67mbuy3L3mekf3XF2QWD29s=
+
+Name: res/drawable-xhdpi/anim_throwing08.png
+SHA1-Digest: IJocvuqUItQcQ9W/g/b/YGsKKG0=
+
+Name: assets/gfx/backgrounds/tank11_mid.png
+SHA1-Digest: f19+cXSNZ72qzprqrnnlyQEmzF8=
+
+Name: res/drawable-xhdpi/button_message_dark.png
+SHA1-Digest: YunQjYb+yNZ7vNdnBsyJaORHCdA=
+
+Name: res/drawable-xhdpi/fish_icon_musicfish02.png
+SHA1-Digest: yUg8jrNp0cs5uJuWzATBkxGs0Y4=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish06.png
+SHA1-Digest: KBzsLkjcPvVU5ma5S2bZ4Jg2eUE=
+
+Name: assets/gfx/fish/shrimp12.png
+SHA1-Digest: a6EFM97qdIeXR+Bq8bL0v4twd1I=
+
+Name: assets/gfx/fish/halloweenfish02.png
+SHA1-Digest: +o1n+Ig11BvLo8PNlQVqCno9eR8=
+
+Name: assets/gfx/fish/whale02.png
+SHA1-Digest: eXi92Oms9TSTkDlqrcAf+dQhfcs=
+
+Name: res/drawable-xhdpi/meter_pull.png
+SHA1-Digest: A8PU3DyElVA4R1F9bMv44OmR2N0=
+
+Name: assets/gfx/fish/fruitfish26.png
+SHA1-Digest: LLL93NBBWvAdEtA88Jketd12/DU=
+
+Name: res/drawable-xhdpi/anim_throwing02.png
+SHA1-Digest: KiGWmj1kST1/QN9PrSIC+ucO/9M=
+
+Name: res/drawable-xhdpi/button_gray_dialog.9.png
+SHA1-Digest: p2Y0b//ig/b9+Jgq1uvbUr6aSyQ=
+
+Name: assets/gfx/fish/christmasfish24.png
+SHA1-Digest: 2ykuFo0JmZ0tXumqt3bvQ/fqNxY=
+
+Name: assets/gfx/fish/catfish05.png
+SHA1-Digest: 9qZWxyHlV/hW4cGMa/lvirdWxDw=
+
+Name: res/drawable/com_facebook_usersettingsfragment_background_gradie
+ nt.xml
+SHA1-Digest: UudkMujfDbVwQrl+1pBZ2WIJ8ro=
+
+Name: assets/gfx/fish/fruitfish13.png
+SHA1-Digest: 7mVRs+h5UUbrI5sXUqWQi31hr5g=
+
+Name: res/drawable-xhdpi/button_free_press.png
+SHA1-Digest: e7tHwZpDVuQdPzb106dy8W3liro=
+
+Name: res/drawable-xhdpi/button_buy_or_sell_press.png
+SHA1-Digest: mrRIJTbLrf+V3O6jD3lHLUT/WWo=
+
+Name: res/drawable-xhdpi/icon_arrow_small_down.png
+SHA1-Digest: hyfzdRrgo0ZE9RZlCQqPkbJxMA0=
+
+Name: res/drawable-xhdpi/fish_icon_lionfish02.png
+SHA1-Digest: cDhdp9Ls7efGqdR0TfCXO2dnqzc=
+
+Name: assets/gfx/fish/fruitfish01.png
+SHA1-Digest: DVdMu/JMmKFXLxQmei5DwDd340Y=
+
+Name: assets/gfx/fish/swellfish01.png
+SHA1-Digest: XApKWHB2lQRw2ThA/kOQi5erP0s=
+
+Name: res/drawable-xhdpi/icon_achievement152.png
+SHA1-Digest: 4mFLc9wVKnIk1CNeA9GuSY4fhz8=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish08.png
+SHA1-Digest: JDn9crASRW4yzjyfg64S+mbrNyw=
+
+Name: assets/gfx/fish/christmasfish32.png
+SHA1-Digest: Xr84S1CdxoAbwY7BdvHD9o5i+eQ=
+
+Name: resources.arsc
+SHA1-Digest: 7Xlvz2oCLLe+eIq/VQvoG/WTAFQ=
+
+Name: assets/gfx/fish/countryfish02.png
+SHA1-Digest: qZ3Tp3FMWptrJJgnmwgFNnjxPFk=
+
+Name: res/drawable-xhdpi/fish_icon_shrimp08.png
+SHA1-Digest: aXINfIjKdc2o6zuTrevhOvTBr/w=
+
+Name: res/anim/pull_meter_needle_anim.xml
+SHA1-Digest: LWPeeFbHOLybc7SxiMZYoEXybYc=
+
+Name: assets/gfx/fish/catfish11.png
+SHA1-Digest: AFk4qEcvUguoniycbIBs1fCzl20=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish01.png
+SHA1-Digest: X7YFyN5rxaYD/PHImMdQq0+mA9c=
+
+Name: res/drawable/com_facebook_button_grey_normal.9.png
+SHA1-Digest: kZ9314YgSZHYcEuP+vXCuujxd48=
+
+Name: assets/gfx/fish/sportsfish02.png
+SHA1-Digest: wXRpvyUjDxOwDNxY/SxdXW/NwFQ=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish09.png
+SHA1-Digest: 5Z3VTKNyGUHtGYKFi4SNNnplvFE=
+
+Name: res/drawable-xhdpi/icon_tip04.png
+SHA1-Digest: WEnjGldcQMl5dB8itqbWwwXDTxQ=
+
+Name: assets/gfx/backgrounds/tank03_top.png
+SHA1-Digest: RF/3zE5NJangh+UGpaPmOTK17TU=
+
+Name: res/raw/event_button_tap.mp3
+SHA1-Digest: J5fChtrjyUoDms71erx1oEhPhWI=
+
+Name: res/drawable-xhdpi/fish_icon_triggerfish03.png
+SHA1-Digest: pQ/t+TIHQepKYUFwIIgV1csH9pw=
+
+Name: assets/gfx/fish/eels05.png
+SHA1-Digest: 8EcnYI7mb4hCck88NgWAE2g81vw=
+
+Name: res/drawable-xhdpi/fish_icon_butterflyfish02.png
+SHA1-Digest: Ceh/19JplojnGYZ93vf/V6s2X8Y=
+
+Name: res/drawable/blue_button_skin.xml
+SHA1-Digest: pl9TxmBUH/4kQuehigZTT61RYfY=
+
+Name: assets/gfx/fish/catfish07.png
+SHA1-Digest: sZtN8vEp97x8Sa92wl7F3k6OYHc=
+
+Name: assets/gfx/fish/anthias05.png
+SHA1-Digest: aOH5s6rGjSxMVw7QFjgu8iW+FCg=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish20.png
+SHA1-Digest: FKGrwiIEui1pXEx86qhqDa2rPBE=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish08.png
+SHA1-Digest: n16B7FsWRKsngzJwss7c+LyKFqg=
+
+Name: res/drawable-xhdpi/icon_menu_vibrateoff.png
+SHA1-Digest: 0uMgkOlRBxG8Cf+YYG63NAr4KSg=
+
+Name: res/drawable-xhdpi/fish_icon_seahorse01.png
+SHA1-Digest: C6NXgZcgvtZXJRUbrFspUi6SVTE=
+
+Name: res/drawable-xhdpi/fish_icon_salmon01.png
+SHA1-Digest: yb3TvlRWSnjP3geeb/8ZPcLxHgU=
+
+Name: res/drawable-xhdpi/icon_arrow_small_up.png
+SHA1-Digest: sX913oJMuZhWKrR3UAZzSiDKBFQ=
+
+Name: assets/gfx/fish/goldfish06.png
+SHA1-Digest: UOiX4PR0lqXrmVxKLgY1pKgLJig=
+
+Name: res/drawable-xhdpi/bait_icon_bug02.png
+SHA1-Digest: faytGliPW2mpunlLKKdgm5ahOTc=
+
+Name: res/drawable/com_facebook_top_button.xml
+SHA1-Digest: lBVPhH2zEeJaaai+H+vVjVGKRgM=
+
+Name: res/drawable-xhdpi/fish_icon_sweetfish02.png
+SHA1-Digest: LnnGpLasIR2p61FSvqQi/BBCeZw=
+
+Name: assets/gfx/fish/grouper03.png
+SHA1-Digest: AYs7uymxp2ntQaBPTZe7BpHFcgI=
+
+Name: res/drawable/icon.png
+SHA1-Digest: GWhTgLwcuhxRBOKzUhpxgs4SI+0=
+
+Name: assets/gfx/fish/anthias01.png
+SHA1-Digest: LTchH2j8PGDWw6o/PJcz48I16E8=
+
+Name: res/drawable-xhdpi/icon_achievement134.png
+SHA1-Digest: z8IIfQvtMpDkxpxWBKAzvyyvvOA=
+
+Name: res/drawable/com_facebook_loginbutton_blue_focused.png
+SHA1-Digest: /l9r0DHSIj4WdudFxA18dCfnfec=
+
+Name: assets/gfx/fish/clown04.png
+SHA1-Digest: 2z/ewhVWszUXXCQarnZfHEJh4vA=
+
+Name: assets/gfx/backgrounds/tank08_front.png
+SHA1-Digest: dmQRez5itLvCFP//56zlGewCc5s=
+
+Name: res/drawable-xhdpi/icon_tip22.png
+SHA1-Digest: sk/BBWbP4t2rp3T4zvUKUU4OvVc=
+
+Name: res/layout/gifting.xml
+SHA1-Digest: dD7tPyyZQGsbETUv7C3CizX3k38=
+
+Name: assets/gfx/fish/jellyfish02.png
+SHA1-Digest: rCSQVeCTSHlpJJlE47Hc/U+UO3s=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish18.png
+SHA1-Digest: r2FrVyXjHq3jpjq1yJu5ZemwXuw=
+
+Name: res/raw/event_item_sold.mp3
+SHA1-Digest: GIiKjtl1YjNTVT0T0yS0NcrDci0=
+
+Name: res/xml/loot_rod_01.xml
+SHA1-Digest: UmG3PhyItHW52ig8Gq/woY3iAI0=
+
+Name: res/drawable-xhdpi/fish_icon_parrotfish01.png
+SHA1-Digest: cajGNNEk52NZ6d7RgA9H2dvxDyI=
+
+Name: res/drawable-xhdpi/fish_icon_plantfish10.png
+SHA1-Digest: bXUPUpRzlUImvMg+6WswvKYFGak=
+
+Name: res/drawable-xhdpi/icon_achievement34.png
+SHA1-Digest: zJuSyO08RDk60VDRjf/bq0neK7U=
+
+Name: assets/gfx/fish/foxfish01.png
+SHA1-Digest: BeH4NxU5FHBP9pfOuqe+9UcZoRU=
+
+Name: assets/gfx/fish/jellyfish10.png
+SHA1-Digest: QZWSb7U45kVsPqfHXtmVMC5Ffvc=
+
+Name: res/drawable-xhdpi/fish_icon_shark05.png
+SHA1-Digest: Jo8BNY61JMGURVVegCua4PwAH/Y=
+
+Name: res/drawable-xhdpi/fish_icon_catfish08.png
+SHA1-Digest: QTB5ZSUnogtjkHciZAcr5gZ+wZk=
+
+Name: assets/gfx/fish/clown03.png
+SHA1-Digest: ugOJ4TcGI9YFefPWSWxkTvOsb80=
+
+Name: assets/gfx/fish/eels01.png
+SHA1-Digest: n9PGP0mYOdQOkPX/0NEg3FEF5Gc=
+
+Name: assets/gfx/fish/jellyfish04.png
+SHA1-Digest: QuI69QMdB9dgayWbvI9sK+KlWlU=
+
+Name: res/drawable-xhdpi/icon_achievement139.png
+SHA1-Digest: mhaohIEuXtjB0GtpA7RlSFyR+/M=
+
+Name: res/drawable-xhdpi/fish_icon_cardinal04.png
+SHA1-Digest: XJyM4BJ+72mM7vGOJxDwVqGpmCU=
+
+Name: res/drawable-xhdpi/fish_icon_christmasfish34.png
+SHA1-Digest: nR1HmGBwvdMhiMr/6qOfWUCIljM=
+
+Name: res/drawable-xhdpi/fish_icon_dogfish16.png
+SHA1-Digest: V91PDSpApsFPHy8R1BEn88QRXfo=
+
+Name: res/layout/tankshop.xml
+SHA1-Digest: EKrP6ZJavr2/g94mxkdB2GGc6es=
+
+Name: res/drawable-xhdpi/fish_icon_sportsfish07.png
+SHA1-Digest: EBsxqM44rM8BzX9BHApvY0T4Uw4=
+
+Name: res/drawable-xhdpi/fish_icon_halloweenfish40.png
+SHA1-Digest: dWBLuBGR7UxL8aeAhWuUV6baH3U=
+
+Name: res/drawable-xhdpi/icon_coin_xs.png
+SHA1-Digest: NSlwm7FLDalOK7jGogNaKJXLN6o=
+
+Name: res/drawable-xhdpi/fish_icon_crab03.png
+SHA1-Digest: Ob+MwINLAl1MTjA2gUw6FFgDnVA=
+
+Name: assets/gfx/fish/batteryfish02.png
+SHA1-Digest: SEt2IhMa82nl2teDbjlHuKBZqwQ=
+
+Name: assets/gfx/backgrounds/tank12_mid.png
+SHA1-Digest: CVeXxlmWnk7KVRVBlOOeCBApQHg=
+
+Name: assets/gfx/fish_food/food13.png
+SHA1-Digest: qxoh9omgWZc00NpE5+kOI1QopQQ=
+
+Name: res/drawable/com_facebook_button_grey_pressed.9.png
+SHA1-Digest: P0wPjAW7g0+CwVv4YccsLFHlsh0=
+
+Name: assets/gfx/fish/tang05.png
+SHA1-Digest: AmT7TDd2AKwZc2s8xcLU+wV2zKc=
+
+Name: res/drawable-xhdpi/fish_icon_shonisaurus02.png
+SHA1-Digest: aZUJ39LBf1LQrYq4NIFlA9MmjQw=
+
+Name: res/drawable-xhdpi/fish_icon_liopleurodon01.png
+SHA1-Digest: G7L33lbAUgRJpHilhOfMHaDpA44=
+
+Name: res/drawable-xhdpi/food_icon_13.png
+SHA1-Digest: C0VbYpTOX6w9TCkqxs4jOS+uESM=
+
+Name: res/drawable-xhdpi/icon_tip09.png
+SHA1-Digest: UWPlYn6GXyYCSYmNu4wflrxD5fs=
+
+Name: assets/gfx/fish/blenny03.png
+SHA1-Digest: 3f21QCZF0AH3OrPSRXZHocjXTnA=
+
+Name: res/xml/loot_rod_09.xml
+SHA1-Digest: 8eP/SLjsXV5vt5mw0ESRNLgVSs4=
+
+Name: res/drawable-xhdpi/icon_tank_background07.png
+SHA1-Digest: fM/9a3zlt8cce1vdClONdjN8azQ=
+
+Name: res/drawable-xhdpi/icon_achievement30.png
+SHA1-Digest: nboUYonNgfki2YJhH6WCElixxqg=
+
+Name: res/drawable-xhdpi/fish_icon_appliancesfish03.png
+SHA1-Digest: lfk+8KArD3EP9jyEFbBP5rglfN4=
+
+Name: res/drawable-xhdpi/fish_icon_mermaid12.png
+SHA1-Digest: KQnBfrPzJsdT4YmySUpc2y5r8eg=
+
+Name: assets/gfx/backgrounds/tank03_front.png
+SHA1-Digest: WYkU3fFCh4tuQQGa9U4oqcneuVc=
+
+Name: res/drawable-xhdpi/fish_icon_dolphin04.png
+SHA1-Digest: N+LGFIvOuETzFEhu5Wu+DHhD/VU=
+
+Name: res/drawable-xhdpi/fish_icon_valentine02.png
+SHA1-Digest: zAl2u3RWX14TUHLZkX8TRx+Rzh8=
+
+Name: assets/gfx/fish/targetfish01.png
+SHA1-Digest: rvTKlXizClyoGeq8vF3pZ4I7sNE=
+
+Name: assets/gfx/backgrounds/tank07_top.png
+SHA1-Digest: 0PvreLKx8HCePO6i4/YxYaT3zwE=
+
+Name: res/drawable-xhdpi/icon_achievement28.png
+SHA1-Digest: zUI7CEVFlPWaE2YiIkEBUZ4dVPg=
+
+Name: res/drawable-xhdpi/icon_achievement77.png
+SHA1-Digest: KzpqmF2yMC1kE2BAd9MyRmsyj7o=
+
+Name: res/drawable-xhdpi/anim_idle02.png
+SHA1-Digest: rW2eOlcc+OM5wj80ge6IMiKn+nI=
+
+Name: res/drawable-xhdpi/fish_icon_rabbitfish03.png
+SHA1-Digest: UGfYJIgmd+si7I6DTv06bEkZnUE=
+
+Name: res/drawable-xhdpi/fish_icon_clown02.png
+SHA1-Digest: y+BvqBRmxIWEKal5ixiF9z7aw44=
+
+Name: res/drawable-xhdpi/icon_achievement70.png
+SHA1-Digest: Up3VEJoqocR5VswCiXkJeUS6Fow=
+
+Name: assets/gfx/fish/christmasfish29.png
+SHA1-Digest: B9r9eoM6hHiY1PCJqzZljdHOAT4=
+
+Name: res/drawable/com_facebook_icon.png
+SHA1-Digest: 9jTbeG4b8nJZlZss16UPfagqlUs=
+
+Name: assets/gfx/fish/plantfish16.png
+SHA1-Digest: lyOp6cCPihWGl0n8mRfYLLt5XcY=
+
+Name: assets/gfx/fish/shark04.png
+SHA1-Digest: Frb4Ye2fDGmOPXzPOLDJRr4zCxw=
+
+Name: res/drawable-hdpi/com_facebook_button_grey_focused.9.png
+SHA1-Digest: xw3C3hxhbAqRc7fZEiHwllptNuM=
+
+Name: res/drawable-xhdpi/fish_icon_arowana03.png
+SHA1-Digest: ffqctsjhIgmg76WWpgukdXoM9+w=
+

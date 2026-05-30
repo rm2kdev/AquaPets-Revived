@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:id="@+id/currencyiconholder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/currencyiconback"
+            android:background="@drawable/icon_blue_shop_square"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"/>
+        <ImageView
+            android:id="@+id/currencyicon"
+            android:background="@drawable/icon_pearl_big"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"/>
+        <TextView
+            android:textSize="@dimen/currency_num_font_size"
+            android:textColor="#ff000000"
+            android:gravity="bottom"
+            android:id="@+id/currencyNum"
+            android:paddingTop="@dimen/currency_num_padding_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="7dp"
+            android:layout_marginBottom="5dp"
+            android:text="120"
+            android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <TextView
+        android:textSize="@dimen/currency_num_font_size"
+        android:textColor="#ffffffff"
+        android:id="@+id/currencyBlurb"
+        android:paddingTop="7dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="7dp"
+        android:text="120 Pearls *BEST DEAL!*"
+        android:layout_toRightOf="@+id/currencyiconholder"/>
+    <TextView
+        android:textSize="@dimen/currency_num_font_size"
+        android:textColor="#ff000000"
+        android:id="@+id/currencyAmount"
+        android:paddingTop="7dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="7dp"
+        android:text="USD $10"
+        android:layout_toRightOf="@+id/currencyiconholder"
+        android:layout_below="@+id/currencyBlurb"/>
+</RelativeLayout>

@@ -1,0 +1,37 @@
+package com.bionicpanda.aquapets.utilities;
+
+import android.os.Bundle;
+import com.bionicpanda.aquapets.activity.GiftingActivity;
+import com.bionicpanda.aquapets.game.PlayerData;
+
+/* loaded from: classes.dex */
+public class aa extends d {
+    protected GiftingActivity d;
+
+    public aa(GiftingActivity giftingActivity) {
+        super(giftingActivity);
+        this.d = giftingActivity;
+    }
+
+    @Override // com.bionicpanda.aquapets.utilities.d
+    public void a(Bundle bundle) {
+        GiftingActivity giftingActivity = this.d;
+        giftingActivity.getClass();
+        new com.bionicpanda.aquapets.activity.s(giftingActivity).execute(new Object[0]);
+        c.c(" FACEBOOK EXECUTE FB GIFTING TASK");
+    }
+
+    public String a(String str, String str2, String str3, byte[] bArr) {
+        try {
+            Bundle bundle = new Bundle();
+            if (!at.a(str3)) {
+                bundle.putString(com.bionicpanda.aquapets.servercommunication.i.JSON_MESSAGE_TAG, str3);
+            }
+            a("http://bit.ly/ICWv9q", str3, str);
+        } catch (Exception e) {
+            c.c(String.format("ERROR: Error occurred during gifting. e=%s", e.toString()));
+            c.a(e);
+        }
+        return PlayerData.csf;
+    }
+}

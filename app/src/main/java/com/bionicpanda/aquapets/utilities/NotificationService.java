@@ -1,0 +1,254 @@
+package com.bionicpanda.aquapets.utilities;
+
+import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import com.bionicpanda.aquapets.R;
+import com.bionicpanda.aquapets.activity.BPLauncher;
+import com.bionicpanda.aquapets.game.PlayerData;
+import com.flurry.org.apache.avro.file.DataFileConstants;
+import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
+import com.tapjoy.TapjoyConnect;
+import com.tapjoy.TapjoyConstants;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/* loaded from: classes.dex */
+public class NotificationService extends Service {
+    static Messenger b;
+    protected static PlayerData c;
+    private static NotificationManager g;
+    private static Notification i;
+    private static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> j;
+    private static List<String> m;
+    private static al n;
+    private static boolean o;
+    private static WeakReference<BPApplication> p;
+    private static boolean q;
+    private static boolean r;
+    private static boolean s;
+    private static boolean t;
+    PendingIntent d;
+    long e;
+    private static boolean h = false;
+    private static int k = 0;
+    private static String l = "Aqua Pets Activity!";
+
+    /* renamed from: a, reason: collision with root package name */
+    final Messenger f339a = new Messenger(new ak(this));
+    long f = 10000;
+
+    static /* synthetic */ int c() {
+        int i2 = k;
+        k = i2 - 1;
+        return i2;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void j() {
+        if (c.notifyScheduleTimeMinutes == 30) {
+            this.e = 1800000L;
+            return;
+        }
+        if (c.notifyScheduleTimeMinutes == 15) {
+            this.e = TapjoyConstants.PAID_APP_TIME;
+            return;
+        }
+        if (c.notifyScheduleTimeMinutes == 12) {
+            this.e = 43200000L;
+        } else if (c.notifyScheduleTimeMinutes == 24) {
+            this.e = 86400000L;
+        } else {
+            this.e = 3600000L;
+        }
+    }
+
+    @Override // android.app.Service
+    public IBinder onBind(Intent intent) {
+        c.b("BINDING SERVICE", new Object[0]);
+        return this.f339a.getBinder();
+    }
+
+    @Override // android.app.Service
+    public void onCreate() {
+        super.onCreate();
+        c = BPApplication.b();
+        p = new WeakReference<>((BPApplication) getApplication());
+        if (c.getUUID() == null || c.getUUID().equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
+            c.setUUID(UUID.randomUUID().toString());
+            ((BPApplication) getApplication()).b(c);
+        }
+        if (getApplicationContext().getResources().getBoolean(R.bool.tapjoy) && BPApplication.n != null) {
+            TapjoyConnect.requestTapjoyConnect(getApplicationContext(), "86803a3f-2295-4c97-bb15-9a1a458ed8fd", "E4UWqnoW[paSVrY$~PaGc*m.=N,$5!y>");
+            TapjoyConnect.getTapjoyConnectInstance().setUserID(c.getUUID());
+        }
+        j();
+        this.d = PendingIntent.getBroadcast(getApplicationContext(), 121314867, new Intent(getApplicationContext(), (Class<?>) NotificationReceiver.class), 134217728);
+        ((AlarmManager) getSystemService("alarm")).setInexactRepeating(3, SystemClock.elapsedRealtime(), this.e, this.d);
+        h = true;
+        c.b("****************", new Object[0]);
+        c.b("SERVICE CREATED!!!!!! " + SystemClock.elapsedRealtime() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.e, new Object[0]);
+        c.b("****************", new Object[0]);
+        j = new ConcurrentHashMap<>();
+        o = com.bionicpanda.aquapets.servercommunication.g.h() == -1;
+    }
+
+    public static void a(String str, com.bionicpanda.aquapets.servercommunication.a aVar) {
+        c.c(String.format("Registering Event: %s (%s)", str, aVar.toString()));
+        j.put(str, aVar);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void b(String str) {
+        j.remove(str);
+    }
+
+    public static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> a() {
+        return j;
+    }
+
+    public static void a(Context context) {
+        a(p.get(), context);
+    }
+
+    public static void a(BPApplication bPApplication, Context context) {
+        boolean z = true;
+        c.b("CHECKING NOTIFICATIONS B", new Object[0]);
+        m = new ArrayList();
+        k = 0;
+        q = false;
+        r = false;
+        s = false;
+        t = false;
+        n = new al();
+        n.a(context);
+        try {
+            c.b("CHECKING NOTIFICATIONS A", new Object[0]);
+            if (b == null) {
+                if (!o) {
+                    com.bionicpanda.aquapets.servercommunication.m.a(bPApplication, n, c);
+                } else {
+                    if (c.notifyFriendRequests) {
+                        k++;
+                        c.b("Sending get friend requests", new Object[0]);
+                        com.bionicpanda.aquapets.servercommunication.m.d(bPApplication, n);
+                    }
+                    if (c.notifyRequestsAccepted) {
+                        k++;
+                        c.b("Sending get accepted friend requests", new Object[0]);
+                        com.bionicpanda.aquapets.servercommunication.m.a(bPApplication, n);
+                    }
+                    if (c.notifyGiftsReceived) {
+                        k++;
+                        c.b("Sending get gift notifications", new Object[0]);
+                        com.bionicpanda.aquapets.servercommunication.m.f(bPApplication, n);
+                    }
+                    if (c.notifyMessageReceived) {
+                        k++;
+                        c.b("Sending get messages notifications", new Object[0]);
+                        com.bionicpanda.aquapets.servercommunication.m.k(bPApplication, n, com.bionicpanda.aquapets.servercommunication.g.d());
+                    }
+                }
+            }
+            Date date = new Date(System.currentTimeMillis());
+            Date date2 = new Date(c.lastFeedCheckTime);
+            if (c.lastFeedCheckTime == 0 || ((date.getDate() <= date2.getDate() || date.getMonth() < date2.getMonth() || date.getYear() < date2.getYear()) && ((date.getMonth() <= date2.getMonth() || date.getYear() != date2.getYear()) && date.getYear() <= date2.getYear()))) {
+                z = false;
+            }
+            if ((z && c.getFoodCurrentFed().size() > 0) || c.getGlowingFish().size() > 0) {
+                if (c.notifyHappyFish) {
+                    c.b("ADDING HAPPY FISH", new Object[0]);
+                    m.add("happy fish");
+                }
+                b(context);
+                return;
+            }
+            a("AP food check", R.string.service_notification);
+        } catch (Throwable th) {
+        }
+    }
+
+    @Override // android.app.Service
+    public void onDestroy() {
+        super.onDestroy();
+    }
+
+    @Override // android.app.Service
+    public void onStart(Intent intent, int i2) {
+        super.onStart(intent, i2);
+    }
+
+    public static boolean b() {
+        return h;
+    }
+
+    public static void a(Context context, int i2, String str, String str2) {
+        c.b("ATTEMPTINGZ TO SEND MAIN", new Object[0]);
+        if (b != null) {
+            c.b("SEND TO MAIN", new Object[0]);
+            try {
+                Bundle bundle = new Bundle();
+                bundle.putString("content", str);
+                Message obtain = Message.obtain((Handler) null, i2);
+                obtain.setData(bundle);
+                b.send(obtain);
+                c.b("SENT TO MAIN", new Object[0]);
+                return;
+            } catch (RemoteException e) {
+                b = null;
+                return;
+            }
+        }
+        c.b("SEND NOTIFICATION TO STATUS BAR", new Object[0]);
+        i = new Notification(R.drawable.status_bar_icon, "Aqua Pets Activity!", System.currentTimeMillis());
+        PendingIntent activity = PendingIntent.getActivity(context, 0, new Intent(context, (Class<?>) BPLauncher.class), 0);
+        c.b("APPENDING NOTIFICATION " + str, new Object[0]);
+        i.setLatestEventInfo(context, l, str, activity);
+        i.flags = 16;
+        g = (NotificationManager) context.getSystemService("notification");
+        g.notify(str2, R.string.service_notification, i);
+        c.showNotificationsAtStartup = true;
+    }
+
+    public static void a(String str, int i2) {
+        g.cancel(str, i2);
+    }
+
+    public static void b(Context context) {
+        c.b("ATTEMPTINGZ TO SEND ACCUMULATED " + k + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + m.size(), new Object[0]);
+        if (k <= 0 && m.size() > 0) {
+            a(context, 3, "You have " + a(m), "AP general check");
+            if (c.showNotificationsAtStartup) {
+                n = null;
+            }
+        }
+    }
+
+    public static String a(List<String> list) {
+        StringBuffer stringBuffer = new StringBuffer(PlayerData.csf);
+        for (int i2 = 0; list != null && i2 < list.size(); i2++) {
+            stringBuffer.append(list.get(i2));
+            if (i2 < list.size() - 1) {
+                stringBuffer.append(", ");
+            } else {
+                stringBuffer.append("!");
+            }
+        }
+        return stringBuffer.toString();
+    }
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loaderLayout"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/logoImage"
+        android:background="@drawable/intro_logo"
+        android:visibility="invisible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"/>
+    <ImageView
+        android:id="@+id/titleImage"
+        android:visibility="invisible"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/title_page"
+        android:scaleType="fitCenter"
+        android:layout_centerInParent="true"
+        android:layout_centerHorizontal="true"/>
+    <ImageView
+        android:id="@+id/tapStart"
+        android:background="@drawable/tap_to_start"
+        android:visibility="invisible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="58dp"
+        android:layout_alignBottom="@+id/titleImage"
+        android:layout_centerHorizontal="true"/>
+    <ProgressBar
+        android:id="@+id/loadProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/tapStart"
+        android:layout_centerHorizontal="true"/>
+    <TextView
+        android:gravity="center_horizontal"
+        android:id="@+id/loadText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Loading, please wait..."
+        android:layout_below="@+id/loadProgress"
+        android:layout_centerHorizontal="true"/>
+</RelativeLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/icon_menu_musicon"
+        android:id="@+id/musicOn"
+        android:title="@string/musicOn"/>
+    <item
+        android:icon="@drawable/icon_menu_musicoff"
+        android:id="@+id/musicOff"
+        android:title="@string/musicOff"/>
+    <item
+        android:icon="@drawable/icon_menu_soundon"
+        android:id="@+id/soundOn"
+        android:title="@string/soundOn"/>
+    <item
+        android:icon="@drawable/icon_menu_soundoff"
+        android:id="@+id/soundOff"
+        android:title="@string/soundOff"/>
+    <item
+        android:icon="@drawable/icon_menu_vibrateon"
+        android:id="@+id/vibrationOn"
+        android:title="@string/vibrationOn"/>
+    <item
+        android:icon="@drawable/icon_menu_vibrateoff"
+        android:id="@+id/vibrationOff"
+        android:title="@string/vibrationOff"/>
+    <item
+        android:icon="@drawable/icon_menu_email"
+        android:id="@+id/feedback"
+        android:title="@string/feedback"/>
+</menu>

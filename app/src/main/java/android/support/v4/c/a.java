@@ -1,0 +1,21 @@
+package android.support.v4.c;
+
+import com.flurry.org.apache.avro.file.DataFileConstants;
+
+/* loaded from: classes.dex */
+public class a {
+    public static void a(Object obj, StringBuilder sb) {
+        int lastIndexOf;
+        if (obj == null) {
+            sb.append(DataFileConstants.NULL_CODEC);
+            return;
+        }
+        String simpleName = obj.getClass().getSimpleName();
+        if ((simpleName == null || simpleName.length() <= 0) && (lastIndexOf = (simpleName = obj.getClass().getName()).lastIndexOf(46)) > 0) {
+            simpleName = simpleName.substring(lastIndexOf + 1);
+        }
+        sb.append(simpleName);
+        sb.append('{');
+        sb.append(Integer.toHexString(System.identityHashCode(obj)));
+    }
+}

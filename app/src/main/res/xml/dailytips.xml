@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<csv_data_records
+    source="dailytips.txt"
+    datetime="2011-10-10T18:10:45+17:00">
+    <record>
+        <id>tip01
+        </id>
+        <icon>fish_icon_mermaid01.png
+        </icon>
+        <title>Mermaids
+        </title>
+        <description>Mermaids and many other mythical creatures can only be caught with the Magic Sceptre.
+        </description>
+    </record>
+    <record>
+        <id>tip02
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Rarities
+        </title>
+        <description>All creatures are categorized into four rarities:  common, uncommon, rare, and legendary.  Better bait have better chances at landing rare and legendary creatures!
+        </description>
+    </record>
+    <record>
+        <id>tip03
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Facebook
+        </title>
+        <description>Show off your awesome tank by posting a picture of it to Facebook!  Just click the &quot;share&quot; button in the tank screen!
+        </description>
+    </record>
+    <record>
+        <id>tip04
+        </id>
+        <icon>fish_icon_octopus03.png
+        </icon>
+        <title>DJ Eight Arms
+        </title>
+        <description>DJ Eight Arms and many other dressed creatures can only be caught with the Giant Key. 
+        </description>
+    </record>
+    <record>
+        <id>tip05
+        </id>
+        <icon>bait_icon_pellet03.png
+        </icon>
+        <title>The Rainbow Pellet
+        </title>
+        <description>This magical pellet will land you a rare creature 30% of the time and a legendary creature 30% of the time.  That&apos;s a 60% chance of landing something awesome!
+        </description>
+    </record>
+    <record>
+        <id>tip06
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Rods and Baits
+        </title>
+        <description>A rod determines what kind of creatures you can catch.  Use different rods to collect different kinds of creatures!  And bait determines the probability of landing the rare or legendary creatures for a given rod.
+        </description>
+    </record>
+    <record>
+        <id>tip07
+        </id>
+        <icon>bait_icon_bug01.png
+        </icon>
+        <title>Black Bugs
+        </title>
+        <description>One black bug is found every 5 minutes, up to a maximum of 10.  While theoretically infinite in supply, they&apos;ll never be able to attract rare or legendary creatures.
+        </description>
+    </record>
+    <record>
+        <id>tip08
+        </id>
+        <icon>icon_tank.png
+        </icon>
+        <title>Tank Capacity
+        </title>
+        <description>You start off with a capacity of 20 but can upgrade your tank to a maximum capacity of 40.  Tanks look cool with a lot of fish!
+        </description>
+    </record>
+    <record>
+        <id>tip09
+        </id>
+        <icon>icon_tank_background04.png
+        </icon>
+        <title>Coral Gardens
+        </title>
+        <description>Coral Gardens is just one of many tank themes you can purchase.  Collect them all and switch them out whenever you want!
+        </description>
+    </record>
+    <record>
+        <id>tip10
+        </id>
+        <icon>fish_icon_elephantfish01.png
+        </icon>
+        <title>Aquaphant
+        </title>
+        <description>The mighty Aquaphant and many other animal fish can only be caught with the Furry Rod.  Try to catch them all to create an underwater savannah!
+        </description>
+    </record>
+    <record>
+        <id>tip11
+        </id>
+        <icon>fish_icon_sweetfish03.png
+        </icon>
+        <title>Chocolate Popsiclefish
+        </title>
+        <description>The Chocolate Popsiclefish and other dessert-themed creatures can be caught only with the Giant Spoon.  Do you have a sweet tooth? 
+        </description>
+    </record>
+    <record>
+        <id>tip12
+        </id>
+        <icon>fish_icon_goldfish03.png
+        </icon>
+        <title>Afroranda
+        </title>
+        <description>The Afroranda and other fresh water fish can only be caught with the Wooden Rod.  You&apos;ll want to use pellets for the best chance of landing it!
+        </description>
+    </record>
+    <record>
+        <id>tip13
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Shake It
+        </title>
+        <description>You can shake your phone to spook your fish!  Don&apos;t worry, they&apos;ll be fine.
+        </description>
+    </record>
+    <record>
+        <id>tip14
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Tap the Tank
+        </title>
+        <description>Fish will swim to the area where you tap.  However, if you tap on a fish they&apos;ll swim erratically.
+        </description>
+    </record>
+    <record>
+        <id>tip15
+        </id>
+        <icon>icon_lightbulb.png
+        </icon>
+        <title>Rate Us!
+        </title>
+        <description>If you like the game, please give us a 5-star rating!
+        </description>
+    </record>
+    <record>
+        <id>tip16
+        </id>
+        <icon>food_icon_01.png
+        </icon>
+        <title>Feed Your Fish!
+        </title>
+        <description>Feed your fish today and get rewards tomorrow!  See the Tank Store&apos;s Food tab!
+        </description>
+    </record>
+    <record>
+        <id>tip17
+        </id>
+        <icon>icon_tip21.jpg
+        </icon>
+        <title>Link Your Account
+        </title>
+        <description>In the Settings screen, once you&apos;ve linked your account to the game you will have access to new features (such as being able to save your game and load it to a different device!).
+        </description>
+    </record>
+</csv_data_records>

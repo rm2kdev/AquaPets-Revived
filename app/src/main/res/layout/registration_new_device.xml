@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ScrollView
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <RelativeLayout
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/logoImage"
+                android:background="@drawable/intro_logo"
+                android:layout_width="@dimen/registration_icon_width"
+                android:layout_height="@dimen/registration_icon_height"
+                android:layout_centerHorizontal="true"/>
+            <TextView
+                android:textSize="@dimen/registration_title_textSize"
+                android:id="@+id/titleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="YOU&apos;RE ON A NEW DEVICE"
+                android:layout_below="@+id/logoImage"
+                android:layout_centerHorizontal="true"/>
+            <TextView
+                android:textSize="@dimen/registration_large_textSize"
+                android:gravity="center"
+                android:id="@+id/infoText"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="We noticed that you&apos;re on a new device. Tap on the &quot;Continue&quot; button to retrieve your last saved game."
+                android:layout_below="@+id/titleText"
+                android:layout_centerHorizontal="true"/>
+            <Button
+                android:textSize="@dimen/tank_management_button_font_size"
+                android:textColor="#ffffffff"
+                android:gravity="center"
+                android:id="@+id/continueButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="20dp"
+                android:text="CONTINUE"
+                android:maxLines="1"
+                android:minLines="1"
+                android:layout_below="@+id/infoText"
+                style="@style/gray_launcher_button"/>
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

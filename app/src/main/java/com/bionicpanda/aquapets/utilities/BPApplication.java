@@ -1,0 +1,301 @@
+package com.bionicpanda.aquapets.utilities;
+
+import android.app.Application;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.telephony.TelephonyManager;
+import com.bionicpanda.aquapets.R;
+import com.bionicpanda.aquapets.game.PlayerData;
+import com.bionicpanda.aquapets.game.aw;
+import com.flurry.org.apache.avro.file.DataFileConstants;
+import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.Date;
+
+/* loaded from: classes.dex */
+public class BPApplication extends Application {
+    private static Typeface F;
+
+    /* renamed from: a, reason: collision with root package name */
+    public static com.bionicpanda.aquapets.game.v f338a;
+    public static com.bionicpanda.aquapets.game.j b;
+    public static com.bionicpanda.aquapets.game.ap c;
+    public static com.bionicpanda.aquapets.game.a d;
+    public static com.bionicpanda.aquapets.game.s e;
+    public static com.bionicpanda.aquapets.game.v f;
+    public static boolean g = false;
+    public static boolean h = false;
+    public static boolean i = false;
+    public static double m;
+    public static String n;
+    public static Date o;
+    public static boolean p;
+    private static am s;
+    private static com.bionicpanda.aquapets.servercommunication.l t;
+    private static PlayerData u;
+    private com.bionicpanda.aquapets.game.aj A;
+    private com.bionicpanda.aquapets.game.as B;
+    private aw C;
+    private com.bionicpanda.aquapets.game.ac D;
+    private com.bionicpanda.aquapets.game.ah E;
+    private int G;
+    private int H;
+    private int I;
+    private int J;
+    public ar j;
+    public com.bionicpanda.aquapets.game.f k;
+    public b l;
+    public long q;
+    public boolean r;
+    private com.bionicpanda.aquapets.game.b v;
+    private com.bionicpanda.aquapets.game.t w;
+    private com.bionicpanda.aquapets.game.w x;
+    private com.bionicpanda.aquapets.game.aq y;
+    private com.bionicpanda.aquapets.game.k z;
+
+    @Override // android.app.Application
+    public void onCreate() {
+        AnonymousClass1 anonymousClass1 = null;
+        o = null;
+        if (F == null) {
+            try {
+                F = Typeface.createFromAsset(getApplicationContext().getAssets(), "fonts/wonkers.ttf");
+            } catch (Exception e2) {
+                c.a("COULD NOT LOAD FONT ", new Object[0]);
+                c.a("1" + e2.toString(), new Object[0]);
+                e2.printStackTrace(new PrintWriter(new StringWriter()));
+            }
+        }
+        TelephonyManager telephonyManager = (TelephonyManager) getSystemService("phone");
+        n = telephonyManager.getDeviceId();
+        if (n == null) {
+            n = telephonyManager.getSubscriberId();
+        }
+        if (n == null) {
+            n = PlayerData.csf;
+        }
+        try {
+            m = Double.parseDouble(getApplicationContext().getPackageManager().getPackageInfo(getApplicationContext().getPackageName(), 0).versionName.replace(".", PlayerData.csf));
+            c.a("VERSION NAME: " + m, new Object[0]);
+        } catch (PackageManager.NameNotFoundException e3) {
+            e3.printStackTrace();
+        }
+        s = new am();
+        t = new com.bionicpanda.aquapets.servercommunication.l();
+        u = s.a(this);
+        if (u.firstSessionEverRecorded > 0) {
+            o = new Date(u.firstSessionEverRecorded);
+        }
+        if (u.getDeviceInfo() == null || u.getDeviceInfo().equalsIgnoreCase(DataFileConstants.NULL_CODEC) || u.getDeviceInfo().equalsIgnoreCase("e30=")) {
+            u.setDeviceInfo(r.b((TelephonyManager) getSystemService("phone"), getContentResolver(), true, u.getUUID()));
+        }
+        p = getResources().getBoolean(R.bool.is_device_kindle);
+        this.j = new ar(u.soundOn);
+        this.l = new b(this);
+        this.l.execute(new Object[0]);
+        this.k = new com.bionicpanda.aquapets.game.f();
+        c.a("DEVICE INFO = " + u.getDeviceInfo(), new Object[0]);
+        f();
+        g();
+        j();
+        k();
+        this.q = 0L;
+        this.r = false;
+        Resources resources = getApplicationContext().getResources();
+        a(new com.bionicpanda.aquapets.game.b(resources));
+        a(new com.bionicpanda.aquapets.game.t(resources));
+        a(new com.bionicpanda.aquapets.game.w(resources));
+        a(new com.bionicpanda.aquapets.game.aq(resources));
+        a(new com.bionicpanda.aquapets.game.k(resources));
+        a(new com.bionicpanda.aquapets.game.aj(resources));
+        a(new com.bionicpanda.aquapets.game.as(resources));
+        a(new aw(resources));
+        a(new com.bionicpanda.aquapets.game.ac(resources));
+        a(new com.bionicpanda.aquapets.game.ah(this, resources));
+    }
+
+    public static Typeface a() {
+        return F;
+    }
+
+    public static PlayerData b() {
+        w();
+        return u;
+    }
+
+    public void a(PlayerData playerData) {
+        u = playerData;
+        this.j.a(u.soundOn);
+        u.tankChanged = true;
+    }
+
+    private static void w() {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - u.lastBaitAwarded;
+        int i2 = (int) (j / 300000);
+        c.b("BAIT TO ADD:  " + j + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + i2);
+        if (i2 > 0) {
+            u.addBaitToInventory(PlayerData.DEFAULT_BAIT, i2);
+            u.lastBaitAwarded = currentTimeMillis;
+        }
+    }
+
+    public void b(PlayerData playerData) {
+        u = playerData;
+        w();
+        playerData.apkVersion = m;
+        synchronized (this) {
+            s.a(this, u);
+        }
+    }
+
+    public void a(String str) {
+        synchronized (this) {
+            t.a(this, str);
+        }
+    }
+
+    public void c() {
+        synchronized (this) {
+            t.a(this);
+        }
+    }
+
+    public String d() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e2) {
+            return PlayerData.csf;
+        }
+    }
+
+    public boolean e() {
+        return this.G >= this.H;
+    }
+
+    public void f() {
+        this.G = 0;
+    }
+
+    public void g() {
+        this.H = 1;
+    }
+
+    public void a(int i2) {
+        this.G += i2;
+    }
+
+    public void h() {
+        if (this.H < 16) {
+            this.H *= 2;
+        }
+    }
+
+    public boolean i() {
+        return this.I >= this.J;
+    }
+
+    public void j() {
+        this.I = 0;
+    }
+
+    public void k() {
+        this.J = 1;
+    }
+
+    public void b(int i2) {
+        this.I += i2;
+    }
+
+    public void l() {
+        if (this.J < 16) {
+            this.J *= 2;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void x() {
+    }
+
+    public com.bionicpanda.aquapets.game.w m() {
+        return this.x;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.w wVar) {
+        this.x = wVar;
+    }
+
+    public com.bionicpanda.aquapets.game.b n() {
+        return this.v;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.b bVar) {
+        this.v = bVar;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.t tVar) {
+        this.w = tVar;
+    }
+
+    public com.bionicpanda.aquapets.game.t o() {
+        return this.w;
+    }
+
+    public com.bionicpanda.aquapets.game.aq p() {
+        return this.y;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.aq aqVar) {
+        this.y = aqVar;
+    }
+
+    public com.bionicpanda.aquapets.game.k q() {
+        return this.z;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.k kVar) {
+        this.z = kVar;
+    }
+
+    public com.bionicpanda.aquapets.game.aj r() {
+        return this.A;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.aj ajVar) {
+        this.A = ajVar;
+    }
+
+    public com.bionicpanda.aquapets.game.as s() {
+        return this.B;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.as asVar) {
+        this.B = asVar;
+    }
+
+    public aw t() {
+        return this.C;
+    }
+
+    public void a(aw awVar) {
+        this.C = awVar;
+    }
+
+    public com.bionicpanda.aquapets.game.ac u() {
+        return this.D;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.ac acVar) {
+        this.D = acVar;
+    }
+
+    public com.bionicpanda.aquapets.game.ah v() {
+        return this.E;
+    }
+
+    public void a(com.bionicpanda.aquapets.game.ah ahVar) {
+        this.E = ahVar;
+    }
+}
