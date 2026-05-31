@@ -36,7 +36,7 @@ public class TankWallCommentStore {
             JSONArray jSONArray = new JSONArray(str);
             int i = 0;
             z = false;
-            while (ScreenshotCaptureCallback < jSONArray.length()) {
+            while (i < jSONArray.length()) {
                 try {
                     jSONObject = jSONArray.getJSONObject(i);
                     String string = jSONObject.getString(PropertyConfiguration.USER);

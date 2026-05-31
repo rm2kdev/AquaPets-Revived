@@ -13,7 +13,7 @@ class SocialFacebookFriendsTask extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ SocialActivity f227a;
 
-    private FishFoodCatalog(SocialActivity socialActivity) {
+    private SocialFacebookFriendsTask(SocialActivity socialActivity) {
         this.f227a = socialActivity;
     }
 

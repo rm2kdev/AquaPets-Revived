@@ -13,7 +13,7 @@ public class BragAlbumFacebookCallback implements Request.Callback {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GameMainMenuActivity f241a;
 
-    public TankSceneController(GameMainMenuActivity gameMainMenuActivity) {
+    public BragAlbumFacebookCallback(GameMainMenuActivity gameMainMenuActivity) {
         this.f241a = gameMainMenuActivity;
     }
 

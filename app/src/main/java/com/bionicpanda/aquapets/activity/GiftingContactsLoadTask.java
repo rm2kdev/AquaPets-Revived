@@ -10,7 +10,7 @@ public class GiftingContactsLoadTask extends AsyncTask<Object, Object, Object> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GiftingActivity f249a;
 
-    public CategoryAchievementCatalog(GiftingActivity giftingActivity) {
+    public GiftingContactsLoadTask(GiftingActivity giftingActivity) {
         this.f249a = giftingActivity;
     }
 

@@ -23,7 +23,7 @@ public class InviteContactListAdapter extends BaseAdapter implements View.OnClic
     protected com.bionicpanda.aquapets.game.InviteContact c;
     protected View d;
 
-    public FishSprite(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.InviteContact> arrayList) {
+    public InviteContactListAdapter(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.InviteContact> arrayList) {
         this.b = new WeakReference<>(bPListActivity);
         this.f246a = arrayList;
     }
@@ -86,7 +86,7 @@ public class InviteContactListAdapter extends BaseAdapter implements View.OnClic
         boolean z;
         GiftingActivity giftingActivity = (GiftingActivity) this.b.get();
         i = GiftingActivity.M;
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             z = giftingActivity.K;
             if (!z) {
                 com.bionicpanda.aquapets.game.InviteContact oVar = this.f246a.get(view.getId());

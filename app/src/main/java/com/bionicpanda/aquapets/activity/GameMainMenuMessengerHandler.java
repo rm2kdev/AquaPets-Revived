@@ -11,7 +11,7 @@ class GameMainMenuMessengerHandler extends Handler {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GameMainMenuActivity f242a;
 
-    m(GameMainMenuActivity gameMainMenuActivity) {
+    GameMainMenuMessengerHandler(GameMainMenuActivity gameMainMenuActivity) {
         this.f242a = gameMainMenuActivity;
     }
 

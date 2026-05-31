@@ -6,7 +6,7 @@ Decompiled Android game being deobfuscated on branch **`deobfuscation`**.
 
 - **Repo:** AquaPets-Revived (Gradle Android app)
 - **Package focus:** `com.bionicpanda.aquapets.game`
-- **Build:** `.\gradlew.bat assembleDebug` (requires Android SDK). Gradle 8.9 wrapper in repo.
+- **Build:** `.\gradlew.bat assembleDebug` (requires Android SDK). Gradle 8.9 + AGP 8.7.2.
 
 ## Key classes (obfuscated → target names)
 
@@ -130,7 +130,17 @@ Renamed 35 utilities classes: IAB stack (`IabHelper`, `IabResult`, `IabPurchaseI
 
 Stale `game.*` FQN references updated project-wide; renamed `game/al`→`TwitterOAuthRequestTask`, `game/ao`→`PlayerDataXmlHandler`, `servercommunication/n`→`VersionUpdateEvent`, `a/a`→`LoopingAnimationDrawable`, `a/b`→`PausableRotateAnimation`; fixed enum `FishingRodState`, `FishSprite extends TiledAnimatedSprite`, catalog return types, duplicate stub cleanup. Scripts: `tools/chunk8_complete.py`, `tools/chunk8_fix_short_types.py`, `tools/fix_stale_refs.py`, `tools/cleanup_deobfuscation.py`.
 
-**P0 repair (2026-05):** `tools/fix_chunk8_p0_corruption.py` — restored `FishSprite` float param `f` (not `ScreenshotHelper`), `TankSceneController` field decls (`aa`–`ar`, `finishListenerRef`, `lastShakeTimeMs`), `showFloatingRewardText` / `createSceneWithParams`, `BaseGameCanvas` touch types; FQN `game.ad`/`ae`/`j` → `FriendProfile`/`FriendList`/`BaitDefinition` in GMM + BaitShop. Remaining: `ScreenshotCaptureCallback` misused as loop index in `PlayerData` / `FishingCatchState` / etc.; GMM dialog stubs.
+**P0 repair (2026-05):** `tools/fix_chunk8_p0_corruption.py` — restored `FishSprite` float param `f` (not `ScreenshotHelper`), `TankSceneController` field decls (`aa`–`ar`, `finishListenerRef`, `lastShakeTimeMs`), `showFloatingRewardText` / `createSceneWithParams`, `BaseGameCanvas` touch types; FQN `game.ad`/`ae`/`j` → `FriendProfile`/`FriendList`/`BaitDefinition` in GMM + BaitShop.
+
+### Chunk 15 — Gradle + chunk-8 expression fallout — **partial (2026-05-31)**
+
+- **Gradle:** AGP 4.2.2 → 8.7.2 (settings pluginManagement), `compileSdk 34`, `namespace`, `gradle.properties`. Fixes `IncrementalTaskInputs` / Gradle 8.9 mismatch.
+- **ScreenshotCaptureCallback loop-index corruption:** per-file repair via `tools/fix_chunk8_screenshot_corruption.py` (~20 files: `PlayerData`, widgets, activities, `FishingCatchState`, `TutorialTipState`, etc.). Legitimate interface usages in `RenderHelper` / `GlScreenshotCapture` / `GameCanvasActivity` untouched.
+- **Constructor-name corruption:** `tools/fix_constructor_names.py` + manual fixes (`BragAlbumFacebookCallback`, EGL choosers, social adapters, `FishNameComparator` class decl, …).
+- **TankSceneController second pass:** parallax local vars in `setupParallaxLayers()`, `this.au` pearl-fish list (was `ParallaxLayer`), renamed `l/m/n` → `initializeSceneRuntime` / `setupParallaxLayers` / `spawnFishFromSlots`.
+- **Structural:** `GameCanvasActivity`, `LiveWallpaperActivity`, `GiftingActivity` extra braces; `AquaPetsDialogBuilder` assignment corruption.
+- **Build result:** `com.bionicpanda.aquapets.*` compiles cleanly; **45 errors remain** in bundled SDK sources (`com.facebook.*`, `com.flurry.*`, Jackson) — `??` JADX artifacts, pre-existing.
+- **Still blocked:** GMM `onCreateDialog` / `onPrepareDialog` stubs (no APK in repo); third-party `??` decompilation repair.
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
@@ -194,3 +204,5 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `chunk9_animation_package.py` — Rename package `a` → `animation`
 - `chunk10_fix_corruption.py` — Fix animationctivity corruption + PlatformUtil flag
 - `chunk11_bpapplication_stubs.py` — BPApplication catalog fixes + stub method repair
+- `fix_chunk8_screenshot_corruption.py` — per-file `ScreenshotCaptureCallback` loop-index repair
+- `fix_constructor_names.py` — restore constructors whose name ≠ enclosing class

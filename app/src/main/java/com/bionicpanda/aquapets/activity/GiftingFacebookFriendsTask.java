@@ -11,7 +11,7 @@ public class GiftingFacebookFriendsTask extends AsyncTask<Object, Object, Object
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GiftingActivity f248a;
 
-    public CategoryAchievementDefinition(GiftingActivity giftingActivity) {
+    public GiftingFacebookFriendsTask(GiftingActivity giftingActivity) {
         this.f248a = giftingActivity;
     }
 

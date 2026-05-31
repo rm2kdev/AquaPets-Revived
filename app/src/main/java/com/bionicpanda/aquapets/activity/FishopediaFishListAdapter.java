@@ -13,7 +13,7 @@ class FishopediaFishListAdapter extends BaseAdapter {
     /* renamed from: a, reason: collision with root package name */
     private final Context f238a;
 
-    public ScreenshotCaptureCallback(Context context) {
+    public FishopediaFishListAdapter(Context context) {
         this.f238a = context;
     }
 

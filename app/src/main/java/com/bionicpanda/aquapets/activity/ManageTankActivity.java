@@ -526,7 +526,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (ScreenshotCaptureCallback != 4) {
+        if (i != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

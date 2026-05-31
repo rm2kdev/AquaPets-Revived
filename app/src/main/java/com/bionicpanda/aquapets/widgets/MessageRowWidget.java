@@ -31,7 +31,7 @@ public class MessageRowWidget extends RelativeLayout {
         Resources resources = context.getResources();
         try {
             this.b = new RelativeLayout(context);
-            this.b.setBackgroundColor(Color.parseColor(ScreenshotCaptureCallback % 2 == 0 ? "#BEE6F4" : "#99D6EC"));
+            this.b.setBackgroundColor(Color.parseColor(i % 2 == 0 ? "#BEE6F4" : "#99D6EC"));
             this.b.setId(2001);
             this.c = new RelativeLayout(context);
             this.c.setId(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
@@ -106,7 +106,7 @@ public class MessageRowWidget extends RelativeLayout {
 
     public void a(Context context, com.bionicpanda.aquapets.game.TankWallComment nVar, int i) {
         Resources resources = context.getResources();
-        this.b.setBackgroundColor(Color.parseColor(ScreenshotCaptureCallback % 2 == 0 ? "#BEE6F4" : "#99D6EC"));
+        this.b.setBackgroundColor(Color.parseColor(i % 2 == 0 ? "#BEE6F4" : "#99D6EC"));
         this.d.setText(nVar.b());
         this.d.setTextColor(Color.parseColor("#224188"));
         this.e.setText(nVar.a());

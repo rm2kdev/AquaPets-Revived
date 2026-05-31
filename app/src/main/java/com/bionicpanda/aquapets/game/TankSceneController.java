@@ -776,7 +776,7 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
-        l();
+        initializeSceneRuntime();
         final org.anddev.andengine.d.c.b scene = new org.anddev.andengine.d.c.b();
         scene.e(this.touchScaleX);
         scene.f(this.touchScaleY);
@@ -882,8 +882,8 @@ public class TankSceneController {
                 }
             }
         });
-        m();
-        n();
+        setupParallaxLayers();
+        spawnFishFromSlots();
         scene.a(this.finishListenerRef.get());
         scene.a((org.anddev.andengine.d.c.a.c) this.parallaxScroller);
         b(i, str);
@@ -912,7 +912,7 @@ public class TankSceneController {
         return scene;
     }
 
-    private void l() {
+    private void initializeSceneRuntime() {
         this.lastShakeTimeMs = System.currentTimeMillis();
         this.fishSprites = new ArrayList<>();
         this.renderHelper = new RenderHelper();
@@ -952,29 +952,29 @@ public class TankSceneController {
         a(this.tankEventListenerRef.get().c_());
     }
 
-    private void m() {
+    private void setupParallaxLayers() {
         this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
         float c = this.screenHeight - (this.backgroundMid.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
         float c2 = this.screenHeight - (this.backgroundNear.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
         ParallaxLayer parallaxLayerVar = new ParallaxLayer(0.0f, new org.anddev.andengine.d.e.d(0.0f, -(this.backgroundFar.c() * ((1.0f - this.touchScaleY) / 2.0f)), this.backgroundFar));
         ParallaxLayer parallaxLayerVar2 = new ParallaxLayer(0.16666667f, new org.anddev.andengine.d.e.d(0.0f, c, this.backgroundMid));
-        ParallaxLayer auVar3 = new ParallaxLayer(0.33333334f, new org.anddev.andengine.d.e.d(0.0f, c2, this.backgroundNear));
-        auVar2.a(this.touchScaleX);
-        auVar3.a(this.touchScaleX);
-        auVar.a(this.touchScaleX);
-        auVar2.b(this.touchScaleY);
-        auVar3.b(this.touchScaleY);
-        auVar.b(this.touchScaleY);
-        this.parallaxScroller.a(auVar);
-        this.parallaxScroller.a(auVar2);
-        this.parallaxScroller.a(auVar3);
+        ParallaxLayer parallaxLayerVar3 = new ParallaxLayer(0.33333334f, new org.anddev.andengine.d.e.d(0.0f, c2, this.backgroundNear));
+        parallaxLayerVar2.a(this.touchScaleX);
+        parallaxLayerVar3.a(this.touchScaleX);
+        parallaxLayerVar.a(this.touchScaleX);
+        parallaxLayerVar2.b(this.touchScaleY);
+        parallaxLayerVar3.b(this.touchScaleY);
+        parallaxLayerVar.b(this.touchScaleY);
+        this.parallaxScroller.a(parallaxLayerVar);
+        this.parallaxScroller.a(parallaxLayerVar2);
+        this.parallaxScroller.a(parallaxLayerVar3);
         this.parallaxScroller.b(3.0f);
     }
 
-    private void n() {
+    private void spawnFishFromSlots() {
         float f;
         float nextFloat;
-        this.ParallaxLayer = new ArrayList<>();
+        this.au = new ArrayList<>();
         if (this.i != null && this.i.size() > 0) {
             int i = 0;
             while (true) {
@@ -1021,7 +1021,7 @@ public class TankSceneController {
                                     this.fishSprites.get(this.fishSprites.size() - 1).startGlowing();
                                 }
                                 if (this.aT && z2) {
-                                    this.ParallaxLayer.add(Integer.valueOf(this.fishSprites.size() - 1));
+                                    this.au.add(Integer.valueOf(this.fishSprites.size() - 1));
                                 }
                                 i6 = i7 + 1;
                             }
@@ -1031,8 +1031,8 @@ public class TankSceneController {
                 }
                 i = i2 + 1;
             }
-            if (this.ParallaxLayer.size() > 0) {
-                this.dailyPearlFishIndex = this.ParallaxLayer.get(b.nextInt(this.ParallaxLayer.size())).intValue();
+            if (this.au.size() > 0) {
+                this.dailyPearlFishIndex = this.au.get(b.nextInt(this.au.size())).intValue();
             } else {
                 this.dailyPearlFishIndex = -1;
             }

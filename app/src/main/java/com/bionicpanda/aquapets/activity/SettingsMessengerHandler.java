@@ -9,7 +9,7 @@ class SettingsMessengerHandler extends Handler {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ SettingsActivity f253a;
 
-    y(SettingsActivity settingsActivity) {
+    SettingsMessengerHandler(SettingsActivity settingsActivity) {
         this.f253a = settingsActivity;
     }
 

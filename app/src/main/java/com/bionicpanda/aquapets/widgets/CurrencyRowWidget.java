@@ -58,14 +58,14 @@ public class CurrencyRowWidget extends RelativeLayout {
     public void a(Context context, String str, int i) {
         Resources resources = context.getResources();
         this.d = new TextView(context);
-        this.d.setId(ScreenshotCaptureCallback + 9700);
+        this.d.setId(i + 9700);
         this.d.setText(str);
         this.d.setTypeface(BPApplication.a());
         this.d.setTextSize(0, resources.getDimension(R.dimen.currency_num_font_size));
         this.d.setTextColor(-1);
         this.d.setPadding(0, 7, 0, 0);
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
-        layoutParams.addRule(1, ScreenshotCaptureCallback + 9000);
+        layoutParams.addRule(1, i + 9000);
         layoutParams.setMargins(7, 0, 0, 0);
         addView(this.d, layoutParams);
     }
@@ -78,8 +78,8 @@ public class CurrencyRowWidget extends RelativeLayout {
         this.e.setTextSize(0, resources.getDimension(R.dimen.currency_num_font_size));
         this.e.setTextColor(-16777216);
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
-        layoutParams.addRule(1, ScreenshotCaptureCallback + 9000);
-        layoutParams.addRule(3, ScreenshotCaptureCallback + 9700);
+        layoutParams.addRule(1, i + 9000);
+        layoutParams.addRule(3, i + 9700);
         layoutParams.setMargins(7, 0, 0, 0);
         addView(this.e, layoutParams);
     }

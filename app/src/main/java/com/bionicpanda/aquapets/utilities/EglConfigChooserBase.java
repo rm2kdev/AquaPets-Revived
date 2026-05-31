@@ -13,7 +13,7 @@ public abstract class EglConfigChooserBase implements GLSurfaceView.EGLConfigCho
 
     abstract EGLConfig a(EGL10 egl10, EGLDisplay eGLDisplay, EGLConfig[] eGLConfigArr);
 
-    public BaitDefinition(int[] iArr) {
+    public EglConfigChooserBase(int[] iArr) {
         this.f361a = iArr;
     }
 

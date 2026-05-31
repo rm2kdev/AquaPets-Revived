@@ -15,7 +15,7 @@ class SocialFriendListAdapter extends BaseAdapter implements View.OnClickListene
     /* renamed from: a, reason: collision with root package name */
     private final WeakReference<SocialActivity> f225a;
 
-    public FishCategoryComparator(SocialActivity socialActivity) {
+    public SocialFriendListAdapter(SocialActivity socialActivity) {
         this.f225a = new WeakReference<>(socialActivity);
     }
 

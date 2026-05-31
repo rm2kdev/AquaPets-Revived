@@ -412,7 +412,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         if (S) {
             U.a(i, i2, intent);
         }
-        if (ScreenshotCaptureCallback == 2) {
+        if (i == 2) {
             c();
         }
     }
@@ -662,7 +662,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (ScreenshotCaptureCallback != 4) {
+        if (i != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

@@ -37,7 +37,7 @@ public class FriendRowWidget extends RelativeLayout {
         Resources resources = context.getResources();
         try {
             this.c = new RelativeLayout(context);
-            this.c.setId(ScreenshotCaptureCallback + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
+            this.c.setId(i + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
             layoutParams.addRule(5);
             layoutParams.addRule(15);

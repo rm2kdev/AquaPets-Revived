@@ -429,7 +429,7 @@ public final class PlayerData {
                     XP_TO_NEXT_LEVEL[i] = 100;
                     break;
                 default:
-                    XP_TO_NEXT_LEVEL[i] = (ScreenshotCaptureCallback / 10) * 100;
+                    XP_TO_NEXT_LEVEL[i] = (i / 10) * 100;
                     break;
             }
         }
@@ -458,7 +458,7 @@ public final class PlayerData {
         long currentTimeMillis = System.currentTimeMillis();
         int i = (int) ((currentTimeMillis - this.lastBaitAwarded) / 300000);
         int i2 = ((int) ((currentTimeMillis - this.lastEnergyAwarded) / 300000)) * 1;
-        if (ScreenshotCaptureCallback > 0) {
+        if (i > 0) {
             addBaitToInventory(DEFAULT_BAIT, i);
             this.lastBaitAwarded = currentTimeMillis;
         }

@@ -10,7 +10,7 @@ class TwitterOAuthVerifierTask extends AsyncTask<String, Void, Void> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ PrepareTwitterOAuthActivity f252a;
 
-    private FoodPelletProjectile(PrepareTwitterOAuthActivity prepareTwitterOAuthActivity) {
+    private TwitterOAuthVerifierTask(PrepareTwitterOAuthActivity prepareTwitterOAuthActivity) {
         this.f252a = prepareTwitterOAuthActivity;
     }
 

@@ -165,13 +165,13 @@ public class CategoryRowWidget extends RelativeLayout {
                 i = (fishFromInventory > value.b ? value.b : fishFromInventory) + i;
             }
             this.k.setVisibility(0);
-            this.k.setText(((ScreenshotCaptureCallback * 100) / hashMap.size()) + "%");
+            this.k.setText(((i * 100) / hashMap.size()) + "%");
             if (Build.VERSION.SDK_INT >= 11) {
-                this.f.setScaleX(((ScreenshotCaptureCallback * 100) / hashMap.size()) / 100.0f);
+                this.f.setScaleX(((i * 100) / hashMap.size()) / 100.0f);
                 this.e.setVisibility(0);
                 this.f.setVisibility(0);
             } else {
-                this.h.setProgress((ScreenshotCaptureCallback * 100) / hashMap.size());
+                this.h.setProgress((i * 100) / hashMap.size());
                 this.h.setVisibility(0);
             }
         } catch (Exception e) {
@@ -206,13 +206,13 @@ public class CategoryRowWidget extends RelativeLayout {
             this.k.setVisibility(0);
             if (Build.VERSION.SDK_INT >= 11) {
                 this.f.setVisibility(0);
-                this.f.setScaleX(((ScreenshotCaptureCallback * 100) / hashMap.size()) / 100.0f);
+                this.f.setScaleX(((i * 100) / hashMap.size()) / 100.0f);
                 this.e.setVisibility(0);
             } else {
-                this.h.setProgress((ScreenshotCaptureCallback * 100) / hashMap.size());
+                this.h.setProgress((i * 100) / hashMap.size());
                 this.h.setVisibility(0);
             }
-            this.k.setText(((ScreenshotCaptureCallback * 100) / hashMap.size()) + "%");
+            this.k.setText(((i * 100) / hashMap.size()) + "%");
         }
         if (this.f382a.f.equalsIgnoreCase("pearls")) {
             this.g.setImageResource(R.drawable.icon_pearl_small);

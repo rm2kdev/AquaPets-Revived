@@ -9,12 +9,12 @@ public class ParallaxLayer {
     final float f276a;
     final org.anddev.andengine.d.d.c b;
 
-    public ParallaxLayer(float f, org.anddev.andengine.d.d.FishingMinigame fishingMinigameVar) {
+    public ParallaxLayer(float f, org.anddev.andengine.d.d.c cVar) {
         this.f276a = f;
         this.b = cVar;
     }
 
-    public void a(GL10 gl10, float f, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar, float f2, float f3, boolean z) {
+    public void a(GL10 gl10, float f, org.anddev.andengine.c.a.a aVar, float f2, float f3, boolean z) {
         float f4;
         float f5;
         float f6;

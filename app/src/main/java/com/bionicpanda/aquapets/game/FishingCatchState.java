@@ -198,7 +198,7 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public int compareTo(FishingCatchState afVar) {
         int i = this.d - afVar.d;
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             int i2 = this.i.equalsIgnoreCase("coins") ? 1 : 0;
             if (this.i.equalsIgnoreCase("pearls")) {
                 i2 = 2;
@@ -208,16 +208,16 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
             }
             i = i2 - (afVar.i.equalsIgnoreCase("friends") ? 3 : afVar.i.equalsIgnoreCase("pearls") ? 2 : afVar.i.equalsIgnoreCase("coins") ? 1 : 0);
         }
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             i = this.j - afVar.j;
         }
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             i = this.c.compareTo(afVar.c);
         }
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             i = this.b.compareTo(afVar.b);
         }
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             return this.f - afVar.f;
         }
         return i;

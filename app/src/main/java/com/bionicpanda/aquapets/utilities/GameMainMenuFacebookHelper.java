@@ -12,7 +12,7 @@ import com.tapjoy.TapjoyConstants;
 public class GameMainMenuFacebookHelper extends FacebookLoginHelper {
     private GameMainMenuActivity d;
 
-    public InviteContact(GameMainMenuActivity gameMainMenuActivity) {
+    public GameMainMenuFacebookHelper(GameMainMenuActivity gameMainMenuActivity) {
         super(gameMainMenuActivity);
         this.d = gameMainMenuActivity;
     }

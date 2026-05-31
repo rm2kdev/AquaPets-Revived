@@ -157,8 +157,8 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         for (int i2 = 0; i2 < this.f170a.size(); i2++) {
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (ScreenshotCaptureCallback > 0) {
-                layoutParams.addRule(3, this.j.getChildAt(ScreenshotCaptureCallback - 1).getId());
+            if (i > 0) {
+                layoutParams.addRule(3, this.j.getChildAt(i - 1).getId());
             }
             com.bionicpanda.aquapets.widgets.RodShopRowWidget nVar = new com.bionicpanda.aquapets.widgets.RodShopRowWidget(getApplicationContext(), this.f170a.get(i2), playerData, i2);
             com.bionicpanda.aquapets.utilities.LogUtil.a(this.f170a.get(i2).f271a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.currentRod, new Object[0]);
@@ -166,7 +166,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 this.s = nVar;
                 com.bionicpanda.aquapets.utilities.LogUtil.a("ROD SELECTED", new Object[0]);
             }
-            nVar.setId(ScreenshotCaptureCallback + 20000);
+            nVar.setId(i + 20000);
             i++;
             this.j.addView(nVar, layoutParams);
             nVar.a().setOnClickListener(this);

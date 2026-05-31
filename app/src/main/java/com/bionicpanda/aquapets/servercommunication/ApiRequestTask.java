@@ -56,7 +56,7 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     String i = PlayerData.csf;
     AsyncTask<Object, Integer, Object> k = null;
 
-    i() {
+    ApiRequestTask() {
     }
 
     public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, List<NameValuePair> list, AsyncTask<Object, Integer, Object> asyncTask) {
@@ -223,7 +223,7 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                 int length = strArr.length;
                 int i = 0;
                 while (true) {
-                    if (ScreenshotCaptureCallback >= length) {
+                    if (i >= length) {
                         z = false;
                         break;
                     }

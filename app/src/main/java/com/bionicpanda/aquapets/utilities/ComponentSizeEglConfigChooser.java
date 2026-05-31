@@ -15,7 +15,7 @@ public class ComponentSizeEglConfigChooser extends EglConfigChooserBase {
     protected int g;
     private final int[] h;
 
-    public BaitCatalog(int i, int i2, int i3, int i4, int i5, int i6) {
+    public ComponentSizeEglConfigChooser(int i, int i2, int i3, int i4, int i5, int i6) {
         super(new int[]{12324, i, 12323, i2, 12322, i3, 12321, i4, 12325, i5, 12326, i6, 12344});
         this.h = new int[1];
         this.b = i;

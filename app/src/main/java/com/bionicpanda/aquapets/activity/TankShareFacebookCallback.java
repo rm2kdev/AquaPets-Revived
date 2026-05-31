@@ -11,7 +11,7 @@ public class TankShareFacebookCallback implements Request.Callback {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ TankShareActivity f228a;
 
-    public FriendProfile(TankShareActivity tankShareActivity) {
+    public TankShareFacebookCallback(TankShareActivity tankShareActivity) {
         this.f228a = tankShareActivity;
     }
 

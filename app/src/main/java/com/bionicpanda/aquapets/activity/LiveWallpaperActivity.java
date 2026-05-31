@@ -21,6 +21,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
+public class LiveWallpaperActivity extends BaseLiveWallpaperService implements SensorEventListener, com.bionicpanda.aquapets.utilities.FoodDropListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.FinishListener, com.bionicpanda.aquapets.utilities.TankEventListener {
 
     private static boolean isFeedCheckDue(Date today, Date previous) {
         if (today.getDate() > previous.getDate()) {
@@ -36,7 +37,6 @@ import org.json.JSONObject;
         return today.getYear() > previous.getYear();
     }
 
-public class LiveWallpaperActivity extends BaseLiveWallpaperService implements SensorEventListener, com.bionicpanda.aquapets.utilities.FoodDropListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.FinishListener, com.bionicpanda.aquapets.utilities.TankEventListener {
     private static final Random b = new Random();
     private static PlayerData c;
     private SensorManager d;
@@ -98,7 +98,6 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
         if (!this.d.registerListener(this, this.d.getDefaultSensor(2), 1)) {
             this.d.unregisterListener(this);
         }
-    }
     }
 
     @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService

@@ -193,8 +193,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             com.bionicpanda.aquapets.utilities.LogUtil.a("Sorting tank widget " + i2, new Object[0]);
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (ScreenshotCaptureCallback > 0) {
-                layoutParams.addRule(3, this.j.getChildAt(ScreenshotCaptureCallback - 1).getId());
+            if (i > 0) {
+                layoutParams.addRule(3, this.j.getChildAt(i - 1).getId());
             }
             com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget oVar = new com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget(getApplicationContext(), (TankBackgroundDefinition) arrayList.get(i2), playerData, i2);
             com.bionicpanda.aquapets.utilities.LogUtil.a("tank widget created " + playerData.getCurrentTankBackground() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((TankBackgroundDefinition) arrayList.get(i2)).d, new Object[0]);
@@ -226,8 +226,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         for (int i2 = 0; i2 < this.b.size(); i2++) {
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (ScreenshotCaptureCallback > 0) {
-                layoutParams.addRule(3, this.k.getChildAt(ScreenshotCaptureCallback - 1).getId());
+            if (i > 0) {
+                layoutParams.addRule(3, this.k.getChildAt(i - 1).getId());
             }
             com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget iVar = new com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget(getApplicationContext(), this.b.get(i2), playerData, i2);
             if (!playerData.purchasedFoodContains(this.b.get(i2).id)) {
@@ -739,7 +739,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (ScreenshotCaptureCallback != 4) {
+        if (i != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

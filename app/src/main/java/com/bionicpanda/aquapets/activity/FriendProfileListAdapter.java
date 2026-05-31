@@ -22,7 +22,7 @@ public class FriendProfileListAdapter extends BaseAdapter implements View.OnClic
     protected View c;
     protected com.bionicpanda.aquapets.game.FriendProfile d;
 
-    public FishIdComparator(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.FriendProfile> arrayList) {
+    public FriendProfileListAdapter(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.FriendProfile> arrayList) {
         this.f247a = arrayList;
         this.b = new WeakReference<>(bPListActivity);
     }
@@ -81,7 +81,7 @@ public class FriendProfileListAdapter extends BaseAdapter implements View.OnClic
     public void onClick(View view) {
         int i;
         i = GiftingActivity.M;
-        if (ScreenshotCaptureCallback == 0) {
+        if (i == 0) {
             com.bionicpanda.aquapets.game.FriendProfile adVar = this.f247a.get(view.getId());
             GiftingActivity giftingActivity = (GiftingActivity) this.b.get();
             if (!giftingActivity.a(adVar)) {

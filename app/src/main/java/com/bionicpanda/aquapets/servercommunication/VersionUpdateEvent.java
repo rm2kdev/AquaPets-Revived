@@ -4,7 +4,7 @@ import android.content.Context;
 
 /* loaded from: classes.dex */
 public class VersionUpdateEvent extends ServerEvent {
-    public TankWallComment() {
+    public VersionUpdateEvent() {
         this.b = 900;
         this.d = 1002;
         this.f331a = "0001";

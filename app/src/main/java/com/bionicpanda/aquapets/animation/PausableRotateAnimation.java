@@ -20,7 +20,7 @@ public class PausableRotateAnimation extends RotateAnimation {
     private float j;
     private float k;
 
-    public PlayerAchievementCatalog(float f, float f2, int i, float f3, int i2, float f4) {
+    public PausableRotateAnimation(float f, float f2, int i, float f3, int i2, float f4) {
         super(f, f2, i, f3, i2, f4);
         this.c = false;
         this.e = 0;

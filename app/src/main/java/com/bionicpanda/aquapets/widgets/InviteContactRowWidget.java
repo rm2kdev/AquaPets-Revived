@@ -39,11 +39,11 @@ public class InviteContactRowWidget extends RelativeLayout {
             layoutParams.addRule(5);
             layoutParams.addRule(15);
             this.c.setId(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
-            this.f.setId(ScreenshotCaptureCallback + BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN);
+            this.f.setId(i + BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN);
             this.f.setBackgroundDrawable(resources.getDrawable(R.drawable.icon_contact_whitebox));
             this.c.addView(this.f, layoutParams);
             this.e.setBackgroundDrawable(resources.getDrawable(R.drawable.icon_checkmark));
-            this.e.setId(ScreenshotCaptureCallback + 3000);
+            this.e.setId(i + 3000);
             this.e.setVisibility(oVar.f() ? 0 : 4);
             this.e.setTag(oVar.b());
             this.c.addView(this.e, layoutParams);
@@ -91,8 +91,8 @@ public class InviteContactRowWidget extends RelativeLayout {
         this.d.setText(oVar.b());
         this.d.setTextColor(-1);
         this.f387a = oVar;
-        this.f.setId(ScreenshotCaptureCallback + BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN);
-        this.e.setId(ScreenshotCaptureCallback + 3000);
+        this.f.setId(i + BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN);
+        this.e.setId(i + 3000);
         this.e.setVisibility(oVar.f() ? 0 : 4);
         if (!oVar.e()) {
             if (oVar.c() != null) {

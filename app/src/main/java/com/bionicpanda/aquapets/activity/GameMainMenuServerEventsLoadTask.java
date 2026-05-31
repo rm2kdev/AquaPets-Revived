@@ -18,7 +18,7 @@ class GameMainMenuServerEventsLoadTask extends AsyncTask<Object, Integer, Object
     WeakReference<GameMainMenuActivity> b;
     ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> c;
 
-    private InviteContactDirectory() {
+    private GameMainMenuServerEventsLoadTask() {
     }
 
     public void a(Context context, GameMainMenuActivity gameMainMenuActivity, ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> concurrentHashMap) {

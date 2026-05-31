@@ -12,7 +12,7 @@ class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickList
     /* renamed from: a, reason: collision with root package name */
     private final SocialActivity f226a;
 
-    public FishFoodItem(SocialActivity socialActivity) {
+    public SocialInviteContactAdapter(SocialActivity socialActivity) {
         this.f226a = socialActivity;
     }
 

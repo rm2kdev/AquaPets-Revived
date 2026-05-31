@@ -9,7 +9,7 @@ public class BragPostFacebookCallback implements Request.Callback {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GameMainMenuActivity f244a;
 
-    public InviteContact(GameMainMenuActivity gameMainMenuActivity) {
+    public BragPostFacebookCallback(GameMainMenuActivity gameMainMenuActivity) {
         this.f244a = gameMainMenuActivity;
     }
 

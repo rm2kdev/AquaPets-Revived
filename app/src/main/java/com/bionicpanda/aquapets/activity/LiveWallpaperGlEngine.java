@@ -9,7 +9,7 @@ public class LiveWallpaperGlEngine extends LiveWallpaperEngine {
     private com.bionicpanda.aquapets.utilities.FoodDropListener d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FishDefinition(LiveWallpaperActivity liveWallpaperActivity, com.bionicpanda.aquapets.utilities.FoodDropListener foodItem) {
+    public LiveWallpaperGlEngine(LiveWallpaperActivity liveWallpaperActivity, com.bionicpanda.aquapets.utilities.FoodDropListener foodItem) {
         super(liveWallpaperActivity);
         org.anddev.andengine.c.a aVar;
         this.b = liveWallpaperActivity;

@@ -14,7 +14,7 @@ class TankWallCommentAdapter extends BaseAdapter implements View.OnClickListener
     /* renamed from: a, reason: collision with root package name */
     private final WeakReference<TankWallActivity> f229a;
 
-    public FriendList(TankWallActivity tankWallActivity) {
+    public TankWallCommentAdapter(TankWallActivity tankWallActivity) {
         this.f229a = new WeakReference<>(tankWallActivity);
     }
 

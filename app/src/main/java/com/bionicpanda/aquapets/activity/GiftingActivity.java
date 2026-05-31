@@ -596,7 +596,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
     }
 
     private void c(int i) {
-        if (ScreenshotCaptureCallback >= 10000 && i <= this.D.size() + 10000) {
+        if (i >= 10000 && i <= this.D.size() + 10000) {
             int i2 = i - 10000;
             FishingCatchState fishingCatchStateVar = this.D.get(this.C[i2]);
             if (this.y >= 0) {
@@ -1013,7 +1013,6 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         Date now = new Date(this.S);
         Date last = new Date(this.Q.get(str).longValue());
         return isGiftCooldownExpired(now, last);
-    }
     }
 
     public boolean c() {

@@ -1160,7 +1160,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private void D() {
         int i = 0;
         while (true) {
-            if (ScreenshotCaptureCallback < (ParallaxLayer == 4 ? aB.size() : aA.size())) {
+            if (i < (ParallaxLayer == 4 ? aB.size() : aA.size())) {
                 if (ParallaxLayer == 4) {
                     aB.get(i).a(false);
                 } else {

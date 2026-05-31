@@ -15,7 +15,7 @@ class CategoryFishAchievementAdapter extends BaseAdapter {
     /* renamed from: a, reason: collision with root package name */
     private Context f240a;
 
-    public BaitCatalog(Context context) {
+    public CategoryFishAchievementAdapter(Context context) {
         this.f240a = context;
     }
 

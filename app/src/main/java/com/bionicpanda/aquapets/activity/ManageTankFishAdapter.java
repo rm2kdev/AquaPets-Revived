@@ -16,7 +16,7 @@ class ManageTankFishAdapter extends BaseAdapter implements View.OnClickListener 
     WeakReference<Context> f251a;
     WeakReference<ManageTankActivity> b;
 
-    public FishCatalog(Context context, ManageTankActivity manageTankActivity) {
+    public ManageTankFishAdapter(Context context, ManageTankActivity manageTankActivity) {
         this.f251a = new WeakReference<>(context);
         this.b = new WeakReference<>(manageTankActivity);
     }

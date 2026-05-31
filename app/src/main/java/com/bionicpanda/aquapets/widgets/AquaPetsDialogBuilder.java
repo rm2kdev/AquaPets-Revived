@@ -234,10 +234,10 @@ public class AquaPetsDialogBuilder {
                 ((TextView) view14.findViewById(R.id.dialog_sub_message)).setTypeface(a2);
                 view15 = this.f370a.f366a;
                 ((TextView) view15.findViewById(R.id.share_via)).setTypeface(a2);
-                AquaPetsDialog bVar; this.f370a;
+                AquaPetsDialog bVar = this.f370a;
                 view16 = this.f370a.f366a;
                 bVar.l = (ImageView) view16.findViewById(R.id.fb_button);
-                AquaPetsDialog bVar2; this.f370a;
+                AquaPetsDialog bVar2 = this.f370a;
                 view17 = this.f370a.f366a;
                 bVar2.m = (ImageView) view17.findViewById(R.id.twitter_button);
                 if (this.o != null) {
@@ -260,7 +260,7 @@ public class AquaPetsDialogBuilder {
                         }
                     });
                 }
-                AquaPetsDialog bVar3; this.f370a;
+                AquaPetsDialog bVar3 = this.f370a;
                 view18 = this.f370a.f366a;
                 bVar3.n = (ImageView) view18.findViewById(R.id.newIcon);
                 imageView = this.f370a.n;
@@ -268,16 +268,16 @@ public class AquaPetsDialogBuilder {
                 break;
             case 3:
                 this.f370a.f366a = layoutInflater.inflate(R.layout.aquapets_dialog_tank_wall, (ViewGroup) null);
-                AquaPetsDialog bVar4; this.f370a;
+                AquaPetsDialog bVar4 = this.f370a;
                 view2 = this.f370a.f366a;
                 bVar4.q = (RelativeLayout) view2.findViewById(R.id.addFriendLayout);
-                AquaPetsDialog bVar5; this.f370a;
+                AquaPetsDialog bVar5 = this.f370a;
                 view3 = this.f370a.f366a;
                 bVar5.r = (RelativeLayout) view3.findViewById(R.id.visitTankLayout);
-                AquaPetsDialog bVar6; this.f370a;
+                AquaPetsDialog bVar6 = this.f370a;
                 view4 = this.f370a.f366a;
                 bVar6.s = (RelativeLayout) view4.findViewById(R.id.deleteMsgLayout);
-                AquaPetsDialog bVar7; this.f370a;
+                AquaPetsDialog bVar7 = this.f370a;
                 view5 = this.f370a.f366a;
                 bVar7.t = (RelativeLayout) view5.findViewById(R.id.blockUserLayout);
                 view6 = this.f370a.f366a;
@@ -352,7 +352,7 @@ public class AquaPetsDialogBuilder {
                 break;
             case 4:
                 this.f370a.f366a = layoutInflater.inflate(R.layout.aquapets_dialog_note, (ViewGroup) null);
-                AquaPetsDialog bVar8; this.f370a;
+                AquaPetsDialog bVar8 = this.f370a;
                 view = this.f370a.f366a;
                 bVar8.y = (EditText) view.findViewById(R.id.noteBox);
                 this.f370a.y.setText(Html.fromHtml("<small><i>" + this.h + "</i></small>"));
@@ -360,14 +360,14 @@ public class AquaPetsDialogBuilder {
                 break;
             default:
                 this.f370a.f366a = layoutInflater.inflate(R.layout.aquapets_dialog, (ViewGroup) null);
-                AquaPetsDialog bVar9; this.f370a;
+                AquaPetsDialog bVar9 = this.f370a;
                 view44 = this.f370a.f366a;
                 bVar9.n = (ImageView) view44.findViewById(R.id.newIcon);
                 imageView6 = this.f370a.n;
                 imageView6.setVisibility(4);
                 break;
         }
-        AquaPetsDialog bVar10; this.f370a;
+        AquaPetsDialog bVar10 = this.f370a;
         view21 = this.f370a.f366a;
         bVar10.f = (ImageView) view21.findViewById(R.id.dialog_closeButton);
         if (this.i.booleanValue()) {
@@ -381,10 +381,10 @@ public class AquaPetsDialogBuilder {
             imageView2 = this.f370a.f;
             imageView2.setVisibility(8);
         }
-        AquaPetsDialog bVar11; this.f370a;
+        AquaPetsDialog bVar11 = this.f370a;
         view23 = this.f370a.f366a;
         bVar11.addContentView(view23, new ViewGroup.LayoutParams(-1, -2));
-        AquaPetsDialog bVar12; this.f370a;
+        AquaPetsDialog bVar12 = this.f370a;
         view24 = this.f370a.f366a;
         bVar12.b = (TextView) view24.findViewById(R.id.dialog_header);
         textView = this.f370a.b;
@@ -398,10 +398,10 @@ public class AquaPetsDialogBuilder {
             textView11.setVisibility(8);
         }
         if (this.d != null) {
-            AquaPetsDialog bVar13; this.f370a;
+            AquaPetsDialog bVar13 = this.f370a;
             view42 = this.f370a.f366a;
             bVar13.c = (TextView) view42.findViewById(R.id.dialog_subheader);
-            AquaPetsDialog bVar14; this.f370a;
+            AquaPetsDialog bVar14 = this.f370a;
             view43 = this.f370a.f366a;
             bVar14.c = (TextView) view43.findViewById(R.id.dialog_subheader);
             textView7 = this.f370a.c;
@@ -421,7 +421,7 @@ public class AquaPetsDialogBuilder {
             ((LinearLayout) view26.findViewById(R.id.dialog_subheader)).addView(this.k, new ViewGroup.LayoutParams(-2, -2));
         }
         if (this.e != null) {
-            AquaPetsDialog bVar15; this.f370a;
+            AquaPetsDialog bVar15 = this.f370a;
             view41 = this.f370a.f366a;
             bVar15.d = (TextView) view41.findViewById(R.id.dialog_message);
             textView5 = this.f370a.d;
@@ -438,7 +438,7 @@ public class AquaPetsDialogBuilder {
             view29 = this.f370a.f366a;
             view29.findViewById(R.id.negativeButton).setVisibility(8);
         } else {
-            AquaPetsDialog bVar16; this.f370a;
+            AquaPetsDialog bVar16 = this.f370a;
             view37 = this.f370a.f366a;
             bVar16.g = (Button) view37.findViewById(R.id.negativeButton);
             view38 = this.f370a.f366a;
@@ -460,7 +460,7 @@ public class AquaPetsDialogBuilder {
             view30 = this.f370a.f366a;
             view30.findViewById(R.id.positiveButton).setVisibility(8);
         } else {
-            AquaPetsDialog bVar17; this.f370a;
+            AquaPetsDialog bVar17 = this.f370a;
             view33 = this.f370a.f366a;
             bVar17.h = (Button) view33.findViewById(R.id.positiveButton);
             view34 = this.f370a.f366a;
@@ -479,7 +479,7 @@ public class AquaPetsDialogBuilder {
             }
         }
         if (this.l != null) {
-            AquaPetsDialog bVar18; this.f370a;
+            AquaPetsDialog bVar18 = this.f370a;
             view32 = this.f370a.f366a;
             bVar18.e = (ImageView) view32.findViewById(R.id.dialog_image);
             imageView3 = this.f370a.e;
@@ -491,7 +491,7 @@ public class AquaPetsDialogBuilder {
         }
         if (this.v == 4) {
         }
-        AquaPetsDialog bVar19; this.f370a;
+        AquaPetsDialog bVar19 = this.f370a;
         view31 = this.f370a.f366a;
         bVar19.setContentView(view31);
         return this.f370a;

@@ -32,7 +32,7 @@ public class InventoryFishRowWidget extends RelativeLayout {
         Resources resources = context.getResources();
         new RelativeLayout.LayoutParams(-2, -2);
         this.e = new RelativeLayout(context);
-        this.e.setId(ScreenshotCaptureCallback + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
+        this.e.setId(i + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
         this.e.setSoundEffectsEnabled(false);
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
         layoutParams.addRule(5);

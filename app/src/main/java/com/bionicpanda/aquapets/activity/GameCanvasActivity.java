@@ -24,6 +24,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
+public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback, com.bionicpanda.aquapets.utilities.GameCanvasListener, com.bionicpanda.aquapets.utilities.OwnTankSceneListener {
 
     private static boolean isFeedCheckDue(Date today, Date previous) {
         if (today.getDate() > previous.getDate()) {
@@ -39,7 +40,6 @@ import org.json.JSONObject;
         return today.getYear() > previous.getYear();
     }
 
-public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback, com.bionicpanda.aquapets.utilities.GameCanvasListener, com.bionicpanda.aquapets.utilities.OwnTankSceneListener {
     private static final Random l = new Random();
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
@@ -101,7 +101,6 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             c();
             this.e = true;
         }
-    }
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a

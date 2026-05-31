@@ -19,7 +19,7 @@ public class LiveWallpaperEngine extends WallpaperService.Engine {
     private GLSurfaceView.GLWrapper f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public CategoryFishRequirement(LiveWallpaperActivity liveWallpaperActivity) {
+    public LiveWallpaperEngine(LiveWallpaperActivity liveWallpaperActivity) {
         super(liveWallpaperActivity);
         this.f250a = liveWallpaperActivity;
     }

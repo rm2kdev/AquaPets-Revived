@@ -25,7 +25,7 @@ public class TutorialTipState {
     public static void d() {
         d++;
         f();
-        if (TextureLoader > 22) {
+        if (d > 22) {
             d = 0;
         }
     }
@@ -33,13 +33,13 @@ public class TutorialTipState {
     public static void e() {
         d--;
         g();
-        if (TextureLoader < 0) {
+        if (d < 0) {
             d = 22;
         }
     }
 
     public static void a(int i) {
-        if (ScreenshotCaptureCallback > 0 && i <= 22) {
+        if (i > 0 && i <= 22) {
             d = i;
         }
         f();
@@ -50,13 +50,13 @@ public class TutorialTipState {
     }
 
     private static void f() {
-        if (TextureAtlas && d == 16) {
+        if (e && d == 16) {
             d++;
         }
     }
 
     private static void g() {
-        if (TextureAtlas && d == 16) {
+        if (e && d == 16) {
             d--;
         }
     }
