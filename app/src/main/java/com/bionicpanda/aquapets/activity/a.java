@@ -52,16 +52,16 @@ class a extends AsyncTask<Object, Integer, Object> {
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         for (String str : tank.keySet()) {
-            com.bionicpanda.aquapets.game.v a2 = this.f224a.get().m().a(str);
+            com.bionicpanda.aquapets.game.FishDefinition a2 = this.f224a.get().m().a(str);
             int intValue = tank.get(str).intValue();
             for (int i2 = 0; i2 < intValue; i2++) {
-                int i3 = i + a2.s;
+                int i3 = i + a2.displaySize;
                 this.f224a.get();
                 if (i3 > BPApplication.b().getMaxTank()) {
                     arrayList.add(str);
-                    arrayList2.add(Integer.valueOf(a2.s));
+                    arrayList2.add(Integer.valueOf(a2.displaySize));
                 } else {
-                    i += a2.s;
+                    i += a2.displaySize;
                 }
             }
         }

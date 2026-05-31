@@ -103,7 +103,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     RelativeLayout f74a;
     private BPApplication aK;
     private com.bionicpanda.aquapets.utilities.o aM;
-    private com.bionicpanda.aquapets.game.v aO;
+    private com.bionicpanda.aquapets.game.FishDefinition aO;
     private String aP;
     private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> aR;
     private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> aS;
@@ -415,13 +415,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.servercommunication.a value = it.next().getValue();
-            ArrayList arrayList = (ArrayList) concurrentHashMap.get(Integer.valueOf(value.d));
+            ArrayList arrayList = (ArrayList) concurrentHashMap.get(Integer.valueOf(value.graphicPath));
             if (arrayList == null) {
                 com.bionicpanda.aquapets.utilities.c.a("NEW EVENT OF PRIORITY " + value, new Object[0]);
                 arrayList = new ArrayList();
             }
             arrayList.add(value);
-            concurrentHashMap.put(Integer.valueOf(value.d), arrayList);
+            concurrentHashMap.put(Integer.valueOf(value.graphicPath), arrayList);
         }
         if (concurrentHashMap.size() > 0) {
             int i2 = 1000;
@@ -820,7 +820,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         Iterator<String> it = al.getClaimableEventRegistry().values().iterator();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.servercommunication.a a2 = com.bionicpanda.aquapets.servercommunication.a.a(it.next());
-            if (a2.b == 100) {
+            if (a2.name == 100) {
                 bf = ((com.bionicpanda.aquapets.servercommunication.k) a2).f + bf;
                 try {
                     JSONObject jSONObject = new JSONObject();
@@ -838,10 +838,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         Iterator<String> it = al.getClaimableEventRegistry().values().iterator();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.servercommunication.a a2 = com.bionicpanda.aquapets.servercommunication.a.a(it.next());
-            if (a2.b == i) {
+            if (a2.name == i) {
                 com.bionicpanda.aquapets.utilities.c.a("SETTING EVENT MANAGER " + this, new Object[0]);
                 a2.a((com.bionicpanda.aquapets.servercommunication.b) this);
-                a2.b(getApplicationContext());
+                a2.name(getApplicationContext());
             }
         }
     }
@@ -878,7 +878,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 Iterator<Map.Entry<String, com.bionicpanda.aquapets.servercommunication.a>> it = this.aS.entrySet().iterator();
                 while (it.hasNext()) {
                     com.bionicpanda.aquapets.servercommunication.a value = it.next().getValue();
-                    if (value.b == 600) {
+                    if (value.name == 600) {
                         it.remove();
                         a(value.f331a);
                     }
@@ -1379,9 +1379,9 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         ao = true;
     }
 
-    public com.bionicpanda.aquapets.game.v c() {
+    public com.bionicpanda.aquapets.game.FishDefinition c() {
         String str;
-        com.bionicpanda.aquapets.game.v vVar = null;
+        com.bionicpanda.aquapets.game.FishDefinition vVar = null;
         int i = BPApplication.b.j;
         int i2 = BPApplication.b.k + i;
         int i3 = BPApplication.b.l + i2;
@@ -1433,20 +1433,20 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         }
         while (vVar == null) {
             if (((ArrayList) arrayList.get(0)).size() > 0) {
-                vVar = ((com.bionicpanda.aquapets.game.v) ((ArrayList) arrayList.get(0)).get(as.nextInt(((ArrayList) arrayList.get(0)).size()))).clone();
+                vVar = ((com.bionicpanda.aquapets.game.FishDefinition) ((ArrayList) arrayList.get(0)).get(as.nextInt(((ArrayList) arrayList.get(0)).size()))).clone();
             }
         }
         return vVar;
     }
 
-    private ArrayList<com.bionicpanda.aquapets.game.v> b(String str) {
+    private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> b(String str) {
         ArrayList<String> a2 = ((BPApplication) getApplication()).r().a();
         com.bionicpanda.aquapets.utilities.c.a("fishList = " + a2, new Object[0]);
-        ArrayList<com.bionicpanda.aquapets.game.v> arrayList = new ArrayList<>();
+        ArrayList<com.bionicpanda.aquapets.game.FishDefinition> arrayList = new ArrayList<>();
         Iterator<String> it = a2.iterator();
         while (it.hasNext()) {
-            com.bionicpanda.aquapets.game.v a3 = ((BPApplication) getApplication()).m().a(it.next());
-            if (a3 != null && a3.r.equalsIgnoreCase(str)) {
+            com.bionicpanda.aquapets.game.FishDefinition a3 = ((BPApplication) getApplication()).m().a(it.next());
+            if (a3 != null && a3.rarity.equalsIgnoreCase(str)) {
                 arrayList.add(a3);
             }
         }
@@ -1620,22 +1620,22 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     if (BPApplication.c.i > 0) {
                         j2 -= as.nextInt(BPApplication.c.i >> 1);
                     }
-                    if (BPApplication.f338a.r.equalsIgnoreCase("legendary")) {
+                    if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
                         j2 -= 150;
-                    } else if (BPApplication.f338a.r.equalsIgnoreCase("rare")) {
+                    } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
                         j2 -= 100;
-                    } else if (BPApplication.f338a.r.equalsIgnoreCase("uncommon")) {
+                    } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
                         j2 -= 50;
                     }
                     this.M.setDuration(j2);
                     this.L.startAnimation(this.M);
-                    if (BPApplication.f338a.r.equalsIgnoreCase("legendary")) {
+                    if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
                         this.r.setText(this.am.getString(R.string.mainmenu_hook_legendary));
                         break;
-                    } else if (BPApplication.f338a.r.equalsIgnoreCase("rare")) {
+                    } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
                         this.r.setText(this.am.getString(R.string.mainmenu_hook_rare));
                         break;
-                    } else if (BPApplication.f338a.r.equalsIgnoreCase("uncommon")) {
+                    } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
                         this.r.setText(this.am.getString(R.string.mainmenu_hook_uncommon));
                         break;
                     } else {
@@ -1657,13 +1657,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         } else if (this.M.a() > 137.0f) {
                             this.ak.a(13);
                         }
-                        if (BPApplication.f338a.r.equalsIgnoreCase("common")) {
+                        if (BPApplication.f338a.rarity.equalsIgnoreCase("common")) {
                             this.ak.a(17);
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("uncommon")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
                             this.ak.a(18);
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("rare")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
                             this.ak.a(19);
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("legendary")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
                             this.ak.a(20);
                         }
                         Date date = new Date(System.currentTimeMillis());
@@ -1679,26 +1679,26 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             al.lastBraggedTime = System.currentTimeMillis();
                             this.U = true;
                         }
-                        if (this.U && (BPApplication.f338a.r.equalsIgnoreCase("legendary") || BPApplication.f338a.r.equals("rare"))) {
+                        if (this.U && (BPApplication.f338a.rarity.equalsIgnoreCase("legendary") || BPApplication.f338a.rarity.equals("rare"))) {
                             f(21);
                         } else {
                             f(2);
                         }
                         nGage.getInstance().completeAction("play", 1L);
-                        al.addFishToInventory(BPApplication.f338a.f326a, BPApplication.f338a.u);
-                        al.incrementFishRarity(BPApplication.f338a.r);
-                        if (BPApplication.f338a.r.equalsIgnoreCase("common")) {
+                        al.addFishToInventory(BPApplication.f338a.id, BPApplication.f338a.schoolMateIds);
+                        al.incrementFishRarity(BPApplication.f338a.rarity);
+                        if (BPApplication.f338a.rarity.equalsIgnoreCase("common")) {
                             al.experience++;
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("uncommon")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
                             al.experience += 2;
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("rare")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
                             al.experience += 3;
-                        } else if (BPApplication.f338a.r.equalsIgnoreCase("legendary")) {
+                        } else if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
                             al.experience += 4;
                         }
                         this.q.setProgress(al.experience);
-                        if (al.getTankContentsSize() + BPApplication.f338a.s <= al.maxTank) {
-                            al.addFishToTank(BPApplication.f338a.f326a, 1, BPApplication.f338a.s);
+                        if (al.getTankContentsSize() + BPApplication.f338a.displaySize <= al.maxTank) {
+                            al.addFishToTank(BPApplication.f338a.id, 1, BPApplication.f338a.displaySize);
                             this.w.setText(al.getTankContentsSize() + "/" + al.maxTank);
                         }
                         e();
@@ -1932,7 +1932,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     private void aG() {
-        com.bionicpanda.aquapets.game.s checkForCategoryAchievements = al.checkForCategoryAchievements(((BPApplication) getApplication()).o(), ((BPApplication) getApplication()).m(), BPApplication.f338a.f326a);
+        com.bionicpanda.aquapets.game.s checkForCategoryAchievements = al.checkForCategoryAchievements(((BPApplication) getApplication()).o(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
         BPApplication.e = checkForCategoryAchievements;
         if (checkForCategoryAchievements != null) {
             this.ak.a(4);
@@ -1949,7 +1949,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         } else if (al.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && al.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() && al.level < 998 && al.experience >= (al.level / 10) * 100) {
             aF();
         } else {
-            com.bionicpanda.aquapets.game.a checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m(), BPApplication.f338a.f326a);
+            com.bionicpanda.aquapets.game.a checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
             BPApplication.d = checkForPlayerAchievements;
             if (checkForPlayerAchievements != null) {
                 BPApplication.d = BPApplication.d.clone();

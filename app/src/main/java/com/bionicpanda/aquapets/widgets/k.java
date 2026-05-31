@@ -7,7 +7,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.v;
+import com.bionicpanda.aquapets.game.FishDefinition;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.facebook.widget.PlacePickerFragment;
 import com.flurry.org.codehaus.jackson.util.BufferRecycler;
@@ -16,7 +16,7 @@ import com.flurry.org.codehaus.jackson.util.BufferRecycler;
 public class k extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public v f386a;
+    public FishDefinition f386a;
     private ImageView b;
     private ImageView c;
     private TextView d;
@@ -26,7 +26,7 @@ public class k extends RelativeLayout {
         return this.b;
     }
 
-    public k(Context context, v vVar, PlayerData playerData, int i) {
+    public k(Context context, FishDefinition vVar, PlayerData playerData, int i) {
         super(context);
         this.f386a = vVar;
         Resources resources = context.getResources();
@@ -46,7 +46,7 @@ public class k extends RelativeLayout {
         layoutParams2.addRule(14);
         layoutParams2.addRule(15);
         this.c = new ImageView(context);
-        this.c.setImageResource(resources.getIdentifier(vVar.e, "drawable", context.getPackageName()));
+        this.c.setImageResource(resources.getIdentifier(vVar.iconName, "drawable", context.getPackageName()));
         this.c.setSoundEffectsEnabled(false);
         this.e.addView(this.c, layoutParams2);
         RelativeLayout.LayoutParams layoutParams3 = new RelativeLayout.LayoutParams(-2, -2);
@@ -57,7 +57,7 @@ public class k extends RelativeLayout {
         this.d.setTypeface(BPApplication.a());
         this.d.setTextSize(resources.getDimension(R.dimen.standard_buyText_font_size));
         this.d.setTextColor(-1);
-        this.d.setText(vVar.b);
+        this.d.setText(vVar.name);
         RelativeLayout.LayoutParams layoutParams4 = new RelativeLayout.LayoutParams(-2, -2);
         layoutParams4.addRule(14);
         layoutParams4.addRule(15);

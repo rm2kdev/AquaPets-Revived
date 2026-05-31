@@ -1,0 +1,47 @@
+---
+description: Deobfuscation rename rules for Aqua Pets game code
+globs: app/src/main/java/com/bionicpanda/aquapets/**/*.java
+alwaysApply: false
+---
+
+# Aqua Pets deobfuscation rules
+
+## Scope
+
+- Only rename symbols under `com.bionicpanda.aquapets.*`.
+- Primary focus: `com.bionicpanda.aquapets.game.*` on branch `deobfuscation`.
+
+## Forbidden
+
+- Do **not** rename anything under `org.anddev.andengine.*`.
+- Do **not** rename third-party SDK packages (`com.flurry.*`, `com.tapjoy.*`, `com.facebook.*`, etc.).
+- Do **not** rename `@Override` methods that match AndEngine parent signatures (e.g. keep `a(float f)` on sprites until an AndEngine phase).
+- Do **not** rewrite bodies that throw `UnsupportedOperationException("Method not decompiled…")` in this phase — rename symbols around them only.
+
+## Batch order (dependency-safe)
+
+1. `v` → `FishDefinition`
+2. `ax` → `FishFoodSprite`
+3. `q` → `FishSprite` (after `am` if renamed)
+4. `l` → `TankSceneController`
+5. Wiring: `BaseGameCanvas.h` → `tankSceneController`
+
+One logical batch per task. Do not mix unrelated packages in one batch.
+
+## Naming
+
+- Classes: PascalCase (`FishDefinition`, `FishSprite`).
+- Fields/methods: camelCase (`getRarityBaseValue`, `fishSprites`).
+- Prefer names from XML loaders and call-site behavior over guessing.
+
+## Verification (after each batch)
+
+1. Grep for stale short class names and old imports.
+2. Run `.\gradlew.bat assembleDebug` when Android SDK is available.
+3. Stop and ask if a symbol is ambiguous (`h`, `a`, `b` with many unrelated hits).
+
+## Git
+
+- Do **not** commit unless the user explicitly says "commit".
+- Do **not** push unless the user explicitly asks.
+- Never force-push `main` / `master`.

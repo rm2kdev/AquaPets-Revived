@@ -31,7 +31,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     protected boolean e = false;
     protected SensorManager f;
     protected OrientationEventListener g;
-    protected l h;
+    protected TankSceneController tankSceneController;
 
     @Override // org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
     protected void onCreate(Bundle bundle) {
@@ -39,10 +39,10 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
         c = BPApplication.b();
         ((WifiManager) getSystemService(TapjoyConstants.TJC_CONNECTION_TYPE_WIFI)).getConnectionInfo();
         b = this.d.j;
-        this.h = new l(getApplicationContext(), this.d, c);
-        this.h.a((com.bionicpanda.aquapets.utilities.n) this);
-        this.h.a((com.bionicpanda.aquapets.utilities.m) this);
-        this.h.a((com.bionicpanda.aquapets.utilities.au) this);
+        this.tankSceneController = new TankSceneController(getApplicationContext(), this.d, c);
+        this.tankSceneController.setTankEventListener((com.bionicpanda.aquapets.utilities.n) this);
+        this.tankSceneController.setFinishListener((com.bionicpanda.aquapets.utilities.m) this);
+        this.tankSceneController.setCoinListener((com.bionicpanda.aquapets.utilities.au) this);
         this.g = new OrientationEventListener(getApplicationContext(), 3) { // from class: com.bionicpanda.aquapets.game.BaseGameCanvas.1
             @Override // android.view.OrientationEventListener
             public void onOrientationChanged(int i) {
@@ -56,13 +56,13 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     public org.anddev.andengine.c.a b_() {
         DisplayMetrics displayMetrics = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-        return this.h.a(displayMetrics);
+        return this.tankSceneController.createEngine(displayMetrics);
     }
 
     public void a() {
-        this.h.a(false);
-        this.h.a(this.i.h());
-        this.h.d();
+        this.tankSceneController.setSceneActive(false);
+        this.tankSceneController.loadFishTexturesFromEngine(this.i.h());
+        this.tankSceneController.buildGameFont();
     }
 
     @Override // org.anddev.andengine.d.c.d
@@ -70,11 +70,11 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
         float b2 = aVar.b();
         float c2 = aVar.c();
         if (aVar.e() == 0) {
-            this.h.a(b2, c2, aVar.g().getX());
+            this.tankSceneController.onTouchFeed(b2, c2, aVar.g().getX());
         } else if (aVar.e() == 2) {
-            this.h.a(aVar.g().getX());
+            this.tankSceneController.onTouchScroll(aVar.g().getX());
         } else if (aVar.e() == 1) {
-            this.h.a(b2, c2, c.getFoodLastFed());
+            this.tankSceneController.onTouchFeedFish(b2, c2, c.getFoodLastFed());
         }
         return true;
     }
@@ -90,7 +90,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
         this.d = (BPApplication) getApplication();
         c = BPApplication.b();
         if (this.e) {
-            this.h.a(c.level, c.coins, c.pearls);
+            this.tankSceneController.updateHudCounters(c.level, c.coins, c.pearls);
         }
         if (this.d != null) {
             f255a = this.d.k;
@@ -173,7 +173,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     public void c() {
-        this.h.a(true);
+        this.tankSceneController.setSceneActive(true);
     }
 
     @Override // android.hardware.SensorEventListener
@@ -182,7 +182,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     @Override // android.hardware.SensorEventListener
     public void onSensorChanged(SensorEvent sensorEvent) {
-        this.h.a(sensorEvent);
+        this.tankSceneController.onAccelerometerShake(sensorEvent);
     }
 
     protected void c(String str) {

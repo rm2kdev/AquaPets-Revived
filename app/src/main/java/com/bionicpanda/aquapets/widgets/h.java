@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.v;
+import com.bionicpanda.aquapets.game.FishDefinition;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 
 /* loaded from: classes.dex */
@@ -16,7 +16,7 @@ public class h extends RelativeLayout {
     public static PlayerData b;
 
     /* renamed from: a, reason: collision with root package name */
-    public v f383a;
+    public FishDefinition f383a;
     private ImageView c;
     private ImageView d;
     private ImageView e;
@@ -24,12 +24,12 @@ public class h extends RelativeLayout {
     private TextView g;
     private TextView h;
 
-    public h(Context context, v vVar, PlayerData playerData) {
+    public h(Context context, FishDefinition vVar, PlayerData playerData) {
         super(context);
         b = playerData;
         this.f383a = vVar;
         Resources resources = context.getResources();
-        boolean isFishUnlocked = playerData.isFishUnlocked(vVar.f326a);
+        boolean isFishUnlocked = playerData.isFishUnlocked(vVar.id);
         try {
             new RelativeLayout.LayoutParams(-2, -2);
             this.f = new RelativeLayout(context);
@@ -54,7 +54,7 @@ public class h extends RelativeLayout {
             if (!isFishUnlocked) {
                 this.d.setColorFilter(-587202560, PorterDuff.Mode.SRC_ATOP);
             }
-            this.d.setImageResource(resources.getIdentifier(vVar.e, "drawable", context.getPackageName()));
+            this.d.setImageResource(resources.getIdentifier(vVar.iconName, "drawable", context.getPackageName()));
             this.f.addView(this.d, layoutParams2);
             RelativeLayout.LayoutParams layoutParams3 = new RelativeLayout.LayoutParams(-2, -2);
             layoutParams3.addRule(5);
@@ -63,7 +63,7 @@ public class h extends RelativeLayout {
             this.e.setImageResource(R.drawable.new_icon);
             this.e.setVisibility(4);
             this.f.addView(this.e, layoutParams3);
-            if (vVar.n) {
+            if (vVar.isNew) {
                 this.e.setVisibility(0);
             }
             RelativeLayout.LayoutParams layoutParams4 = new RelativeLayout.LayoutParams(-2, -2);
@@ -77,17 +77,17 @@ public class h extends RelativeLayout {
             this.g.setTypeface(BPApplication.a());
             this.g.setTextSize(resources.getDimension(R.dimen.standard_itemName_font_size));
             int i = -1;
-            if (vVar.r.equalsIgnoreCase("uncommon")) {
+            if (vVar.rarity.equalsIgnoreCase("uncommon")) {
                 i = -4925277;
-            } else if (vVar.r.equalsIgnoreCase("rare")) {
+            } else if (vVar.rarity.equalsIgnoreCase("rare")) {
                 i = -9475921;
-            } else if (vVar.r.equalsIgnoreCase("legendary")) {
+            } else if (vVar.rarity.equalsIgnoreCase("legendary")) {
                 i = -1391804;
-            } else if (vVar.r.equalsIgnoreCase("gift")) {
+            } else if (vVar.rarity.equalsIgnoreCase("gift")) {
                 i = -735515;
             }
             this.g.setTextColor(isFishUnlocked ? i : -7829368);
-            this.g.setText(vVar.b);
+            this.g.setText(vVar.name);
             this.g.setId(800);
             addView(this.g, layoutParams5);
             RelativeLayout.LayoutParams layoutParams6 = new RelativeLayout.LayoutParams(-2, -2);
@@ -97,7 +97,7 @@ public class h extends RelativeLayout {
             this.h.setTypeface(BPApplication.a());
             this.h.setTextSize(resources.getDimension(R.dimen.standard_itemName_font_size));
             this.h.setTextColor(-16777216);
-            this.h.setText(String.format(resources.getString(R.string.fishopedia_widget_fishcaught), Integer.valueOf(playerData.getFishFromUnlocks(vVar.f326a))));
+            this.h.setText(String.format(resources.getString(R.string.fishopedia_widget_fishcaught), Integer.valueOf(playerData.getFishFromUnlocks(vVar.id))));
             addView(this.h, layoutParams6);
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.c.b(e);
@@ -105,19 +105,19 @@ public class h extends RelativeLayout {
         }
     }
 
-    public void a(v vVar, Context context) {
-        boolean isFishUnlocked = b.isFishUnlocked(vVar.f326a);
+    public void a(FishDefinition vVar, Context context) {
+        boolean isFishUnlocked = b.isFishUnlocked(vVar.id);
         Resources resources = context.getResources();
-        this.h.setText("Total Caught: " + b.getFishFromUnlocks(vVar.f326a));
-        this.g.setText(vVar.b);
+        this.h.setText("Total Caught: " + b.getFishFromUnlocks(vVar.id));
+        this.g.setText(vVar.name);
         int i = -1;
-        if (vVar.r.equalsIgnoreCase("uncommon")) {
+        if (vVar.rarity.equalsIgnoreCase("uncommon")) {
             i = -4925277;
-        } else if (vVar.r.equalsIgnoreCase("rare")) {
+        } else if (vVar.rarity.equalsIgnoreCase("rare")) {
             i = -9475921;
-        } else if (vVar.r.equalsIgnoreCase("legendary")) {
+        } else if (vVar.rarity.equalsIgnoreCase("legendary")) {
             i = -1391804;
-        } else if (vVar.r.equalsIgnoreCase("gift")) {
+        } else if (vVar.rarity.equalsIgnoreCase("gift")) {
             i = -735515;
         }
         TextView textView = this.g;
@@ -132,12 +132,12 @@ public class h extends RelativeLayout {
             this.d.clearColorFilter();
             this.c.clearColorFilter();
         }
-        if (vVar.n) {
+        if (vVar.isNew) {
             this.e.setVisibility(0);
         } else {
             this.e.setVisibility(4);
         }
-        this.d.setImageResource(resources.getIdentifier(vVar.e, "drawable", context.getPackageName()));
+        this.d.setImageResource(resources.getIdentifier(vVar.iconName, "drawable", context.getPackageName()));
         this.f383a = vVar;
     }
 }

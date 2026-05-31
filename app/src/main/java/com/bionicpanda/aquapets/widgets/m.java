@@ -7,14 +7,14 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.v;
+import com.bionicpanda.aquapets.game.FishDefinition;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 
 /* loaded from: classes.dex */
 public class m extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public v f388a;
+    public FishDefinition f388a;
     private ImageView b;
     private ImageView c;
     private ImageView d;
@@ -55,7 +55,7 @@ public class m extends RelativeLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m(Context context, v vVar, PlayerData playerData) {
+    public m(Context context, FishDefinition vVar, PlayerData playerData) {
         super(context);
         int i = -1;
         this.s = playerData;
@@ -67,17 +67,17 @@ public class m extends RelativeLayout {
             this.l = new TextView(context.getApplicationContext());
             this.l.setTypeface(BPApplication.a());
             this.l.setTextSize(resources.getDimension(R.dimen.tank_fish_name_font_size));
-            if (vVar.r.equalsIgnoreCase("uncommon")) {
+            if (vVar.rarity.equalsIgnoreCase("uncommon")) {
                 i = -4925277;
-            } else if (vVar.r.equalsIgnoreCase("rare")) {
+            } else if (vVar.rarity.equalsIgnoreCase("rare")) {
                 i = -9475921;
-            } else if (vVar.r.equalsIgnoreCase("legendary")) {
+            } else if (vVar.rarity.equalsIgnoreCase("legendary")) {
                 i = -1391804;
-            } else if (vVar.r.equalsIgnoreCase("gift")) {
+            } else if (vVar.rarity.equalsIgnoreCase("gift")) {
                 i = -735515;
             }
             this.l.setTextColor(i);
-            this.l.setText(this.f388a.b);
+            this.l.setText(this.f388a.name);
             this.l.setId(996);
             addView(this.l, layoutParams);
             this.i = new RelativeLayout(context.getApplicationContext());
@@ -107,7 +107,7 @@ public class m extends RelativeLayout {
             this.p.setId(1018);
             this.p.setTextSize(resources.getDimension(R.dimen.tank_quantity_font_size));
             this.p.setTextColor(-16777216);
-            this.p.setText(PlayerData.csf + playerData.getFishFromTank(this.f388a.f326a));
+            this.p.setText(PlayerData.csf + playerData.getFishFromTank(this.f388a.id));
             this.p.setTypeface(BPApplication.a());
             this.i.addView(this.p, layoutParams4);
             RelativeLayout.LayoutParams layoutParams5 = new RelativeLayout.LayoutParams(-2, -2);
@@ -137,7 +137,7 @@ public class m extends RelativeLayout {
             this.e = new ImageView(context.getApplicationContext());
             this.e.setSoundEffectsEnabled(false);
             this.e.setId(1081);
-            this.e.setImageResource(resources.getIdentifier(this.f388a.e, "drawable", context.getApplicationContext().getPackageName()));
+            this.e.setImageResource(resources.getIdentifier(this.f388a.iconName, "drawable", context.getApplicationContext().getPackageName()));
             this.j.addView(this.e, layoutParams8);
             RelativeLayout.LayoutParams layoutParams9 = new RelativeLayout.LayoutParams(-2, -2);
             layoutParams9.addRule(5);
@@ -147,7 +147,7 @@ public class m extends RelativeLayout {
             this.o.setId(1019);
             this.o.setTextSize(resources.getDimension(R.dimen.tank_quantity_font_size));
             this.o.setTextColor(-16777216);
-            this.o.setText(PlayerData.csf + (playerData.getFishFromInventory(this.f388a.f326a) - playerData.getFishFromTank(this.f388a.f326a)));
+            this.o.setText(PlayerData.csf + (playerData.getFishFromInventory(this.f388a.id) - playerData.getFishFromTank(this.f388a.id)));
             this.o.setTypeface(BPApplication.a());
             this.j.addView(this.o, layoutParams9);
             RelativeLayout.LayoutParams layoutParams10 = new RelativeLayout.LayoutParams(-2, -2);
@@ -169,7 +169,7 @@ public class m extends RelativeLayout {
             this.n.setTypeface(BPApplication.a());
             this.n.setTextSize(resources.getDimension(R.dimen.tank_fish_size_header_font_size));
             this.n.setTextColor(-1);
-            switch (this.f388a.s) {
+            switch (this.f388a.displaySize) {
                 case 1:
                     this.n.setText("1");
                     break;
@@ -237,10 +237,10 @@ public class m extends RelativeLayout {
         }
     }
 
-    public void a(v vVar, Context context) {
+    public void a(FishDefinition vVar, Context context) {
         this.f388a = vVar;
         this.r.setText(PlayerData.csf + this.f388a.a());
-        switch (this.f388a.s) {
+        switch (this.f388a.displaySize) {
             case 1:
                 this.n.setText("1");
                 break;
@@ -257,21 +257,21 @@ public class m extends RelativeLayout {
                 this.n.setText("5");
                 break;
         }
-        this.o.setText(PlayerData.csf + (this.s.getFishFromInventory(this.f388a.f326a) - this.s.getFishFromTank(this.f388a.f326a)));
-        this.e.setImageResource(context.getResources().getIdentifier(this.f388a.e, "drawable", context.getPackageName()));
-        this.p.setText(PlayerData.csf + this.s.getFishFromTank(this.f388a.f326a));
+        this.o.setText(PlayerData.csf + (this.s.getFishFromInventory(this.f388a.id) - this.s.getFishFromTank(this.f388a.id)));
+        this.e.setImageResource(context.getResources().getIdentifier(this.f388a.iconName, "drawable", context.getPackageName()));
+        this.p.setText(PlayerData.csf + this.s.getFishFromTank(this.f388a.id));
         int i = -1;
-        if (this.f388a.r.equalsIgnoreCase("uncommon")) {
+        if (this.f388a.rarity.equalsIgnoreCase("uncommon")) {
             i = -4925277;
-        } else if (this.f388a.r.equalsIgnoreCase("rare")) {
+        } else if (this.f388a.rarity.equalsIgnoreCase("rare")) {
             i = -9475921;
-        } else if (this.f388a.r.equalsIgnoreCase("legendary")) {
+        } else if (this.f388a.rarity.equalsIgnoreCase("legendary")) {
             i = -1391804;
-        } else if (this.f388a.r.equalsIgnoreCase("gift")) {
+        } else if (this.f388a.rarity.equalsIgnoreCase("gift")) {
             i = -735515;
         }
         this.l.setTextColor(i);
-        this.l.setText(this.f388a.b);
-        this.l.setText(this.f388a.b);
+        this.l.setText(this.f388a.name);
+        this.l.setText(this.f388a.name);
     }
 }

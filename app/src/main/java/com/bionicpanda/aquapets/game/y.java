@@ -3,16 +3,16 @@ package com.bionicpanda.aquapets.game;
 import java.util.Comparator;
 
 /* loaded from: classes.dex */
-public class y implements Comparator<v> {
+public class y implements Comparator<FishDefinition> {
     @Override // java.util.Comparator
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compare(v vVar, v vVar2) {
-        if (vVar.a() < vVar2.a()) {
+    public int compare(FishDefinition vVar, FishDefinition vVar2) {
+        if (vVar.getRarityBaseValue() < vVar2.getRarityBaseValue()) {
             return -1;
         }
-        if (vVar.a() > vVar2.a()) {
+        if (vVar.getRarityBaseValue() > vVar2.getRarityBaseValue()) {
             return 1;
         }
-        return vVar.b.compareToIgnoreCase(vVar2.b);
+        return vVar.name.compareToIgnoreCase(vVar2.name);
     }
 }

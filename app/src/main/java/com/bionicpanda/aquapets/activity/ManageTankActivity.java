@@ -34,9 +34,9 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class ManageTankActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
     private ImageView F;
-    private ArrayList<com.bionicpanda.aquapets.game.v> H;
+    private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> H;
     private w I;
-    private com.bionicpanda.aquapets.game.v J;
+    private com.bionicpanda.aquapets.game.FishDefinition J;
     private com.bionicpanda.aquapets.widgets.m K;
     private int N;
     private int O;
@@ -306,12 +306,12 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         com.bionicpanda.aquapets.game.a checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
-            if (this.L.f.equalsIgnoreCase("pearls")) {
-                c(this.L.e);
-                this.x.pearls += this.L.e;
-            } else if (this.L.f.equalsIgnoreCase("coins")) {
-                b(this.L.e);
-                this.x.coins += this.L.e;
+            if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
+                c(this.L.iconName);
+                this.x.pearls += this.L.iconName;
+            } else if (this.L.maxSpeed.equalsIgnoreCase("coins")) {
+                b(this.L.iconName);
+                this.x.coins += this.L.iconName;
             }
             a(3);
         } else if (this.M) {
@@ -332,28 +332,28 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     }
 
     public void c() {
-        if (this.x.getFishFromTank(this.J.f326a) < this.x.getFishFromInventory(this.J.f326a)) {
-            this.x.removeFishFromInventory(this.J.f326a);
+        if (this.x.getFishFromTank(this.J.id) < this.x.getFishFromInventory(this.J.id)) {
+            this.x.removeFishFromInventory(this.J.id);
         } else {
-            this.x.removeFishFromInventory(this.J.f326a);
-            this.x.removeFishFromTank(this.J.f326a, this.J.s);
+            this.x.removeFishFromInventory(this.J.id);
+            this.x.removeFishFromTank(this.J.id, this.J.displaySize);
         }
         this.p.a(11);
         this.x.coins += this.J.a();
         int a2 = this.J.a();
         b(a2);
-        this.K.b(this.x.getFishFromTank(this.J.f326a));
-        this.K.a(this.x.getFishFromInventory(this.J.f326a) - this.x.getFishFromTank(this.J.f326a));
+        this.K.b(this.x.getFishFromTank(this.J.id));
+        this.K.a(this.x.getFishFromInventory(this.J.id) - this.x.getFishFromTank(this.J.id));
         b();
         com.bionicpanda.aquapets.game.a checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
-            if (this.L.f.equalsIgnoreCase("pearls")) {
-                this.x.pearls += this.L.e;
-                c(this.L.e);
-            } else if (this.L.f.equalsIgnoreCase("coins")) {
-                this.x.coins += this.L.e;
-                b(this.L.e + a2);
+            if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
+                this.x.pearls += this.L.iconName;
+                c(this.L.iconName);
+            } else if (this.L.maxSpeed.equalsIgnoreCase("coins")) {
+                this.x.coins += this.L.iconName;
+                b(this.L.iconName + a2);
             }
             a(3);
         }
@@ -369,7 +369,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 a2 = cVar.a();
                 break;
             case 3:
-                cVar.b(this.y.getString(R.string.achievement_goal_title)).a(String.format(this.y.getString(R.string.achievement_goal_text), this.L.c, Integer.valueOf(this.L.e), this.L.f)).a(this.y.getDrawable(this.y.getIdentifier(this.L.b, "drawable", getPackageName())));
+                cVar.b(this.y.getString(R.string.achievement_goal_title)).a(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed)).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
                 a2 = cVar.a();
                 break;
             case 4:
@@ -394,10 +394,10 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.c(120);
+                a2.category(120);
                 break;
             case 5:
-                cVar.b(this.y.getString(R.string.managetank_confirmsale_title)).a(this.y.getString(this.J.r.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary)).a(this.y.getDrawable(this.y.getIdentifier(this.J.e, "drawable", getPackageName()))).a(this.y.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.4
+                cVar.b(this.y.getString(R.string.managetank_confirmsale_title)).a(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary)).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName()))).a(this.y.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.4
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         ManageTankActivity.this.c();
@@ -413,7 +413,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.c(120);
+                a2.category(120);
                 break;
             case 99:
                 cVar.b(ay.a()).a(ay.b()).a(this.y.getDrawable(this.y.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.y.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.2
@@ -459,16 +459,16 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 break;
             case 3:
                 ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.y.getString(R.string.achievement_goal_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.c, Integer.valueOf(this.L.e), this.L.f));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.b, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
                 this.p.a(4);
                 break;
             case 4:
                 break;
             case 5:
                 ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.y.getString(R.string.managetank_confirmsale_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.y.getString(this.J.r.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.J.e, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName())));
                 break;
             case 99:
                 com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);

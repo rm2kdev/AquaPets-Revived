@@ -3,10 +3,10 @@ package com.bionicpanda.aquapets.game;
 import java.util.Comparator;
 
 /* loaded from: classes.dex */
-public class r implements Comparator<v> {
+public class r implements Comparator<FishDefinition> {
     @Override // java.util.Comparator
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compare(v vVar, v vVar2) {
-        return vVar.b.compareToIgnoreCase(vVar2.b);
+    public int compare(FishDefinition vVar, FishDefinition vVar2) {
+        return vVar.name.compareToIgnoreCase(vVar2.name);
     }
 }

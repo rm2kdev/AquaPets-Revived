@@ -31,12 +31,12 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private static ArrayList<com.bionicpanda.aquapets.game.s> D;
     private static ArrayList<com.bionicpanda.aquapets.game.u> E;
     private static ArrayList<com.bionicpanda.aquapets.game.a> H;
-    private static ArrayList<com.bionicpanda.aquapets.game.v> J;
-    private static com.bionicpanda.aquapets.game.v L;
+    private static ArrayList<com.bionicpanda.aquapets.game.FishDefinition> J;
+    private static com.bionicpanda.aquapets.game.FishDefinition L;
 
     /* renamed from: a, reason: collision with root package name */
     public static com.bionicpanda.aquapets.game.s f69a;
-    public static HashMap<String, com.bionicpanda.aquapets.game.v> b;
+    public static HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> b;
     private static boolean y;
     private static boolean z;
     private BPApplication C;
@@ -167,16 +167,16 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private void i() {
         this.v = BPApplication.b();
         com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO CREATE FISHOPEDIA", new Object[0]);
-        HashMap<String, com.bionicpanda.aquapets.game.v> a2 = ((BPApplication) getApplication()).m().a();
+        HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().a();
         b = a2;
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.v>> it = a2.entrySet().iterator();
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishDefinition>> it = a2.entrySet().iterator();
         J = new ArrayList<>();
         com.bionicpanda.aquapets.utilities.c.a("TEST ONE", new Object[0]);
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         while (it.hasNext()) {
-            com.bionicpanda.aquapets.game.v value = it.next().getValue();
-            if (value.n) {
+            com.bionicpanda.aquapets.game.FishDefinition value = it.next().getValue();
+            if (value.isNew) {
                 arrayList.add(value);
             } else {
                 arrayList2.add(value);
@@ -295,7 +295,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             startActivity(new Intent(getApplicationContext(), (Class<?>) CurrencyShopActivity.class).addFlags(65536));
         } else if (view.getId() == 3000) {
             L = ((com.bionicpanda.aquapets.widgets.h) view.getParent()).f383a;
-            if (this.v.isFishUnlocked(L.f326a)) {
+            if (this.v.isFishUnlocked(L.id)) {
                 a(2);
             }
         }
@@ -345,21 +345,21 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         switch (i) {
             case 2:
                 int i2 = -1;
-                if (BPApplication.f.r.equalsIgnoreCase("uncommon")) {
+                if (BPApplication.f.rarity.equalsIgnoreCase("uncommon")) {
                     i2 = -4925277;
-                } else if (BPApplication.f.r.equalsIgnoreCase("rare")) {
+                } else if (BPApplication.f.rarity.equalsIgnoreCase("rare")) {
                     i2 = -9475921;
-                } else if (BPApplication.f.r.equalsIgnoreCase("legendary")) {
+                } else if (BPApplication.f.rarity.equalsIgnoreCase("legendary")) {
                     i2 = -1391804;
-                } else if (BPApplication.f.r.equalsIgnoreCase("gift")) {
+                } else if (BPApplication.f.rarity.equalsIgnoreCase("gift")) {
                     i2 = -735515;
                 }
-                String str = BPApplication.f.b;
-                if (this.v.getFishFromUnlocks(BPApplication.f.f326a) <= 0 && BPApplication.f.r.equalsIgnoreCase("legendary")) {
+                String str = BPApplication.f.name;
+                if (this.v.getFishFromUnlocks(BPApplication.f.id) <= 0 && BPApplication.f.rarity.equalsIgnoreCase("legendary")) {
                     str = str.replace("[a-zA-Z]", "?");
                 }
                 com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
-                cVar.b(BPApplication.f.b).c(i2).a(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.r, str)).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.e, "drawable", getPackageName())));
+                cVar.b(BPApplication.f.name).c(i2).a(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.rarity, str)).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
                 a2 = cVar.a();
                 break;
             case 99:
@@ -401,21 +401,21 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         int i2;
         switch (i) {
             case 2:
-                if (BPApplication.f.r.equalsIgnoreCase("uncommon")) {
+                if (BPApplication.f.rarity.equalsIgnoreCase("uncommon")) {
                     i2 = -4925277;
-                } else if (BPApplication.f.r.equalsIgnoreCase("rare")) {
+                } else if (BPApplication.f.rarity.equalsIgnoreCase("rare")) {
                     i2 = -9475921;
-                } else if (BPApplication.f.r.equalsIgnoreCase("legendary")) {
+                } else if (BPApplication.f.rarity.equalsIgnoreCase("legendary")) {
                     i2 = -1391804;
-                } else if (!BPApplication.f.r.equalsIgnoreCase("gift")) {
+                } else if (!BPApplication.f.rarity.equalsIgnoreCase("gift")) {
                     i2 = -1;
                 } else {
                     i2 = -735515;
                 }
                 ((com.bionicpanda.aquapets.widgets.b) dialog).b(i2);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(BPApplication.f.b);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.r, BPApplication.f.m));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.e, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).b(BPApplication.f.name);
+                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.rarity, BPApplication.f.description));
+                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
                 break;
             case 99:
                 com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
@@ -468,7 +468,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         if (y) {
             com.bionicpanda.aquapets.utilities.c.a("LONG CLICKED " + view + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((com.bionicpanda.aquapets.widgets.h) view).f383a.b, new Object[0]);
             BPApplication.f = ((com.bionicpanda.aquapets.widgets.h) view).f383a;
-            if (this.v.isFishUnlocked(BPApplication.f.f326a)) {
+            if (this.v.isFishUnlocked(BPApplication.f.id)) {
                 a(2);
             }
         }
@@ -479,7 +479,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (y) {
             BPApplication.f = ((com.bionicpanda.aquapets.widgets.h) view).f383a;
-            if (this.v.isFishUnlocked(BPApplication.f.f326a)) {
+            if (this.v.isFishUnlocked(BPApplication.f.id)) {
                 a(2);
                 return;
             }

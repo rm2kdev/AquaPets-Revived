@@ -34,7 +34,7 @@ class i extends BaseAdapter {
         ArrayList arrayList3;
         if (view != null) {
             arrayList = FishAchievementActivity.J;
-            ((com.bionicpanda.aquapets.widgets.h) view).a((com.bionicpanda.aquapets.game.v) arrayList.get(i), this.f238a);
+            ((com.bionicpanda.aquapets.widgets.h) view).a((com.bionicpanda.aquapets.game.FishDefinition) arrayList.get(i), this.f238a);
             return view;
         }
         StringBuilder append = new StringBuilder().append("FISH SORT LIST ");
@@ -42,7 +42,7 @@ class i extends BaseAdapter {
         com.bionicpanda.aquapets.utilities.c.a(append.append(arrayList2.size()).toString(), new Object[0]);
         Context context = this.f238a;
         arrayList3 = FishAchievementActivity.J;
-        return new com.bionicpanda.aquapets.widgets.h(context, (com.bionicpanda.aquapets.game.v) arrayList3.get(i), BPApplication.b());
+        return new com.bionicpanda.aquapets.widgets.h(context, (com.bionicpanda.aquapets.game.FishDefinition) arrayList3.get(i), BPApplication.b());
     }
 
     @Override // android.widget.Adapter

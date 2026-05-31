@@ -19,12 +19,12 @@ public class BPApplication extends Application {
     private static Typeface F;
 
     /* renamed from: a, reason: collision with root package name */
-    public static com.bionicpanda.aquapets.game.v f338a;
+    public static com.bionicpanda.aquapets.game.FishDefinition f338a;
     public static com.bionicpanda.aquapets.game.j b;
     public static com.bionicpanda.aquapets.game.ap c;
     public static com.bionicpanda.aquapets.game.a d;
     public static com.bionicpanda.aquapets.game.s e;
-    public static com.bionicpanda.aquapets.game.v f;
+    public static com.bionicpanda.aquapets.game.FishDefinition f;
     public static boolean g = false;
     public static boolean h = false;
     public static boolean i = false;

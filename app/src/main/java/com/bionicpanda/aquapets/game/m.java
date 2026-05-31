@@ -4,12 +4,12 @@ package com.bionicpanda.aquapets.game;
 class m {
 
     /* renamed from: a, reason: collision with root package name */
-    v f308a;
+    FishDefinition f308a;
     int b;
     int c;
-    final /* synthetic */ l d;
+    final /* synthetic */ TankSceneController d;
 
-    m(l lVar, v vVar, int i, int i2) {
+    m(TankSceneController lVar, FishDefinition vVar, int i, int i2) {
         this.d = lVar;
         this.f308a = vVar;
         this.b = i;

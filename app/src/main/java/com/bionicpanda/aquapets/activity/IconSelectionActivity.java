@@ -28,8 +28,8 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     private static TextView i;
 
     /* renamed from: a, reason: collision with root package name */
-    ArrayList<com.bionicpanda.aquapets.game.v> f154a;
-    com.bionicpanda.aquapets.game.v b;
+    ArrayList<com.bionicpanda.aquapets.game.FishDefinition> f154a;
+    com.bionicpanda.aquapets.game.FishDefinition b;
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onCreate(Bundle bundle) {

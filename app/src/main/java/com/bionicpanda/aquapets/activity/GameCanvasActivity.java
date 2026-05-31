@@ -48,14 +48,14 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         } else {
             abVar = null;
         }
-        this.h.a(a2);
-        this.h.a(abVar);
-        this.h.b(c.getTank());
-        this.h.a(c);
+        this.tankSceneController.loadTankBackground(a2);
+        this.tankSceneController.enterFishFoodMode(abVar);
+        this.tankSceneController.loadFishIntoTank(c.getTank());
+        this.tankSceneController.updateHudFromPlayerData(c);
         if (c.getNumTanks() > 1) {
-            this.h.b();
+            this.tankSceneController.loadFriendTankHudIcons();
         }
-        this.h.a(this.i.h(), this.i.i());
+        this.tankSceneController.a(this.i.h(), this.i.i());
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
@@ -64,7 +64,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         if (a(this, "android.service.wallpaper.LIVE_WALLPAPER_CHOOSER")) {
             i = 1;
         }
-        return this.h.a(i);
+        return this.tankSceneController.createScene(i);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0082, code lost:

@@ -46,10 +46,10 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         }
         if (!c.friendsTreasureCollected(this.l) && !this.p) {
             com.bionicpanda.aquapets.utilities.c.a("TURNING ON TREASURE", new Object[0]);
-            this.h.f();
+            this.tankSceneController.enableDailyPearlChest();
         }
         if (intent.hasExtra("invited")) {
-            this.h.b(intent.getBooleanExtra("invited", false));
+            this.tankSceneController.setInvitedFriendMode(intent.getBooleanExtra("invited", false));
         }
     }
 
@@ -62,7 +62,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
     public void a() {
         this.n = false;
         super.a();
-        this.n = this.h.b(this.m.getFishInTank());
+        this.n = this.tankSceneController.loadFishIntoTank(this.m.getFishInTank());
         com.bionicpanda.aquapets.game.ar a2 = this.d.s().a(this.m.getBackground());
         if (a2 == null) {
             as s = this.d.s();
@@ -70,13 +70,13 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
             this.n = true;
         }
-        this.h.a(a2);
+        this.tankSceneController.loadTankBackground(a2);
         if (this.p) {
-            this.h.c(this.o);
+            this.tankSceneController.setInvitedFriendMode(this.o);
         } else {
-            this.h.c();
+            this.tankSceneController.loadGiftTankHudIcons();
         }
-        this.h.a(this.i.h(), this.i.i());
+        this.tankSceneController.a(this.i.h(), this.i.i());
         if (this.n) {
             showDialog(1);
         }
@@ -84,7 +84,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
     public org.anddev.andengine.d.c.b b() {
-        return this.h.a(3, this.l);
+        return this.tankSceneController.createSceneWithFriend(3, this.l);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.v
@@ -237,7 +237,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         arrayList.add(this.l);
         com.bionicpanda.aquapets.servercommunication.m.a(this.d, this, "username", (ArrayList<String>) arrayList);
         getIntent().putExtra("invited", true);
-        this.h.g();
+        this.tankSceneController.hideOffscreenHudButtons();
     }
 
     @Override // com.bionicpanda.aquapets.utilities.v

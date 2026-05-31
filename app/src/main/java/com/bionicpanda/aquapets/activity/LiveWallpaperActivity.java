@@ -25,19 +25,19 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
     private static final Random b = new Random();
     private static PlayerData c;
     private SensorManager d;
-    private com.bionicpanda.aquapets.game.l e;
+    private com.bionicpanda.aquapets.game.TankSceneController tankController;
     private as f;
 
     @Override // org.anddev.andengine.ui.a
     public org.anddev.andengine.c.a b_() {
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((WindowManager) getSystemService("window")).getDefaultDisplay().getMetrics(displayMetrics);
-        return this.e.a(displayMetrics);
+        return this.tankController.createEngine(displayMetrics);
     }
 
     @Override // android.app.Service, android.content.ComponentCallbacks
     public void onConfigurationChanged(Configuration configuration) {
-        this.e.a(configuration);
+        this.tankController.a(configuration);
         this.f615a.b(b());
         this.f615a.a();
         super.onConfigurationChanged(configuration);
@@ -45,21 +45,21 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // org.anddev.andengine.ui.a
     public void a() {
-        this.e.a(this.f615a.h());
-        this.e.a(this.f.a(c.getDefaultTankBackground()));
-        this.e.b(c.getDefaultTank());
-        this.e.a(this.f615a.h(), this.f615a.i());
+        this.tankController.loadFishTexturesFromEngine(this.f615a.h());
+        this.tankController.loadTankBackground(this.f.a(c.getDefaultTankBackground()));
+        this.tankController.loadFishIntoTank(c.getDefaultTank());
+        this.tankController.a(this.f615a.h(), this.f615a.i());
     }
 
     @Override // org.anddev.andengine.d.c.d
     public boolean a(org.anddev.andengine.d.c.b bVar, org.anddev.andengine.e.a.a aVar) {
-        this.e.a(aVar.b(), aVar.c());
+        this.tankController.onTouchFeed(aVar.b(), aVar.c());
         return true;
     }
 
     @Override // org.anddev.andengine.ui.a
     public org.anddev.andengine.d.c.b b() {
-        return this.e.a(0);
+        return this.tankController.createScene(0);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
@@ -190,9 +190,9 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
     public void onCreate() {
         c = BPApplication.b();
         this.f = new as(getResources());
-        this.e = new com.bionicpanda.aquapets.game.l(getApplicationContext(), (BPApplication) getApplication(), c);
-        this.e.a((com.bionicpanda.aquapets.utilities.m) this);
-        this.e.a((com.bionicpanda.aquapets.utilities.n) this);
+        this.tankController = new com.bionicpanda.aquapets.game.TankSceneController(getApplicationContext(), (BPApplication) getApplication(), c);
+        this.tankController.setFinishListener((com.bionicpanda.aquapets.utilities.m) this);
+        this.tankController.setTankEventListener((com.bionicpanda.aquapets.utilities.n) this);
         this.f615a = b_();
         a(this.f615a.c());
         a();
@@ -208,7 +208,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // com.bionicpanda.aquapets.utilities.ab
     public void a(float f, float f2, float f3, float f4, int i, int i2) {
-        this.e.b(f);
+        this.tankController.setCameraScrollRatio(f);
     }
 
     @Override // android.hardware.SensorEventListener
@@ -217,7 +217,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // android.hardware.SensorEventListener
     public void onSensorChanged(SensorEvent sensorEvent) {
-        this.e.a(sensorEvent);
+        this.tankController.onAccelerometerShake(sensorEvent);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.f
