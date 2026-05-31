@@ -10,28 +10,28 @@ import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class BPActivity extends Activity implements MediaPlayer.OnErrorListener, f {
-    protected static PlayerData al;
+public class BPActivity extends Activity implements MediaPlayer.OnErrorListener, ApiResponseCallback {
+    protected static PlayerData playerData;
     protected static String an;
     protected com.bionicpanda.aquapets.game.ScreenshotHelper aj;
-    protected ar ak;
+    protected SoundEffectPlayer ar;
     protected Resources am;
 
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        c.a("ON CREATE BPACTIVITY", new Object[0]);
-        al = BPApplication.b();
-        an = al.getDeviceInfo();
-        this.ak = ((BPApplication) getApplication()).j;
+        LogUtil.a("ON CREATE BPACTIVITY", new Object[0]);
+        playerData = BPApplication.b();
+        an = playerData.getDeviceInfo();
+        this.ar = ((BPApplication) getApplication()).j;
         this.am = getApplicationContext().getResources();
         ax();
-        a.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
+        FlurryAnalytics.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void f(int i) {
-        c.a(MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + isFinishing(), new Object[0]);
+        LogUtil.a(MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + isFinishing(), new Object[0]);
         if (!isFinishing()) {
             showDialog(i);
         }
@@ -40,17 +40,17 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
     @Override // android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         ax();
     }
 
     @Override // android.app.Activity, android.view.Window.Callback
-    public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
-        if (al == null) {
-            al = BPApplication.b();
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (playerData == null) {
+            playerData = BPApplication.b();
         }
-        if (z && al.musicOn) {
+        if (hasFocus && playerData.musicOn) {
             this.aj.a();
         }
     }
@@ -58,7 +58,7 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
     @Override // android.app.Activity
     public void onPause() {
         super.onPause();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
         if (this.aj != null) {
             this.aj.d();
         }
@@ -79,7 +79,7 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
     @Override // android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        a.a();
+        FlurryAnalytics.a();
     }
 
     @Override // android.media.MediaPlayer.OnErrorListener
@@ -94,13 +94,13 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
     }
 
     protected void ax() {
-        c.a("CALLING CHECK DICTIONARIES!", new Object[0]);
+        LogUtil.a("CALLING CHECK DICTIONARIES!", new Object[0]);
         if (!((BPApplication) getApplication()).r) {
-            c.a("*************************************", new Object[0]);
-            c.a("*************************************", new Object[0]);
-            c.a("DICTIONARIES NOT LOADED! LOADING THEM", new Object[0]);
-            c.a("*************************************", new Object[0]);
-            c.a("*************************************", new Object[0]);
+            LogUtil.a("*************************************", new Object[0]);
+            LogUtil.a("*************************************", new Object[0]);
+            LogUtil.a("DICTIONARIES NOT LOADED! LOADING THEM", new Object[0]);
+            LogUtil.a("*************************************", new Object[0]);
+            LogUtil.a("*************************************", new Object[0]);
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).m().a(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
@@ -112,8 +112,8 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }
-        if (!al.fishOfTypePresent()) {
-            al.initializeFishMetaData(((BPApplication) getApplication()).m());
+        if (!playerData.fishOfTypePresent()) {
+            playerData.initializeFishMetaData(((BPApplication) getApplication()).m());
         }
     }
 }

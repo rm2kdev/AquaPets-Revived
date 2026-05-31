@@ -8,7 +8,7 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
     private org.anddev.andengine.d.a.e onFloatDownFinished;
     private org.anddev.andengine.d.a.e onFloatUpFinished;
 
-    public FishFoodSprite(float f, float f2, org.anddev.andengine.f.c.d.c cVar, float f3) {
+    public FishFoodSprite(float f, float f2, org.anddev.andengine.f.c.d.FishingMinigame fishingMinigameVar, float f3) {
         super(f, f2, cVar);
         this.pulsePhase = 0.0f;
         this.floatDistance = f3;
@@ -18,12 +18,12 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
         this.onFloatDownFinished = new org.anddev.andengine.d.a.e() { // from class: com.bionicpanda.aquapets.game.FishFoodSprite.1
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: a, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
             }
 
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: b, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT DOWN IS FINISHED", new Object[0]);
                 FishFoodSprite.this.animateFloatUp();
             }
@@ -31,12 +31,12 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
         this.onFloatUpFinished = new org.anddev.andengine.d.a.e() { // from class: com.bionicpanda.aquapets.game.FishFoodSprite.2
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: a, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
             }
 
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: b, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT UP IS CALLED", new Object[0]);
                 FishFoodSprite.this.animateFloatDown();
             }

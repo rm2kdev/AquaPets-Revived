@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.game;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.database.Cursor;
@@ -51,7 +53,7 @@ public class InviteContactDirectory {
     public static void a(ContentResolver contentResolver, boolean z) {
         String str;
         if (!f311a) {
-            Cursor query = contentResolver.query(new Intent("android.intent.action.PICK", ContactsContract.Contacts.CONTENT_URI).getData(), z ? new String[]{"_id", "display_name", "has_phone_number", "last_time_contacted"} : new String[]{"_id", "display_name", "last_time_contacted"}, null, null, "last_time_contacted DESC LIMIT 300");
+            Cursor query = contentResolver.query(new Intent("android.intent.action.PICK", ContactsContract.Contacts.CONTENT_URI).getData(), PlatformUtil.IS_HONEYCOMB_OR_NEWER ? new String[]{"_id", "display_name", "has_phone_number", "last_time_contacted"} : new String[]{"_id", "display_name", "last_time_contacted"}, null, null, "last_time_contacted DESC LIMIT 300");
             while (query.moveToNext()) {
                 String string = query.getString(query.getColumnIndexOrThrow("_id"));
                 String string2 = query.getString(query.getColumnIndexOrThrow("display_name"));
@@ -72,7 +74,7 @@ public class InviteContactDirectory {
                     str3 = query3.getString(query3.getColumnIndex("data1"));
                 }
                 query3.close();
-                if (!com.bionicpanda.aquapets.utilities.at.a(str) || !com.bionicpanda.aquapets.utilities.at.a(str3)) {
+                if (!com.bionicpanda.aquapets.utilities.StringUtil.a(str) || !com.bionicpanda.aquapets.utilities.StringUtil.a(str3)) {
                     c.add(new InviteContact(string, string2, str, str3, false));
                 }
             }

@@ -6,13 +6,13 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class TankData {
 
-    @com.google.b.a.c(a = 1.0204d)
+    @com.google.b.a.c(PlayerAchievementDefinition = 1.0204d)
     private Map<String, Integer> fishInTank = new HashMap();
 
-    @com.google.b.a.c(a = 1.0204d)
+    @com.google.b.a.c(PlayerAchievementDefinition = 1.0204d)
     private String tankBackground = PlayerData.DEFAULT_TANK_BACKGROUND;
 
-    @com.google.b.a.c(a = 1.0204d)
+    @com.google.b.a.c(PlayerAchievementDefinition = 1.0204d)
     private int tankContents = 0;
 
     public Map<String, Integer> getFishInTank() {
@@ -49,6 +49,6 @@ public class TankData {
     }
 
     public String toJson() {
-        return new com.google.b.ar().a(1.0319d).a().b(this, TankData.class);
+        return new com.google.b.TankBackgroundDefinition().a(1.0319d).a().b(this, TankData.class);
     }
 }

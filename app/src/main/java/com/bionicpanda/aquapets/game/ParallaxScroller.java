@@ -14,7 +14,7 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a.b {
     private float e;
     private boolean f;
 
-    public at(float f, float f2, float f3, float f4, float f5, boolean z) {
+    public ParallaxScroller(float f, float f2, float f3, float f4, float f5, boolean z) {
         super(f, f2, f3);
         this.b = new ArrayList<>();
         this.d = f4;
@@ -27,7 +27,7 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a.b {
     }
 
     @Override // org.anddev.andengine.d.c.a.b, org.anddev.andengine.f.a
-    public void a(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    public void a(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
         super.a(gl10, aVar);
         float f = this.f275a;
         ArrayList<ParallaxLayer> arrayList = this.b;

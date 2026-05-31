@@ -18,10 +18,10 @@ public class FishCatalog {
         return this.fishById;
     }
 
-    public w() {
+    public FishCatalog() {
     }
 
-    public w(Resources resources) {
+    public FishCatalog(Resources resources) {
         a(resources);
     }
 

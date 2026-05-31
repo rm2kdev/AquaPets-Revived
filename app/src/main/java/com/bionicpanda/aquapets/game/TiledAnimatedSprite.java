@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.game;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import java.util.Arrays;
 import javax.microedition.khronos.opengles.GL10;
 
@@ -71,7 +73,7 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     }
 
     public TiledAnimatedSprite a(long j, boolean z) {
-        return a(j, FishNameComparator ? -1 : 0, (AnimationFinishedListener) null);
+        return a(j, PlatformUtil.IS_HONEYCOMB_OR_NEWER ? -1 : 0, (AnimationFinishedListener) null);
     }
 
     public TiledAnimatedSprite a(long j, int i, AnimationFinishedListener listener) {
@@ -86,12 +88,12 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
 
     public TiledAnimatedSprite a(long[] jArr, int i, int i2, int i3, AnimationFinishedListener listener) {
         if (i2 == i) {
-            throw new IllegalArgumentException("An animation needs at least two tiles to animate between.");
+            throw new IllegalArgumentException("An animation needs ParallaxScroller least two tiles to animate between.");
         }
         int abs = Math.abs(i2 - i) + 1;
         int i4 = (abs * 2) - 2;
         if (jArr.length != i4) {
-            throw new IllegalArgumentException("pFrameDurations must have the same length as pFirstTileIndex to pLastTileIndex.");
+            throw new IllegalArgumentException("pFrameDurations must have the same length TankBackgroundCatalog pFirstTileIndex to pLastTileIndex.");
         }
         this.i = abs;
         this.j = i4;
@@ -111,11 +113,11 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     }
 
     @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.a
-    public void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    public void a_(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
         gl10.glPushMatrix();
         if (this.mirrorHorizontally) {
             float h = aVar.h();
-            gl10.glTranslatef((h - this.parallaxOffsetX) * this.parallaxDepth, 0.0f, 0.0f);
+            gl10.glTranslatef((GlScreenshotCapture - this.parallaxOffsetX) * this.parallaxDepth, 0.0f, 0.0f);
         }
         super.a_(gl10, aVar);
         gl10.glPopMatrix();

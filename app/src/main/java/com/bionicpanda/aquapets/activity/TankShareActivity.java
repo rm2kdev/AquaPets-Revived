@@ -24,10 +24,13 @@ import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.ap;
+import com.bionicpanda.aquapets.utilities.TankShareFacebookHelper;
 import java.io.ByteArrayInputStream;
 import java.util.Date;
+import twitter4j.Twitter;
+import twitter4j.TwitterException;
 import twitter4j.TwitterFactory;
+import twitter4j.auth.AccessToken;
 import twitter4j.conf.Configuration;
 import twitter4j.conf.ConfigurationBuilder;
 import twitter4j.media.ImageUpload;
@@ -38,7 +41,7 @@ import twitter4j.media.MediaProvider;
 public class TankShareActivity extends BPActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
     private static boolean S;
     private static String T;
-    private static ap U;
+    private static TankShareFacebookHelper U;
     private static com.bionicpanda.aquapets.game.PlayerAchievementDefinition V = null;
     private static boolean W = false;
 
@@ -168,7 +171,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         this.E.setTypeface(BPApplication.a());
         this.E.setVisibility(4);
         this.G = true;
-        U = new ap(this);
+        U = new TankShareFacebookHelper(this);
         S = false;
         f186a = false;
         b = false;
@@ -208,7 +211,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         Intent intent = getIntent();
         com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent not null = " + (intent != null), new Object[0]);
         com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent screengrab not null = " + (intent.getByteArrayExtra("screengrab") != null), new Object[0]);
@@ -241,7 +244,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
     }
@@ -249,7 +252,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
         com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("share stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
         com.bionicpanda.aquapets.utilities.LogUtil.a("tank share stop", new Object[0]);
     }
@@ -291,9 +294,9 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     }
 
     public void a() {
-        this.u.setText(PlayerData.csf + al.pearls);
-        this.t.setText(PlayerData.csf + al.coins);
-        this.w.setText(PlayerData.csf + (al.level + 1));
+        this.u.setText(PlayerData.csf + playerData.pearls);
+        this.t.setText(PlayerData.csf + playerData.coins);
+        this.w.setText(PlayerData.csf + (playerData.level + 1));
     }
 
     @Override // android.view.View.OnClickListener
@@ -379,19 +382,19 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                     }
                 });
                 ConfigurationBuilder configurationBuilder = new ConfigurationBuilder();
-                configurationBuilder.setOAuthConsumerKey("SkHu6LESTetaqdVv7MoZ9w").setOAuthConsumerSecret("ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao").setOAuthAccessToken(TankShareActivity.al.getTwitterToken()).setOAuthAccessTokenSecret(TankShareActivity.al.getTwitterTokenSecret()).setMediaProvider(MediaProvider.TWITPIC.name()).setMediaProviderAPIKey("cb5cc197d749c6d25d14b729ac9d4fed");
+                configurationBuilder.setOAuthConsumerKey("SkHu6LESTetaqdVv7MoZ9w").setOAuthConsumerSecret("ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao").setOAuthAccessToken(TankShareActivity.playerData.getTwitterToken()).setOAuthAccessTokenSecret(TankShareActivity.playerData.getTwitterTokenSecret()).setMediaProvider(MediaProvider.TWITPIC.name()).setMediaProviderAPIKey("cb5cc197d749c6d25d14b729ac9d4fed");
                 Configuration build = configurationBuilder.build();
                 ImageUpload imageUploadFactory = new ImageUploadFactory(build).getInstance(MediaProvider.TWITPIC);
                 try {
                     new TwitterFactory(build).getInstance().updateStatus(String.format(TankShareActivity.this.am.getString(R.string.tankshare_twitter_update), imageUploadFactory.upload("lala", new ByteArrayInputStream(TankShareActivity.this.R), String.format(TankShareActivity.this.am.getString(R.string.tankshare_general_message), "http://bit.ly/Ho7VN3")), "http://bit.ly/Ho7VN3"));
                     Date date = new Date(System.currentTimeMillis());
-                    Date date2 = new Date(TankShareActivity.al.facebookLastPost);
+                    Date date2 = new Date(TankShareActivity.playerData.facebookLastPost);
                     if ((date.getDate() <= date2.getDate() || date.getMonth() < date2.getMonth() || date.getYear() < date2.getYear()) && ((date.getMonth() <= date2.getMonth() || date.getYear() != date2.getYear()) && date.getYear() <= date2.getYear())) {
                         z = false;
                     }
                     if (z) {
-                        TankShareActivity.al.facebookLastPost = System.currentTimeMillis();
-                        TankShareActivity.al.facebookNumPosts++;
+                        TankShareActivity.playerData.facebookLastPost = System.currentTimeMillis();
+                        TankShareActivity.playerData.facebookNumPosts++;
                     }
                     TankShareActivity.this.a(TankShareActivity.this.d);
                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.c("Twitter");
@@ -409,20 +412,20 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         if (S) {
             U.a(i, i2, intent);
         }
-        if (i == 2) {
+        if (ScreenshotCaptureCallback == 2) {
             c();
         }
     }
 
     private void s() {
-        com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
+        com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = playerData.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         V = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
             if (V.f.equalsIgnoreCase("pearls")) {
-                al.pearls += V.e;
+                playerData.pearls += V.e;
                 b(V.e);
             } else if (V.f.equalsIgnoreCase("coins")) {
-                al.coins += V.e;
+                playerData.coins += V.e;
                 a(V.e);
             }
             f(2);
@@ -579,7 +582,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void e() {
         com.bionicpanda.aquapets.utilities.LogUtil.a("FACEBOOK ON COMPLETE", new Object[0]);
         f();
-        U.a(String.format(this.am.getString(R.string.tankshare_facebook_post), "http://bit.ly/ICWv9q"), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), new ad(this));
+        U.a(String.format(this.am.getString(R.string.tankshare_facebook_post), "http://bit.ly/ICWv9q"), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), new TankShareFacebookCallback(this));
     }
 
     public void f() {
@@ -610,96 +613,40 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
 
     public void h() {
         new Thread() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.5
-            /* JADX WARN: Removed duplicated region for block: B:13:0x0070  */
-            /* JADX WARN: Removed duplicated region for block: B:16:0x008f  */
             @Override // java.lang.Thread, java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-                To view partially-correct code enable 'Show inconsistent code' option in preferences
-            */
             public void run() {
-                /*
-                    r6 = this;
-                    r1 = 1
-                    r2 = 0
-                    com.bionicpanda.aquapets.activity.TankShareActivity r0 = com.bionicpanda.aquapets.activity.TankShareActivity.this
-                    com.bionicpanda.aquapets.activity.TankShareActivity$5$1 r3 = new com.bionicpanda.aquapets.activity.TankShareActivity$5$1
-                    r3.<init>()
-                    r0.a(r3)
-                    com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.activity.TankShareActivity.n()
-                    java.lang.String r0 = r0.getTwitterToken()
-                    com.bionicpanda.aquapets.game.PlayerData r3 = com.bionicpanda.aquapets.activity.TankShareActivity.o()
-                    java.lang.String r3 = r3.getTwitterTokenSecret()
-                    java.lang.StringBuilder r4 = new java.lang.StringBuilder
-                    r4.<init>()
-                    java.lang.String r5 = "TOKEN, SECRET: "
-                    java.lang.StringBuilder r4 = r4.append(r5)
-                    java.lang.StringBuilder r4 = r4.append(r0)
-                    java.lang.String r5 = ","
-                    java.lang.StringBuilder r4 = r4.append(r5)
-                    java.lang.StringBuilder r4 = r4.append(r3)
-                    java.lang.String r4 = r4.toString()
-                    java.lang.Object[] r5 = new java.lang.Object[r2]
-                    com.bionicpanda.aquapets.utilities.LogUtil.a(r4, r5)
-                    if (r0 == 0) goto L8d
-                    if (r3 == 0) goto L8d
-                    java.lang.String r4 = "null"
-                    boolean r4 = r0.equals(r4)
-                    if (r4 != 0) goto L8d
-                    java.lang.String r4 = "null"
-                    boolean r4 = r3.equals(r4)
-                    if (r4 != 0) goto L8d
-                    twitter4j.auth.AccessToken r4 = new twitter4j.auth.AccessToken
-                    r4.<init>(r0, r3)
-                    twitter4j.TwitterFactory r0 = new twitter4j.TwitterFactory
-                    r0.<init>()
-                    twitter4j.Twitter r0 = r0.getInstance()
-                    java.lang.String r3 = "SkHu6LESTetaqdVv7MoZ9w"
-                    java.lang.String r5 = "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao"
-                    r0.setOAuthConsumer(r3, r5)
-                    r0.setOAuthAccessToken(r4)
-                    r0.getAccountSettings()     // Catch: twitter4j.TwitterException -> L76
-                    r0 = r1
-                L6e:
-                    if (r0 == 0) goto L8f
-                    com.bionicpanda.aquapets.activity.TankShareActivity r0 = com.bionicpanda.aquapets.activity.TankShareActivity.this
-                    r0.d()
-                L75:
-                    return
-                L76:
-                    r0 = move-exception
-                    java.lang.StringBuilder r3 = new java.lang.StringBuilder
-                    r3.<init>()
-                    java.lang.String r4 = "TWITTER ERROR: "
-                    java.lang.StringBuilder r3 = r3.append(r4)
-                    java.lang.StringBuilder r0 = r3.append(r0)
-                    java.lang.String r0 = r0.toString()
-                    com.bionicpanda.aquapets.utilities.LogUtil.c(r0)
-                L8d:
-                    r0 = r2
-                    goto L6e
-                L8f:
-                    com.bionicpanda.aquapets.activity.TankShareActivity.b(r2)
-                    com.bionicpanda.aquapets.activity.TankShareActivity.f186a = r1
-                    android.content.Intent r0 = new android.content.Intent
-                    com.bionicpanda.aquapets.activity.TankShareActivity r1 = com.bionicpanda.aquapets.activity.TankShareActivity.this
-                    android.content.Context r1 = r1.getApplicationContext()
-                    java.lang.Class<com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity> r2 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.class
-                    r0.<init>(r1, r2)
-                    java.lang.String r1 = "screengrab"
-                    com.bionicpanda.aquapets.activity.TankShareActivity r2 = com.bionicpanda.aquapets.activity.TankShareActivity.this
-                    byte[] r2 = com.bionicpanda.aquapets.activity.TankShareActivity.a(r2)
-                    r0.putExtra(r1, r2)
-                    java.lang.String r1 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.f162a
-                    java.lang.String r2 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.c
-                    r0.putExtra(r1, r2)
-                    com.bionicpanda.aquapets.activity.TankShareActivity r1 = com.bionicpanda.aquapets.activity.TankShareActivity.this
-                    r2 = 65536(0x10000, float:9.18355E-41)
-                    android.content.Intent r0 = r0.addFlags(r2)
-                    r1.startActivity(r0)
-                    goto L75
-                */
-                throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.TankShareActivity.AnonymousClass5.run():void");
+                TankShareActivity.this.a(new Runnable() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.5.1
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        TankShareActivity.this.f();
+                    }
+                });
+                String twitterToken = TankShareActivity.playerData.getTwitterToken();
+                String twitterTokenSecret = TankShareActivity.playerData.getTwitterTokenSecret();
+                com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN, SECRET: " + twitterToken + "," + twitterTokenSecret, new Object[0]);
+                boolean verified = false;
+                if (twitterToken != null && twitterTokenSecret != null && !twitterToken.equals("null") && !twitterTokenSecret.equals("null")) {
+                    try {
+                        AccessToken accessToken = new AccessToken(twitterToken, twitterTokenSecret);
+                        Twitter twitter = new TwitterFactory().getInstance();
+                        twitter.setOAuthConsumer("SkHu6LESTetaqdVv7MoZ9w", "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao");
+                        twitter.setOAuthAccessToken(accessToken);
+                        twitter.getAccountSettings();
+                        verified = true;
+                    } catch (TwitterException e) {
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("TWITTER ERROR: " + e);
+                    }
+                }
+                if (verified) {
+                    TankShareActivity.this.d();
+                    return;
+                }
+                TankShareActivity.b = false;
+                TankShareActivity.f186a = true;
+                Intent intent = new Intent(TankShareActivity.this.getApplicationContext(), (Class<?>) PrepareTwitterOAuthActivity.class);
+                intent.putExtra("screengrab", TankShareActivity.this.R);
+                intent.putExtra(PrepareTwitterOAuthActivity.f162a, PrepareTwitterOAuthActivity.c);
+                TankShareActivity.this.startActivity(intent.addFlags(65536));
             }
         }.start();
     }
@@ -715,7 +662,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (i != 4) {
+        if (ScreenshotCaptureCallback != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();
@@ -748,13 +695,13 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         if (animation.equals(this.o)) {
             this.t.clearAnimation();
             this.k.reset();
-            this.t.setText(PlayerData.csf + al.coins);
+            this.t.setText(PlayerData.csf + playerData.coins);
             this.t.startAnimation(this.k);
         }
         if (animation.equals(this.p)) {
             this.u.clearAnimation();
             this.m.reset();
-            this.u.setText(PlayerData.csf + al.pearls);
+            this.u.setText(PlayerData.csf + playerData.pearls);
             this.u.startAnimation(this.m);
         }
     }

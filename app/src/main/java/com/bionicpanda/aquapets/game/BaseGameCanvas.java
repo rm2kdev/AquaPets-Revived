@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.game;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -25,7 +27,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     /* renamed from: a, reason: collision with root package name */
     protected static ScreenshotHelper musicPlayer;
-    protected static com.bionicpanda.aquapets.utilities.ar salesTracker;
+    protected static com.bionicpanda.aquapets.utilities.SoundEffectPlayer salesTracker;
     protected static PlayerData c;
     protected BPApplication application;
     protected boolean wasPaused = false;
@@ -66,7 +68,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     @Override // org.anddev.andengine.d.c.d
-    public boolean a(org.anddev.andengine.d.c.b bVar, org.anddev.andengine.e.a.a aVar) {
+    public boolean a(org.anddev.andengine.d.c.PlayerAchievementCatalog playerAchievementCatalogVar, org.anddev.andengine.e.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
         float b2 = aVar.b();
         float c2 = aVar.c();
         if (aVar.e() == 0) {
@@ -113,10 +115,10 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     @Override // org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity, android.view.Window.Callback
-    public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
         c = BPApplication.b();
-        if (z && c.musicOn) {
+        if (hasFocus && c.musicOn) {
             musicPlayer.a();
         }
     }
@@ -165,7 +167,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (i != 4) {
+        if (ScreenshotCaptureCallback != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

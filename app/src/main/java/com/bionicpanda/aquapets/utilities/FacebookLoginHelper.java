@@ -115,10 +115,10 @@ public abstract class FacebookLoginHelper {
         }
         try {
             Bundle bundle = new Bundle();
-            if (str != null && !at.a(str)) {
+            if (str != null && !StringUtil.a(str)) {
                 bundle.putString("link", str);
             }
-            if (str2 != null && !at.a(str2)) {
+            if (str2 != null && !StringUtil.a(str2)) {
                 bundle.putString("description", str2);
             }
             bundle.putString("picture", "https://dl.dropboxusercontent.com/u/172880309/icon.png");

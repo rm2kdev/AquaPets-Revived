@@ -12,7 +12,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ap;
+import com.bionicpanda.aquapets.game.RodDefinition;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -28,7 +28,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
     private static boolean v = false;
 
     /* renamed from: a, reason: collision with root package name */
-    ArrayList<ap> f170a;
+    ArrayList<RodDefinition> f170a;
     public boolean b = false;
     AlphaAnimation c;
     AlphaAnimation d;
@@ -45,11 +45,12 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
     private TextView o;
     private TextView p;
     private BPApplication q;
-    private ap r;
+    private RodDefinition r;
     private com.bionicpanda.aquapets.widgets.RodShopRowWidget s;
     private com.bionicpanda.aquapets.widgets.RodShopRowWidget t;
     private int w;
     private int x;
+    private boolean H = false;
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
@@ -73,7 +74,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         this.l.setOnClickListener(this);
         this.i = (RelativeLayout) findViewById(R.id.CurrencyBar);
         this.i.setOnClickListener(this);
-        this.r = this.q.p().a(al.currentRod);
+        this.r = this.q.p().a(playerData.currentRod);
         l();
         this.c = new AlphaAnimation(0.0f, 1.0f);
         this.c.setDuration(700L);
@@ -109,39 +110,39 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
-        this.r = this.q.p().a(al.currentRod);
+        playerData = BPApplication.b();
+        this.r = this.q.p().a(playerData.currentRod);
         a();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
     }
 
     public void a() {
-        this.n.setText(PlayerData.csf + al.pearls);
-        this.m.setText(PlayerData.csf + al.coins);
-        this.p.setText(PlayerData.csf + (al.level + 1));
+        this.n.setText(PlayerData.csf + playerData.pearls);
+        this.m.setText(PlayerData.csf + playerData.coins);
+        this.p.setText(PlayerData.csf + (playerData.level + 1));
     }
 
     private void l() {
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         this.j.removeViews(0, this.j.getChildCount());
-        Iterator<Map.Entry<String, ap>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
+        Iterator<Map.Entry<String, RodDefinition>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
         this.f170a = new ArrayList<>();
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         while (it.hasNext()) {
-            ap value = it.next().getValue();
+            RodDefinition value = it.next().getValue();
             if (value.p) {
                 arrayList.add(value);
             } else {
@@ -156,16 +157,16 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         for (int i2 = 0; i2 < this.f170a.size(); i2++) {
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (i > 0) {
-                layoutParams.addRule(3, this.j.getChildAt(i - 1).getId());
+            if (ScreenshotCaptureCallback > 0) {
+                layoutParams.addRule(3, this.j.getChildAt(ScreenshotCaptureCallback - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.RodShopRowWidget nVar = new com.bionicpanda.aquapets.widgets.RodShopRowWidget(getApplicationContext(), this.f170a.get(i2), al, i2);
-            com.bionicpanda.aquapets.utilities.LogUtil.a(this.f170a.get(i2).f271a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + al.currentRod, new Object[0]);
-            if (this.f170a.get(i2).f271a.equalsIgnoreCase(al.currentRod)) {
+            com.bionicpanda.aquapets.widgets.RodShopRowWidget nVar = new com.bionicpanda.aquapets.widgets.RodShopRowWidget(getApplicationContext(), this.f170a.get(i2), playerData, i2);
+            com.bionicpanda.aquapets.utilities.LogUtil.a(this.f170a.get(i2).f271a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.currentRod, new Object[0]);
+            if (this.f170a.get(i2).f271a.equalsIgnoreCase(playerData.currentRod)) {
                 this.s = nVar;
                 com.bionicpanda.aquapets.utilities.LogUtil.a("ROD SELECTED", new Object[0]);
             }
-            nVar.setId(i + 20000);
+            nVar.setId(ScreenshotCaptureCallback + 20000);
             i++;
             this.j.addView(nVar, layoutParams);
             nVar.a().setOnClickListener(this);
@@ -202,13 +203,13 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         }
         if (view.getId() == 3000) {
             this.r = ((com.bionicpanda.aquapets.widgets.RodShopRowWidget) view.getParent().getParent()).c;
-            if (al.isRodUnlocked(this.r.f271a)) {
+            if (playerData.isRodUnlocked(this.r.f271a)) {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("UN FLAGGING " + this.s.c.f271a, new Object[0]);
                 this.s.setSelected(false);
                 this.s = (com.bionicpanda.aquapets.widgets.RodShopRowWidget) view.getParent().getParent();
                 com.bionicpanda.aquapets.utilities.LogUtil.a("FLAGGING " + this.s.c.f271a, new Object[0]);
                 this.s.setSelected(true);
-                al.currentRod = this.r.f271a;
+                playerData.currentRod = this.r.f271a;
                 this.ak.a(5);
                 return;
             }
@@ -219,12 +220,12 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         if (view.getId() == 4000) {
             this.t = (com.bionicpanda.aquapets.widgets.RodShopRowWidget) view.getParent().getParent();
             this.r = this.t.c;
-            if (this.r.j > al.level + 1) {
+            if (this.r.j > playerData.level + 1) {
                 f(9);
                 return;
             }
             if (this.r.n.equalsIgnoreCase("pearls")) {
-                if (this.r.k <= al.pearls) {
+                if (this.r.k <= playerData.pearls) {
                     this.ak.a(5);
                     f(1);
                     return;
@@ -235,7 +236,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                     return;
                 }
             }
-            if (this.r.k <= al.coins) {
+            if (this.r.k <= playerData.coins) {
                 this.ak.a(5);
                 f(1);
                 return;
@@ -267,6 +268,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         com.bionicpanda.aquapets.utilities.LogUtil.a("DIALOG CANCELLED", new Object[0]);
         m();
         this.b = false;
+        this.H = false;
     }
 
     @Override // android.content.DialogInterface.OnDismissListener
@@ -274,6 +276,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         com.bionicpanda.aquapets.utilities.LogUtil.a("DIALOG DISMISSED!", new Object[0]);
         m();
         this.b = false;
+        this.H = false;
     }
 
     @Override // android.app.Activity
@@ -293,18 +296,60 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                     int f174a = 0;
                     int b = 0;
 
-                    /* JADX WARN: Removed duplicated region for block: B:11:0x0080  */
                     @Override // android.content.DialogInterface.OnClickListener
-                    /*
-                        Code decompiled incorrectly, please refer to instructions dump.
-                        To view partially-correct code enable 'Show inconsistent code' option in preferences
-                    */
-                    public void onClick(android.content.DialogInterface r6, int r7) {
-                        /*
-                            Method dump skipped, instructions count: 426
-                            To view this dump change 'Code comments level' option to 'DEBUG'
-                        */
-                        throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.RodShopActivity.AnonymousClass4.onClick(android.content.DialogInterface, int):void");
+                    public void onClick(DialogInterface dialogInterface, int i2) {
+                        boolean z;
+                        RodShopActivity.this.ak.a(5);
+                        RodShopActivity.this.ak.a(10);
+                        if (!RodShopActivity.this.r.n.equalsIgnoreCase("pearls") || RodShopActivity.this.H) {
+                            if (!RodShopActivity.this.H) {
+                                RodShopActivity.this.H = true;
+                                if (RodShopActivity.playerData.coins >= RodShopActivity.this.r.k) {
+                                    RodShopActivity.playerData.coins -= RodShopActivity.this.r.k;
+                                    this.f174a = -RodShopActivity.this.r.k;
+                                    RodShopActivity.this.a(-RodShopActivity.this.r.k);
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                            } else {
+                                z = false;
+                            }
+                        } else {
+                            RodShopActivity.this.H = true;
+                            if (RodShopActivity.playerData.pearls >= RodShopActivity.this.r.k) {
+                                RodShopActivity.playerData.pearls -= RodShopActivity.this.r.k;
+                                this.b = -RodShopActivity.this.r.k;
+                                RodShopActivity.this.b(-RodShopActivity.this.r.k);
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                        }
+                        if (z && !RodShopActivity.playerData.isRodUnlocked(RodShopActivity.this.r.f271a)) {
+                            RodShopActivity.playerData.unlockRod(RodShopActivity.this.r.f271a);
+                            RodShopActivity.this.t.c();
+                            String trim = RodShopActivity.this.r.b.trim();
+                            String substring = RodShopActivity.this.r.f271a.substring(0, RodShopActivity.this.r.f271a.length() - 2);
+                            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Rod Purchase", substring + "_" + trim, RodShopActivity.this.r.n, RodShopActivity.this.r.k);
+                            RodShopActivity.this.s.setSelected(false);
+                            RodShopActivity.this.s = RodShopActivity.this.t;
+                            RodShopActivity.this.s.setSelected(true);
+                            RodShopActivity.playerData.currentRod = RodShopActivity.this.r.f271a;
+                            ((BPApplication) RodShopActivity.this.getApplication()).b(RodShopActivity.playerData);
+                        }
+                        if ((BPApplication.pendingPlayerAchievement = RodShopActivity.playerData.checkForPlayerAchievements(((BPApplication) RodShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) RodShopActivity.this.getApplication()).m())) != null) {
+                            if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("pearls")) {
+                                RodShopActivity.playerData.pearls += BPApplication.pendingPlayerAchievement.e;
+                                RodShopActivity.this.b(BPApplication.pendingPlayerAchievement.e + this.b);
+                            } else if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("coins")) {
+                                RodShopActivity.playerData.coins += BPApplication.pendingPlayerAchievement.e;
+                                RodShopActivity.this.a(BPApplication.pendingPlayerAchievement.e + this.f174a);
+                            }
+                            RodShopActivity.this.f(3);
+                        }
+                        dialogInterface.dismiss();
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.am.getString(R.string.button_no), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RodShopActivity.3
                     @Override // android.content.DialogInterface.OnClickListener
@@ -435,13 +480,13 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         if (animation.equals(this.g)) {
             this.m.clearAnimation();
             this.c.reset();
-            this.m.setText(PlayerData.csf + al.coins);
+            this.m.setText(PlayerData.csf + playerData.coins);
             this.m.startAnimation(this.c);
         }
         if (animation.equals(this.h)) {
             this.n.clearAnimation();
             this.e.reset();
-            this.n.setText(PlayerData.csf + al.pearls);
+            this.n.setText(PlayerData.csf + playerData.pearls);
             this.n.startAnimation(this.e);
         }
     }

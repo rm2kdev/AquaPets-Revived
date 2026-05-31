@@ -25,11 +25,11 @@ public class TextureLoader {
         return a(eVar, new org.anddev.andengine.f.c.a.a.a.a(context, f285a + str), i, i2);
     }
 
-    public static org.anddev.andengine.f.c.d.b a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.b bVar) {
+    public static org.anddev.andengine.f.c.d.b a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.PlayerAchievementCatalog playerAchievementCatalogVar) {
         return org.anddev.andengine.f.c.a.b.c.a(eVar, bVar, b);
     }
 
-    public static org.anddev.andengine.f.c.d.c a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.b bVar, int i, int i2) {
+    public static org.anddev.andengine.f.c.d.c a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.PlayerAchievementCatalog playerAchievementCatalogVar, int i, int i2) {
         return org.anddev.andengine.f.c.a.b.c.a(eVar, bVar, i, i2, b);
     }
 }

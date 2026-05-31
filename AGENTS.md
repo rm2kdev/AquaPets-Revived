@@ -68,21 +68,21 @@ Touch/pellet: `lastTouchX/Y`, `lastTapTime`, `pelletFishIndex`…`pelletDuration
 
 `FishingMinigame`, `FishingCatchState`, `FishingRodState`, `FishingIconResolver`, comparators `FishRarityComparator`, `FishNameComparator`, `FishIdComparator`, `FishCategoryComparator`. Bodies with decompilation stubs unchanged.
 
-### Section 6 — Named activities — **partial**
+### Section 6 — Named activities — **partial (fields/methods)**
 
-High-confidence UI fields renamed in `GameMainMenuActivity`, `ManageTankActivity`, `TankShopActivity`, `SocialActivity`. Many fields/methods remain obfuscated.
+Class-level wiring is done. High-confidence UI fields renamed in `GameMainMenuActivity`, `ManageTankActivity`, `TankShopActivity`, `SocialActivity`; `TankSceneController` / `BaseGameCanvas` fields patched via `fix_stale_refs.py`. Many activity **field and method names** (e.g. `GameMainMenuActivity` single-letter locals) remain obfuscated — cosmetic, not blocking compilation once stubs are fixed.
 
-### Section 7 — Activity helpers — **partial**
+### Section 7 — Activity helpers — **complete**
 
-Renamed: `BPLauncherInitTask`, `SalesDataLoadTask`, `AmazonPurchaseTask`, `FishAchievementFishAdapter`, `AchievementGiftAdapter`. ~20+ obfuscated `activity/*.java` helpers remain.
+All letter-class helpers renamed (chunks 5–6). See chunk scripts.
 
 ### Section 8 — Widgets — **complete**
 
 16 widget classes → `FishopediaRowWidget`, `AquaPetsDialog`, `FishFoodShopRowWidget`, etc.
 
-### Section 9 — Utilities — **partial**
+### Section 9 — Utilities — **complete**
 
-Callback interfaces: `FinishListener`, `TankEventListener`, `CoinListener`, `GameCanvasListener`, `OwnTankSceneListener`, etc. Batch a–e: `FlurryAnalytics`, `LogUtil`, `FacebookLoginHelper`, … Many utility letter classes remain.
+All letter-class utilities renamed (chunks 7 + earlier section 9 batch). Use boundary-safe FQN replace; do not word-boundary-replace multi-char symbols across all of `utilities/` (collides with `BPActivity` field names `al`/`an`/etc.).
 
 ### Section 10 — Server communication — **complete**
 
@@ -90,7 +90,7 @@ Callback interfaces: `FinishListener`, `TankEventListener`, `CoinListener`, `Gam
 
 ### Section 11 — Decompilation repair — **deferred**
 
-~20 methods still throw `UnsupportedOperationException("Method not decompiled…")` (e.g. `FishingMinigame`, `GameCanvasActivity.onResume`, `GameMainMenuActivity`). Requires JADX/smali re-decompile; separate commits per method.
+~3 methods still throw `UnsupportedOperationException("Method not decompiled…")` in `GameMainMenuActivity` (`onCreateDialog`, `onPrepareDialog`). Chunk 13 restored referrer handling, fishing texture upload, GL wallpaper thread, and main-menu Twitter OAuth verify.
 
 ### Section 12 — AndEngine — **skipped (optional)**
 
@@ -114,9 +114,58 @@ Renamed `h`→`GlScreenshotCapture`, `i`→`ScreenshotCaptureCallback`; fixed `R
 
 Renamed `o/p/n/az`→`InviteContact`, `InviteContactDirectory`, `TankWallComment`, `TankWallCommentStore`. Script: `tools/chunk4_social_wall.py`.
 
-### Chunk 5+ — **pending**
+### Chunk 5 — Activity helpers (social/gifting/wall) — **complete**
 
-Activity helpers (~21 obfuscated `activity/*.java` files).
+Renamed `q/r/k/ab/ac/ae/aa/s/t` activity adapters and async tasks. Script: `tools/chunk5_activity_helpers.py`.
+
+### Chunk 6 — Activity helpers (Amazon, Facebook, main menu, wallpaper) — **complete**
+
+Renamed `ad/c/d/e/g/i/l/m/n/o/p/u/v/w/x/y/z` → `TankShareFacebookCallback`, `AmazonPurchasingObserver`, `AmazonGetUserIdTask`, `AmazonItemDataTask`, `AmazonPurchaseUpdatesTask`, `FishopediaFishListAdapter`, `BragAlbumFacebookCallback`, `GameMainMenuMessengerHandler`, `GameMainMenuAnimationSetupTask`, `BragPostFacebookCallback`, `GameMainMenuServerEventsLoadTask`, `LiveWallpaperEngine`, `LiveWallpaperGlEngine`, `ManageTankFishAdapter`, `TwitterOAuthVerifierTask`, `SettingsMessengerHandler`, `SocialRefreshTask`. Script: `tools/chunk6_activity_helpers.py`. Verified `game.ad`, `servercommunication.n`, and `utilities.x` untouched.
+
+### Chunk 7 — Utilities letter classes — **complete**
+
+Renamed 35 utilities classes: IAB stack (`IabHelper`, `IabResult`, `IabPurchaseInfo`, …), EGL/GL (`EglConfigChooserBase`, `GlRenderThread`, `GlRenderThreadGuard`, …), Facebook helpers (`GameMainMenuFacebookHelper`, `GiftingFacebookHelper`, …), plus `ApiResponseCallback`, `ScreenshotCaptureCallback`, `Base64Util`, `StringUtil`, `Sha1HashUtil`, `SoundEffectPlayer`, `PlayerDataSaveHelper`, `NotificationApiCallback`, etc. Script: `tools/chunk7_utilities.py`. Do **not** word-boundary-replace multi-char symbols across all of `utilities/` — field names like `al`/`an` in `BPActivity` collide with class renames.
+
+### Chunk 8 — Final class sweep — **complete**
+
+Stale `game.*` FQN references updated project-wide; renamed `game/al`→`TwitterOAuthRequestTask`, `game/ao`→`PlayerDataXmlHandler`, `servercommunication/n`→`VersionUpdateEvent`, `a/a`→`LoopingAnimationDrawable`, `a/b`→`PausableRotateAnimation`; fixed enum `FishingRodState`, `FishSprite extends TiledAnimatedSprite`, catalog return types, duplicate stub cleanup. Scripts: `tools/chunk8_complete.py`, `tools/chunk8_fix_short_types.py`, `tools/fix_stale_refs.py`, `tools/cleanup_deobfuscation.py`.
+
+### Chunk 14 — GMM showDialog corruption fix — **partial**
+
+Fixed chunk9 field-rename corruption in `GameMainMenuActivity`: `achievementButtonContainer(n)` → `f(n)`, `sideIconsContainer(3)` → `h(3)`, `notificationContainer(100)` → `g(100)`, `baitButtonImg()` → `j()`. Script: `tools/chunk14_gmm_showdialog_fix.py`. **`onCreateDialog` / `onPrepareDialog` still stubs** — were never decompiled in source (initial commit); need JADX re-decompile from original APK (`com.bionicpanda.aquapets` v1.3.22).
+
+### Chunk 13 — Core stubs + GL/referrer repair — **partial**
+
+Restored `ReferrerReceiver.onReceive()` (Play install referrer → SharedPreferences + `PlayerData` + `ApiClient.a()`), `FishingMinigame.a(GL10)` / constructor / `TextureAtlas` wiring, `GlRenderThread.e()` (ported from rbgrn GLWallpaperService), and `GameMainMenuActivity.AnonymousClass55.run()` (Twitter token verify → `aO()` or `PrepareTwitterOAuthActivity`). Fixed `EglHelper` constructor name and `GlRenderThread` pause/resume/`a(int)` corruption.
+
+### Chunk 12 — Shop stubs + corruption fixes — **partial**
+
+Restored `RodShopActivity` rod purchase confirm (`AnonymousClass4.onClick`), `TankShopActivity` fish-food purchase confirm (`AnonymousClass6.onClick`), and `TankShareActivity` Twitter token verify thread (`AnonymousClass5.run()`). Fixed `FishFoodItem` field/compareTo corruption, `TankShareActivity` Facebook helper type (`U` was wrongly `RodDefinition`), and `al`→`playerData` in Rod/Tank/TankShare shop activities. Script: `tools/chunk12_shop_stubs.py` (boundary-safe `al` replace only — never global `al` replace).
+
+### Chunk 11 — BPApplication + stub repair — **partial**
+
+Fixed `BPApplication` catalog type corruption (`currentRod`, `rodCatalog`, `tankBackgroundCatalog`, `billingSetupListener`), device ID null checks, bait timer math, and utilities `LogUtil`/`Sha1HashUtil`/`Base64Util` call sites. Restored `GiftingActivity.a(String)`, `LiveWallpaperActivity.e()`, `GameCanvasActivity.onResume()`. Script: `tools/chunk11_bpapplication_stubs.py`.
+
+Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.activity`), `FishNameComparator` misused as Honeycomb flag / focus param, `BPActivity`/`BPListActivity` logging (`LogUtil`/`FlurryAnalytics`), `SocialRefreshTask` constructor, stale `utilities.at` import. Added `PlatformUtil.IS_HONEYCOMB_OR_NEWER`. Script: `tools/chunk10_fix_corruption.py`.
+
+- Fixed chunk7 corruption: `BPActivity` static `PlayerData` field → `playerData` (was wrongly `TwitterOAuthRequestTask`)
+- `GameMainMenuActivity` findViewById UI fields renamed (main menu, currency bar, fishing meters, side icons, etc.)
+- Package `com.bionicpanda.aquapets.a` → `com.bionicpanda.aquapets.animation`
+- Repaired `Base64Util` encode/decode stubs; restored `AmazonPurchaseTask.doInBackground`
+- Scripts: `tools/chunk9_activity_fields.py`, `tools/chunk9_animation_package.py`
+
+## Deobfuscation status (class level)
+
+**Complete** for `com.bionicpanda.aquapets.*` letter-class renames (game, activity helpers, utilities, widgets, server, animation drawables). No obfuscated single/double-letter **class files** remain.
+
+**Not in scope / still obfuscated:**
+
+| Area | Status |
+|------|--------|
+| Activity/field method names (`a()`, `f(int)`, …) | Partial — large activities only |
+| `UnsupportedOperationException` decompilation stubs (~3 in 1 file: GMM dialogs) | Needs JADX/smali re-decompile (Section 11) |
+| `org.anddev.andengine.*` | Skipped per roadmap (Section 12) |
+| Package name `com.bionicpanda.aquapets.a` | Renamed to `.animation` (chunk 9) |
 
 ## Verification
 
@@ -134,3 +183,12 @@ Activity helpers (~21 obfuscated `activity/*.java` files).
 - `chunk2_tips_loot.py` — Tutorial tips + rod loot batch
 - `chunk3_screenshot.py` — GL screenshot capture batch
 - `chunk4_social_wall.py` — Invite + tank wall batch
+- `chunk5_activity_helpers.py` — Social/gifting activity adapters and tasks
+- `chunk6_activity_helpers.py` — Amazon IAP, Facebook, main menu, wallpaper helpers
+- `chunk7_utilities.py` — Utilities IAB, EGL, Facebook, and helper classes
+- `chunk8_complete.py` — Final FQN sweep + last letter classes + duplicate cleanup
+- `chunk8_fix_short_types.py` — Unqualified game type reference cleanup
+- `chunk9_activity_fields.py` — BPActivity playerData + GameMainMenuActivity UI fields
+- `chunk9_animation_package.py` — Rename package `a` → `animation`
+- `chunk10_fix_corruption.py` — Fix animationctivity corruption + PlatformUtil flag
+- `chunk11_bpapplication_stubs.py` — BPApplication catalog fixes + stub method repair

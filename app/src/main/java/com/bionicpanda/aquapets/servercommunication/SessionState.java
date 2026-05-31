@@ -83,10 +83,10 @@ public class SessionState {
         if (BPApplication.p && !h) {
             return 4;
         }
-        if ((d == null || d.length() <= 0) && g) {
+        if ((TextureLoader == null || d.length() <= 0) && g) {
             return 1;
         }
-        if (d == null || d.length() <= 0) {
+        if (TextureLoader == null || d.length() <= 0) {
             return 2;
         }
         if (c.length() <= 0 || c.startsWith("@")) {

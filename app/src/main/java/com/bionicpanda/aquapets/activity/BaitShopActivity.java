@@ -140,7 +140,7 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
             if (i > 0) {
                 layoutParams.addRule(3, this.i.getChildAt(i - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.BaitShopRowWidget dVar = new com.bionicpanda.aquapets.widgets.BaitShopRowWidget(getApplicationContext(), this.f56a.get(i2), al, i2);
+            com.bionicpanda.aquapets.widgets.BaitShopRowWidget dVar = new com.bionicpanda.aquapets.widgets.BaitShopRowWidget(getApplicationContext(), this.f56a.get(i2), playerData, i2);
             if (!this.f56a.get(i2).f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT)) {
                 dVar.b().setOnClickListener(this);
             }
@@ -395,7 +395,7 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
     }
 
     @Override // android.view.View.OnLongClickListener

@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.activity;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -17,7 +19,7 @@ import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TankData;
-import com.bionicpanda.aquapets.game.ar;
+import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -33,7 +35,7 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class TankShopActivity extends BPActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, View.OnLongClickListener, Animation.AnimationListener {
     private com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget A;
-    private ar B;
+    private TankBackgroundDefinition B;
     private com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget C;
     private com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget D;
     private int I;
@@ -139,22 +141,22 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         a();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
         com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("shop resume - Memory Used: %d KB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
     }
 
     public void a() {
-        this.o.setText(PlayerData.csf + al.pearls);
-        this.n.setText(PlayerData.csf + al.coins);
-        this.p.setText(PlayerData.csf + (al.level + 1));
+        this.o.setText(PlayerData.csf + playerData.pearls);
+        this.n.setText(PlayerData.csf + playerData.coins);
+        this.p.setText(PlayerData.csf + (playerData.level + 1));
     }
 
     private void D() {
@@ -164,20 +166,20 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
 
     /* JADX INFO: Access modifiers changed from: private */
     public void E() {
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         this.j.removeViews(0, this.j.getChildCount());
-        Iterator<Map.Entry<String, ar>> it = ((BPApplication) getApplication()).s().a().entrySet().iterator();
+        Iterator<Map.Entry<String, TankBackgroundDefinition>> it = ((BPApplication) getApplication()).s().a().entrySet().iterator();
         ArrayList arrayList = new ArrayList();
         com.bionicpanda.aquapets.utilities.LogUtil.a("POPULATING TANK UPGRADES", new Object[0]);
         while (it.hasNext()) {
-            ar value = it.next().getValue();
-            if (value.p.equalsIgnoreCase(ar.f273a)) {
-                if (value.e.contains(PlayerData.csf + (al.getMaxTank() + 5)) || (al.getMaxTank() >= 50 && value.e.contains("50"))) {
+            TankBackgroundDefinition value = it.next().getValue();
+            if (value.p.equalsIgnoreCase(TankBackgroundDefinition.f273a)) {
+                if (value.e.contains(PlayerData.csf + (playerData.getMaxTank() + 5)) || (playerData.getMaxTank() >= 50 && value.e.contains("50"))) {
                     arrayList.add(value);
                     com.bionicpanda.aquapets.utilities.LogUtil.a("UPGRADE ADDED", new Object[0]);
                 }
-            } else if (value.p.equalsIgnoreCase(ar.c)) {
-                if (value.e.contains(PlayerData.csf + al.getNumTanks()) || (al.getNumTanks() >= 4 && value.e.contains("4"))) {
+            } else if (value.p.equalsIgnoreCase(TankBackgroundDefinition.c)) {
+                if (value.e.contains(PlayerData.csf + playerData.getNumTanks()) || (playerData.getNumTanks() >= 4 && value.e.contains("4"))) {
                     arrayList.add(value);
                     com.bionicpanda.aquapets.utilities.LogUtil.a("Additional Tank Upgrade added", new Object[0]);
                 }
@@ -191,12 +193,12 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             com.bionicpanda.aquapets.utilities.LogUtil.a("Sorting tank widget " + i2, new Object[0]);
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (i > 0) {
-                layoutParams.addRule(3, this.j.getChildAt(i - 1).getId());
+            if (ScreenshotCaptureCallback > 0) {
+                layoutParams.addRule(3, this.j.getChildAt(ScreenshotCaptureCallback - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget oVar = new com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget(getApplicationContext(), (ar) arrayList.get(i2), al, i2);
-            com.bionicpanda.aquapets.utilities.LogUtil.a("tank widget created " + al.getCurrentTankBackground() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((ar) arrayList.get(i2)).d, new Object[0]);
-            if (((ar) arrayList.get(i2)).d.equalsIgnoreCase(al.getCurrentTankBackground())) {
+            com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget oVar = new com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget(getApplicationContext(), (TankBackgroundDefinition) arrayList.get(i2), playerData, i2);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("tank widget created " + playerData.getCurrentTankBackground() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((TankBackgroundDefinition) arrayList.get(i2)).d, new Object[0]);
+            if (((TankBackgroundDefinition) arrayList.get(i2)).d.equalsIgnoreCase(playerData.getCurrentTankBackground())) {
                 this.C = oVar;
                 com.bionicpanda.aquapets.utilities.LogUtil.a("TANK SELECTED", new Object[0]);
             }
@@ -213,7 +215,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     }
 
     private void F() {
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         this.k.removeViews(0, this.k.getChildCount());
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it = ((BPApplication) getApplication()).u().a().entrySet().iterator();
         while (it.hasNext()) {
@@ -224,16 +226,16 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         for (int i2 = 0; i2 < this.b.size(); i2++) {
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
-            if (i > 0) {
-                layoutParams.addRule(3, this.k.getChildAt(i - 1).getId());
+            if (ScreenshotCaptureCallback > 0) {
+                layoutParams.addRule(3, this.k.getChildAt(ScreenshotCaptureCallback - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget iVar = new com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget(getApplicationContext(), this.b.get(i2), al, i2);
-            if (!al.purchasedFoodContains(this.b.get(i2).id)) {
+            com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget iVar = new com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget(getApplicationContext(), this.b.get(i2), playerData, i2);
+            if (!playerData.purchasedFoodContains(this.b.get(i2).id)) {
                 iVar.b().setOnClickListener(this);
             } else {
                 iVar.a(true);
             }
-            if (this.b.get(i2).id.equalsIgnoreCase(al.getCurrentFood())) {
+            if (this.b.get(i2).id.equalsIgnoreCase(playerData.getCurrentFood())) {
                 this.z = iVar;
             }
             iVar.setId(78000 + i);
@@ -263,11 +265,11 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         }
         if (view.getId() == 3000) {
             this.B = ((com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget) view.getParent().getParent()).c;
-            if (al.isTankUpgradeUnlocked(this.B.d) && this.B.p.equalsIgnoreCase(ar.b)) {
+            if (playerData.isTankUpgradeUnlocked(this.B.d) && this.B.p.equalsIgnoreCase(TankBackgroundDefinition.b)) {
                 this.C.setSelected(false);
                 this.C = (com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget) view.getParent().getParent();
                 this.C.setSelected(true);
-                al.setCurrentTankBackground(this.B.d);
+                playerData.setCurrentTankBackground(this.B.d);
                 this.ak.a(5);
                 try {
                     JSONObject jSONObject = new JSONObject();
@@ -286,12 +288,12 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         if (view.getId() == 4000) {
             this.D = (com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget) view.getParent().getParent();
             this.B = this.D.c;
-            if (this.B.g > al.level + 1) {
+            if (this.B.g > playerData.level + 1) {
                 f(9);
                 return;
             }
             if (this.B.j.equalsIgnoreCase("pearls")) {
-                if (this.B.h <= al.pearls) {
+                if (this.B.h <= playerData.pearls) {
                     this.ak.a(5);
                     f(1);
                     return;
@@ -301,7 +303,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     return;
                 }
             }
-            if (this.B.h <= al.coins) {
+            if (this.B.h <= playerData.coins) {
                 this.ak.a(5);
                 f(1);
                 return;
@@ -313,13 +315,13 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         }
         if (view.getId() == 6000) {
             this.y = ((com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget) view.getParent().getParent()).f384a;
-            if (al.purchasedFoodContains(this.y.id)) {
+            if (playerData.purchasedFoodContains(this.y.id)) {
                 if (this.z != null) {
                     this.z.setSelected(false);
                 }
                 this.z = (com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget) view.getParent().getParent();
                 this.z.setSelected(true);
-                al.setCurrentFood(this.y.id);
+                playerData.setCurrentFood(this.y.id);
                 this.ak.a(5);
                 return;
             }
@@ -331,7 +333,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             this.A = (com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget) view.getParent().getParent();
             this.y = this.A.f384a;
             if (this.y.e.equalsIgnoreCase("pearls")) {
-                if (this.y.c <= al.pearls) {
+                if (this.y.c <= playerData.pearls) {
                     this.ak.a(5);
                     f(4);
                     return;
@@ -341,7 +343,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     return;
                 }
             }
-            if (this.y.c <= al.coins) {
+            if (this.y.c <= playerData.coins) {
                 this.ak.a(5);
                 f(4);
                 return;
@@ -365,9 +367,9 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             this.t.requestFocus();
             this.w.setImageResource(R.drawable.button_submenu_blue);
             this.x.setImageResource(R.drawable.button_submenu_yellow);
-            if (al.needRunOneTimeTutorial(16)) {
+            if (playerData.needRunOneTimeTutorial(16)) {
                 TutorialTipState.a(17);
-                al.setTutorialState(16);
+                playerData.setTutorialState(16);
                 f(99);
                 return;
             }
@@ -402,7 +404,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
         com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("shop stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
         com.bionicpanda.aquapets.utilities.LogUtil.a("Stop tank shop", new Object[0]);
     }
@@ -478,8 +480,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                         if (!TankShopActivity.this.B.j.equalsIgnoreCase("pearls") || TankShopActivity.this.H) {
                             if (!TankShopActivity.this.H) {
                                 TankShopActivity.this.H = true;
-                                if (TankShopActivity.al.coins >= TankShopActivity.this.B.h) {
-                                    TankShopActivity.al.coins -= TankShopActivity.this.B.h;
+                                if (TankShopActivity.playerData.coins >= TankShopActivity.this.B.h) {
+                                    TankShopActivity.playerData.coins -= TankShopActivity.this.B.h;
                                     this.f206a = -TankShopActivity.this.B.h;
                                     TankShopActivity.this.a(-TankShopActivity.this.B.h);
                                     z = true;
@@ -488,8 +490,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                             z = false;
                         } else {
                             TankShopActivity.this.H = true;
-                            if (TankShopActivity.al.pearls >= TankShopActivity.this.B.h) {
-                                TankShopActivity.al.pearls -= TankShopActivity.this.B.h;
+                            if (TankShopActivity.playerData.pearls >= TankShopActivity.this.B.h) {
+                                TankShopActivity.playerData.pearls -= TankShopActivity.this.B.h;
                                 this.b = -TankShopActivity.this.B.h;
                                 TankShopActivity.this.b(-TankShopActivity.this.B.h);
                                 z = true;
@@ -497,35 +499,35 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                             z = false;
                         }
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UPGRADING TANK CAPACITY?!", new Object[0]);
-                        if (z && !TankShopActivity.al.isTankUpgradeUnlocked(TankShopActivity.this.B.d)) {
-                            TankShopActivity.al.unlockTankUpgrade(TankShopActivity.this.B.d);
+                        if (PlatformUtil.IS_HONEYCOMB_OR_NEWER && !TankShopActivity.playerData.isTankUpgradeUnlocked(TankShopActivity.this.B.d)) {
+                            TankShopActivity.playerData.unlockTankUpgrade(TankShopActivity.this.B.d);
                             TankShopActivity.this.D.c();
-                            if (TankShopActivity.this.B.p.equalsIgnoreCase(ar.f273a)) {
-                                TankShopActivity.al.maxTank += 5;
-                                TankShopActivity.al.tankUpgradesBought++;
-                                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Tank Upgrade Purchase", "tank_upgrade_purchase" + TankShopActivity.al.maxTank, TankShopActivity.this.B.j, TankShopActivity.this.B.h);
-                            } else if (TankShopActivity.this.B.p.equalsIgnoreCase(ar.c)) {
-                                TankShopActivity.al.addTank(new TankData());
-                                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("New Tank Purchase", "tank_new_purchase" + TankShopActivity.al.getNumTanks(), TankShopActivity.this.B.j, TankShopActivity.this.B.h);
-                            } else if (TankShopActivity.this.B.p.equalsIgnoreCase(ar.b)) {
-                                TankShopActivity.al.setCurrentTankBackground(TankShopActivity.this.B.d);
+                            if (TankShopActivity.this.B.p.equalsIgnoreCase(TankBackgroundDefinition.f273a)) {
+                                TankShopActivity.playerData.maxTank += 5;
+                                TankShopActivity.playerData.tankUpgradesBought++;
+                                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Tank Upgrade Purchase", "tank_upgrade_purchase" + TankShopActivity.playerData.maxTank, TankShopActivity.this.B.j, TankShopActivity.this.B.h);
+                            } else if (TankShopActivity.this.B.p.equalsIgnoreCase(TankBackgroundDefinition.c)) {
+                                TankShopActivity.playerData.addTank(new TankData());
+                                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("New Tank Purchase", "tank_new_purchase" + TankShopActivity.playerData.getNumTanks(), TankShopActivity.this.B.j, TankShopActivity.this.B.h);
+                            } else if (TankShopActivity.this.B.p.equalsIgnoreCase(TankBackgroundDefinition.b)) {
+                                TankShopActivity.playerData.setCurrentTankBackground(TankShopActivity.this.B.d);
                                 TankShopActivity.this.C.setSelected(false);
                                 TankShopActivity.this.D.setSelected(true);
-                                TankShopActivity.al.tankBackgroundsBought++;
+                                TankShopActivity.playerData.tankBackgroundsBought++;
                                 com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Tank Background Purchase", TankShopActivity.this.B.d.substring(0, TankShopActivity.this.B.d.length() - 2) + "_" + TankShopActivity.this.B.e.trim(), TankShopActivity.this.B.j, TankShopActivity.this.B.h);
                             }
                             TankShopActivity.this.C = TankShopActivity.this.D;
-                            ((BPApplication) TankShopActivity.this.getApplication()).b(TankShopActivity.al);
-                            if (TankShopActivity.this.B.p.equalsIgnoreCase(ar.f273a) || TankShopActivity.this.B.p.equalsIgnoreCase(ar.c)) {
+                            ((BPApplication) TankShopActivity.this.getApplication()).b(TankShopActivity.playerData);
+                            if (TankShopActivity.this.B.p.equalsIgnoreCase(TankBackgroundDefinition.f273a) || TankShopActivity.this.B.p.equalsIgnoreCase(TankBackgroundDefinition.c)) {
                                 TankShopActivity.this.E();
                             }
                         }
-                        if (TankShopActivity.this.E = TankShopActivity.al.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m()) != null) {
+                        if (TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m()) != null) {
                             if (TankShopActivity.this.E.f.equalsIgnoreCase("pearls")) {
-                                TankShopActivity.al.pearls += TankShopActivity.this.E.e;
+                                TankShopActivity.playerData.pearls += TankShopActivity.this.E.e;
                                 TankShopActivity.this.b(TankShopActivity.this.E.e + this.b);
                             } else if (TankShopActivity.this.E.f.equalsIgnoreCase("coins")) {
-                                TankShopActivity.al.coins += TankShopActivity.this.E.e;
+                                TankShopActivity.playerData.coins += TankShopActivity.this.E.e;
                                 TankShopActivity.this.a(TankShopActivity.this.E.e + this.f206a);
                             }
                             TankShopActivity.this.f(3);
@@ -553,18 +555,67 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 break;
             case 4:
                 cVar.b(String.format(this.am.getString(R.string.tankshop_purchase_title), this.y.b)).a(String.format(this.am.getString(R.string.tankshop_purchase_text), this.y.b, Integer.valueOf(this.y.c), this.y.e)).a(this.am.getDrawable(this.am.getIdentifier(this.y.l, "drawable", getPackageName()))).a(this.am.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.6
-                    /* JADX WARN: Removed duplicated region for block: B:11:0x0096  */
+
+                    /* renamed from: a, reason: collision with root package name */
+                    int f206a = 0;
+                    int b = 0;
+
                     @Override // android.content.DialogInterface.OnClickListener
-                    /*
-                        Code decompiled incorrectly, please refer to instructions dump.
-                        To view partially-correct code enable 'Show inconsistent code' option in preferences
-                    */
-                    public void onClick(android.content.DialogInterface r6, int r7) {
-                        /*
-                            Method dump skipped, instructions count: 387
-                            To view this dump change 'Code comments level' option to 'DEBUG'
-                        */
-                        throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.TankShopActivity.AnonymousClass6.onClick(android.content.DialogInterface, int):void");
+                    public void onClick(DialogInterface dialogInterface, int i2) {
+                        boolean z;
+                        TankShopActivity.this.ak.a(5);
+                        TankShopActivity.this.ak.a(10);
+                        if (!TankShopActivity.this.y.e.equalsIgnoreCase("pearls") || TankShopActivity.this.H) {
+                            if (!TankShopActivity.this.H) {
+                                TankShopActivity.this.H = true;
+                                if (TankShopActivity.playerData.coins >= TankShopActivity.this.y.c) {
+                                    TankShopActivity.playerData.coins -= TankShopActivity.this.y.c;
+                                    this.f206a = -TankShopActivity.this.y.c;
+                                    TankShopActivity.this.a(-TankShopActivity.this.y.c);
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                            } else {
+                                z = false;
+                            }
+                        } else {
+                            TankShopActivity.this.H = true;
+                            if (TankShopActivity.playerData.pearls >= TankShopActivity.this.y.c) {
+                                TankShopActivity.playerData.pearls -= TankShopActivity.this.y.c;
+                                this.b = -TankShopActivity.this.y.c;
+                                TankShopActivity.this.b(-TankShopActivity.this.y.c);
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                        }
+                        if (z && !TankShopActivity.playerData.purchasedFoodContains(TankShopActivity.this.y.id)) {
+                            TankShopActivity.playerData.addPurchasedFood(TankShopActivity.this.y.id);
+                            TankShopActivity.playerData.setCurrentFood(TankShopActivity.this.y.id);
+                            TankShopActivity.this.A.a(true);
+                            if (TankShopActivity.this.z != null) {
+                                TankShopActivity.this.z.setSelected(false);
+                            }
+                            TankShopActivity.this.z = TankShopActivity.this.A;
+                            TankShopActivity.this.z.setSelected(true);
+                            String trim = TankShopActivity.this.y.b.trim();
+                            String substring = TankShopActivity.this.y.id.substring(0, TankShopActivity.this.y.id.length() - 2);
+                            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Food Purchase", substring + "_" + trim, TankShopActivity.this.y.e, TankShopActivity.this.y.c);
+                            ((BPApplication) TankShopActivity.this.getApplication()).b(TankShopActivity.playerData);
+                        }
+                        if ((TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m())) != null) {
+                            if (TankShopActivity.this.E.f.equalsIgnoreCase("pearls")) {
+                                TankShopActivity.playerData.pearls += TankShopActivity.this.E.e;
+                                TankShopActivity.this.b(TankShopActivity.this.E.e + this.b);
+                            } else if (TankShopActivity.this.E.f.equalsIgnoreCase("coins")) {
+                                TankShopActivity.playerData.coins += TankShopActivity.this.E.e;
+                                TankShopActivity.this.a(TankShopActivity.this.E.e + this.f206a);
+                            }
+                            TankShopActivity.this.f(3);
+                        }
+                        dialogInterface.dismiss();
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.am.getString(R.string.button_no), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.5
                     @Override // android.content.DialogInterface.OnClickListener
@@ -688,7 +739,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (i != 4) {
+        if (ScreenshotCaptureCallback != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();
@@ -721,13 +772,13 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         if (animation.equals(this.g)) {
             this.n.clearAnimation();
             this.c.reset();
-            this.n.setText(PlayerData.csf + al.coins);
+            this.n.setText(PlayerData.csf + playerData.coins);
             this.n.startAnimation(this.c);
         }
         if (animation.equals(this.h)) {
             this.o.clearAnimation();
             this.e.reset();
-            this.o.setText(PlayerData.csf + al.pearls);
+            this.o.setText(PlayerData.csf + playerData.pearls);
             this.o.startAnimation(this.e);
         }
     }

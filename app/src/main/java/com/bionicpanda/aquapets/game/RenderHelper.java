@@ -8,14 +8,14 @@ public class RenderHelper extends org.anddev.andengine.d.a implements Screenshot
 
     /* renamed from: a, reason: collision with root package name */
     private final GlScreenshotCapture screenshotCapture = new GlScreenshotCapture();
-    private com.bionicpanda.aquapets.utilities.g callback;
+    private com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback callback;
 
-    public void a(com.bionicpanda.aquapets.utilities.g callback) {
+    public void a(com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback callback) {
         this.callback = callback;
     }
 
     @Override // org.anddev.andengine.d.a
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
         this.screenshotCapture.a_(gl10, aVar);
     }
 

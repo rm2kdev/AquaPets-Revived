@@ -12,7 +12,7 @@ public class BaitCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, BaitDefinition> f290a;
 
-    public j a(String str) {
+    public BaitDefinition a(String str) {
         return this.f290a.get(str);
     }
 
@@ -20,10 +20,10 @@ public class BaitCatalog {
         return this.f290a;
     }
 
-    public k() {
+    public BaitCatalog() {
     }
 
-    public k(Resources resources) {
+    public BaitCatalog(Resources resources) {
         a(resources);
     }
 

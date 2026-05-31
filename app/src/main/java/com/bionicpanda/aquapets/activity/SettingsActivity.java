@@ -180,7 +180,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -463,7 +463,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 com.bionicpanda.aquapets.utilities.LogUtil.c("CLICKING SAVE BUTTON!");
                 this.I.setVisibility(0);
                 this.D.setVisibility(4);
-                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData);
                 return;
             }
             startActivity(new Intent(getApplicationContext(), (Class<?>) RegistrationActivity.class));

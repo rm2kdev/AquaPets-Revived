@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.widgets;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.content.Context;
 import android.content.res.Resources;
 import android.widget.ImageView;
@@ -179,7 +181,7 @@ public class BaitShopRowWidget extends RelativeLayout {
                 }
                 RelativeLayout.LayoutParams layoutParams14 = new RelativeLayout.LayoutParams(-2, -2);
                 layoutParams14.addRule(8, this.m.getId());
-                layoutParams14.addRule(1, z ? this.f379a.getId() : this.m.getId());
+                layoutParams14.addRule(1, PlatformUtil.IS_HONEYCOMB_OR_NEWER ? this.f379a.getId() : this.m.getId());
                 layoutParams14.setMargins(0, 0, 0, resources.getDimensionPixelOffset(R.dimen.store_text_margin_bottom));
                 this.g = new ImageView(context);
                 if (jVar.i.equalsIgnoreCase("pearls")) {

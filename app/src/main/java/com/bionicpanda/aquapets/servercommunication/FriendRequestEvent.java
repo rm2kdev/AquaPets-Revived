@@ -2,14 +2,14 @@ package com.bionicpanda.aquapets.servercommunication;
 
 import android.content.Context;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ad;
+import com.bionicpanda.aquapets.game.FriendProfile;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import org.json.JSONObject;
 import twitter4j.internal.http.HttpResponseCode;
 
 /* loaded from: classes.dex */
 public class FriendRequestEvent extends ServerEvent {
-    public ad e;
+    public FriendProfile e;
     public boolean f = false;
 
     public FriendRequestEvent() {
@@ -21,7 +21,7 @@ public class FriendRequestEvent extends ServerEvent {
     public void a(JSONObject jSONObject) {
         try {
             this.f331a = jSONObject.getString("uuid");
-            this.e = new ad();
+            this.e = new FriendProfile();
             this.e.a(jSONObject.getString("username"));
             this.e.b(jSONObject.getString("level"));
             this.e.c(jSONObject.getString("icon"));
@@ -45,7 +45,7 @@ public class FriendRequestEvent extends ServerEvent {
         this.d = 1004;
         this.b = Integer.parseInt(strArr[0]);
         this.f331a = strArr[1];
-        this.e = new ad();
+        this.e = new FriendProfile();
         this.e.a(strArr[2]);
         this.e.b(strArr[3]);
         this.e.c(strArr[4]);

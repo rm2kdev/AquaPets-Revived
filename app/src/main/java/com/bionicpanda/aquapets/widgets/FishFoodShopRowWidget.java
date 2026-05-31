@@ -15,7 +15,7 @@ import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 public class FishFoodShopRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public ab f384a;
+    public FishFoodItem f384a;
     private ImageView b;
     private ImageView c;
     private ImageView d;
@@ -65,7 +65,7 @@ public class FishFoodShopRowWidget extends RelativeLayout {
         this.k.setVisibility(0);
     }
 
-    public FishFoodShopRowWidget(Context context, ab foodItem, PlayerData playerData, int i) {
+    public FishFoodShopRowWidget(Context context, FishFoodItem foodItem, PlayerData playerData, int i) {
         super(context);
         this.f384a = foodItem;
         try {

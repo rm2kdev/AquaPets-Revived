@@ -7,8 +7,8 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ad;
-import com.bionicpanda.aquapets.game.ae;
+import com.bionicpanda.aquapets.game.FriendProfile;
+import com.bionicpanda.aquapets.game.FriendList;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.facebook.widget.PlacePickerFragment;
 
@@ -17,7 +17,7 @@ public class FriendRowWidget extends RelativeLayout {
     public static PlayerData b;
 
     /* renamed from: a, reason: collision with root package name */
-    public ad f385a;
+    public FriendProfile f385a;
     private RelativeLayout c;
     private ImageView d;
     private ImageView e;
@@ -29,7 +29,7 @@ public class FriendRowWidget extends RelativeLayout {
     private TextView k;
     private TextView l;
 
-    public FriendRowWidget(Context context, ad adVar, PlayerData playerData, int i) {
+    public FriendRowWidget(Context context, FriendProfile adVar, PlayerData playerData, int i) {
         super(context);
         String g;
         b = playerData;
@@ -37,7 +37,7 @@ public class FriendRowWidget extends RelativeLayout {
         Resources resources = context.getResources();
         try {
             this.c = new RelativeLayout(context);
-            this.c.setId(i + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
+            this.c.setId(ScreenshotCaptureCallback + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
             layoutParams.addRule(5);
             layoutParams.addRule(15);
@@ -166,7 +166,7 @@ public class FriendRowWidget extends RelativeLayout {
         }
     }
 
-    public void a(ad adVar, Context context) {
+    public void a(FriendProfile adVar, Context context) {
         String g;
         Resources resources = context.getResources();
         this.j.setText(String.format(resources.getString(R.string.friend_widget_level), adVar.b()));
@@ -228,7 +228,7 @@ public class FriendRowWidget extends RelativeLayout {
         return this.f;
     }
 
-    private String a(Context context, ad adVar) {
+    private String a(Context context, FriendProfile adVar) {
         Resources resources = context.getResources();
         Long valueOf = Long.valueOf(System.currentTimeMillis() - adVar.e().longValue());
         if (valueOf.longValue() <= 86400000) {

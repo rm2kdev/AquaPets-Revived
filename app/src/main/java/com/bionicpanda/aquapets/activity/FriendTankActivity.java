@@ -9,7 +9,7 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.BaseGameCanvas;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TankData;
-import com.bionicpanda.aquapets.game.as;
+import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.google.b.ar;
@@ -19,7 +19,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class FriendTankActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.f, com.bionicpanda.aquapets.utilities.FriendTankEventListener, com.bionicpanda.aquapets.utilities.FriendTankSceneListener {
+public class FriendTankActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.FriendTankEventListener, com.bionicpanda.aquapets.utilities.FriendTankSceneListener {
     private String l;
     private TankData m;
     private boolean n;
@@ -63,9 +63,9 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         this.n = false;
         super.a();
         this.n = this.tankSceneController.loadFishIntoTank(this.m.getFishInTank());
-        com.bionicpanda.aquapets.game.ar a2 = this.d.s().a(this.m.getBackground());
+        com.bionicpanda.aquapets.game.TankBackgroundDefinition a2 = this.d.s().a(this.m.getBackground());
         if (a2 == null) {
-            as s = this.d.s();
+            TankBackgroundCatalog s = this.d.s();
             PlayerData playerData = c;
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
             this.n = true;
@@ -146,7 +146,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         String str2;
         String str3;
@@ -192,7 +192,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                         e();
                         return;
                     }
-                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
+                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.FriendList.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
                         e();
                     } else {
                         getIntent();
@@ -222,7 +222,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
     }
 

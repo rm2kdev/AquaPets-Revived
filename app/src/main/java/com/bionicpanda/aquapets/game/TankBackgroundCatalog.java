@@ -23,10 +23,10 @@ public class TankBackgroundCatalog {
         return this.f274a;
     }
 
-    public as() {
+    public TankBackgroundCatalog() {
     }
 
-    public as(Resources resources) {
+    public TankBackgroundCatalog(Resources resources) {
         a(resources);
     }
 

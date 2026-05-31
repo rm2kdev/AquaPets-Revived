@@ -18,13 +18,13 @@ import android.widget.Toast;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.SalesDataModel;
-import com.bionicpanda.aquapets.game.ap;
-import com.bionicpanda.aquapets.game.ar;
+import com.bionicpanda.aquapets.game.RodDefinition;
+import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.SaleItem;
-import com.bionicpanda.aquapets.utilities.as;
-import com.bionicpanda.aquapets.utilities.at;
+import com.bionicpanda.aquapets.utilities.TinidreamStatsHelper;
+import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.flurry.android.FlurryAgent;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import com.tapjoy.TapjoyConstants;
@@ -38,7 +38,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class BPLauncher extends Activity implements View.OnClickListener, Animation.AnimationListener, com.bionicpanda.aquapets.utilities.f {
+public class BPLauncher extends Activity implements View.OnClickListener, Animation.AnimationListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback {
 
     /* renamed from: a, reason: collision with root package name */
     public static boolean f55a;
@@ -54,7 +54,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     private ProgressBar f;
     private AnimationSet l;
     private PlayerData m;
-    private a n;
+    private PlayerAchievementDefinition n;
     private HashMap<String, HashMap<String, SaleItem>> o;
 
     @Override // android.app.Activity
@@ -94,7 +94,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         this.l.start();
         this.b.setVisibility(0);
         PlayerData b = BPApplication.b();
-        this.n = new a();
+        this.n = new PlayerAchievementDefinition();
         this.n.a((BPApplication) getApplication(), this);
         this.n.execute(new Object[0]);
         if (this.m.firstSessionEverRecorded == 0) {
@@ -241,9 +241,9 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     /* JADX INFO: Access modifiers changed from: private */
     public void f() {
-        com.bionicpanda.aquapets.utilities.LogUtil.c(j + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.SessionState.a().length());
-        if (j && f55a && k) {
-            if (g || com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0) {
+        com.bionicpanda.aquapets.utilities.LogUtil.c(BaitDefinition + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.SessionState.a().length());
+        if (BaitDefinition && f55a && k) {
+            if (RenderHelper || com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0) {
                 i = true;
                 this.f.setVisibility(4);
                 this.d.setVisibility(4);
@@ -302,14 +302,14 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     public void onAnimationStart(Animation animation) {
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i2, String str, JSONObject jSONObject) {
         AnonymousClass1 anonymousClass1 = null;
         com.bionicpanda.aquapets.utilities.LogUtil.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
         com.bionicpanda.aquapets.utilities.LogUtil.c("NO ERROR, needToStartRegistration = " + h);
         if (20000 == i2 && str.equalsIgnoreCase("bpapi_sales_success")) {
             if (jSONObject != null) {
-                new b(this).execute(jSONObject.toString());
+                new PlayerAchievementCatalog(this).execute(jSONObject.toString());
             }
         } else {
             if (!"bpapi_success_get_friend_list".equalsIgnoreCase(str)) {
@@ -320,7 +320,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i2, String str, JSONObject jSONObject, String str2) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("ENCOUNTERING ERROR, needToStartRegistration = " + h);
         com.bionicpanda.aquapets.utilities.LogUtil.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
@@ -356,11 +356,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(BPApplication bPApplication) {
-        if (j && k) {
-            Iterator<Map.Entry<String, ap>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
+        if (BaitDefinition && k) {
+            Iterator<Map.Entry<String, RodDefinition>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap = this.o.get(SalesDataModel.ROD_MAP);
             while (it.hasNext()) {
-                ap value = it.next().getValue();
+                RodDefinition value = it.next().getValue();
                 SaleItem saleItem = hashMap.get(value.f271a);
                 value.l = value.k;
                 if (saleItem != null) {
@@ -368,10 +368,10 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
                     value.q = true;
                 }
             }
-            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.j>> it2 = ((BPApplication) getApplication()).q().a().entrySet().iterator();
+            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.BaitDefinition>> it2 = ((BPApplication) getApplication()).q().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap2 = this.o.get(SalesDataModel.BAIT_MAP);
             while (it2.hasNext()) {
-                com.bionicpanda.aquapets.game.j value2 = it2.next().getValue();
+                com.bionicpanda.aquapets.game.BaitDefinition value2 = it2.next().getValue();
                 SaleItem saleItem2 = hashMap2.get(value2.f289a);
                 value2.g = value2.f;
                 if (saleItem2 != null) {

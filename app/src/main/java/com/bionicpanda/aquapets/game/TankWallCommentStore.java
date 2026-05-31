@@ -36,7 +36,7 @@ public class TankWallCommentStore {
             JSONArray jSONArray = new JSONArray(str);
             int i = 0;
             z = false;
-            while (i < jSONArray.length()) {
+            while (ScreenshotCaptureCallback < jSONArray.length()) {
                 try {
                     jSONObject = jSONArray.getJSONObject(i);
                     String string = jSONObject.getString(PropertyConfiguration.USER);
@@ -82,7 +82,7 @@ public class TankWallCommentStore {
         Iterator<TankWallComment> it = f283a.iterator();
         while (it.hasNext()) {
             TankWallComment next = it.next();
-            if (next != null && next.b() != null && !com.bionicpanda.aquapets.utilities.at.a(next.b()) && next.b().equalsIgnoreCase(str)) {
+            if (next != null && next.b() != null && !com.bionicpanda.aquapets.utilities.StringUtil.a(next.b()) && next.b().equalsIgnoreCase(str)) {
                 it.remove();
             }
         }

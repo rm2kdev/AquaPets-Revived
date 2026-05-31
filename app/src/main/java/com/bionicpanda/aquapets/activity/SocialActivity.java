@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.activity;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.app.Dialog;
 import android.app.ListActivity;
 import android.content.DialogInterface;
@@ -22,8 +24,8 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.aq;
-import com.bionicpanda.aquapets.utilities.at;
+import com.bionicpanda.aquapets.utilities.SocialFacebookHelper;
+import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.flurry.android.FlurryAgent;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.tapjoy.TapjoyConstants;
@@ -43,7 +45,7 @@ import twitter4j.auth.AccessToken;
 import twitter4j.conf.ConfigurationBuilder;
 
 /* loaded from: classes.dex */
-public class SocialActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener, com.bionicpanda.aquapets.utilities.f {
+public class SocialActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback {
 
     /* renamed from: a, reason: collision with root package name */
     public static boolean f179a;
@@ -51,9 +53,9 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private static ArrayList<com.bionicpanda.aquapets.game.InviteContact> aB;
     private static ArrayList<com.bionicpanda.aquapets.game.InviteContact> aC;
     private static boolean aE;
-    private static aq af;
+    private static RodCatalog af;
     private static ArrayList<String> ag;
-    private static ArrayList<String> ah;
+    private static ArrayList<String> FishingIconResolver;
     private static ArrayList<String> ai;
     private static boolean aj;
     private static boolean ak;
@@ -62,11 +64,11 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private static boolean an;
     private static boolean ao;
     private static boolean ap;
-    private static String aq;
+    private static String RodCatalog;
     private static String ar;
     private static ArrayList<String> as;
     private static Resources at;
-    private static com.bionicpanda.aquapets.game.ad aw;
+    private static com.bionicpanda.aquapets.game.FriendProfile aw;
     private static com.bionicpanda.aquapets.game.InviteContact az;
     public static boolean b;
     private TextView A;
@@ -95,15 +97,15 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private ImageView X;
     private EditText Y;
     private EditText Z;
-    private ab aD;
+    private SocialInviteContactAdapter aD;
     private EditText aa;
     private EditText ab;
     private Button ac;
     private Button ad;
     private ListView ae;
     private Handler av;
-    private ArrayList<com.bionicpanda.aquapets.game.ad> ax;
-    private aa ay;
+    private ArrayList<com.bionicpanda.aquapets.game.FriendProfile> ax;
+    private SocialFriendListAdapter ay;
     public boolean c = false;
     int d = 0;
     private com.bionicpanda.aquapets.game.ScreenshotHelper e;
@@ -128,7 +130,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private RelativeLayout x;
     private TextView y;
     private TextView z;
-    private static int au = 0;
+    private static int ParallaxLayer = 0;
     private static boolean aF = false;
 
     @Override // android.app.Activity
@@ -195,12 +197,12 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
             public void afterTextChanged(Editable editable) {
                 if (editable.length() == 0) {
                     boolean unused = SocialActivity.aE = false;
-                    SocialActivity.this.aD = new ab(SocialActivity.this);
+                    SocialActivity.this.aD = new SocialInviteContactAdapter(SocialActivity.this);
                     SocialActivity.this.setListAdapter(SocialActivity.this.aD);
                 } else if (editable.length() > 0) {
-                    ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editable.toString(), SocialActivity.au == 4);
+                    ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editable.toString(), SocialActivity.ParallaxLayer == 4);
                     boolean unused3 = SocialActivity.aE = true;
-                    SocialActivity.this.aD = new ab(SocialActivity.this);
+                    SocialActivity.this.aD = new SocialInviteContactAdapter(SocialActivity.this);
                     SocialActivity.this.setListAdapter(SocialActivity.this.aD);
                 }
             }
@@ -266,14 +268,14 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         this.X.setOnClickListener(this);
         this.q.setOnClickListener(this);
         this.p = (RelativeLayout) findViewById(R.id.loadingFriends);
-        af = new aq(this);
+        af = new SocialFacebookHelper(this);
         ao = false;
         ap = false;
         aj = false;
         ak = false;
         am = false;
         ag = new ArrayList<>();
-        ah = new ArrayList<>();
+        FishingIconResolver = new ArrayList<>();
         ai = new ArrayList<>();
         w();
         a(0);
@@ -285,7 +287,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         }
         BPApplication bPApplication = (BPApplication) getApplication();
         bPApplication.b(1);
-        if (bPApplication.i() || System.currentTimeMillis() - com.bionicpanda.aquapets.game.ae.c() > TapjoyConstants.PAID_APP_TIME) {
+        if (bPApplication.i() || System.currentTimeMillis() - com.bionicpanda.aquapets.game.FriendList.c() > TapjoyConstants.PAID_APP_TIME) {
             com.bionicpanda.aquapets.servercommunication.ApiClient.c(bPApplication, this);
             bPApplication.j();
             bPApplication.l();
@@ -339,7 +341,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 this.p.setVisibility(0);
                 ao = true;
                 setListAdapter(null);
-                new z(this).execute(new Object[0]);
+                new SocialRefreshTask(this).execute(new Object[0]);
                 break;
             case 2:
                 this.m.requestFocus();
@@ -397,7 +399,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     break;
                 } else {
                     com.bionicpanda.aquapets.utilities.LogUtil.c("START FACEBOOK TASK");
-                    new ac(this).execute(new Object[0]);
+                    new SocialFacebookFriendsTask(this).execute(new Object[0]);
                     break;
                 }
                 break;
@@ -418,9 +420,9 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 setListAdapter(null);
                 break;
         }
-        au = i;
-        if (au == 1) {
-            au = 3;
+        ParallaxLayer = i;
+        if (ParallaxLayer == 1) {
+            ParallaxLayer = 3;
         }
     }
 
@@ -475,10 +477,10 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     }
 
     @Override // android.app.Activity, android.view.Window.Callback
-    public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
         this.f = BPApplication.b();
-        if (z && this.f.musicOn) {
+        if (hasFocus && this.f.musicOn) {
             this.e.a();
         }
     }
@@ -524,16 +526,16 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 return;
             }
             if (view == this.ac) {
-                if (au == 4) {
+                if (ParallaxLayer == 4) {
                     if (ai.size() > 0) {
                         B();
                     }
-                } else if (au == 5) {
+                } else if (ParallaxLayer == 5) {
                     if (this.ab.getText().length() > 0) {
                         ArrayList arrayList = new ArrayList();
                         ar = this.ab.getText().toString();
                         if (ar.compareTo(com.bionicpanda.aquapets.servercommunication.SessionState.c()) != 0) {
-                            if (com.bionicpanda.aquapets.game.ae.c(ar)) {
+                            if (com.bionicpanda.aquapets.game.FriendList.c(ar)) {
                                 showDialog(12);
                             } else {
                                 arrayList.add(ar);
@@ -551,14 +553,14 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     if (this.Z.getText().length() > 0) {
                         String obj = this.Z.getText().toString();
                         if (!obj.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
-                            ah.add(obj);
+                            FishingIconResolver.add(obj);
                         }
                         this.Z.setText(PlayerData.csf);
                     }
                     if (this.aa.getText().length() > 0) {
                         String obj2 = this.aa.getText().toString();
                         if (!obj2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
-                            ah.add(obj2);
+                            FishingIconResolver.add(obj2);
                         }
                         this.aa.setText(PlayerData.csf);
                     }
@@ -566,7 +568,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         aj = true;
                         z();
                     }
-                    if (ah.size() > 0) {
+                    if (FishingIconResolver.size() > 0) {
                         if (!aj) {
                             A();
                         } else {
@@ -574,18 +576,18 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         }
                     }
                 }
-                if (au != 5) {
+                if (ParallaxLayer != 5) {
                     D();
-                    this.aD = new ab(this);
+                    this.aD = new SocialInviteContactAdapter(this);
                     setListAdapter(this.aD);
                     return;
                 }
                 return;
             }
             if (view == this.S) {
-                aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(this.Y.getText().toString(), au == 4);
+                aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(this.Y.getText().toString(), ParallaxLayer == 4);
                 aE = true;
-                this.aD = new ab(this);
+                this.aD = new SocialInviteContactAdapter(this);
                 setListAdapter(this.aD);
                 return;
             }
@@ -697,7 +699,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 a2.setOnDismissListener(this);
                 break;
             case 5:
-                cVar.b(at.getString(R.string.invitedTitle)).a(String.format(at.getString(R.string.emailSent), Integer.valueOf(ah.size())));
+                cVar.b(at.getString(R.string.invitedTitle)).a(String.format(at.getString(R.string.emailSent), Integer.valueOf(FishingIconResolver.size())));
                 a2 = cVar.a();
                 break;
             case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
@@ -787,7 +789,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 break;
             case 5:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.emailSent), Integer.valueOf(ah.size())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.emailSent), Integer.valueOf(FishingIconResolver.size())));
                 break;
             case 7:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
@@ -817,8 +819,8 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private void w() {
         com.bionicpanda.aquapets.utilities.LogUtil.a("POPULATING FRIENDS", new Object[0]);
         this.f = BPApplication.b();
-        this.ax = new ArrayList<>(com.bionicpanda.aquapets.game.ae.a());
-        com.bionicpanda.aquapets.game.ad adVar = new com.bionicpanda.aquapets.game.ad();
+        this.ax = new ArrayList<>(com.bionicpanda.aquapets.game.FriendList.a());
+        com.bionicpanda.aquapets.game.FriendProfile adVar = new com.bionicpanda.aquapets.game.FriendProfile();
         adVar.a(com.bionicpanda.aquapets.servercommunication.SessionState.c());
         adVar.b(String.valueOf(this.f.level + 1));
         adVar.c(com.bionicpanda.aquapets.servercommunication.SessionState.e());
@@ -826,7 +828,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         this.ax.add(adVar);
         Collections.sort(this.ax, Collections.reverseOrder());
         this.d = this.ax.indexOf(adVar);
-        this.ay = new aa(this);
+        this.ay = new SocialFriendListAdapter(this);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -840,14 +842,14 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     /* JADX INFO: Access modifiers changed from: private */
     public void y() {
         if (at.a(this.f.fbId)) {
-            aq = af.b();
+            RodCatalog = af.b();
             HashMap hashMap = new HashMap();
-            hashMap.put("fbid", aq);
+            hashMap.put("fbid", RodCatalog);
             com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, hashMap);
         }
         Iterator<String> it = as.iterator();
         while (it.hasNext()) {
-            if (!com.bionicpanda.aquapets.game.ae.b(it.next())) {
+            if (!com.bionicpanda.aquapets.game.FriendList.b(it.next())) {
                 com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, as);
             }
         }
@@ -859,7 +861,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
             aA = com.bionicpanda.aquapets.game.InviteContactDirectory.a(z);
             if (aA.size() > 0) {
                 Collections.sort(aA);
-                this.aD = new ab(this);
+                this.aD = new SocialInviteContactAdapter(this);
                 ap = false;
                 return;
             }
@@ -874,7 +876,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         }
         aB = com.bionicpanda.aquapets.game.InviteContactDirectory.a(z);
         Collections.sort(aB);
-        this.aD = new ab(this);
+        this.aD = new SocialInviteContactAdapter(this);
     }
 
     private void z() {
@@ -893,7 +895,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         this.p.setVisibility(0);
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(at.getString(R.string.loadingEmail));
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "email", ah);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "email", FishingIconResolver);
         al = false;
     }
 
@@ -969,7 +971,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         }.start();
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         String str2;
         String str3;
@@ -980,17 +982,17 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 if ("bpapi_success_get_friend_list".equalsIgnoreCase(str)) {
                     com.bionicpanda.aquapets.utilities.LogUtil.c("SocialActivity -- Updating Friends List with new data from server.");
                     w();
-                    if (au == 0) {
+                    if (ParallaxLayer == 0) {
                         a(0);
                         break;
                     }
                 } else if ("bpapi_success_send_friend_req".equalsIgnoreCase(str)) {
                     try {
                         String string = jSONObject.getString("invite_id");
-                        if (au == 3) {
-                            if (ah != null && ah.size() > 0) {
+                        if (ParallaxLayer == 3) {
+                            if (FishingIconResolver != null && FishingIconResolver.size() > 0) {
                                 Intent intent = new Intent("android.intent.action.SEND");
-                                String a2 = at.a(ah, ",");
+                                String a2 = at.a(FishingIconResolver, ",");
                                 String format = String.format("%s %s%s%s%s%s", String.format(getString(R.string.invite_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c()), getString(R.string.referral_url_email), "%2526", "invite_id", "%253D", string);
                                 com.bionicpanda.aquapets.utilities.LogUtil.c("=====================================================");
                                 com.bionicpanda.aquapets.utilities.LogUtil.c("CREATING INVITE EMAIL TO: " + a2);
@@ -999,15 +1001,15 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                                 intent.setType("plain/text");
                                 intent.putExtra("android.intent.extra.SUBJECT", at.getString(R.string.emailSubject));
                                 intent.putExtra("android.intent.extra.TEXT", format);
-                                intent.putExtra("android.intent.extra.EMAIL", (String[]) ah.toArray(new String[ah.size()]));
+                                intent.putExtra("android.intent.extra.EMAIL", (String[]) FishingIconResolver.toArray(new String[FishingIconResolver.size()]));
                                 startActivity(Intent.createChooser(intent, "Sending emails..."));
-                                for (int size = ah.size(); size > 0; size--) {
+                                for (int size = FishingIconResolver.size(); size > 0; size--) {
                                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Email");
                                 }
-                                ah.clear();
+                                FishingIconResolver.clear();
                                 this.p.setVisibility(8);
                             }
-                        } else if (au == 5 && !at.a(ar)) {
+                        } else if (ParallaxLayer == 5 && !at.a(ar)) {
                             this.p.setVisibility(8);
                             showDialog(7);
                             com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Username");
@@ -1018,9 +1020,9 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     al = false;
                     break;
                 } else if ("bpapi_success_set_profile_data".equalsIgnoreCase(str)) {
-                    if (!at.a(aq)) {
-                        this.f.fbId = aq;
-                        aq = null;
+                    if (!at.a(RodCatalog)) {
+                        this.f.fbId = RodCatalog;
+                        RodCatalog = null;
                         break;
                     }
                 } else if (str.equalsIgnoreCase("bpapi_success_get_friend_tank")) {
@@ -1084,7 +1086,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         str3 = PlayerData.csf;
                         e = e6;
                     }
-                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
+                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.FriendList.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
                         b();
                     } else {
                         Intent intent3 = new Intent(getApplicationContext(), (Class<?>) FriendTankActivity.class);
@@ -1097,11 +1099,11 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         break;
                     }
                 } else if ("bpapi_success_send_muted_user".equalsIgnoreCase(str)) {
-                    com.bionicpanda.aquapets.game.ae.a(aw.a(), true);
+                    com.bionicpanda.aquapets.game.FriendList.a(aw.a(), true);
                     aw.a(true);
                     break;
                 } else if ("bpapi_success_send_unmuted_user".equalsIgnoreCase(str)) {
-                    com.bionicpanda.aquapets.game.ae.a(aw.a(), false);
+                    com.bionicpanda.aquapets.game.FriendList.a(aw.a(), false);
                     aw.a(false);
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_get_wall")) {
@@ -1118,7 +1120,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
         this.p.setVisibility(8);
@@ -1158,8 +1160,8 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private void D() {
         int i = 0;
         while (true) {
-            if (i < (au == 4 ? aB.size() : aA.size())) {
-                if (au == 4) {
+            if (ScreenshotCaptureCallback < (ParallaxLayer == 4 ? aB.size() : aA.size())) {
+                if (ParallaxLayer == 4) {
                     aB.get(i).a(false);
                 } else {
                     aA.get(i).a(false);
@@ -1172,10 +1174,10 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     }
 
     public boolean f() {
-        return au == 0;
+        return ParallaxLayer == 0;
     }
 
     public void g() {
-        new ac(this).execute(new Object[0]);
+        new SocialFacebookFriendsTask(this).execute(new Object[0]);
     }
 }

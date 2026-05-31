@@ -23,7 +23,7 @@ public class CategoryFishRowWidget extends RelativeLayout {
     private TextView e;
     private TextView f;
 
-    public CategoryFishRowWidget(Context context, FishDefinition vVar, PlayerData playerData, u uVar) {
+    public CategoryFishRowWidget(Context context, FishDefinition vVar, PlayerData playerData, CategoryFishRequirement uVar) {
         super(context);
         this.f381a = vVar;
         try {
@@ -77,7 +77,7 @@ public class CategoryFishRowWidget extends RelativeLayout {
         }
     }
 
-    public void a(FishDefinition vVar, Context context, u uVar) {
+    public void a(FishDefinition vVar, Context context, CategoryFishRequirement uVar) {
         this.f381a = vVar;
         Resources resources = context.getResources();
         PlayerData b = BPApplication.b();

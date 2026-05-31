@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.activity;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.app.Dialog;
 import android.app.ListActivity;
 import android.content.DialogInterface;
@@ -22,7 +24,7 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.ar;
+import com.bionicpanda.aquapets.utilities.SoundEffectPlayer;
 import com.flurry.android.FlurryAgent;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import java.util.ArrayList;
@@ -35,7 +37,7 @@ import java.util.Map;
 public class ManageTankActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
     private ImageView F;
     private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> H;
-    private w I;
+    private ManageTankFishAdapter I;
     private com.bionicpanda.aquapets.game.FishDefinition J;
     private com.bionicpanda.aquapets.widgets.TankManageFishRowWidget K;
     private int N;
@@ -51,7 +53,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     private ImageView m;
     private ImageView n;
     private com.bionicpanda.aquapets.game.ScreenshotHelper o;
-    private ar p;
+    private SoundEffectPlayer p;
     private TextView q;
     private TextView r;
     private TextView s;
@@ -204,10 +206,10 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     }
 
     @Override // android.app.Activity, android.view.Window.Callback
-    public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
         this.x = BPApplication.b();
-        if (z && this.x.musicOn) {
+        if (hasFocus && this.x.musicOn) {
             this.o.a();
         }
     }
@@ -243,11 +245,11 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         switch (this.G) {
             case 0:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_value), "⇩"));
-                Collections.sort(this.H, new com.bionicpanda.aquapets.game.z());
+                Collections.sort(this.H, new com.bionicpanda.aquapets.game.FishNameComparator());
                 break;
             case 1:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_value), "⇧"));
-                Collections.sort(this.H, new com.bionicpanda.aquapets.game.y());
+                Collections.sort(this.H, new com.bionicpanda.aquapets.game.FishRarityComparator());
                 break;
             case 2:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_name), "⇩"));
@@ -255,12 +257,12 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 break;
             case 3:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_name), "⇧"));
-                Collections.sort(this.H, new com.bionicpanda.aquapets.game.aa());
+                Collections.sort(this.H, new com.bionicpanda.aquapets.game.FishCategoryComparator());
                 break;
         }
         this.H.iterator();
         com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO POPULATE FISH LIST A", new Object[0]);
-        this.I = new w(getApplicationContext(), this);
+        this.I = new ManageTankFishAdapter(getApplicationContext(), this);
         setListAdapter(this.I);
     }
 
@@ -524,7 +526,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (i != 4) {
+        if (ScreenshotCaptureCallback != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

@@ -21,7 +21,7 @@ import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.game.TankWallCommentStore;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.at;
+import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.flurry.android.FlurryAgent;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.tapjoy.TapjoyConstants;
@@ -31,7 +31,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class TankWallActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener, com.bionicpanda.aquapets.utilities.f {
+public class TankWallActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback {
     private static Resources g;
     private static boolean h;
     private static boolean i;
@@ -41,7 +41,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     private static boolean o = false;
 
     /* renamed from: a, reason: collision with root package name */
-    az f209a;
+    TankWallCommentStore f209a;
     public boolean b = false;
     private com.bionicpanda.aquapets.game.ScreenshotHelper c;
     private PlayerData d;
@@ -51,7 +51,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     private com.bionicpanda.aquapets.game.TankWallComment n;
     private com.bionicpanda.aquapets.game.TankWallComment p;
     private ArrayList<com.bionicpanda.aquapets.game.TankWallComment> q;
-    private ae r;
+    private TankWallCommentAdapter r;
 
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {
@@ -79,7 +79,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         } else {
             this.d.lastWallVisitedTime = System.currentTimeMillis();
         }
-        this.f209a = new az();
+        this.f209a = new TankWallCommentStore();
         if (intent.hasExtra("owner")) {
             j = intent.getStringExtra("owner");
             com.bionicpanda.aquapets.servercommunication.ApiClient.k((BPApplication) getApplication(), this, j);
@@ -212,7 +212,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i2) {
             case 1:
-                cVar.b(3).b(g.getString(R.string.deleteTitle)).a(g.getString(R.string.deleteBody)).a((Drawable) null).a(h, false, com.bionicpanda.aquapets.game.ae.c(this.p.b())).c(new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.12
+                cVar.b(3).b(g.getString(R.string.deleteTitle)).a(g.getString(R.string.deleteBody)).a((Drawable) null).a(h, false, com.bionicpanda.aquapets.game.FriendList.c(this.p.b())).c(new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.12
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
                         ArrayList arrayList = new ArrayList();
@@ -230,7 +230,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                 }).e(new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.10
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
-                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.f) TankWallActivity.this, TankWallActivity.this.p.e(), false);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.ApiResponseCallback) TankWallActivity.this, TankWallActivity.this.p.e(), false);
                         boolean unused = TankWallActivity.l = false;
                         TankWallActivity.this.k.setVisibility(0);
                         dialogInterface.dismiss();
@@ -265,7 +265,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                 }).e(new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.14
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
-                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.f) TankWallActivity.this, TankWallActivity.this.p.e(), false);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.ApiResponseCallback) TankWallActivity.this, TankWallActivity.this.p.e(), false);
                         boolean unused = TankWallActivity.l = false;
                         TankWallActivity.this.k.setVisibility(0);
                         dialogInterface.dismiss();
@@ -283,7 +283,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
                         TankWallActivity.this.b = true;
-                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.f) TankWallActivity.this, TankWallActivity.this.p.e(), true);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) TankWallActivity.this.getApplication(), (com.bionicpanda.aquapets.utilities.ApiResponseCallback) TankWallActivity.this, TankWallActivity.this.p.e(), true);
                         boolean unused = TankWallActivity.l = true;
                         String unused2 = TankWallActivity.m = TankWallActivity.this.p.b();
                         TankWallActivity.this.k.setVisibility(0);
@@ -345,7 +345,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     protected void onPrepareDialog(int i2, Dialog dialog) {
         switch (i2) {
             case 1:
-                boolean c = com.bionicpanda.aquapets.game.ae.c(this.p.b());
+                boolean c = com.bionicpanda.aquapets.game.FriendList.c(this.p.b());
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(g.getString(R.string.deleteTitle));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(g.getString(R.string.deleteBody));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(c);
@@ -388,7 +388,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     private void c() {
         this.q = this.f209a.a();
         Collections.sort(this.q, Collections.reverseOrder());
-        this.r = new ae(this);
+        this.r = new TankWallCommentAdapter(this);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -403,7 +403,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         this.k.setVisibility(0);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i2, String str, JSONObject jSONObject) {
         this.k.setVisibility(8);
         if (str.equalsIgnoreCase("bpapi_success_get_friend_tank")) {
@@ -427,12 +427,12 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
             intent.putExtra("friendName", this.p.b());
             intent.putExtra("tankData", str2);
             intent.putExtra("isRandom", false);
-            intent.putExtra("canAddAsFriend", com.bionicpanda.aquapets.game.ae.c(this.p.b()) ? false : true);
+            intent.putExtra("canAddAsFriend", com.bionicpanda.aquapets.game.FriendList.c(this.p.b()) ? false : true);
             startActivity(intent.addFlags(65536));
             return;
         }
         if (str.equalsIgnoreCase("bpapi_success_send_muted_user") || str.equalsIgnoreCase("bpapi_success_send_unmuted_user")) {
-            com.bionicpanda.aquapets.game.ae.a(this.p.b(), true);
+            com.bionicpanda.aquapets.game.FriendList.a(this.p.b(), true);
             return;
         }
         if (str.equalsIgnoreCase("bpapi_success_send_removed_comments")) {
@@ -469,7 +469,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i2, String str, JSONObject jSONObject, String str2) {
         this.k.setVisibility(8);
         if (i2 == 50000) {
@@ -493,7 +493,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         if (!h && intent.hasExtra("isFriend")) {
             i = intent.getBooleanExtra("isFriend", false);
         }
-        this.f209a = new az();
+        this.f209a = new TankWallCommentStore();
         if (intent.hasExtra("owner")) {
             j = intent.getStringExtra("owner");
             com.bionicpanda.aquapets.servercommunication.ApiClient.k((BPApplication) getApplication(), this, j);

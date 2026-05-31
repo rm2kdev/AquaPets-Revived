@@ -13,7 +13,7 @@ public class SalesDataModel {
     private Sales sales;
 
     public static HashMap<String, HashMap<String, SaleItem>> fromJson(String str) {
-        SalesDataModel salesDataModel = (SalesDataModel) new com.google.b.aq().a(str, SalesDataModel.class);
+        SalesDataModel salesDataModel = (SalesDataModel) new com.google.b.RodCatalog().a(str, SalesDataModel.class);
         HashMap<String, SaleItem> hashMap = new HashMap<>();
         for (SaleItem saleItem : salesDataModel.sales.rods) {
             hashMap.put(saleItem.itemId, saleItem);

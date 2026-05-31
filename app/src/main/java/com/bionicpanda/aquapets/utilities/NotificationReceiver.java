@@ -8,7 +8,7 @@ import android.content.Intent;
 public class NotificationReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
-        c.b("RECEIVED NOTIFICATION FROM ALARM MANAGER", new Object[0]);
+        LogUtil.b("RECEIVED NOTIFICATION FROM ALARM MANAGER", new Object[0]);
         if (NotificationService.b()) {
             NotificationService.a(context);
         }

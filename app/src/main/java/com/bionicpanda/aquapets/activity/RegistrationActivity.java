@@ -148,7 +148,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -581,7 +581,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     }
                 }
                 if (str.equalsIgnoreCase("bpapi_success_check_secret_code")) {
-                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData);
                 }
                 if (str.equalsIgnoreCase("bpapi_success_get_token_unconfirmed_email")) {
                     com.bionicpanda.aquapets.servercommunication.SessionState.b(true);
@@ -697,7 +697,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 z = true;
                 H = com.bionicpanda.aquapets.servercommunication.SessionState.a();
                 com.bionicpanda.aquapets.servercommunication.SessionState.a(PlayerData.csf);
-                ((BPApplication) getApplication()).b(al);
+                ((BPApplication) getApplication()).b(playerData);
                 e();
                 break;
             case 60001:

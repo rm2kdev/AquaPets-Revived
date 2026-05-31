@@ -52,7 +52,7 @@ class SoundLoaderTask extends AsyncTask<Object, Integer, Object> {
 
     @Override // android.os.AsyncTask
     protected void onPostExecute(Object obj) {
-        c.a("Post Execute", new Object[0]);
+        LogUtil.a("Post Execute", new Object[0]);
         this.f354a.x();
     }
 }

@@ -16,23 +16,23 @@ public class FoodPelletProjectile extends TiledAnimatedSprite {
         super(f, f2, cVar, f4, f5, z);
         this.f328a = new org.anddev.andengine.d.a.e() { // from class: com.bionicpanda.aquapets.game.FoodPelletProjectile.1
             @Override // org.anddev.andengine.g.a.f
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
                 FoodPelletProjectile.this.a_(-100.0f, -100.0f);
                 FoodPelletProjectile.this.setActive(false);
             }
 
             @Override // org.anddev.andengine.g.a.f
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
             }
         };
         this.b = new org.anddev.andengine.d.a.e() { // from class: com.bionicpanda.aquapets.game.FoodPelletProjectile.2
             @Override // org.anddev.andengine.g.a.f
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
                 FoodPelletProjectile.this.a(new org.anddev.andengine.d.a.f(FoodPelletProjectile.this.e, FoodPelletProjectile.this.i(), FoodPelletProjectile.this.i(), FoodPelletProjectile.this.j(), FoodPelletProjectile.this.j(), FoodPelletProjectile.this.f328a, org.anddev.andengine.g.a.a.a.a()));
             }
 
             @Override // org.anddev.andengine.g.a.f
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
             }
         };
         this.d = f3;

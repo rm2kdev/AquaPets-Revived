@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.utilities;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.app.ListActivity;
 import android.content.res.Resources;
 import android.media.MediaPlayer;
@@ -10,11 +12,11 @@ import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class BPListActivity extends ListActivity implements MediaPlayer.OnErrorListener, f {
+public class BPListActivity extends ListActivity implements MediaPlayer.OnErrorListener, ApiResponseCallback {
     protected static PlayerData j;
     protected static String l;
     protected com.bionicpanda.aquapets.game.ScreenshotHelper h;
-    protected ar i;
+    protected SoundEffectPlayer i;
     protected Resources k;
 
     @Override // android.app.Activity
@@ -24,11 +26,11 @@ public class BPListActivity extends ListActivity implements MediaPlayer.OnErrorL
         l = j.getDeviceInfo();
         this.i = ((BPApplication) getApplication()).j;
         this.k = getApplicationContext().getResources();
-        a.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
+        FlurryAnalytics.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
     }
 
     protected void a(int i) {
-        c.a(MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + isFinishing(), new Object[0]);
+        LogUtil.a(MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + isFinishing(), new Object[0]);
         if (!isFinishing()) {
             showDialog(i);
         }
@@ -41,12 +43,12 @@ public class BPListActivity extends ListActivity implements MediaPlayer.OnErrorL
     }
 
     @Override // android.app.Activity, android.view.Window.Callback
-    public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
         if (j == null) {
             j = BPApplication.b();
         }
-        if (z && j.musicOn) {
+        if (hasFocus && j.musicOn) {
             this.h.a();
         }
     }

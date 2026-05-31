@@ -34,13 +34,12 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.af;
-import com.bionicpanda.aquapets.game.ag;
+import com.bionicpanda.aquapets.game.FishingCatchState;
+import com.bionicpanda.aquapets.game.FishingRodState;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.NotificationService;
-import com.bionicpanda.aquapets.utilities.at;
 import com.bionicpanda.aquapets.widgets.TextProgressBar;
 import com.facebook.widget.PlacePickerFragment;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
@@ -60,7 +59,10 @@ import java.util.TimerTask;
 import java.util.concurrent.ConcurrentHashMap;
 import org.json.JSONException;
 import org.json.JSONObject;
+import twitter4j.Twitter;
+import twitter4j.TwitterException;
 import twitter4j.TwitterFactory;
+import twitter4j.auth.AccessToken;
 import twitter4j.conf.Configuration;
 import twitter4j.conf.ConfigurationBuilder;
 import twitter4j.internal.http.HttpResponseCode;
@@ -78,19 +80,19 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     private static boolean aQ;
     private static Random as;
     private static int bf;
-    View A;
-    ImageView B;
-    com.bionicpanda.aquapets.a.b C;
-    TextView D;
-    ProgressBar E;
-    ProgressBar F;
-    TextView G;
-    TextView H;
-    TextView I;
-    TextView J;
-    ImageView K;
-    ImageView L;
-    com.bionicpanda.aquapets.a.b M;
+    View mainMenuRoot;
+    ImageView throwMeterIndicator;
+    com.bionicpanda.aquapets.animation.b C;
+    TextView maxLevelText;
+    ProgressBar energyBar;
+    ProgressBar luckBar;
+    TextView energyCounter;
+    TextView energyTimer;
+    TextView luckAmount;
+    TextView luckTimer;
+    ImageView luckIcon;
+    ImageView pullMeterIndicator;
+    com.bionicpanda.aquapets.animation.b M;
     Messenger O;
     boolean P;
     byte[] T;
@@ -100,7 +102,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     AlphaAnimation Z;
 
     /* renamed from: a, reason: collision with root package name */
-    RelativeLayout f74a;
+    RelativeLayout mainMenuLayout;
     private BPApplication aK;
     private com.bionicpanda.aquapets.utilities.o aM;
     private com.bionicpanda.aquapets.game.FishDefinition aO;
@@ -117,40 +119,40 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     AlphaAnimation aa;
     AlphaAnimation ab;
     AlphaAnimation ac;
-    private ImageView ap;
-    private com.bionicpanda.aquapets.a.a[] aq;
+    private ImageView fishermanImg;
+    private com.bionicpanda.aquapets.animation.a[] aq;
     private Handler ar;
     private Vibrator at;
-    RelativeLayout b;
+    RelativeLayout currencyBar;
     private n bh;
     private p bi;
     private int br;
     private int bu;
     private int bv;
-    RelativeLayout c;
-    RelativeLayout d;
-    RelativeLayout e;
-    RelativeLayout f;
-    LinearLayout g;
-    LinearLayout h;
-    ImageView i;
-    ImageView j;
-    ImageView k;
-    ImageView l;
-    ImageView m;
-    ImageView n;
-    ImageView o;
-    ImageView p;
-    ProgressBar q;
-    TextProgressBar r;
-    TextView s;
-    TextView t;
-    TextView u;
-    TextView v;
-    TextView w;
-    TextView x;
-    View y;
-    View z;
+    RelativeLayout tankButtonContainer;
+    RelativeLayout rodButtonContainer;
+    RelativeLayout baitButtonContainer;
+    RelativeLayout achievementButtonContainer;
+    LinearLayout notificationContainer;
+    LinearLayout sideIconsContainer;
+    ImageView rodButtonImg;
+    ImageView baitButtonImg;
+    ImageView helpButton;
+    ImageView pearlIcon;
+    ImageView settingsIcon;
+    ImageView socialIcon;
+    ImageView giftingIcon;
+    ImageView messagingIcon;
+    ProgressBar levelProgress;
+    TextProgressBar gameBar;
+    TextView coinText;
+    TextView pearlText;
+    TextView levelText;
+    TextView mainBaitQuantity;
+    TextView mainTankQuantity;
+    TextView mainBaitTimer;
+    View throwMeter;
+    View pullMeter;
     private static Boolean ao = false;
     private static long au = 500;
     private static int av = 0;
@@ -194,8 +196,8 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 GameMainMenuActivity.this.h(3);
                 com.bionicpanda.aquapets.utilities.LogUtil.b("MAIN MENU!", new Object[0]);
                 GameMainMenuActivity.this.aK.a(1);
-                if (GameMainMenuActivity.this.aK.e() || GameMainMenuActivity.al.showNotificationsAtStartup) {
-                    com.bionicpanda.aquapets.servercommunication.ApiClient.g(GameMainMenuActivity.this.aK, GameMainMenuActivity.this, GameMainMenuActivity.al.getUUID());
+                if (GameMainMenuActivity.this.aK.e() || GameMainMenuActivity.playerData.showNotificationsAtStartup) {
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.g(GameMainMenuActivity.this.aK, GameMainMenuActivity.this, GameMainMenuActivity.playerData.getUUID());
                     GameMainMenuActivity.this.aK.f();
                     GameMainMenuActivity.this.aK.h();
                     GameMainMenuActivity.this.aB = true;
@@ -210,7 +212,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     com.bionicpanda.aquapets.servercommunication.ApiClient.d((BPApplication) GameMainMenuActivity.this.getApplication(), GameMainMenuActivity.this);
                     com.bionicpanda.aquapets.servercommunication.ApiClient.f((BPApplication) GameMainMenuActivity.this.getApplication(), GameMainMenuActivity.this);
                     com.bionicpanda.aquapets.servercommunication.ApiClient.k((BPApplication) GameMainMenuActivity.this.getApplication(), GameMainMenuActivity.this, com.bionicpanda.aquapets.servercommunication.SessionState.d());
-                    GameMainMenuActivity.al.showNotificationsAtStartup = false;
+                    GameMainMenuActivity.playerData.showNotificationsAtStartup = false;
                 }
             } catch (RemoteException e) {
             }
@@ -232,18 +234,18 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         public void run() {
             GameMainMenuActivity.q();
             if (GameMainMenuActivity.bj >= 300) {
-                GameMainMenuActivity.al.addBaitToInventory(PlayerData.DEFAULT_BAIT, 1);
-                GameMainMenuActivity.al.lastBaitAwarded = System.currentTimeMillis();
+                GameMainMenuActivity.playerData.addBaitToInventory(PlayerData.DEFAULT_BAIT, 1);
+                GameMainMenuActivity.playerData.lastBaitAwarded = System.currentTimeMillis();
                 GameMainMenuActivity.b(HttpResponseCode.MULTIPLE_CHOICES);
                 if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT)) {
-                    GameMainMenuActivity.this.v.setText(PlayerData.csf + GameMainMenuActivity.al.getBaitQuantity(BPApplication.b.f289a));
-                    if (GameMainMenuActivity.al.getBaitQuantity(BPApplication.b.f289a) >= 10) {
-                        GameMainMenuActivity.this.x.setVisibility(4);
+                    GameMainMenuActivity.this.mainBaitQuantity.setText(PlayerData.csf + GameMainMenuActivity.playerData.getBaitQuantity(BPApplication.b.f289a));
+                    if (GameMainMenuActivity.playerData.getBaitQuantity(BPApplication.b.f289a) >= 10) {
+                        GameMainMenuActivity.this.mainBaitTimer.setVisibility(4);
                         return;
                     }
                 }
             }
-            GameMainMenuActivity.this.x.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (GameMainMenuActivity.bj / 60)), Integer.valueOf(59 - (GameMainMenuActivity.bj % 60))));
+            GameMainMenuActivity.this.mainBaitTimer.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (GameMainMenuActivity.bj / 60)), Integer.valueOf(59 - (GameMainMenuActivity.bj % 60))));
             GameMainMenuActivity.this.ar.postDelayed(this, 1000L);
         }
     };
@@ -252,17 +254,17 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         public void run() {
             GameMainMenuActivity.w();
             if (GameMainMenuActivity.bk >= 300) {
-                GameMainMenuActivity.al.addEnergy(1);
-                GameMainMenuActivity.al.lastEnergyAwarded = System.currentTimeMillis();
-                GameMainMenuActivity.this.G.setText(GameMainMenuActivity.al.energy + "/" + GameMainMenuActivity.al.maxEnergy());
-                GameMainMenuActivity.this.E.setProgress(GameMainMenuActivity.al.energy);
+                GameMainMenuActivity.playerData.addEnergy(1);
+                GameMainMenuActivity.playerData.lastEnergyAwarded = System.currentTimeMillis();
+                GameMainMenuActivity.this.energyCounter.setText(GameMainMenuActivity.playerData.energy + "/" + GameMainMenuActivity.playerData.maxEnergy());
+                GameMainMenuActivity.this.energyBar.setProgress(GameMainMenuActivity.playerData.energy);
                 GameMainMenuActivity.c(HttpResponseCode.MULTIPLE_CHOICES);
-                if (GameMainMenuActivity.al.energyIsMax()) {
-                    GameMainMenuActivity.this.H.setVisibility(4);
+                if (GameMainMenuActivity.playerData.energyIsMax()) {
+                    GameMainMenuActivity.this.energyTimer.setVisibility(4);
                     return;
                 }
             }
-            GameMainMenuActivity.this.H.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (GameMainMenuActivity.bk / 60)), Integer.valueOf(59 - (GameMainMenuActivity.bk % 60))));
+            GameMainMenuActivity.this.energyTimer.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (GameMainMenuActivity.bk / 60)), Integer.valueOf(59 - (GameMainMenuActivity.bk % 60))));
             GameMainMenuActivity.this.ar.postDelayed(this, 1000L);
         }
     };
@@ -270,15 +272,15 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         @Override // java.lang.Runnable
         public void run() {
             GameMainMenuActivity.E();
-            if (GameMainMenuActivity.bl <= 0 || GameMainMenuActivity.al.luckyCastsLeft < 0) {
-                GameMainMenuActivity.this.J.setVisibility(4);
-                GameMainMenuActivity.this.I.setVisibility(4);
+            if (GameMainMenuActivity.bl <= 0 || GameMainMenuActivity.playerData.luckyCastsLeft < 0) {
+                GameMainMenuActivity.this.luckTimer.setVisibility(4);
+                GameMainMenuActivity.this.luckAmount.setVisibility(4);
                 int unused = GameMainMenuActivity.bl = 0;
-                GameMainMenuActivity.al.luckyCastsLeft = 0;
-                GameMainMenuActivity.this.K.setBackgroundDrawable(GameMainMenuActivity.this.am.getDrawable(R.drawable.icon_luck));
+                GameMainMenuActivity.playerData.luckyCastsLeft = 0;
+                GameMainMenuActivity.this.luckIcon.setBackgroundDrawable(GameMainMenuActivity.this.am.getDrawable(R.drawable.icon_luck));
                 return;
             }
-            GameMainMenuActivity.this.J.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(GameMainMenuActivity.bl / 60), Integer.valueOf(GameMainMenuActivity.bl % 60)));
+            GameMainMenuActivity.this.luckTimer.setText(String.format(GameMainMenuActivity.this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(GameMainMenuActivity.bl / 60), Integer.valueOf(GameMainMenuActivity.bl % 60)));
             GameMainMenuActivity.this.ar.postDelayed(this, 1000L);
         }
     };
@@ -295,8 +297,8 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             int unused = GameMainMenuActivity.ay = 5;
             GameMainMenuActivity.this.ak.a(25);
             GameMainMenuActivity.this.a(4);
-            GameMainMenuActivity.this.r.setText("TAP TO HOOK THE FISH!");
-            if (GameMainMenuActivity.al.vibrationOn) {
+            GameMainMenuActivity.this.gameBar.setText("TAP TO HOOK THE FISH!");
+            if (GameMainMenuActivity.playerData.vibrationOn) {
                 GameMainMenuActivity.this.at.vibrate(GameMainMenuActivity.au);
             }
         }
@@ -328,14 +330,14 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             GameMainMenuActivity.this.f(23);
         }
     };
-    final Runnable af = new Runnable() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.51
+    final Runnable tutorialAnimRunnable24 = new Runnable() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.51
         @Override // java.lang.Runnable
         public void run() {
             GameMainMenuActivity.this.j();
             GameMainMenuActivity.this.f(24);
         }
     };
-    final Runnable ag = new Runnable() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.52
+    final Runnable tutorialAnimRunnable25 = new Runnable() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.52
         @Override // java.lang.Runnable
         public void run() {
             GameMainMenuActivity.this.j();
@@ -389,9 +391,9 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> concurrentHashMap) {
-        this.bi = new p();
-        this.bi.a(getApplicationContext(), this, concurrentHashMap);
-        this.bi.execute(new Object[0]);
+        this.serverEventsLoadTask = new p();
+        this.serverEventsLoadTask.a(getApplicationContext(), this, concurrentHashMap);
+        this.serverEventsLoadTask.execute(new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -402,15 +404,15 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         com.bionicpanda.aquapets.utilities.LogUtil.a("*******************", new Object[0]);
         this.aS = new ConcurrentHashMap<>();
         this.aT = new ConcurrentHashMap<>();
-        for (String str : al.getClaimableEventRegistry().values()) {
+        for (String str : playerData.getClaimableEventRegistry().values()) {
             com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GameMainMenuActivity.setupEventUI() -- Parsing Event: %s", str));
             com.bionicpanda.aquapets.servercommunication.ServerEvent a2 = com.bionicpanda.aquapets.servercommunication.ServerEvent.a(str);
             this.aS.put(a2.f331a, a2);
         }
         this.aT.putAll(this.aS);
         this.aT.putAll(this.aR);
-        this.g.removeAllViews();
-        this.g.clearDisappearingChildren();
+        this.notificationContainer.removeAllViews();
+        this.notificationContainer.clearDisappearingChildren();
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.servercommunication.ServerEvent>> it = this.aT.entrySet().iterator();
         ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
         while (it.hasNext()) {
@@ -495,11 +497,11 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 i3 = i;
             }
         }
-        if (this.g.getChildCount() < 3 && this.aF) {
+        if (this.notificationContainer.getChildCount() < 3 && this.aF) {
             ImageView imageView = new ImageView(getApplicationContext());
             imageView.setPadding(0, 0, 0, 5);
             imageView.setImageDrawable(this.am.getDrawable(R.drawable.notification_food_icon));
-            this.g.addView(imageView);
+            this.notificationContainer.addView(imageView);
             AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
             alphaAnimation.setDuration(700L);
             alphaAnimation.setRepeatMode(2);
@@ -526,7 +528,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         imageView.setImageDrawable(this.am.getDrawable(R.drawable.notification_giftreceived_icon));
         imageView.setId(R.drawable.notification_giftreceived_icon);
         relativeLayout.addView(imageView);
-        this.g.addView(relativeLayout);
+        this.notificationContainer.addView(relativeLayout);
         AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
         alphaAnimation.setDuration(700L);
         alphaAnimation.setRepeatMode(2);
@@ -609,7 +611,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 textView.setTextColor(-16777216);
                 relativeLayout.addView(textView, layoutParams);
             }
-            this.g.addView(relativeLayout);
+            this.notificationContainer.addView(relativeLayout);
             AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
             alphaAnimation.setDuration(700L);
             alphaAnimation.setRepeatMode(2);
@@ -655,7 +657,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 textView.setTextColor(-16777216);
                 relativeLayout.addView(textView, layoutParams);
             }
-            this.g.addView(relativeLayout);
+            this.notificationContainer.addView(relativeLayout);
             AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
             alphaAnimation.setDuration(700L);
             alphaAnimation.setRepeatMode(2);
@@ -696,7 +698,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 textView.setTextColor(-16777216);
                 relativeLayout.addView(textView, layoutParams);
             }
-            this.g.addView(relativeLayout);
+            this.notificationContainer.addView(relativeLayout);
             AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
             alphaAnimation.setDuration(700L);
             alphaAnimation.setRepeatMode(2);
@@ -736,7 +738,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             textView.setTextColor(-16777216);
             relativeLayout.addView(textView, layoutParams);
         }
-        this.g.addView(relativeLayout);
+        this.notificationContainer.addView(relativeLayout);
         AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
         alphaAnimation.setDuration(700L);
         alphaAnimation.setRepeatMode(2);
@@ -774,7 +776,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         textView.setTextSize(this.am.getDimension(R.dimen.tank_quantity_font_size));
         textView.setTextColor(-16777216);
         relativeLayout.addView(textView, layoutParams);
-        this.g.addView(relativeLayout);
+        this.notificationContainer.addView(relativeLayout);
         com.bionicpanda.aquapets.utilities.LogUtil.a("PUTTING NEWS EVENT IN AT: " + (i - 1), new Object[0]);
         AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
         alphaAnimation.setDuration(700L);
@@ -796,7 +798,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         ImageView imageView = new ImageView(getApplicationContext());
         imageView.setPadding(0, 0, 0, 5);
         imageView.setImageDrawable(this.am.getDrawable(R.drawable.notification_pearl_icon));
-        this.g.addView(imageView);
+        this.notificationContainer.addView(imageView);
         com.bionicpanda.aquapets.utilities.LogUtil.a("PUTTING TAPJOY EVENT IN AT: " + (i - 1), new Object[0]);
         AlphaAnimation alphaAnimation = new AlphaAnimation(1.0f, 0.7f);
         alphaAnimation.setDuration(700L);
@@ -817,7 +819,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void az() {
-        Iterator<String> it = al.getClaimableEventRegistry().values().iterator();
+        Iterator<String> it = playerData.getClaimableEventRegistry().values().iterator();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.servercommunication.ServerEvent a2 = com.bionicpanda.aquapets.servercommunication.ServerEvent.a(it.next());
             if (a2.name == 100) {
@@ -835,7 +837,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void g(int i) {
-        Iterator<String> it = al.getClaimableEventRegistry().values().iterator();
+        Iterator<String> it = playerData.getClaimableEventRegistry().values().iterator();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.servercommunication.ServerEvent a2 = com.bionicpanda.aquapets.servercommunication.ServerEvent.a(it.next());
             if (a2.name == i) {
@@ -859,18 +861,18 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 a(aVar.f331a);
                 this.aS.remove(aVar.f331a);
                 bf = 0;
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
             case HttpResponseCode.BAD_REQUEST /* 400 */:
             case HttpResponseCode.UNAUTHORIZED /* 401 */:
                 a(aVar.f331a);
                 this.aS.remove(aVar.f331a);
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
             case HttpResponseCode.INTERNAL_SERVER_ERROR /* 500 */:
                 a(aVar.f331a);
                 this.aS.remove(aVar.f331a);
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
             case 600:
                 a(aVar.f331a);
@@ -883,18 +885,18 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         a(value.f331a);
                     }
                 }
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
             case 700:
                 com.bionicpanda.aquapets.utilities.LogUtil.a("HANDLING NEWS EVENT", new Object[0]);
                 a(aVar.f331a);
                 this.aS.remove(aVar.f331a);
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
             case PlacePickerFragment.DEFAULT_RADIUS_IN_METERS /* 1000 */:
                 a(aVar.f331a);
                 this.aS.remove(aVar.f331a);
-                al.setClaimableEventRegistry(this.aS);
+                playerData.setClaimableEventRegistry(this.aS);
                 break;
         }
     }
@@ -916,148 +918,148 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             setContentView(R.layout.main_game_menu_admob);
         }
         nGage.getInstance().setRewardListener(this);
-        this.f74a = (RelativeLayout) findViewById(R.id.main_menu_layout);
-        this.A = findViewById(R.id.main_menu_layout);
+        this.mainMenuLayout = (RelativeLayout) findViewById(R.id.main_menu_layout);
+        this.mainMenuRoot = findViewById(R.id.main_menu_layout);
         h();
-        this.c = (RelativeLayout) findViewById(R.id.tankButtonContainer);
-        this.d = (RelativeLayout) findViewById(R.id.rodButtonContainer);
-        this.e = (RelativeLayout) findViewById(R.id.baitButtonContainer);
-        this.g = (LinearLayout) findViewById(R.id.notificationContainer);
-        this.h = (LinearLayout) findViewById(R.id.sideIconsContainer);
-        this.m = (ImageView) findViewById(R.id.settings_icon);
-        this.n = (ImageView) findViewById(R.id.social_icon);
-        this.o = (ImageView) findViewById(R.id.gifting_icon);
-        this.p = (ImageView) findViewById(R.id.messaging_icon);
-        this.f = (RelativeLayout) findViewById(R.id.achievementButtonContainer);
-        this.k = (ImageView) findViewById(R.id.helpButton);
-        this.i = (ImageView) findViewById(R.id.rodButtonImg);
-        this.j = (ImageView) findViewById(R.id.baitButtonImg);
-        this.b = (RelativeLayout) findViewById(R.id.CurrencyBar);
-        this.b.setOnClickListener(this);
-        this.c.setOnClickListener(this);
-        this.d.setOnClickListener(this);
-        this.e.setOnClickListener(this);
-        this.k.setOnClickListener(this);
-        this.f.setOnClickListener(this);
-        this.A.setOnClickListener(this);
-        this.m.setOnClickListener(this);
-        this.n.setOnClickListener(this);
-        this.o.setOnClickListener(this);
-        this.p.setOnClickListener(this);
-        this.s = (TextView) findViewById(R.id.cointext);
-        this.s.setTypeface(BPApplication.a());
-        this.u = (TextView) findViewById(R.id.leveltext);
-        this.u.setTextColor(-1);
-        this.u.setTypeface(BPApplication.a());
-        this.t = (TextView) findViewById(R.id.pearltext);
-        this.t.setTypeface(BPApplication.a());
-        this.l = (ImageView) findViewById(R.id.pearl);
-        this.y = findViewById(R.id.ThrowMeter);
-        this.D = (TextView) findViewById(R.id.maxLevel);
-        this.D.setTextColor(-1);
-        this.D.setTypeface(BPApplication.a());
+        this.tankButtonContainer = (RelativeLayout) findViewById(R.id.tankButtonContainer);
+        this.rodButtonContainer = (RelativeLayout) findViewById(R.id.rodButtonContainer);
+        this.baitButtonContainer = (RelativeLayout) findViewById(R.id.baitButtonContainer);
+        this.notificationContainer = (LinearLayout) findViewById(R.id.notificationContainer);
+        this.sideIconsContainer = (LinearLayout) findViewById(R.id.sideIconsContainer);
+        this.settingsIcon = (ImageView) findViewById(R.id.settings_icon);
+        this.socialIcon = (ImageView) findViewById(R.id.social_icon);
+        this.giftingIcon = (ImageView) findViewById(R.id.gifting_icon);
+        this.messagingIcon = (ImageView) findViewById(R.id.messaging_icon);
+        this.achievementButtonContainer = (RelativeLayout) findViewById(R.id.achievementButtonContainer);
+        this.helpButton = (ImageView) findViewById(R.id.helpButton);
+        this.rodButtonImg = (ImageView) findViewById(R.id.rodButtonImg);
+        this.baitButtonImg = (ImageView) findViewById(R.id.baitButtonImg);
+        this.currencyBar = (RelativeLayout) findViewById(R.id.CurrencyBar);
+        this.currencyBar.setOnClickListener(this);
+        this.tankButtonContainer.setOnClickListener(this);
+        this.rodButtonContainer.setOnClickListener(this);
+        this.baitButtonContainer.setOnClickListener(this);
+        this.helpButton.setOnClickListener(this);
+        this.achievementButtonContainer.setOnClickListener(this);
+        this.mainMenuRoot.setOnClickListener(this);
+        this.settingsIcon.setOnClickListener(this);
+        this.socialIcon.setOnClickListener(this);
+        this.giftingIcon.setOnClickListener(this);
+        this.messagingIcon.setOnClickListener(this);
+        this.coinText = (TextView) findViewById(R.id.cointext);
+        this.coinText.setTypeface(BPApplication.a());
+        this.levelText = (TextView) findViewById(R.id.leveltext);
+        this.levelText.setTextColor(-1);
+        this.levelText.setTypeface(BPApplication.a());
+        this.pearlText = (TextView) findViewById(R.id.pearltext);
+        this.pearlText.setTypeface(BPApplication.a());
+        this.pearlIcon = (ImageView) findViewById(R.id.pearl);
+        this.throwMeter = findViewById(R.id.ThrowMeter);
+        this.maxLevelText = (TextView) findViewById(R.id.maxLevel);
+        this.maxLevelText.setTextColor(-1);
+        this.maxLevelText.setTypeface(BPApplication.a());
         as = new Random();
-        this.q = (ProgressBar) findViewById(R.id.LevelProgress);
-        this.E = (ProgressBar) findViewById(R.id.EnergyBar);
-        this.F = (ProgressBar) findViewById(R.id.LuckBar);
-        com.bionicpanda.aquapets.utilities.LogUtil.a(al.level + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + al.coins + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + al.pearls, new Object[0]);
-        BPApplication.c = ((BPApplication) getApplication()).p().a(al.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(al.currentBait);
-        this.i.setImageResource(this.am.getIdentifier(BPApplication.c.c, "drawable", getPackageName()));
-        this.j.setImageResource(this.am.getIdentifier(BPApplication.b.b, "drawable", getPackageName()));
-        this.v = (TextView) findViewById(R.id.mainBaitQuantity);
-        this.x = (TextView) findViewById(R.id.mainBaitTimer);
-        this.x.setTypeface(BPApplication.a());
-        if (!BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) || al.getBaitQuantity(PlayerData.DEFAULT_BAIT) >= 10) {
-            this.x.setVisibility(4);
+        this.levelProgress = (ProgressBar) findViewById(R.id.LevelProgress);
+        this.energyBar = (ProgressBar) findViewById(R.id.EnergyBar);
+        this.luckBar = (ProgressBar) findViewById(R.id.LuckBar);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(playerData.level + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.coins + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.pearls, new Object[0]);
+        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
+        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
+        this.rodButtonImg.setImageResource(this.am.getIdentifier(BPApplication.currentRod.c, "drawable", getPackageName()));
+        this.baitButtonImg.setImageResource(this.am.getIdentifier(BPApplication.b.b, "drawable", getPackageName()));
+        this.mainBaitQuantity = (TextView) findViewById(R.id.mainBaitQuantity);
+        this.mainBaitTimer = (TextView) findViewById(R.id.mainBaitTimer);
+        this.mainBaitTimer.setTypeface(BPApplication.a());
+        if (!BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) || playerData.getBaitQuantity(PlayerData.DEFAULT_BAIT) >= 10) {
+            this.mainBaitTimer.setVisibility(4);
         }
         long currentTimeMillis = System.currentTimeMillis();
-        bj = (int) ((currentTimeMillis - al.lastBaitAwarded) / 1000);
-        this.x.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (bj / 60)), Integer.valueOf(59 - (bj % 60))));
-        this.v.setText(PlayerData.csf + al.getBaitQuantity(BPApplication.b.f289a));
-        this.v.setTypeface(BPApplication.a());
-        this.H = (TextView) findViewById(R.id.EnergyTimer);
-        this.H.setTypeface(BPApplication.a());
-        if (al.energyIsMax()) {
+        bj = (int) ((currentTimeMillis - playerData.lastBaitAwarded) / 1000);
+        this.mainBaitTimer.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (bj / 60)), Integer.valueOf(59 - (bj % 60))));
+        this.mainBaitQuantity.setText(PlayerData.csf + playerData.getBaitQuantity(BPApplication.b.f289a));
+        this.mainBaitQuantity.setTypeface(BPApplication.a());
+        this.energyTimer = (TextView) findViewById(R.id.EnergyTimer);
+        this.energyTimer.setTypeface(BPApplication.a());
+        if (playerData.energyIsMax()) {
             bk = 0;
-            this.H.setVisibility(4);
+            this.energyTimer.setVisibility(4);
         }
-        this.G = (TextView) findViewById(R.id.EnergyCounter);
-        this.G.setTypeface(BPApplication.a());
-        this.G.setText(al.energy + "/" + al.maxEnergy());
-        bk = (int) ((currentTimeMillis - al.lastEnergyAwarded) / 1000);
-        this.H.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (bk / 60)), Integer.valueOf(59 - (bk % 60))));
-        this.I = (TextView) findViewById(R.id.LuckAmount);
-        this.I.setTypeface(BPApplication.a());
-        this.J = (TextView) findViewById(R.id.LuckTimer);
-        this.J.setTypeface(BPApplication.a());
-        this.I.setText(al.luckyCastsLeft + "/1");
+        this.energyCounter = (TextView) findViewById(R.id.EnergyCounter);
+        this.energyCounter.setTypeface(BPApplication.a());
+        this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
+        bk = (int) ((currentTimeMillis - playerData.lastEnergyAwarded) / 1000);
+        this.energyTimer.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (bk / 60)), Integer.valueOf(59 - (bk % 60))));
+        this.luckAmount = (TextView) findViewById(R.id.LuckAmount);
+        this.luckAmount.setTypeface(BPApplication.a());
+        this.luckTimer = (TextView) findViewById(R.id.LuckTimer);
+        this.luckTimer.setTypeface(BPApplication.a());
+        this.luckAmount.setText(playerData.luckyCastsLeft + "/1");
         if (aw) {
-            bl = (int) ((al.luckTimeCutoff - currentTimeMillis) / 1000);
-            this.J.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(bl / 60), Integer.valueOf(bl % 60)));
+            bl = (int) ((playerData.luckTimeCutoff - currentTimeMillis) / 1000);
+            this.luckTimer.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(bl / 60), Integer.valueOf(bl % 60)));
         }
-        if ((bl > 0 || !aw) && al.luckyCastsLeft > 0) {
+        if ((bl > 0 || !aw) && playerData.luckyCastsLeft > 0) {
             if (ax) {
-                this.I.setVisibility(0);
+                this.luckAmount.setVisibility(0);
             }
             if (aw) {
-                this.J.setVisibility(0);
+                this.luckTimer.setVisibility(0);
             }
         }
-        this.K = (ImageView) findViewById(R.id.LuckIcon);
-        this.w = (TextView) findViewById(R.id.mainTankQuantity);
-        this.w.setTypeface(BPApplication.a());
-        this.w.setText(al.getTankContentsSize() + "/" + al.maxTank);
-        this.B = (ImageView) findViewById(R.id.throw_meter_indicator);
-        this.C = new com.bionicpanda.aquapets.a.b(0.0f, 180.0f, 1, 1.0f, 1, 0.5f);
-        com.bionicpanda.aquapets.utilities.LogUtil.a("A1 " + BPApplication.c.h + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + as, new Object[0]);
-        long j = BPApplication.c.h >> 1;
-        if (BPApplication.c.i > 0) {
-            j += as.nextInt(BPApplication.c.i);
+        this.luckIcon = (ImageView) findViewById(R.id.LuckIcon);
+        this.mainTankQuantity = (TextView) findViewById(R.id.mainTankQuantity);
+        this.mainTankQuantity.setTypeface(BPApplication.a());
+        this.mainTankQuantity.setText(playerData.getTankContentsSize() + "/" + playerData.maxTank);
+        this.throwMeterIndicator = (ImageView) findViewById(R.id.throw_meter_indicator);
+        this.throwMeterAnimation = new com.bionicpanda.aquapets.animation.b(0.0f, 180.0f, 1, 1.0f, 1, 0.5f);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("A1 " + BPApplication.currentRod.h + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + as, new Object[0]);
+        long j = BPApplication.currentRod.h >> 1;
+        if (BPApplication.currentRod.i > 0) {
+            j += as.nextInt(BPApplication.currentRod.i);
         }
-        this.C.setDuration(j);
-        this.C.setRepeatMode(2);
-        this.C.setRepeatCount(-1);
-        this.C.setAnimationListener(this);
-        this.z = findViewById(R.id.PullMeter);
-        this.L = (ImageView) findViewById(R.id.pull_meter_indicator);
-        this.M = new com.bionicpanda.aquapets.a.b(0.0f, -180.0f, 1, 0.0f, 1, 0.5f);
-        this.M.setRepeatMode(2);
-        this.M.setRepeatCount(-1);
-        this.M.setAnimationListener(this);
-        if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
-            this.q.setMax(PlayerData.XP_TO_NEXT_LEVEL[al.level]);
-        } else if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
-            this.q.setMax((al.level / 10) * 100);
+        this.throwMeterAnimation.setDuration(j);
+        this.throwMeterAnimation.setRepeatMode(2);
+        this.throwMeterAnimation.setRepeatCount(-1);
+        this.throwMeterAnimation.setAnimationListener(this);
+        this.pullMeter = findViewById(R.id.PullMeter);
+        this.pullMeterIndicator = (ImageView) findViewById(R.id.pull_meter_indicator);
+        this.pullMeterAnimation = new com.bionicpanda.aquapets.animation.b(0.0f, -180.0f, 1, 0.0f, 1, 0.5f);
+        this.pullMeterAnimation.setRepeatMode(2);
+        this.pullMeterAnimation.setRepeatCount(-1);
+        this.pullMeterAnimation.setAnimationListener(this);
+        if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
+            this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
-            this.q.setMax((al.level / 10) * 100);
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         }
-        this.q.setProgress(al.experience);
-        this.E.setMax(al.maxEnergy());
-        this.E.setProgress(al.energy);
-        this.G.setText(al.energy + "/" + al.maxEnergy());
-        this.F.setMax(10);
-        this.F.setProgress(al.luck);
-        this.r = (TextProgressBar) findViewById(R.id.GameBar);
-        this.r.setTextColor(-1);
-        this.r.setTypeFace(BPApplication.a());
-        this.r.setText(this.am.getString(R.string.tap_to_start));
-        this.r.setTextSize(this.am.getDimension(R.dimen.game_bar_font_size));
-        this.r.setMax(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
-        this.r.setProgress(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
-        this.r.setOnClickListener(this);
-        this.ap = (ImageView) findViewById(R.id.fishermanImg);
-        this.ap.bringToFront();
-        this.aq = new com.bionicpanda.aquapets.a.a[6];
+        this.levelProgress.setProgress(playerData.experience);
+        this.energyBar.setMax(playerData.maxEnergy());
+        this.energyBar.setProgress(playerData.energy);
+        this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
+        this.luckBar.setMax(10);
+        this.luckBar.setProgress(playerData.luck);
+        this.gameBar = (TextProgressBar) findViewById(R.id.GameBar);
+        this.gameBar.setTextColor(-1);
+        this.gameBar.setTypeFace(BPApplication.a());
+        this.gameBar.setText(this.am.getString(R.string.tap_to_start));
+        this.gameBar.setTextSize(this.am.getDimension(R.dimen.game_bar_font_size));
+        this.gameBar.setMax(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
+        this.gameBar.setProgress(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
+        this.gameBar.setOnClickListener(this);
+        this.fishermanImg = (ImageView) findViewById(R.id.fishermanImg);
+        this.fishermanImg.bringToFront();
+        this.aq = new com.bionicpanda.aquapets.animation.a[6];
         for (int i = 0; i < this.aq.length; i++) {
-            this.aq[i] = new com.bionicpanda.aquapets.a.a();
+            this.aq[i] = new com.bionicpanda.aquapets.animation.a();
         }
-        this.ap.setOnClickListener(this);
+        this.fishermanImg.setOnClickListener(this);
         this.at = (Vibrator) getSystemService("vibrator");
         this.ar = new Handler();
-        this.y.setVisibility(8);
-        this.z.setVisibility(8);
+        this.throwMeter.setVisibility(8);
+        this.pullMeter.setVisibility(8);
         this.X = new AlphaAnimation(0.0f, 1.0f);
         this.X.setDuration(700L);
         this.X.setFillAfter(true);
@@ -1088,12 +1090,12 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.ac.setAnimationListener(this);
         BPApplication.f338a = this.aK.m().a("anthias01").clone();
         BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
-        this.bh = new n();
-        this.bh.a(getApplicationContext(), this);
-        this.bh.execute(new Object[0]);
-        if (al.needRunOneTimeTutorial(1)) {
+        this.animationSetupTask = new n();
+        this.animationSetupTask.a(getApplicationContext(), this);
+        this.animationSetupTask.execute(new Object[0]);
+        if (playerData.needRunOneTimeTutorial(1)) {
             TutorialTipState.a(0);
-            al.setTutorialState(1);
+            playerData.setTutorialState(1);
             f(99);
         } else if (BPApplication.g) {
             f(8);
@@ -1105,14 +1107,14 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.aW = new ArrayList<>();
         bf = 0;
         com.bionicpanda.aquapets.utilities.LogUtil.c("STARTING GET NOTIFICATIONS");
-        if (al.level >= 9 && al.askForRate == 0) {
-            al.askForRate = 1;
+        if (playerData.level >= 9 && playerData.askForRate == 0) {
+            playerData.askForRate = 1;
         }
-        if (al.level >= 14 && al.askForReview == 0) {
-            al.askForReview = 1;
+        if (playerData.level >= 14 && playerData.askForReview == 0) {
+            playerData.askForReview = 1;
         }
-        if (al.level >= 2 && al.askForFBLike == 0) {
-            al.askForFBLike = 1;
+        if (playerData.level >= 2 && playerData.askForFBLike == 0) {
+            playerData.askForFBLike = 1;
         }
         this.aM = new com.bionicpanda.aquapets.utilities.o(this);
         aN = false;
@@ -1205,99 +1207,99 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.aF = false;
         aB();
         nGage.getInstance().getPendingRewards();
-        this.r.setText(this.am.getString(R.string.tap_to_start));
+        this.gameBar.setText(this.am.getString(R.string.tap_to_start));
         if (!this.aB && !this.aC && !this.aD && !this.aE) {
             ay();
         }
-        BPApplication.c = ((BPApplication) getApplication()).p().a(al.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(al.currentBait);
-        ((BPApplication) getApplication()).getRodLootTableRegistry().loadLootTableForRod(getResources(), BPApplication.c.d.get(0).f267a);
+        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
+        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
+        ((BPApplication) getApplication()).getRodLootTableRegistry().loadLootTableForRod(getResources(), BPApplication.currentRod.d.get(0).f267a);
         aH = "morning";
         com.bionicpanda.aquapets.utilities.LogUtil.a("ON RESUME", new Object[0]);
         BPApplication.f338a = this.aK.m().a("anthias01").clone();
         BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
         h();
         long currentTimeMillis = System.currentTimeMillis();
-        if (currentTimeMillis - al.tipLastDisplayed >= 21600000) {
-            al.tipLastDisplayed = currentTimeMillis;
+        if (currentTimeMillis - playerData.tipLastDisplayed >= 21600000) {
+            playerData.tipLastDisplayed = currentTimeMillis;
             f(9);
         }
-        BPApplication.c = ((BPApplication) getApplication()).p().a(al.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(al.currentBait);
-        this.s.setText(PlayerData.csf + al.coins);
-        this.u.setText(PlayerData.csf + (al.level + 1));
-        this.t.setText(PlayerData.csf + al.pearls);
-        this.w.setText(al.getTankContentsSize() + "/" + al.maxTank);
-        if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
-            this.q.setMax(PlayerData.XP_TO_NEXT_LEVEL[al.level]);
-        } else if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
-            this.q.setMax((al.level / 10) * 100);
+        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
+        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
+        this.coinText.setText(PlayerData.csf + playerData.coins);
+        this.levelText.setText(PlayerData.csf + (playerData.level + 1));
+        this.pearlText.setText(PlayerData.csf + playerData.pearls);
+        this.mainTankQuantity.setText(playerData.getTankContentsSize() + "/" + playerData.maxTank);
+        if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
+            this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
-            this.q.setMax((al.level / 10) * 100);
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         }
-        this.q.setProgress(al.experience);
-        this.F.setMax(10);
-        this.F.setProgress(al.luck);
-        this.i.setImageResource(this.am.getIdentifier(BPApplication.c.c, "drawable", getPackageName()));
-        this.j.setImageResource(this.am.getIdentifier(BPApplication.b.b, "drawable", getPackageName()));
-        this.v.setText(PlayerData.csf + al.getBaitQuantity(BPApplication.b.f289a));
+        this.levelProgress.setProgress(playerData.experience);
+        this.luckBar.setMax(10);
+        this.luckBar.setProgress(playerData.luck);
+        this.rodButtonImg.setImageResource(this.am.getIdentifier(BPApplication.currentRod.c, "drawable", getPackageName()));
+        this.baitButtonImg.setImageResource(this.am.getIdentifier(BPApplication.b.b, "drawable", getPackageName()));
+        this.mainBaitQuantity.setText(PlayerData.csf + playerData.getBaitQuantity(BPApplication.b.f289a));
         long currentTimeMillis2 = System.currentTimeMillis();
-        bj = (int) ((System.currentTimeMillis() - al.lastBaitAwarded) / 1000);
-        if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && al.getBaitQuantity(BPApplication.b.f289a) < 10) {
-            this.x.setVisibility(0);
-            this.x.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (bj / 60)), Integer.valueOf(59 - (bj % 60))));
+        bj = (int) ((System.currentTimeMillis() - playerData.lastBaitAwarded) / 1000);
+        if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && playerData.getBaitQuantity(BPApplication.b.f289a) < 10) {
+            this.mainBaitTimer.setVisibility(0);
+            this.mainBaitTimer.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), Integer.valueOf(4 - (bj / 60)), Integer.valueOf(59 - (bj % 60))));
             this.ar.postDelayed(this.bm, 1000L);
         } else {
-            this.x.setVisibility(4);
+            this.mainBaitTimer.setVisibility(4);
         }
-        bk = (int) ((currentTimeMillis2 - al.lastEnergyAwarded) / 1000);
+        bk = (int) ((currentTimeMillis2 - playerData.lastEnergyAwarded) / 1000);
         int i = (bk / HttpResponseCode.MULTIPLE_CHOICES) * 1;
         if (i > 0) {
-            al.addEnergy(i);
-            al.lastEnergyAwarded = currentTimeMillis2;
+            playerData.addEnergy(i);
+            playerData.lastEnergyAwarded = currentTimeMillis2;
             bk -= HttpResponseCode.MULTIPLE_CHOICES * i;
         }
-        this.E.setMax(al.maxEnergy());
-        this.E.setProgress(al.energy);
-        this.G.setText(al.energy + "/" + al.maxEnergy());
-        if (!al.energyIsMax()) {
-            this.H.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (bk / 60)), Integer.valueOf(59 - (bk % 60))));
-            this.H.setVisibility(0);
+        this.energyBar.setMax(playerData.maxEnergy());
+        this.energyBar.setProgress(playerData.energy);
+        this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
+        if (!playerData.energyIsMax()) {
+            this.energyTimer.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), Integer.valueOf(4 - (bk / 60)), Integer.valueOf(59 - (bk % 60))));
+            this.energyTimer.setVisibility(0);
             this.ar.postDelayed(this.bn, 1000L);
         } else {
             bk = 0;
-            this.H.setVisibility(4);
+            this.energyTimer.setVisibility(4);
         }
         if (aw) {
-            bl = (int) ((al.luckTimeCutoff - currentTimeMillis2) / 1000);
+            bl = (int) ((playerData.luckTimeCutoff - currentTimeMillis2) / 1000);
         }
-        if (al.luckyCastsLeft > 0 && (bl > 0 || !aw)) {
-            this.I.setText(al.luckyCastsLeft + "/1");
+        if (playerData.luckyCastsLeft > 0 && (bl > 0 || !aw)) {
+            this.luckAmount.setText(playerData.luckyCastsLeft + "/1");
             if (ax) {
-                this.I.setVisibility(0);
+                this.luckAmount.setVisibility(0);
             }
             if (aw) {
-                this.J.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(bl / 60), Integer.valueOf(bl % 60)));
-                this.J.setVisibility(0);
+                this.luckTimer.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), Integer.valueOf(bl / 60), Integer.valueOf(bl % 60)));
+                this.luckTimer.setVisibility(0);
                 this.ar.postDelayed(this.bo, 1000L);
             }
         } else {
-            al.luckyCastsLeft = 0;
+            playerData.luckyCastsLeft = 0;
         }
-        if (al.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || al.level >= 998) {
-            this.D.setVisibility(0);
+        if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || playerData.level >= 998) {
+            this.maxLevelText.setVisibility(0);
         }
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(getApplicationContext(), R.raw.aquapets1_v2);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
         com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("main menu resume - Memory Used: %d KB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
-        if (al.luckyCastsLeft > 0) {
-            this.K.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck_shining));
+        if (playerData.luckyCastsLeft > 0) {
+            this.luckIcon.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck_shining));
         }
         if (Q) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("Twitter Success = " + R, new Object[0]);
@@ -1305,7 +1307,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 aO();
             }
             if (S) {
-                this.ar.post(this.af);
+                this.ar.post(this.tutorialAnimRunnable24);
             }
         }
         Q = false;
@@ -1324,29 +1326,29 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     public void aD() {
         switch (av) {
             case 1:
-                this.y.setVisibility(4);
+                this.throwMeter.setVisibility(4);
                 a(2);
-                this.r.setText(this.am.getString(R.string.wait_for_a_bite));
+                this.gameBar.setText(this.am.getString(R.string.wait_for_a_bite));
                 ay = 3;
-                if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && al.getBaitQuantity(BPApplication.b.f289a) >= 10) {
-                    this.x.setVisibility(0);
-                    this.x.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), 4, 59));
-                    al.lastBaitAwarded = System.currentTimeMillis();
+                if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && playerData.getBaitQuantity(BPApplication.b.f289a) >= 10) {
+                    this.mainBaitTimer.setVisibility(0);
+                    this.mainBaitTimer.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), 4, 59));
+                    playerData.lastBaitAwarded = System.currentTimeMillis();
                     this.ar.postDelayed(this.bm, 1000L);
                 }
-                al.removeBaitFromInventory(BPApplication.b.f289a, 1);
-                PlayerData playerData = al;
+                playerData.removeBaitFromInventory(BPApplication.b.f289a, 1);
+                PlayerData playerData = playerData;
                 playerData.energy--;
-                this.E.setProgress(al.energy);
-                this.G.setText(al.energy + "/" + al.maxEnergy());
-                if (this.H.getVisibility() == 4) {
-                    this.H.setVisibility(0);
-                    this.H.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), 4, 59));
+                this.energyBar.setProgress(playerData.energy);
+                this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
+                if (this.energyTimer.getVisibility() == 4) {
+                    this.energyTimer.setVisibility(0);
+                    this.energyTimer.setText(String.format(this.am.getString(R.string.mainmenu_energytimer), 4, 59));
                     bk = 0;
-                    al.lastEnergyAwarded = System.currentTimeMillis();
+                    playerData.lastEnergyAwarded = System.currentTimeMillis();
                     this.ar.postDelayed(this.bn, 1000L);
                 }
-                this.v.setText(PlayerData.csf + al.getBaitQuantity(BPApplication.b.f289a));
+                this.mainBaitQuantity.setText(PlayerData.csf + playerData.getBaitQuantity(BPApplication.b.f289a));
                 int nextInt = as.nextInt(3);
                 long j = 0;
                 for (int i = 0; i < nextInt; i++) {
@@ -1370,12 +1372,12 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         for (int i = 0; i < this.aq.length; i++) {
             this.aq[i].a(this.bt);
         }
-        this.ap.clearAnimation();
-        this.ap.invalidate();
+        this.fishermanImg.clearAnimation();
+        this.fishermanImg.invalidate();
         av = 0;
-        this.ap.setBackgroundDrawable(this.aq[av]);
+        this.fishermanImg.setBackgroundDrawable(this.aq[av]);
         this.aq[av].start();
-        this.bh = null;
+        this.animationSetupTask = null;
         ao = true;
     }
 
@@ -1457,71 +1459,71 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     public void onClick(View view) {
         boolean z;
         if (ao.booleanValue()) {
-            com.bionicpanda.aquapets.utilities.LogUtil.b("REMOVING NOTIFICATIONS FROM LAYOUT: " + this.g.getChildCount(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("REMOVING NOTIFICATIONS FROM LAYOUT: " + this.notificationContainer.getChildCount(), new Object[0]);
             switch (ay) {
                 case 0:
-                    if (view == this.c) {
+                    if (view == this.tankButtonContainer) {
                         this.ak.a(5);
                         startActivity(new Intent(getApplicationContext(), (Class<?>) GameCanvasActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.d) {
+                    } else if (view == this.rodButtonContainer) {
                         this.ak.a(5);
                         startActivity(new Intent(getApplicationContext(), (Class<?>) RodShopActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.e) {
+                    } else if (view == this.baitButtonContainer) {
                         this.ak.a(5);
                         startActivity(new Intent(getApplicationContext(), (Class<?>) BaitShopActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.f) {
+                    } else if (view == this.achievementButtonContainer) {
                         this.ak.a(5);
                         startActivity(new Intent(getApplicationContext(), (Class<?>) FishAchievementActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.k) {
+                    } else if (view == this.helpButton) {
                         this.ak.a(5);
                         TutorialTipState.a(0);
                         f(99);
                         break;
-                    } else if (view == this.b) {
+                    } else if (view == this.currencyBar) {
                         startActivity(new Intent(getApplicationContext(), (Class<?>) CurrencyShopActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.m) {
+                    } else if (view == this.settingsIcon) {
                         startActivity(new Intent(getApplicationContext(), (Class<?>) SettingsActivity.class).addFlags(65536));
                         break;
-                    } else if (view == this.n) {
-                        this.r.setText(this.am.getString(R.string.loadingFriendsText));
+                    } else if (view == this.socialIcon) {
+                        this.gameBar.setText(this.am.getString(R.string.loadingFriendsText));
                         if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == -1) {
                             startActivity(new Intent(getApplicationContext(), (Class<?>) SocialActivity.class).addFlags(65536));
                             break;
                         } else if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == 2) {
                             this.aP = "social_activity";
-                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
+                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData);
                             break;
                         } else {
                             startActivity(new Intent(getApplicationContext(), (Class<?>) RegistrationActivity.class));
                             break;
                         }
-                    } else if (view == this.o) {
-                        this.r.setText(this.am.getString(R.string.loadingGiftsText));
+                    } else if (view == this.giftingIcon) {
+                        this.gameBar.setText(this.am.getString(R.string.loadingGiftsText));
                         if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == -1) {
                             com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, "bpapi_success_get_time_check");
                             break;
                         } else if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == 2) {
                             this.aP = "gift_activity";
-                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
+                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData);
                             break;
                         } else {
                             startActivity(new Intent(getApplicationContext(), (Class<?>) RegistrationActivity.class));
                             break;
                         }
-                    } else if (view == this.p) {
-                        this.r.setText(this.am.getString(R.string.loadingMessagesText));
+                    } else if (view == this.messagingIcon) {
+                        this.gameBar.setText(this.am.getString(R.string.loadingMessagesText));
                         if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == -1) {
                             aQ = false;
                             com.bionicpanda.aquapets.servercommunication.ApiClient.k((BPApplication) getApplication(), this, com.bionicpanda.aquapets.servercommunication.SessionState.d());
                             break;
                         } else if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == 2) {
                             this.aP = "wall_activity";
-                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
+                            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData);
                             break;
                         } else {
                             startActivity(new Intent(getApplicationContext(), (Class<?>) RegistrationActivity.class));
@@ -1529,76 +1531,76 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         }
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("CHANGE TO CAST", new Object[0]);
-                        if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && al.getBaitQuantity(BPApplication.b.f289a) <= 0) {
+                        if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && playerData.getBaitQuantity(BPApplication.b.f289a) <= 0) {
                             f(7);
                             break;
-                        } else if (al.energy <= 0) {
+                        } else if (playerData.energy <= 0) {
                             f(12);
                             break;
                         } else {
                             ay = 1;
-                            this.y.setVisibility(0);
-                            this.C.reset();
-                            this.B.clearAnimation();
-                            long j = BPApplication.c.h >> 1;
-                            if (BPApplication.c.i > 0) {
-                                j -= as.nextInt(BPApplication.c.i);
+                            this.throwMeter.setVisibility(0);
+                            this.throwMeterAnimation.reset();
+                            this.throwMeterIndicator.clearAnimation();
+                            long j = BPApplication.currentRod.h >> 1;
+                            if (BPApplication.currentRod.i > 0) {
+                                j -= as.nextInt(BPApplication.currentRod.i);
                             }
-                            this.C.setDuration(j);
-                            this.B.startAnimation(this.C);
-                            this.r.setText("HIT THE TARGET!");
+                            this.throwMeterAnimation.setDuration(j);
+                            this.throwMeterIndicator.startAnimation(this.throwMeterAnimation);
+                            this.gameBar.setText("HIT THE TARGET!");
                             break;
                         }
                     }
                     break;
                 case 1:
                     com.bionicpanda.aquapets.utilities.LogUtil.a("CASTING NOW", new Object[0]);
-                    float a2 = this.C.a();
+                    float a2 = this.throwMeterAnimation.a();
                     W = 0;
                     if (a2 >= 175.0f) {
                         this.ak.a(24);
-                        W += BPApplication.c.m;
-                        TextProgressBar textProgressBar = this.r;
+                        W += BPApplication.currentRod.m;
+                        TextProgressBar textProgressBar = this.gameBar;
                         String string = this.am.getString(R.string.mainmenu_cast_perfect);
                         Object[] objArr = new Object[1];
                         objArr[0] = W > 0 ? String.format(this.am.getString(R.string.mainmenu_cast_bonus), PlayerData.csf + W) : PlayerData.csf;
                         textProgressBar.setText(String.format(string, objArr));
                     } else if (a2 > 160.0f) {
                         this.ak.a(23);
-                        W += (BPApplication.c.m << 1) / 3;
-                        TextProgressBar textProgressBar2 = this.r;
+                        W += (BPApplication.currentRod.m << 1) / 3;
+                        TextProgressBar textProgressBar2 = this.gameBar;
                         String string2 = this.am.getString(R.string.mainmenu_cast_excellent);
                         Object[] objArr2 = new Object[1];
                         objArr2[0] = W > 0 ? String.format(this.am.getString(R.string.mainmenu_cast_bonus), PlayerData.csf + W) : PlayerData.csf;
                         textProgressBar2.setText(String.format(string2, objArr2));
                     } else if (a2 > 125.0f) {
                         this.ak.a(22);
-                        W += BPApplication.c.m / 3;
-                        TextProgressBar textProgressBar3 = this.r;
+                        W += BPApplication.currentRod.m / 3;
+                        TextProgressBar textProgressBar3 = this.gameBar;
                         String string3 = this.am.getString(R.string.mainmenu_cast_great);
                         Object[] objArr3 = new Object[1];
                         objArr3[0] = W > 0 ? String.format(this.am.getString(R.string.mainmenu_cast_bonus), PlayerData.csf + W) : PlayerData.csf;
                         textProgressBar3.setText(String.format(string3, objArr3));
                     } else {
                         this.ak.a(21);
-                        TextProgressBar textProgressBar4 = this.r;
+                        TextProgressBar textProgressBar4 = this.gameBar;
                         String string4 = this.am.getString(R.string.mainmenu_cast_good);
                         Object[] objArr4 = new Object[1];
                         objArr4[0] = W > 0 ? String.format(this.am.getString(R.string.mainmenu_cast_bonus), PlayerData.csf + W) : PlayerData.csf;
                         textProgressBar4.setText(String.format(string4, objArr4));
                     }
-                    if (al.luckyCastsLeft > 0 && (bl > 0 || !aw)) {
+                    if (playerData.luckyCastsLeft > 0 && (bl > 0 || !aw)) {
                         W += BPApplication.b.n;
-                        PlayerData playerData = al;
+                        PlayerData playerData = playerData;
                         playerData.luckyCastsLeft--;
-                        this.I.setText(al.luckyCastsLeft + "/1");
-                        if (al.luckyCastsLeft <= 0) {
+                        this.luckAmount.setText(playerData.luckyCastsLeft + "/1");
+                        if (playerData.luckyCastsLeft <= 0) {
                             this.aI = true;
                         }
                     }
                     g();
                     this.ak.a(28);
-                    this.C.c();
+                    this.throwMeterAnimation.c();
                     ay = 2;
                     break;
                 case 3:
@@ -1613,12 +1615,12 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 case 5:
                     g();
                     ay = 6;
-                    this.z.setVisibility(0);
-                    this.M.setAnimationListener(this);
-                    this.L.clearAnimation();
-                    long j2 = BPApplication.c.h >> 1;
-                    if (BPApplication.c.i > 0) {
-                        j2 -= as.nextInt(BPApplication.c.i >> 1);
+                    this.pullMeter.setVisibility(0);
+                    this.pullMeterAnimation.setAnimationListener(this);
+                    this.pullMeterIndicator.clearAnimation();
+                    long j2 = BPApplication.currentRod.h >> 1;
+                    if (BPApplication.currentRod.i > 0) {
+                        j2 -= as.nextInt(BPApplication.currentRod.i >> 1);
                     }
                     if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
                         j2 -= 150;
@@ -1627,34 +1629,34 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
                         j2 -= 50;
                     }
-                    this.M.setDuration(j2);
-                    this.L.startAnimation(this.M);
+                    this.pullMeterAnimation.setDuration(j2);
+                    this.pullMeterIndicator.startAnimation(this.pullMeterAnimation);
                     if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
-                        this.r.setText(this.am.getString(R.string.mainmenu_hook_legendary));
+                        this.gameBar.setText(this.am.getString(R.string.mainmenu_hook_legendary));
                         break;
                     } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
-                        this.r.setText(this.am.getString(R.string.mainmenu_hook_rare));
+                        this.gameBar.setText(this.am.getString(R.string.mainmenu_hook_rare));
                         break;
                     } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
-                        this.r.setText(this.am.getString(R.string.mainmenu_hook_uncommon));
+                        this.gameBar.setText(this.am.getString(R.string.mainmenu_hook_uncommon));
                         break;
                     } else {
-                        this.r.setText(this.am.getString(R.string.mainmenu_hook_common));
+                        this.gameBar.setText(this.am.getString(R.string.mainmenu_hook_common));
                         break;
                     }
                 case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
-                    com.bionicpanda.aquapets.utilities.LogUtil.a("PULL LEFT " + this.L.getLeft() + " PULL WIDTH:  " + this.L.getWidth() + " METER WIDTH " + this.z.getWidth(), new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("PULL LEFT " + this.pullMeterIndicator.getLeft() + " PULL WIDTH:  " + this.pullMeterIndicator.getWidth() + " METER WIDTH " + this.pullMeter.getWidth(), new Object[0]);
                     ay = 2;
-                    this.M.c();
+                    this.pullMeterAnimation.c();
                     this.ak.a(27);
-                    if (Math.abs(this.M.a()) >= 165.0f) {
-                        if (this.M.a() >= 180.0f) {
+                    if (Math.abs(this.pullMeterAnimation.a()) >= 165.0f) {
+                        if (this.pullMeterAnimation.a() >= 180.0f) {
                             this.ak.a(16);
-                        } else if (this.M.a() > 170.0f) {
+                        } else if (this.pullMeterAnimation.a() > 170.0f) {
                             this.ak.a(15);
-                        } else if (this.M.a() > 160.0f) {
+                        } else if (this.pullMeterAnimation.a() > 160.0f) {
                             this.ak.a(14);
-                        } else if (this.M.a() > 137.0f) {
+                        } else if (this.pullMeterAnimation.a() > 137.0f) {
                             this.ak.a(13);
                         }
                         if (BPApplication.f338a.rarity.equalsIgnoreCase("common")) {
@@ -1667,7 +1669,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             this.ak.a(20);
                         }
                         Date date = new Date(System.currentTimeMillis());
-                        Date date2 = new Date(al.lastBraggedTime);
+                        Date date2 = new Date(playerData.lastBraggedTime);
                         if (date.getDate() > date2.getDate() && date.getMonth() >= date2.getMonth() && date.getYear() >= date2.getYear()) {
                             z = true;
                         } else if (date.getMonth() <= date2.getMonth() || date.getYear() != date2.getYear()) {
@@ -1676,7 +1678,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             z = true;
                         }
                         if (z) {
-                            al.lastBraggedTime = System.currentTimeMillis();
+                            playerData.lastBraggedTime = System.currentTimeMillis();
                             this.U = true;
                         }
                         if (this.U && (BPApplication.f338a.rarity.equalsIgnoreCase("legendary") || BPApplication.f338a.rarity.equals("rare"))) {
@@ -1685,21 +1687,21 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             f(2);
                         }
                         nGage.getInstance().completeAction("play", 1L);
-                        al.addFishToInventory(BPApplication.f338a.id, BPApplication.f338a.schoolMateIds);
-                        al.incrementFishRarity(BPApplication.f338a.rarity);
+                        playerData.addFishToInventory(BPApplication.f338a.id, BPApplication.f338a.schoolMateIds);
+                        playerData.incrementFishRarity(BPApplication.f338a.rarity);
                         if (BPApplication.f338a.rarity.equalsIgnoreCase("common")) {
-                            al.experience++;
+                            playerData.experience++;
                         } else if (BPApplication.f338a.rarity.equalsIgnoreCase("uncommon")) {
-                            al.experience += 2;
+                            playerData.experience += 2;
                         } else if (BPApplication.f338a.rarity.equalsIgnoreCase("rare")) {
-                            al.experience += 3;
+                            playerData.experience += 3;
                         } else if (BPApplication.f338a.rarity.equalsIgnoreCase("legendary")) {
-                            al.experience += 4;
+                            playerData.experience += 4;
                         }
-                        this.q.setProgress(al.experience);
-                        if (al.getTankContentsSize() + BPApplication.f338a.displaySize <= al.maxTank) {
-                            al.addFishToTank(BPApplication.f338a.id, 1, BPApplication.f338a.displaySize);
-                            this.w.setText(al.getTankContentsSize() + "/" + al.maxTank);
+                        this.levelProgress.setProgress(playerData.experience);
+                        if (playerData.getTankContentsSize() + BPApplication.f338a.displaySize <= playerData.maxTank) {
+                            playerData.addFishToTank(BPApplication.f338a.id, 1, BPApplication.f338a.displaySize);
+                            this.mainTankQuantity.setText(playerData.getTankContentsSize() + "/" + playerData.maxTank);
                         }
                         e();
                     } else {
@@ -1715,15 +1717,15 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     public void d() {
-        al.luck = 0;
-        this.F.setProgress(0);
+        playerData.luck = 0;
+        this.luckBar.setProgress(0);
     }
 
     public void e() {
-        if (al.luckyCastsLeft <= 0 && !this.aI) {
-            al.luck++;
-            this.F.setProgress(al.luck);
-            if (al.luck >= 10) {
+        if (playerData.luckyCastsLeft <= 0 && !this.aI) {
+            playerData.luck++;
+            this.luckBar.setProgress(playerData.luck);
+            if (playerData.luck >= 10) {
                 f();
             }
         }
@@ -1731,18 +1733,18 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     public void f() {
         if (ax) {
-            this.I.setVisibility(0);
+            this.luckAmount.setVisibility(0);
         }
-        al.luckyCastsLeft = 1;
-        this.I.setText(al.luckyCastsLeft + "/1");
+        playerData.luckyCastsLeft = 1;
+        this.luckAmount.setText(playerData.luckyCastsLeft + "/1");
         if (aw) {
-            this.J.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), 15, 0));
-            al.luckTimeCutoff = System.currentTimeMillis() + TapjoyConstants.PAID_APP_TIME;
+            this.luckTimer.setText(String.format(this.am.getString(R.string.mainmenu_lucktimer), 15, 0));
+            playerData.luckTimeCutoff = System.currentTimeMillis() + TapjoyConstants.PAID_APP_TIME;
             bl = 900;
-            this.J.setVisibility(0);
+            this.luckTimer.setVisibility(0);
             this.ar.postDelayed(this.bo, 1000L);
         }
-        this.K.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck_shining));
+        this.luckIcon.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck_shining));
         bz = true;
     }
 
@@ -1766,11 +1768,11 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     public void a(int i) {
-        this.ap.clearAnimation();
-        this.ap.invalidate();
+        this.fishermanImg.clearAnimation();
+        this.fishermanImg.invalidate();
         this.aq[av].stop();
         av = i;
-        this.ap.setBackgroundDrawable(this.aq[av]);
+        this.fishermanImg.setBackgroundDrawable(this.aq[av]);
         this.aq[av].start();
     }
 
@@ -1778,43 +1780,43 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     public void i(int i) {
         this.bu = i;
         this.Y.reset();
-        this.s.clearAnimation();
-        this.s.startAnimation(this.Y);
+        this.coinText.clearAnimation();
+        this.coinText.startAnimation(this.Y);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void j(int i) {
         this.bv = i;
         this.aa.reset();
-        this.t.clearAnimation();
-        this.t.startAnimation(this.aa);
+        this.pearlText.clearAnimation();
+        this.pearlText.startAnimation(this.aa);
     }
 
     @Override // android.view.animation.Animation.AnimationListener
     public void onAnimationEnd(Animation animation) {
         if (animation.equals(this.Y)) {
-            this.s.clearAnimation();
+            this.coinText.clearAnimation();
             this.ab.reset();
-            this.s.setText((this.bu > 0 ? "+" : PlayerData.csf) + this.bu);
-            this.s.startAnimation(this.ab);
+            this.coinText.setText((this.bu > 0 ? "+" : PlayerData.csf) + this.bu);
+            this.coinText.startAnimation(this.ab);
         }
         if (animation.equals(this.aa)) {
-            this.t.clearAnimation();
+            this.pearlText.clearAnimation();
             this.ac.reset();
-            this.t.setText((this.bv > 0 ? "+" : PlayerData.csf) + this.bv);
-            this.t.startAnimation(this.ac);
+            this.pearlText.setText((this.bv > 0 ? "+" : PlayerData.csf) + this.bv);
+            this.pearlText.startAnimation(this.ac);
         }
         if (animation.equals(this.ab)) {
-            this.s.clearAnimation();
+            this.coinText.clearAnimation();
             this.X.reset();
-            this.s.setText(PlayerData.csf + al.coins);
-            this.s.startAnimation(this.X);
+            this.coinText.setText(PlayerData.csf + playerData.coins);
+            this.coinText.startAnimation(this.X);
         }
         if (animation.equals(this.ac)) {
-            this.t.clearAnimation();
+            this.pearlText.clearAnimation();
             this.Z.reset();
-            this.t.setText(PlayerData.csf + al.pearls);
-            this.t.startAnimation(this.Z);
+            this.pearlText.setText(PlayerData.csf + playerData.pearls);
+            this.pearlText.startAnimation(this.Z);
         }
     }
 
@@ -1834,7 +1836,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (i >= 6 && i < 10) {
             if (!aH.equalsIgnoreCase("morning")) {
                 aH = "morning";
-                this.A.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_morning));
+                this.mainMenuRoot.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_morning));
                 com.bionicpanda.aquapets.utilities.LogUtil.a("Set to morning", new Object[0]);
                 return;
             }
@@ -1843,7 +1845,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (i >= 10 && i < 17) {
             if (!aH.equalsIgnoreCase("day")) {
                 aH = "day";
-                this.A.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_day));
+                this.mainMenuRoot.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_day));
                 com.bionicpanda.aquapets.utilities.LogUtil.a("Set to Dat", new Object[0]);
                 return;
             }
@@ -1852,7 +1854,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (i >= 17 && i < 21) {
             if (!aH.equalsIgnoreCase("evening")) {
                 aH = "evening";
-                this.A.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_evening));
+                this.mainMenuRoot.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_evening));
                 com.bionicpanda.aquapets.utilities.LogUtil.a("Set to Evening", new Object[0]);
                 return;
             }
@@ -1860,7 +1862,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         }
         if (!aH.equalsIgnoreCase("night")) {
             aH = "night";
-            this.A.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_night));
+            this.mainMenuRoot.setBackgroundDrawable(this.am.getDrawable(R.drawable.background_main_night));
             com.bionicpanda.aquapets.utilities.LogUtil.a("Set to Night", new Object[0]);
         }
     }
@@ -1870,109 +1872,109 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         ay = 0;
         a(0);
         h();
-        this.z.setVisibility(8);
-        this.y.setVisibility(8);
-        this.M.reset();
-        this.C.reset();
-        this.M.b();
-        this.C.b();
-        this.B.clearAnimation();
-        this.L.clearAnimation();
-        this.v.setText(PlayerData.csf + al.getBaitQuantity(BPApplication.b.f289a));
+        this.pullMeter.setVisibility(8);
+        this.throwMeter.setVisibility(8);
+        this.pullMeterAnimation.reset();
+        this.throwMeterAnimation.reset();
+        this.pullMeterAnimation.b();
+        this.throwMeterAnimation.b();
+        this.throwMeterIndicator.clearAnimation();
+        this.pullMeterIndicator.clearAnimation();
+        this.mainBaitQuantity.setText(PlayerData.csf + playerData.getBaitQuantity(BPApplication.b.f289a));
     }
 
     public void j() {
         i();
-        this.r.setText(this.am.getString(R.string.tap_to_start));
+        this.gameBar.setText(this.am.getString(R.string.tap_to_start));
     }
 
     private void aF() {
-        al.experience = 0;
-        al.level++;
-        this.u.setText(PlayerData.csf + (al.level + 1));
-        if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1) {
-            this.q.setMax(PlayerData.XP_TO_NEXT_LEVEL[al.level]);
-        } else if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
-            this.q.setMax((al.level / 10) * 100);
+        playerData.experience = 0;
+        playerData.level++;
+        this.levelText.setText(PlayerData.csf + (playerData.level + 1));
+        if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1) {
+            this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
-            this.q.setMax((al.level / 10) * 100);
+            this.levelProgress.setMax((playerData.level / 10) * 100);
         }
-        if (al.level == 2) {
+        if (playerData.level == 2) {
             if (TapjoyConnect.getTapjoyConnectInstance() == null) {
                 TapjoyConnect.requestTapjoyConnect(getApplicationContext(), "86803a3f-2295-4c97-bb15-9a1a458ed8fd", "E4UWqnoW[paSVrY$~PaGc*m.=N,$5!y>");
             } else {
                 TapjoyConnect.getTapjoyConnectInstance().actionComplete("16f7e43f-505f-4f5c-be17-dcd1053aea06");
             }
         }
-        this.q.setProgress(0);
+        this.levelProgress.setProgress(0);
         this.ak.a(12);
         aH();
-        if (al.level >= 9 && al.askForRate == 0) {
-            al.askForRate = 1;
+        if (playerData.level >= 9 && playerData.askForRate == 0) {
+            playerData.askForRate = 1;
         }
-        if (al.level >= 14 && al.askForReview == 0) {
-            al.askForReview = 1;
+        if (playerData.level >= 14 && playerData.askForReview == 0) {
+            playerData.askForReview = 1;
         }
-        if (al.level >= 2 && al.askForFBLike == 0) {
-            al.askForFBLike = 1;
+        if (playerData.level >= 2 && playerData.askForFBLike == 0) {
+            playerData.askForFBLike = 1;
         }
         nGage.getInstance().completeAction("levelUp", 1L);
         f(4);
-        if (al.askForRate == 3) {
-            al.askForRate = 1;
+        if (playerData.askForRate == 3) {
+            playerData.askForRate = 1;
         }
-        if (al.askForReview == 3) {
-            al.askForReview = 1;
+        if (playerData.askForReview == 3) {
+            playerData.askForReview = 1;
         }
-        if (al.askForFBLike == 3) {
-            al.askForFBLike = 1;
+        if (playerData.askForFBLike == 3) {
+            playerData.askForFBLike = 1;
         }
-        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", al.level);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", playerData.level);
     }
 
     private void aG() {
-        com.bionicpanda.aquapets.game.CategoryAchievementDefinition checkForCategoryAchievements = al.checkForCategoryAchievements(((BPApplication) getApplication()).getCategoryCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
+        com.bionicpanda.aquapets.game.CategoryAchievementDefinition checkForCategoryAchievements = playerData.checkForCategoryAchievements(((BPApplication) getApplication()).getCategoryCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
         BPApplication.pendingCategoryAchievement = checkForCategoryAchievements;
         if (checkForCategoryAchievements != null) {
             this.ak.a(4);
             f(37);
             if (BPApplication.pendingCategoryAchievement.f.equalsIgnoreCase("pearls")) {
-                al.pearls += BPApplication.pendingCategoryAchievement.g;
+                playerData.pearls += BPApplication.pendingCategoryAchievement.g;
                 j(BPApplication.pendingCategoryAchievement.g);
             } else if (BPApplication.pendingCategoryAchievement.f.equalsIgnoreCase("coins")) {
-                al.coins += BPApplication.pendingCategoryAchievement.g;
+                playerData.coins += BPApplication.pendingCategoryAchievement.g;
                 i(BPApplication.pendingCategoryAchievement.g);
             }
-        } else if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1 && al.experience >= PlayerData.XP_TO_NEXT_LEVEL[al.level] && al.level < 100) {
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1 && playerData.experience >= PlayerData.XP_TO_NEXT_LEVEL[playerData.level] && playerData.level < 100) {
             aF();
-        } else if (al.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && al.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() && al.level < 998 && al.experience >= (al.level / 10) * 100) {
+        } else if (playerData.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && playerData.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() && playerData.level < 998 && playerData.experience >= (playerData.level / 10) * 100) {
             aF();
         } else {
-            com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
+            com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = playerData.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
             BPApplication.pendingPlayerAchievement = checkForPlayerAchievements;
             if (checkForPlayerAchievements != null) {
                 BPApplication.pendingPlayerAchievement = BPApplication.pendingPlayerAchievement.clone();
                 this.ak.a(4);
                 f(3);
                 if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("pearls")) {
-                    al.pearls += BPApplication.pendingPlayerAchievement.e;
+                    playerData.pearls += BPApplication.pendingPlayerAchievement.e;
                     j(BPApplication.pendingPlayerAchievement.e);
                 } else if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("coins")) {
-                    al.coins += BPApplication.pendingPlayerAchievement.e;
+                    playerData.coins += BPApplication.pendingPlayerAchievement.e;
                     i(BPApplication.pendingPlayerAchievement.e);
                 }
-            } else if (!al.isBaitUnlocked(BPApplication.b.f289a)) {
+            } else if (!playerData.isBaitUnlocked(BPApplication.b.f289a)) {
                 this.ak.a(7);
                 f(5);
-                al.currentBait = PlayerData.DEFAULT_BAIT;
-            } else if (al.getUnlockedFish().size() == 1 && al.needRunOneTimeTutorial(8)) {
+                playerData.currentBait = PlayerData.DEFAULT_BAIT;
+            } else if (playerData.getUnlockedFish().size() == 1 && playerData.needRunOneTimeTutorial(8)) {
                 TutorialTipState.a(8);
-                al.setTutorialState(8);
+                playerData.setTutorialState(8);
                 f(99);
-            } else if (aG && al.needRunOneTimeTutorial(2)) {
+            } else if (aG && playerData.needRunOneTimeTutorial(2)) {
                 aG = false;
-                al.setTutorialState(2);
+                playerData.setTutorialState(2);
                 TutorialTipState.a(9);
                 f(99);
             } else if (bx) {
@@ -1989,13 +1991,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 bA = false;
                 this.ak.a(7);
                 f(14);
-            } else if (al.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || al.level >= 998) {
-                this.D.setVisibility(0);
-            } else if (al.askForRate == 1) {
+            } else if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || playerData.level >= 998) {
+                this.maxLevelText.setVisibility(0);
+            } else if (playerData.askForRate == 1) {
                 f(19);
-            } else if (al.askForReview == 1) {
+            } else if (playerData.askForReview == 1) {
                 f(20);
-            } else if (al.askForFBLike == 1) {
+            } else if (playerData.askForFBLike == 1) {
                 f(33);
             } else if (this.ba && this.aU.size() > 0) {
                 f(15);
@@ -2014,16 +2016,16 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             }
         }
         com.bionicpanda.aquapets.utilities.LogUtil.a("DIALOG DISMISSED " + this.ba + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.aU.size(), new Object[0]);
-        this.u.setText(PlayerData.csf + (al.level + 1));
+        this.levelText.setText(PlayerData.csf + (playerData.level + 1));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aH() {
-        al.fillEnergy();
-        this.E.setMax(al.maxEnergy());
-        this.E.setProgress(al.energy);
-        this.G.setText(al.energy + "/" + al.maxEnergy());
-        this.H.setVisibility(4);
+        playerData.fillEnergy();
+        this.energyBar.setMax(playerData.maxEnergy());
+        this.energyBar.setProgress(playerData.energy);
+        this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
+        this.energyTimer.setVisibility(4);
         this.ar.removeCallbacks(this.bn);
         bk = 0;
     }
@@ -2139,20 +2141,20 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     private void aI() {
         this.bB = false;
-        if (al.askForReview == 1) {
-            al.askForReview = 3;
+        if (playerData.askForReview == 1) {
+            playerData.askForReview = 3;
         }
-        if (al.askForRate == 1) {
-            al.askForRate = 3;
+        if (playerData.askForRate == 1) {
+            playerData.askForRate = 3;
         }
-        if (al.askForFBLike == 1) {
-            al.askForFBLike = 3;
+        if (playerData.askForFBLike == 1) {
+            playerData.askForFBLike = 3;
         }
         if (this.aI) {
             d();
-            this.I.setVisibility(4);
-            this.J.setVisibility(4);
-            this.K.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck));
+            this.luckAmount.setVisibility(4);
+            this.luckTimer.setVisibility(4);
+            this.luckIcon.setBackgroundDrawable(this.am.getDrawable(R.drawable.icon_luck));
             this.aI = false;
         }
         if (bw) {
@@ -2208,7 +2210,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             }
         });
         if (this.aM.c()) {
-            if (al.bragAlbumID == null || at.a(al.bragAlbumID)) {
+            if (playerData.bragAlbumID == null || at.a(playerData.bragAlbumID)) {
                 this.aM.a(this.am.getString(R.string.ap_catch_album_name), new l(this));
                 return;
             } else {
@@ -2242,107 +2244,50 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         a2.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
         this.T = byteArrayOutputStream.toByteArray();
-        this.aM.a(String.format(this.am.getString(R.string.brag_facebook_upload_message), this.aO.b, "http://bit.ly/ICWv9q"), this.T, al.bragAlbumID, new o(this));
+        this.aM.a(String.format(this.am.getString(R.string.brag_facebook_upload_message), this.aO.b, "http://bit.ly/ICWv9q"), this.T, playerData.bragAlbumID, new o(this));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aL() {
-        this.r.setText(this.am.getString(R.string.twitter_uploading_message));
+        this.gameBar.setText(this.am.getString(R.string.twitter_uploading_message));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aM() {
-        this.r.setText(this.am.getString(R.string.fb_uploading_message));
+        this.gameBar.setText(this.am.getString(R.string.fb_uploading_message));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aN() {
         new Thread() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.55
-            /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
-            /* JADX WARN: Removed duplicated region for block: B:16:0x0085  */
             @Override // java.lang.Thread, java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-                To view partially-correct code enable 'Show inconsistent code' option in preferences
-            */
             public void run() {
-                /*
-                    r6 = this;
-                    r1 = 1
-                    r2 = 0
-                    com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.activity.GameMainMenuActivity.aj()
-                    java.lang.String r0 = r0.getTwitterToken()
-                    com.bionicpanda.aquapets.game.PlayerData r3 = com.bionicpanda.aquapets.activity.GameMainMenuActivity.ak()
-                    java.lang.String r3 = r3.getTwitterTokenSecret()
-                    java.lang.StringBuilder r4 = new java.lang.StringBuilder
-                    r4.<init>()
-                    java.lang.String r5 = "TOKEN, SECRET: "
-                    java.lang.StringBuilder r4 = r4.append(r5)
-                    java.lang.StringBuilder r4 = r4.append(r0)
-                    java.lang.String r5 = ","
-                    java.lang.StringBuilder r4 = r4.append(r5)
-                    java.lang.StringBuilder r4 = r4.append(r3)
-                    java.lang.String r4 = r4.toString()
-                    java.lang.Object[] r5 = new java.lang.Object[r2]
-                    com.bionicpanda.aquapets.utilities.LogUtil.a(r4, r5)
-                    if (r0 == 0) goto L83
-                    if (r3 == 0) goto L83
-                    java.lang.String r4 = "null"
-                    boolean r4 = r0.equals(r4)
-                    if (r4 != 0) goto L83
-                    java.lang.String r4 = "null"
-                    boolean r4 = r3.equals(r4)
-                    if (r4 != 0) goto L83
-                    twitter4j.auth.AccessToken r4 = new twitter4j.auth.AccessToken
-                    r4.<init>(r0, r3)
-                    twitter4j.TwitterFactory r0 = new twitter4j.TwitterFactory
-                    r0.<init>()
-                    twitter4j.Twitter r0 = r0.getInstance()
-                    java.lang.String r3 = "SkHu6LESTetaqdVv7MoZ9w"
-                    java.lang.String r5 = "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao"
-                    r0.setOAuthConsumer(r3, r5)
-                    r0.setOAuthAccessToken(r4)
-                    r0.getAccountSettings()     // Catch: twitter4j.TwitterException -> L6c
-                    r0 = r1
-                L64:
-                    if (r0 == 0) goto L85
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity r0 = com.bionicpanda.aquapets.activity.GameMainMenuActivity.this
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity.T(r0)
-                L6b:
-                    return
-                L6c:
-                    r0 = move-exception
-                    java.lang.StringBuilder r3 = new java.lang.StringBuilder
-                    r3.<init>()
-                    java.lang.String r4 = "TWITTER ERROR: "
-                    java.lang.StringBuilder r3 = r3.append(r4)
-                    java.lang.StringBuilder r0 = r3.append(r0)
-                    java.lang.String r0 = r0.toString()
-                    com.bionicpanda.aquapets.utilities.LogUtil.c(r0)
-                L83:
-                    r0 = r2
-                    goto L64
-                L85:
-                    java.lang.String r0 = "GOT HERE! TWITTER AUTH FAIL TRY TO START ACTIVITY"
-                    java.lang.Object[] r3 = new java.lang.Object[r2]
-                    com.bionicpanda.aquapets.utilities.LogUtil.a(r0, r3)
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity.d(r2)
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity.Q = r1
-                    android.content.Intent r0 = new android.content.Intent
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity r1 = com.bionicpanda.aquapets.activity.GameMainMenuActivity.this
-                    android.content.Context r1 = r1.getApplicationContext()
-                    java.lang.Class<com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity> r2 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.class
-                    r0.<init>(r1, r2)
-                    java.lang.String r1 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.f162a
-                    java.lang.String r2 = com.bionicpanda.aquapets.activity.PrepareTwitterOAuthActivity.b
-                    r0.putExtra(r1, r2)
-                    com.bionicpanda.aquapets.activity.GameMainMenuActivity r1 = com.bionicpanda.aquapets.activity.GameMainMenuActivity.this
-                    r2 = 65536(0x10000, float:9.18355E-41)
-                    android.content.Intent r0 = r0.addFlags(r2)
-                    r1.startActivity(r0)
-                    goto L6b
-                */
-                throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.GameMainMenuActivity.AnonymousClass55.run():void");
+                String twitterToken = GameMainMenuActivity.playerData.getTwitterToken();
+                String twitterTokenSecret = GameMainMenuActivity.playerData.getTwitterTokenSecret();
+                com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN, SECRET: " + twitterToken + "," + twitterTokenSecret, new Object[0]);
+                boolean verified = false;
+                if (twitterToken != null && twitterTokenSecret != null && !twitterToken.equals("null") && !twitterTokenSecret.equals("null")) {
+                    try {
+                        AccessToken accessToken = new AccessToken(twitterToken, twitterTokenSecret);
+                        Twitter twitter = new TwitterFactory().getInstance();
+                        twitter.setOAuthConsumer("SkHu6LESTetaqdVv7MoZ9w", "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao");
+                        twitter.setOAuthAccessToken(accessToken);
+                        twitter.getAccountSettings();
+                        verified = true;
+                    } catch (TwitterException e) {
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("TWITTER ERROR: " + e);
+                    }
+                }
+                if (verified) {
+                    GameMainMenuActivity.this.aO();
+                    return;
+                }
+                com.bionicpanda.aquapets.utilities.LogUtil.a("GOT HERE! TWITTER AUTH FAIL TRY TO START ACTIVITY", new Object[0]);
+                GameMainMenuActivity.R = false;
+                GameMainMenuActivity.Q = true;
+                Intent intent = new Intent(GameMainMenuActivity.this.getApplicationContext(), (Class<?>) PrepareTwitterOAuthActivity.class);
+                intent.putExtra(PrepareTwitterOAuthActivity.f162a, PrepareTwitterOAuthActivity.b);
+                GameMainMenuActivity.this.startActivity(intent.addFlags(65536));
             }
         }.start();
     }
@@ -2363,7 +2308,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     }
                 });
                 ConfigurationBuilder configurationBuilder = new ConfigurationBuilder();
-                configurationBuilder.setOAuthConsumerKey("SkHu6LESTetaqdVv7MoZ9w").setOAuthConsumerSecret("ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao").setOAuthAccessToken(GameMainMenuActivity.al.getTwitterToken()).setOAuthAccessTokenSecret(GameMainMenuActivity.al.getTwitterTokenSecret()).setMediaProvider(MediaProvider.TWITPIC.name()).setMediaProviderAPIKey("cb5cc197d749c6d25d14b729ac9d4fed");
+                configurationBuilder.setOAuthConsumerKey("SkHu6LESTetaqdVv7MoZ9w").setOAuthConsumerSecret("ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao").setOAuthAccessToken(GameMainMenuActivity.playerData.getTwitterToken()).setOAuthAccessTokenSecret(GameMainMenuActivity.playerData.getTwitterTokenSecret()).setMediaProvider(MediaProvider.TWITPIC.name()).setMediaProviderAPIKey("cb5cc197d749c6d25d14b729ac9d4fed");
                 Configuration build = configurationBuilder.build();
                 ImageUpload imageUploadFactory = new ImageUploadFactory(build).getInstance(MediaProvider.TWITPIC);
                 try {
@@ -2420,14 +2365,14 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (this.P) {
             b();
         }
-        if (this.g != null) {
-            this.g.removeAllViews();
-            this.g.clearDisappearingChildren();
+        if (this.notificationContainer != null) {
+            this.notificationContainer.removeAllViews();
+            this.notificationContainer.clearDisappearingChildren();
         }
         if (BPApplication.h) {
-            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), null, al.toJson(), com.bionicpanda.aquapets.servercommunication.SessionState.a(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
+            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), null, playerData.toJson(), com.bionicpanda.aquapets.servercommunication.SessionState.a(), playerData.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), playerData.getDefaultTankJson());
         }
-        this.x.setVisibility(4);
+        this.mainBaitTimer.setVisibility(4);
         com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("main menu pause - Memory Used: %d KB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
     }
 
@@ -2435,7 +2380,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     public void onStop() {
         super.onStop();
         this.O = null;
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
         com.bionicpanda.aquapets.utilities.LogUtil.b("SAVING ON PAUSE");
         if (this.ar != null) {
             this.ar.removeCallbacks(this.bp);
@@ -2458,7 +2403,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             this.ar.removeCallbacks(this.bn);
             this.ar.removeCallbacks(this.bo);
         }
-        a(this.f74a);
+        a(this.mainMenuLayout);
         System.gc();
         System.runFinalization();
         System.gc();
@@ -2485,25 +2430,25 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(af afVar, int i) {
-        if (afVar.c() == ag.FISH) {
-            al.unlockFish(afVar.b(), null);
-            al.addFishToInventory(afVar.b(), i);
+    public void a(FishingCatchState fishingCatchState, int i) {
+        if (fishingCatchState.c() == FishingRodState.FISH) {
+            playerData.unlockFish(fishingCatchState.b(), null);
+            playerData.addFishToInventory(fishingCatchState.b(), i);
             return;
         }
-        if (afVar.c() == ag.BAIT) {
-            al.addBaitToInventory(afVar.b(), i);
+        if (fishingCatchState.c() == FishingRodState.BAIT) {
+            playerData.addBaitToInventory(fishingCatchState.b(), i);
             return;
         }
-        if (afVar.c() == ag.PEARL) {
+        if (fishingCatchState.c() == FishingRodState.PEARL) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("PEARL!");
-            al.pearls += i;
+            playerData.pearls += i;
             j(i);
             return;
         }
-        if (afVar.c() == ag.COIN) {
+        if (fishingCatchState.c() == FishingRodState.COIN) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("COIN!");
-            al.coins += i;
+            playerData.coins += i;
             i(i);
         }
     }
@@ -2511,13 +2456,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     @Override // com.tinidream.ngage.nGageListener
     public void nGageReward(int i) {
         if (i > 0) {
-            al.pearls += i;
+            playerData.pearls += i;
             this.aL = PlayerData.csf + i;
-            ((BPApplication) getApplication()).b(al);
+            ((BPApplication) getApplication()).b(playerData);
             runOnUiThread(new Runnable() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.69
                 @Override // java.lang.Runnable
                 public void run() {
-                    GameMainMenuActivity.this.t.setText(PlayerData.csf + GameMainMenuActivity.al.pearls);
+                    GameMainMenuActivity.this.pearlText.setText(PlayerData.csf + GameMainMenuActivity.playerData.pearls);
                     GameMainMenuActivity.this.f(35);
                 }
             });

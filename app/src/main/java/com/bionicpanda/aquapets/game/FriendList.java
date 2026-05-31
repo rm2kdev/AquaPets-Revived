@@ -64,9 +64,9 @@ public class FriendList {
     }
 
     public static boolean b(String str) {
-        Iterator<ad> it = f261a.iterator();
+        Iterator<FriendProfile> it = f261a.iterator();
         while (it.hasNext()) {
-            ad next = it.next();
+            FriendProfile next = it.next();
             if (next.d() != null && next.d().equalsIgnoreCase(str)) {
                 return true;
             }
@@ -75,9 +75,9 @@ public class FriendList {
     }
 
     public static boolean c(String str) {
-        Iterator<ad> it = f261a.iterator();
+        Iterator<FriendProfile> it = f261a.iterator();
         while (it.hasNext()) {
-            ad next = it.next();
+            FriendProfile next = it.next();
             if (next.a() != null && next.a().equalsIgnoreCase(str)) {
                 return true;
             }
@@ -87,11 +87,11 @@ public class FriendList {
 
     public static ArrayList<FriendProfile> d(String str) {
         ArrayList<FriendProfile> arrayList = new ArrayList<>();
-        Iterator<ad> it = f261a.iterator();
+        Iterator<FriendProfile> it = f261a.iterator();
         while (it.hasNext()) {
-            ad next = it.next();
+            FriendProfile next = it.next();
             String a2 = next.a();
-            if (!com.bionicpanda.aquapets.utilities.at.a(a2) && (com.bionicpanda.aquapets.utilities.at.a(str) || a2.toLowerCase().contains(str.toLowerCase()))) {
+            if (!com.bionicpanda.aquapets.utilities.StringUtil.a(a2) && (com.bionicpanda.aquapets.utilities.StringUtil.a(str) || a2.toLowerCase().contains(str.toLowerCase()))) {
                 arrayList.add(next);
             }
         }
@@ -107,9 +107,9 @@ public class FriendList {
     }
 
     public static void a(String str, boolean z) {
-        Iterator<ad> it = f261a.iterator();
+        Iterator<FriendProfile> it = f261a.iterator();
         while (it.hasNext()) {
-            ad next = it.next();
+            FriendProfile next = it.next();
             if (next.a() != null && next.a().equalsIgnoreCase(str)) {
                 next.a(z);
             }

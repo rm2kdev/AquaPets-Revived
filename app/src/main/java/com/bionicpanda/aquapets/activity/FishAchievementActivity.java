@@ -16,7 +16,7 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.ar;
+import com.bionicpanda.aquapets.utilities.SoundEffectPlayer;
 import com.flurry.android.FlurryAgent;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import java.util.ArrayList;
@@ -40,15 +40,15 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private static boolean y;
     private static boolean z;
     private BPApplication C;
-    private j F;
-    private k G;
-    private h I;
-    private i K;
+    private BaitDefinition F;
+    private CategoryFishAchievementAdapter G;
+    private GlScreenshotCapture I;
+    private FishopediaFishListAdapter K;
     private RelativeLayout c;
     private ImageView d;
     private ImageView e;
     private com.bionicpanda.aquapets.game.ScreenshotHelper f;
-    private ar g;
+    private SoundEffectPlayer g;
     private TextView h;
     private TextView i;
     private RelativeLayout j;
@@ -188,7 +188,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         J.addAll(arrayList);
         J.addAll(arrayList2);
         com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE FISHOPEDIA 1  " + J.size(), new Object[0]);
-        this.K = new i(getApplicationContext());
+        this.K = new FishopediaFishListAdapter(getApplicationContext());
     }
 
     private void j() {
@@ -310,7 +310,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             }
             b = ((BPApplication) getApplication()).m().a();
             Collections.sort(E);
-            this.G = new k(getApplicationContext());
+            this.G = new CategoryFishAchievementAdapter(getApplicationContext());
             this.s.setVisibility(8);
             this.t.setVisibility(8);
             this.k.requestFocus();

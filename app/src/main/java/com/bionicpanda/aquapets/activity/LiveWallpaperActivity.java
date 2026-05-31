@@ -9,7 +9,7 @@ import android.service.wallpaper.WallpaperService;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.as;
+import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.tapjoy.TapjoyConstants;
 import java.util.Date;
@@ -21,12 +21,27 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class LiveWallpaperActivity extends BaseLiveWallpaperService implements SensorEventListener, com.bionicpanda.aquapets.utilities.ab, com.bionicpanda.aquapets.utilities.f, com.bionicpanda.aquapets.utilities.FinishListener, com.bionicpanda.aquapets.utilities.TankEventListener {
+
+    private static boolean isFeedCheckDue(Date today, Date previous) {
+        if (today.getDate() > previous.getDate()) {
+            if (today.getMonth() >= previous.getMonth() && today.getYear() >= previous.getYear()) {
+                return true;
+            }
+        }
+        if (today.getMonth() > previous.getMonth()) {
+            if (today.getYear() == previous.getYear()) {
+                return true;
+            }
+        }
+        return today.getYear() > previous.getYear();
+    }
+
+public class LiveWallpaperActivity extends BaseLiveWallpaperService implements SensorEventListener, com.bionicpanda.aquapets.utilities.FoodDropListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.FinishListener, com.bionicpanda.aquapets.utilities.TankEventListener {
     private static final Random b = new Random();
     private static PlayerData c;
     private SensorManager d;
     private com.bionicpanda.aquapets.game.TankSceneController tankController;
-    private as f;
+    private TankBackgroundCatalog f;
 
     @Override // org.anddev.andengine.ui.a
     public org.anddev.andengine.c.a b_() {
@@ -62,111 +77,28 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
         return this.tankController.createScene(0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x007f  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
     public void e() {
-        /*
-            r9 = this;
-            r2 = 0
-            r1 = 1
-            super.e()
-            com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.utilities.BPApplication.b()
-            com.bionicpanda.aquapets.activity.LiveWallpaperActivity.c = r0
-            long r3 = java.lang.System.currentTimeMillis()
-            java.util.Date r5 = new java.util.Date
-            r5.<init>(r3)
-            java.util.Date r6 = new java.util.Date
-            com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.activity.LiveWallpaperActivity.c
-            long r7 = r0.lastLocalFeedCheckTime
-            r6.<init>(r7)
-            java.lang.StringBuilder r0 = new java.lang.StringBuilder
-            r0.<init>()
-            java.lang.String r7 = "CHECKING LOCAL, today = "
-            java.lang.StringBuilder r0 = r0.append(r7)
-            java.lang.StringBuilder r0 = r0.append(r5)
-            java.lang.String r7 = ", previous = "
-            java.lang.StringBuilder r0 = r0.append(r7)
-            java.lang.StringBuilder r0 = r0.append(r6)
-            java.lang.String r0 = r0.toString()
-            com.bionicpanda.aquapets.utilities.LogUtil.c(r0)
-            android.app.Application r0 = r9.getApplication()
-            com.bionicpanda.aquapets.utilities.BPApplication r0 = (com.bionicpanda.aquapets.utilities.BPApplication) r0
-            long r7 = r0.q
-            long r3 = r3 - r7
-            r7 = 3600000(0x36ee80, double:1.7786363E-317)
-            int r0 = (r3 > r7 ? 1 : (r3 == r7 ? 0 : -1))
-            if (r0 <= 0) goto Ld9
-            int r0 = r5.getDate()
-            int r3 = r6.getDate()
-            if (r0 <= r3) goto Lb7
-            int r0 = r5.getMonth()
-            int r3 = r6.getMonth()
-            if (r0 < r3) goto Lb7
-            int r0 = r5.getYear()
-            int r3 = r6.getYear()
-            if (r0 < r3) goto Lb7
-            r0 = r1
-        L6c:
-            if (r0 == 0) goto L79
-            android.app.Application r0 = r9.getApplication()
-            com.bionicpanda.aquapets.utilities.BPApplication r0 = (com.bionicpanda.aquapets.utilities.BPApplication) r0
-            java.lang.String r3 = "bpapi_success_get_time_check"
-            com.bionicpanda.aquapets.servercommunication.ApiClient.c(r0, r9, r3)
-        L79:
-            com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.activity.LiveWallpaperActivity.c
-            boolean r0 = r0.wallpaperChanged
-            if (r0 == 0) goto L98
-            java.lang.String r0 = "FULL RELOAD!!!!!!!"
-            java.lang.Object[] r2 = new java.lang.Object[r2]
-            com.bionicpanda.aquapets.utilities.LogUtil.a(r0, r2)
-            java.lang.System.gc()
-            r9.a()
-            org.anddev.andengine.d.c.b r0 = r9.b()
-            org.anddev.andengine.c.a r2 = r9.f615a
-            r2.b(r0)
-            r9.c()
-        L98:
-            java.lang.String r0 = "sensor"
-            java.lang.Object r0 = r9.getSystemService(r0)
-            android.hardware.SensorManager r0 = (android.hardware.SensorManager) r0
-            r9.d = r0
-            android.hardware.SensorManager r0 = r9.d
-            android.hardware.SensorManager r2 = r9.d
-            r3 = 2
-            android.hardware.Sensor r2 = r2.getDefaultSensor(r3)
-            boolean r0 = r0.registerListener(r9, r2, r1)
-            if (r0 != 0) goto Lb6
-            android.hardware.SensorManager r0 = r9.d
-            r0.unregisterListener(r9)
-        Lb6:
-            return
-        Lb7:
-            int r0 = r5.getMonth()
-            int r3 = r6.getMonth()
-            if (r0 <= r3) goto Lcd
-            int r0 = r5.getYear()
-            int r3 = r6.getYear()
-            if (r0 != r3) goto Lcd
-            r0 = r1
-            goto L6c
-        Lcd:
-            int r0 = r5.getYear()
-            int r3 = r6.getYear()
-            if (r0 <= r3) goto Ld9
-            r0 = r1
-            goto L6c
-        Ld9:
-            r0 = r2
-            goto L6c
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.LiveWallpaperActivity.e():void");
+        super.e();
+        c = BPApplication.b();
+        long now = System.currentTimeMillis();
+        Date today = new Date(now);
+        Date previous = new Date(c.lastLocalFeedCheckTime);
+        LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous);
+        if (now - ((BPApplication) getApplication()).q > 3600000L && isFeedCheckDue(today, previous)) {
+            com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, "bpapi_success_get_time_check");
+        }
+        if (c.wallpaperChanged) {
+            LogUtil.a("FULL RELOAD!!!!!!!", new Object[0]);
+            System.gc();
+            a();
+            this.f615a.b(b());
+            c();
+        }
+        this.d = (android.hardware.SensorManager) getSystemService("sensor");
+        if (!this.d.registerListener(this, this.d.getDefaultSensor(2), 1)) {
+            this.d.unregisterListener(this);
+        }
+    }
     }
 
     @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService
@@ -189,7 +121,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
     @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService, net.rbgrn.opengl.GLWallpaperService, android.service.wallpaper.WallpaperService, android.app.Service
     public void onCreate() {
         c = BPApplication.b();
-        this.f = new as(getResources());
+        this.f = new TankBackgroundCatalog(getResources());
         this.tankController = new com.bionicpanda.aquapets.game.TankSceneController(getApplicationContext(), (BPApplication) getApplication(), c);
         this.tankController.setFinishListener((com.bionicpanda.aquapets.utilities.FinishListener) this);
         this.tankController.setTankEventListener((com.bionicpanda.aquapets.utilities.TankEventListener) this);
@@ -203,10 +135,10 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService, net.rbgrn.opengl.GLWallpaperService, android.service.wallpaper.WallpaperService
     public WallpaperService.Engine onCreateEngine() {
-        return new v(this, this);
+        return new LiveWallpaperGlEngine(this, this);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.ab
+    @Override // com.bionicpanda.aquapets.utilities.FoodDropListener
     public void a(float f, float f2, float f3, float f4, int i, int i2) {
         this.tankController.setCameraScrollRatio(f);
     }
@@ -220,7 +152,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
         this.tankController.onAccelerometerShake(sensorEvent);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         long j;
         switch (i) {
@@ -266,7 +198,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
                             c.markDefaultGlowingFish();
                             com.bionicpanda.aquapets.utilities.LogUtil.a("GLOWING FISHIES MARKED! SIZE = " + c.getGlowingFish().size(), new Object[0]);
                             com.bionicpanda.aquapets.game.FishFoodCatalog u = ((BPApplication) getApplication()).u();
-                            if (u == null) {
+                            if (CategoryFishRequirement == null) {
                                 u = new com.bionicpanda.aquapets.game.FishFoodCatalog(getApplicationContext().getResources());
                             }
                             HashMap hashMap = new HashMap(u.a());
@@ -306,7 +238,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
     }
 

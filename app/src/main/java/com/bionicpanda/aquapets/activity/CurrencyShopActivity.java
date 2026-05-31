@@ -409,7 +409,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        ((BPApplication) getApplication()).b(al);
+        ((BPApplication) getApplication()).b(playerData);
         C = false;
     }
 
@@ -634,7 +634,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         if (i > 0) {
             al.pearls += i;
             this.t = PlayerData.csf + i;
-            ((BPApplication) getApplication()).b(al);
+            ((BPApplication) getApplication()).b(playerData);
             runOnUiThread(new Runnable() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.5
                 @Override // java.lang.Runnable
                 public void run() {

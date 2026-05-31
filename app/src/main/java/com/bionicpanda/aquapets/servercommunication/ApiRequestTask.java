@@ -5,11 +5,11 @@ import android.net.http.AndroidHttpClient;
 import android.os.AsyncTask;
 import android.os.Build;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ae;
+import com.bionicpanda.aquapets.game.FriendList;
 import com.bionicpanda.aquapets.game.TankWallCommentStore;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.NotificationService;
-import com.bionicpanda.aquapets.utilities.at;
+import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.facebook.android.FacebookError;
 import com.facebook.android.Util;
 import com.flurry.org.apache.avro.file.DataFileConstants;
@@ -43,7 +43,7 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     public static final String JSON_SUCCESS_TAG = "status";
 
     /* renamed from: a, reason: collision with root package name */
-    WeakReference<com.bionicpanda.aquapets.utilities.f> f333a;
+    WeakReference<com.bionicpanda.aquapets.utilities.ApiResponseCallback> f333a;
     WeakReference<BPApplication> b;
     String c;
     HttpMethod f;
@@ -223,7 +223,7 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                 int length = strArr.length;
                 int i = 0;
                 while (true) {
-                    if (i >= length) {
+                    if (ScreenshotCaptureCallback >= length) {
                         z = false;
                         break;
                     }
@@ -281,7 +281,7 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             double parseDouble = Double.parseDouble(string.replace(".", PlayerData.csf));
             com.bionicpanda.aquapets.utilities.LogUtil.c("VERSION NUM: " + parseDouble + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + BPApplication.m);
             if (parseDouble > BPApplication.m) {
-                NotificationService.a("0001", new n());
+                NotificationService.a("0001", new VersionUpdateEvent());
             }
         } catch (JSONException e) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("BAD VERSION IN DISPATCHER");
@@ -306,8 +306,8 @@ class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     }
 
     public void dispatchcomments(String str) {
-        new az();
-        boolean a2 = az.a(str);
+        new TankWallCommentStore();
+        boolean a2 = TankWallCommentStore.a(str);
         if (this.k != null) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN GET! NOW PREPARING TO EXECUTE BY ADDING TOKEN TAG", new Object[0]);
         }

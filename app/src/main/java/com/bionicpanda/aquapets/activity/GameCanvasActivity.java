@@ -9,10 +9,10 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.BaseGameCanvas;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.EntityLayer;
-import com.bionicpanda.aquapets.game.ar;
-import com.bionicpanda.aquapets.game.as;
+import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
+import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.at;
+import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import com.tapjoy.TapjoyConstants;
 import java.io.ByteArrayOutputStream;
@@ -24,7 +24,22 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.f, com.bionicpanda.aquapets.utilities.g, com.bionicpanda.aquapets.utilities.GameCanvasListener, com.bionicpanda.aquapets.utilities.OwnTankSceneListener {
+
+    private static boolean isFeedCheckDue(Date today, Date previous) {
+        if (today.getDate() > previous.getDate()) {
+            if (today.getMonth() >= previous.getMonth() && today.getYear() >= previous.getYear()) {
+                return true;
+            }
+        }
+        if (today.getMonth() > previous.getMonth()) {
+            if (today.getYear() == previous.getYear()) {
+                return true;
+            }
+        }
+        return today.getYear() > previous.getYear();
+    }
+
+public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback, com.bionicpanda.aquapets.utilities.GameCanvasListener, com.bionicpanda.aquapets.utilities.OwnTankSceneListener {
     private static final Random l = new Random();
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
@@ -37,9 +52,9 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     public void a() {
         com.bionicpanda.aquapets.game.FishFoodItem foodItem;
         super.a();
-        ar a2 = this.d.s().a(c.getCurrentTankBackground());
+        TankBackgroundDefinition a2 = this.d.s().a(c.getCurrentTankBackground());
         if (a2 == null) {
-            as s = this.d.s();
+            TankBackgroundCatalog s = this.d.s();
             PlayerData playerData = c;
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
         }
@@ -67,113 +82,26 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         return this.tankSceneController.createScene(i);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0082, code lost:
-    
-        if (r4.getYear() >= r5.getYear()) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x00c3, code lost:
-    
-        if (r4.getYear() == r5.getYear()) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00cd, code lost:
-    
-        if (r4.getYear() > r5.getYear()) goto L12;
-     */
-    @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
     public void onResume() {
-        /*
-            r10 = this;
-            r0 = 1
-            r1 = 0
-            super.onResume()
-            java.lang.String r2 = "RESUME CANVAS"
-            java.lang.Object[] r3 = new java.lang.Object[r1]
-            com.bionicpanda.aquapets.utilities.LogUtil.a(r2, r3)
-            long r2 = java.lang.System.currentTimeMillis()
-            java.util.Date r4 = new java.util.Date
-            r4.<init>(r2)
-            java.util.Date r5 = new java.util.Date
-            com.bionicpanda.aquapets.game.PlayerData r6 = com.bionicpanda.aquapets.activity.GameCanvasActivity.c
-            long r6 = r6.lastLocalFeedCheckTime
-            r5.<init>(r6)
-            java.lang.StringBuilder r6 = new java.lang.StringBuilder
-            r6.<init>()
-            java.lang.String r7 = "CHECKING LOCAL, today = "
-            java.lang.StringBuilder r6 = r6.append(r7)
-            java.lang.StringBuilder r6 = r6.append(r4)
-            java.lang.String r7 = ", previous = "
-            java.lang.StringBuilder r6 = r6.append(r7)
-            java.lang.StringBuilder r6 = r6.append(r5)
-            java.lang.String r7 = ",lastServerCheckTime = "
-            java.lang.StringBuilder r6 = r6.append(r7)
-            java.util.Date r7 = new java.util.Date
-            com.bionicpanda.aquapets.utilities.BPApplication r8 = r10.d
-            long r8 = r8.q
-            r7.<init>(r8)
-            java.lang.StringBuilder r6 = r6.append(r7)
-            java.lang.String r6 = r6.toString()
-            com.bionicpanda.aquapets.utilities.LogUtil.c(r6)
-            com.bionicpanda.aquapets.utilities.BPApplication r6 = r10.d
-            if (r6 == 0) goto Lcf
-            com.bionicpanda.aquapets.utilities.BPApplication r6 = r10.d
-            long r6 = r6.q
-            long r2 = r2 - r6
-            r6 = 3600000(0x36ee80, double:1.7786363E-317)
-            int r2 = (r2 > r6 ? 1 : (r2 == r6 ? 0 : -1))
-            if (r2 <= 0) goto Lcf
-            java.lang.String r2 = "GETTING HERE"
-            com.bionicpanda.aquapets.utilities.LogUtil.c(r2)
-            int r2 = r4.getDate()
-            int r3 = r5.getDate()
-            if (r2 <= r3) goto Lb1
-            int r2 = r4.getMonth()
-            int r3 = r5.getMonth()
-            if (r2 < r3) goto Lb1
-            int r2 = r4.getYear()
-            int r3 = r5.getYear()
-            if (r2 < r3) goto Lb1
-        L84:
-            if (r0 == 0) goto L8b
-            java.lang.String r0 = "bpapi_success_get_time_check"
-            r10.d(r0)
-        L8b:
-            boolean r0 = r10.e
-            if (r0 == 0) goto Lb0
-            com.bionicpanda.aquapets.game.PlayerData r0 = com.bionicpanda.aquapets.activity.GameCanvasActivity.c
-            boolean r0 = r0.tankChanged
-            if (r0 == 0) goto Lb0
-            java.lang.String r0 = "RELOAD TANK ABCDFEGH"
-            java.lang.Object[] r2 = new java.lang.Object[r1]
-            com.bionicpanda.aquapets.utilities.LogUtil.a(r0, r2)
-            java.lang.System.gc()
-            r10.a()
-            org.anddev.andengine.d.c.b r0 = r10.b()
-            org.anddev.andengine.c.a r2 = r10.i
-            r2.b(r0)
-            r10.c()
-            r10.e = r1
-        Lb0:
-            return
-        Lb1:
-            int r2 = r4.getMonth()
-            int r3 = r5.getMonth()
-            if (r2 <= r3) goto Lc5
-            int r2 = r4.getYear()
-            int r3 = r5.getYear()
-            if (r2 == r3) goto L84
-        Lc5:
-            int r2 = r4.getYear()
-            int r3 = r5.getYear()
-            if (r2 > r3) goto L84
-        Lcf:
-            r0 = r1
-            goto L84
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bionicpanda.aquapets.activity.GameCanvasActivity.onResume():void");
+        super.onResume();
+        com.bionicpanda.aquapets.utilities.LogUtil.a("RESUME CANVAS", new Object[0]);
+        long now = System.currentTimeMillis();
+        Date today = new Date(now);
+        Date previous = new Date(c.lastLocalFeedCheckTime);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous + ",lastServerCheckTime = " + new Date(this.d.q));
+        if (this.d != null && now - this.d.q > 3600000L && isFeedCheckDue(today, previous)) {
+            com.bionicpanda.aquapets.utilities.LogUtil.c("GETTING HERE");
+            d("bpapi_success_get_time_check");
+        }
+        if (this.e && c.tankChanged) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("RELOAD TANK ABCDFEGH", new Object[0]);
+            System.gc();
+            a();
+            this.i.b(b());
+            c();
+            this.e = true;
+        }
+    }
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
@@ -192,7 +120,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, str);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GameCanvasActivity: onNetworkSuccess: %s", str));
         switch (i) {
@@ -222,7 +150,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
     }
 
@@ -307,7 +235,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     }
 
     @Override // com.bionicpanda.aquapets.utilities.GameCanvasListener
-    public void a(com.bionicpanda.aquapets.game.RenderHelper gVar, ai aiVar) {
+    public void a(com.bionicpanda.aquapets.game.RenderHelper gVar, com.bionicpanda.aquapets.game.EntityLayer aiVar) {
         int width = this.j.getWidth();
         int height = this.j.getHeight();
         if (gVar != null) {
@@ -354,7 +282,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         return c.getGlowingFish();
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.g
+    @Override // com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback
     public void a(Bitmap bitmap) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
@@ -372,7 +300,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         startActivity(intent.addFlags(65536));
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.g
+    @Override // com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback
     public void a(Exception exc) {
     }
 

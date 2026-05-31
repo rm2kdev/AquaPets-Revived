@@ -13,7 +13,7 @@ public class RodCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, RodDefinition> f272a;
 
-    public ap a(String str) {
+    public RodDefinition a(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.a("GET ROD " + str, new Object[0]);
         return this.f272a.get(str);
     }
@@ -22,10 +22,10 @@ public class RodCatalog {
         return this.f272a;
     }
 
-    public aq() {
+    public RodCatalog() {
     }
 
-    public aq(Resources resources) {
+    public RodCatalog(Resources resources) {
         a(resources);
     }
 

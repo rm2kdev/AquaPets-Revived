@@ -3,7 +3,7 @@ package com.bionicpanda.aquapets.game;
 import java.util.Comparator;
 
 /* loaded from: classes.dex */
-public class FriendProfile implements Comparable<FriendProfile>, Comparator<ad> {
+public class FriendProfile implements Comparable<FriendProfile>, Comparator<FriendProfile> {
 
     /* renamed from: a, reason: collision with root package name */
     private String f260a;
@@ -72,8 +72,8 @@ public class FriendProfile implements Comparable<FriendProfile>, Comparator<ad> 
 
     @Override // java.util.Comparator
     public boolean equals(Object obj) {
-        if (obj instanceof ad) {
-            return this.f260a.equalsIgnoreCase(((ad) obj).a());
+        if (obj instanceof FriendProfile) {
+            return this.f260a.equalsIgnoreCase(((FriendProfile) obj).a());
         }
         return false;
     }

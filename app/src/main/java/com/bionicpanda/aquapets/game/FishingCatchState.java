@@ -24,7 +24,7 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     protected int d;
     protected String i;
     protected int j;
-    protected ag c = ag.UNKNOWN;
+    protected FishingRodState c = FishingRodState.UNKNOWN;
     protected int e = -1;
     protected int f = 1;
     protected boolean g = false;
@@ -51,7 +51,7 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
         this.c = agVar;
     }
 
-    public ag c() {
+    public FishingRodState c() {
         return this.c;
     }
 
@@ -128,31 +128,31 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
 
     public String a(BPApplication bPApplication) {
         Resources resources = bPApplication.getResources();
-        if (ag.BAIT.equals(this.c)) {
-            j a2 = bPApplication.getBaitCatalog().a("???");
+        if (FishingRodState.BAIT.equals(this.c)) {
+            BaitDefinition a2 = bPApplication.getBaitCatalog().a("???");
             if (a2 == null) {
                 return "???";
             }
             return a2.c;
         }
-        if (ag.FISH.equals(this.c)) {
+        if (FishingRodState.FISH.equals(this.c)) {
             v a3 = bPApplication.getFishCatalog().a("???");
             if (a3 == null) {
                 return "???";
             }
             return a3.b;
         }
-        if (ag.COIN.equals(this.c)) {
+        if (FishingRodState.COIN.equals(this.c)) {
             return resources.getString(R.string.gift_name_coin);
         }
-        if (!ag.PEARL.equals(this.c)) {
+        if (!FishingRodState.PEARL.equals(this.c)) {
             return "???";
         }
         return resources.getString(R.string.gift_name_pearl);
     }
 
     public boolean m() {
-        return (com.bionicpanda.aquapets.utilities.at.a(this.f262a) || this.e == -1 || this.c == ag.UNKNOWN) ? false : true;
+        return (com.bionicpanda.aquapets.utilities.StringUtil.a(this.f262a) || this.e == -1 || this.c == FishingRodState.UNKNOWN) ? false : true;
     }
 
     public View a(LayoutInflater layoutInflater) {
@@ -198,7 +198,7 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public int compareTo(FishingCatchState afVar) {
         int i = this.d - afVar.d;
-        if (i == 0) {
+        if (ScreenshotCaptureCallback == 0) {
             int i2 = this.i.equalsIgnoreCase("coins") ? 1 : 0;
             if (this.i.equalsIgnoreCase("pearls")) {
                 i2 = 2;
@@ -208,16 +208,16 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
             }
             i = i2 - (afVar.i.equalsIgnoreCase("friends") ? 3 : afVar.i.equalsIgnoreCase("pearls") ? 2 : afVar.i.equalsIgnoreCase("coins") ? 1 : 0);
         }
-        if (i == 0) {
+        if (ScreenshotCaptureCallback == 0) {
             i = this.j - afVar.j;
         }
-        if (i == 0) {
+        if (ScreenshotCaptureCallback == 0) {
             i = this.c.compareTo(afVar.c);
         }
-        if (i == 0) {
+        if (ScreenshotCaptureCallback == 0) {
             i = this.b.compareTo(afVar.b);
         }
-        if (i == 0) {
+        if (ScreenshotCaptureCallback == 0) {
             return this.f - afVar.f;
         }
         return i;

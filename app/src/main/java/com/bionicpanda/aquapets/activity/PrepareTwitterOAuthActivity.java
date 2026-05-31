@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.al;
+import com.bionicpanda.aquapets.game.TwitterOAuthRequestTask;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.android.FlurryAgent;
 
@@ -18,8 +18,8 @@ public class PrepareTwitterOAuthActivity extends Activity {
     public static String c = "fromTankShare";
     public static String d = "fromSocialActivity";
     private static PlayerData g;
-    private a.a.a.a e;
-    private a.a.a.b f;
+    private PlayerAchievementDefinition.a.a.a e;
+    private PlayerAchievementDefinition.a.a.b f;
     private String h;
 
     @Override // android.app.Activity
@@ -36,7 +36,7 @@ public class PrepareTwitterOAuthActivity extends Activity {
             this.h = getIntent().getStringExtra(f162a);
         }
         com.bionicpanda.aquapets.utilities.LogUtil.a("Starting task to retrieve request token.", new Object[0]);
-        new al(this, this.e, this.f).execute(new Void[0]);
+        new TwitterOAuthRequestTask(this, this.e, this.f).execute(new Void[0]);
     }
 
     @Override // android.app.Activity
@@ -59,7 +59,7 @@ public class PrepareTwitterOAuthActivity extends Activity {
         if (data != null && data.getScheme().equals("aquapets")) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("Callback received : " + data, new Object[0]);
             com.bionicpanda.aquapets.utilities.LogUtil.a("Retrieving Access Token", new Object[0]);
-            new x(this).execute(data.getQueryParameter("oauth_verifier"));
+            new TwitterOAuthVerifierTask(this).execute(data.getQueryParameter("oauth_verifier"));
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.bionicpanda.aquapets.widgets;
 
+import com.bionicpanda.aquapets.utilities.PlatformUtil;
+
 import android.content.Context;
 import android.content.res.Resources;
 import android.widget.ImageView;
@@ -7,7 +9,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ar;
+import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import java.lang.ref.WeakReference;
@@ -18,7 +20,7 @@ public class TankBackgroundShopRowWidget extends RelativeLayout {
     /* renamed from: a, reason: collision with root package name */
     RelativeLayout f390a;
     RelativeLayout b;
-    public ar c;
+    public TankBackgroundDefinition c;
     private ImageView d;
     private ImageView e;
     private ImageView f;
@@ -73,7 +75,7 @@ public class TankBackgroundShopRowWidget extends RelativeLayout {
         this.o.setText(this.s.get().getResources().getString(R.string.store_widget_owned));
     }
 
-    public TankBackgroundShopRowWidget(Context context, ar arVar, PlayerData playerData, int i) {
+    public TankBackgroundShopRowWidget(Context context, TankBackgroundDefinition arVar, PlayerData playerData, int i) {
         super(context);
         this.c = arVar;
         this.s = new WeakReference<>(context);
@@ -186,7 +188,7 @@ public class TankBackgroundShopRowWidget extends RelativeLayout {
                 }
                 RelativeLayout.LayoutParams layoutParams13 = new RelativeLayout.LayoutParams(-2, -2);
                 layoutParams13.addRule(8, this.m.getId());
-                layoutParams13.addRule(1, z ? this.b.getId() : this.m.getId());
+                layoutParams13.addRule(1, PlatformUtil.IS_HONEYCOMB_OR_NEWER ? this.b.getId() : this.m.getId());
                 layoutParams13.setMargins(0, 0, 0, resources.getDimensionPixelOffset(R.dimen.store_text_margin_bottom));
                 this.h = new ImageView(context.getApplicationContext());
                 if (arVar.j.equalsIgnoreCase("pearls")) {

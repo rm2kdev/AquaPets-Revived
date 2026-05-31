@@ -34,7 +34,7 @@ public class CategoryRowWidget extends RelativeLayout {
     private TextView k;
     private TextView l;
 
-    public CategoryRowWidget(Activity activity, s sVar, PlayerData playerData) {
+    public CategoryRowWidget(Activity activity, CategoryAchievementDefinition sVar, PlayerData playerData) {
         super(activity);
         this.f382a = sVar;
         try {
@@ -156,22 +156,22 @@ public class CategoryRowWidget extends RelativeLayout {
                 }
             }
             this.d.setVisibility(8);
-            HashMap<String, u> hashMap = sVar.n;
+            HashMap<String, CategoryFishRequirement> hashMap = sVar.n;
             Iterator<Map.Entry<String, u>> it = hashMap.entrySet().iterator();
             int i = 0;
             while (it.hasNext()) {
-                u value = it.next().getValue();
+                CategoryFishRequirement value = it.next().getValue();
                 int fishFromInventory = playerData.getFishFromInventory(value.fishId) + playerData.getFishFromTank(value.fishId);
                 i = (fishFromInventory > value.b ? value.b : fishFromInventory) + i;
             }
             this.k.setVisibility(0);
-            this.k.setText(((i * 100) / hashMap.size()) + "%");
+            this.k.setText(((ScreenshotCaptureCallback * 100) / hashMap.size()) + "%");
             if (Build.VERSION.SDK_INT >= 11) {
-                this.f.setScaleX(((i * 100) / hashMap.size()) / 100.0f);
+                this.f.setScaleX(((ScreenshotCaptureCallback * 100) / hashMap.size()) / 100.0f);
                 this.e.setVisibility(0);
                 this.f.setVisibility(0);
             } else {
-                this.h.setProgress((i * 100) / hashMap.size());
+                this.h.setProgress((ScreenshotCaptureCallback * 100) / hashMap.size());
                 this.h.setVisibility(0);
             }
         } catch (Exception e) {
@@ -180,7 +180,7 @@ public class CategoryRowWidget extends RelativeLayout {
         }
     }
 
-    public void a(s sVar, Activity activity) {
+    public void a(CategoryAchievementDefinition sVar, Activity activity) {
         this.f382a = sVar;
         Resources resources = activity.getResources();
         PlayerData b = BPApplication.b();
@@ -195,24 +195,24 @@ public class CategoryRowWidget extends RelativeLayout {
             }
         } else {
             this.d.setVisibility(8);
-            HashMap<String, u> hashMap = sVar.n;
+            HashMap<String, CategoryFishRequirement> hashMap = sVar.n;
             Iterator<Map.Entry<String, u>> it = hashMap.entrySet().iterator();
             int i = 0;
             while (it.hasNext()) {
-                u value = it.next().getValue();
+                CategoryFishRequirement value = it.next().getValue();
                 int fishFromInventory = b.getFishFromInventory(value.fishId) + b.getFishFromTank(value.fishId);
                 i = (fishFromInventory > value.b ? value.b : fishFromInventory) + i;
             }
             this.k.setVisibility(0);
             if (Build.VERSION.SDK_INT >= 11) {
                 this.f.setVisibility(0);
-                this.f.setScaleX(((i * 100) / hashMap.size()) / 100.0f);
+                this.f.setScaleX(((ScreenshotCaptureCallback * 100) / hashMap.size()) / 100.0f);
                 this.e.setVisibility(0);
             } else {
-                this.h.setProgress((i * 100) / hashMap.size());
+                this.h.setProgress((ScreenshotCaptureCallback * 100) / hashMap.size());
                 this.h.setVisibility(0);
             }
-            this.k.setText(((i * 100) / hashMap.size()) + "%");
+            this.k.setText(((ScreenshotCaptureCallback * 100) / hashMap.size()) + "%");
         }
         if (this.f382a.f.equalsIgnoreCase("pearls")) {
             this.g.setImageResource(R.drawable.icon_pearl_small);

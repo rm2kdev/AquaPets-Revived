@@ -119,7 +119,7 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
             if (i2 > 0) {
                 layoutParams.addRule(3, d.getChildAt(i2 - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.InventoryFishRowWidget kVar = new com.bionicpanda.aquapets.widgets.InventoryFishRowWidget(getApplicationContext(), this.f154a.get(i3), al, i3);
+            com.bionicpanda.aquapets.widgets.InventoryFishRowWidget kVar = new com.bionicpanda.aquapets.widgets.InventoryFishRowWidget(getApplicationContext(), this.f154a.get(i3), playerData, i3);
             kVar.setId(i2 + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
             i2++;
             d.addView(kVar, layoutParams);
