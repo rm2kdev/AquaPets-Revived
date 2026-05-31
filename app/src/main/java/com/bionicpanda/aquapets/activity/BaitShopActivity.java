@@ -40,14 +40,14 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
     private TextView m;
     private TextView n;
     private TextView o;
-    private com.bionicpanda.aquapets.game.j q;
+    private com.bionicpanda.aquapets.game.BaitDefinition q;
     private com.bionicpanda.aquapets.widgets.BaitShopRowWidget r;
     private com.bionicpanda.aquapets.widgets.BaitShopRowWidget s;
     private int w;
     private int x;
 
     /* renamed from: a, reason: collision with root package name */
-    ArrayList<com.bionicpanda.aquapets.game.j> f56a = new ArrayList<>();
+    ArrayList<com.bionicpanda.aquapets.game.BaitDefinition> f56a = new ArrayList<>();
     private boolean t = false;
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -128,7 +128,7 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
     private void i() {
         al = BPApplication.b();
         this.i.removeViews(0, this.i.getChildCount());
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.j>> it = ((BPApplication) getApplication()).q().a().entrySet().iterator();
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.BaitDefinition>> it = ((BPApplication) getApplication()).q().a().entrySet().iterator();
         while (it.hasNext()) {
             this.f56a.add(it.next().getValue());
         }

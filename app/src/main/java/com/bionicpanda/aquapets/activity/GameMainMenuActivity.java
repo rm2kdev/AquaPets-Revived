@@ -574,7 +574,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 arrayList.remove(i5);
                 i5--;
             } else if (cVar3.b != 401) {
-                Iterator<com.bionicpanda.aquapets.game.ad> it = com.bionicpanda.aquapets.game.ae.a().iterator();
+                Iterator<com.bionicpanda.aquapets.game.FriendProfile> it = com.bionicpanda.aquapets.game.FriendList.a().iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         break;
@@ -1029,7 +1029,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.pullMeterAnimation.setAnimationListener(this);
         if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
             this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
-        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.FriendList.b()) {
             this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
@@ -1232,7 +1232,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.mainTankQuantity.setText(playerData.getTankContentsSize() + "/" + playerData.maxTank);
         if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length) {
             this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
-        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.FriendList.b()) {
             this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
@@ -1287,7 +1287,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         } else {
             playerData.luckyCastsLeft = 0;
         }
-        if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || playerData.level >= 998) {
+        if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.FriendList.b() || playerData.level >= 998) {
             this.maxLevelText.setVisibility(0);
         }
         this.aj = ((BPApplication) getApplicationContext()).k;
@@ -1894,7 +1894,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.levelText.setText(PlayerData.csf + (playerData.level + 1));
         if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1) {
             this.levelProgress.setMax(PlayerData.XP_TO_NEXT_LEVEL[playerData.level]);
-        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.ae.b()) {
+        } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length + com.bionicpanda.aquapets.game.FriendList.b()) {
             this.levelProgress.setMax((playerData.level / 10) * 100);
         } else {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR PLAYER ABOVE MAX LEVEL/FRIENDS LIST NOT LOADED", new Object[0]);
@@ -1948,7 +1948,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             }
         } else if (playerData.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1 && playerData.experience >= PlayerData.XP_TO_NEXT_LEVEL[playerData.level] && playerData.level < 100) {
             aF();
-        } else if (playerData.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && playerData.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() && playerData.level < 998 && playerData.experience >= (playerData.level / 10) * 100) {
+        } else if (playerData.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && playerData.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.FriendList.b() && playerData.level < 998 && playerData.experience >= (playerData.level / 10) * 100) {
             aF();
         } else {
             com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = playerData.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
@@ -1991,7 +1991,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                 bA = false;
                 this.ak.a(7);
                 f(14);
-            } else if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() || playerData.level >= 998) {
+            } else if (playerData.level >= (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.FriendList.b() || playerData.level >= 998) {
                 this.maxLevelText.setVisibility(0);
             } else if (playerData.askForRate == 1) {
                 f(19);

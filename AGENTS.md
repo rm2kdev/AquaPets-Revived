@@ -126,9 +126,11 @@ Renamed `ad/c/d/e/g/i/l/m/n/o/p/u/v/w/x/y/z` → `TankShareFacebookCallback`, `A
 
 Renamed 35 utilities classes: IAB stack (`IabHelper`, `IabResult`, `IabPurchaseInfo`, …), EGL/GL (`EglConfigChooserBase`, `GlRenderThread`, `GlRenderThreadGuard`, …), Facebook helpers (`GameMainMenuFacebookHelper`, `GiftingFacebookHelper`, …), plus `ApiResponseCallback`, `ScreenshotCaptureCallback`, `Base64Util`, `StringUtil`, `Sha1HashUtil`, `SoundEffectPlayer`, `PlayerDataSaveHelper`, `NotificationApiCallback`, etc. Script: `tools/chunk7_utilities.py`. Do **not** word-boundary-replace multi-char symbols across all of `utilities/` — field names like `al`/`an` in `BPActivity` collide with class renames.
 
-### Chunk 8 — Final class sweep — **complete**
+### Chunk 8 — Final class sweep — **complete** (P0 body repair **partial**)
 
 Stale `game.*` FQN references updated project-wide; renamed `game/al`→`TwitterOAuthRequestTask`, `game/ao`→`PlayerDataXmlHandler`, `servercommunication/n`→`VersionUpdateEvent`, `a/a`→`LoopingAnimationDrawable`, `a/b`→`PausableRotateAnimation`; fixed enum `FishingRodState`, `FishSprite extends TiledAnimatedSprite`, catalog return types, duplicate stub cleanup. Scripts: `tools/chunk8_complete.py`, `tools/chunk8_fix_short_types.py`, `tools/fix_stale_refs.py`, `tools/cleanup_deobfuscation.py`.
+
+**P0 repair (2026-05):** `tools/fix_chunk8_p0_corruption.py` — restored `FishSprite` float param `f` (not `ScreenshotHelper`), `TankSceneController` field decls (`aa`–`ar`, `finishListenerRef`, `lastShakeTimeMs`), `showFloatingRewardText` / `createSceneWithParams`, `BaseGameCanvas` touch types; FQN `game.ad`/`ae`/`j` → `FriendProfile`/`FriendList`/`BaitDefinition` in GMM + BaitShop. Remaining: `ScreenshotCaptureCallback` misused as loop index in `PlayerData` / `FishingCatchState` / etc.; GMM dialog stubs.
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 

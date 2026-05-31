@@ -68,7 +68,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     @Override // org.anddev.andengine.d.c.d
-    public boolean a(org.anddev.andengine.d.c.PlayerAchievementCatalog playerAchievementCatalogVar, org.anddev.andengine.e.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
+    public boolean a(org.anddev.andengine.d.c.b bVar, org.anddev.andengine.e.a.a aVar) {
         float b2 = aVar.b();
         float c2 = aVar.c();
         if (aVar.e() == 0) {
@@ -167,7 +167,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (ScreenshotCaptureCallback != 4) {
+        if (i != 4) {
             return super.onKeyDown(i, keyEvent);
         }
         finish();

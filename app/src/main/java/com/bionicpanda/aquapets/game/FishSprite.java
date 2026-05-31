@@ -35,7 +35,7 @@ public class FishSprite extends TiledAnimatedSprite {
     public String fishId;
     public ArrayList<String> acceptedFoodIds;
 
-    public FishSprite(float f, float f2, org.anddev.andengine.f.c.d.FishingMinigame fishingMinigameVar, float f3, float f4, float f5, boolean z, float f6, float f7, float f8, float f9, float f10, boolean z2, int i, String str, boolean z3, ArrayList<String> arrayList) {
+    public FishSprite(float f, float f2, org.anddev.andengine.f.c.d.c cVar, float f3, float f4, float f5, boolean z, float f6, float f7, float f8, float f9, float f10, boolean z2, int i, String str, boolean z3, ArrayList<String> arrayList) {
         super(f, f2, cVar, f3, f8 / 2.0f, z2);
         this.swimSpeed = (1.0f + ((f3 - 1.0f) * 0.25f)) * f4;
         this.verticalZonePreference = f5;
@@ -72,11 +72,11 @@ public class FishSprite extends TiledAnimatedSprite {
         }
         this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
             @Override
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                 FishSprite.this.wanderToRandomPoint();
             }
             @Override
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
             }
         };
         this.targetX = (RANDOM.nextFloat() * (this.spriteWidth - d_())) / this.scaleX;
@@ -98,7 +98,7 @@ public class FishSprite extends TiledAnimatedSprite {
         }
         this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
             @Override
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                 FishSprite.this.targetX = FishSprite.this.nextTargetX;
                 FishSprite.this.targetY = FishSprite.this.nextTargetY;
                 FishSprite.this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
@@ -113,17 +113,17 @@ public class FishSprite extends TiledAnimatedSprite {
                 FishSprite.this.moveToTargetAtSpeed(1.0f);
             }
             @Override
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
             }
         };
         float nextFloat = RANDOM.nextFloat();
         this.targetX = (((nextFloat * 0.25f) + 0.05f) * (this.targetX - i())) + i();
         this.targetY = (((nextFloat * 0.25f) + 0.05f) * (this.targetY - j())) + j();
         if (this.prefersUpperZone || this.verticalZonePreference < 0.85f) {
-            if (ScreenshotHelper / this.scaleX > i() + (this.w * (f3 - this.x))) {
-                this.nextTargetX = ((((ScreenshotHelper - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - d_()) - (this.w * (f3 - this.x));
+            if (f / this.scaleX > i() + (this.parallaxDepth * (f3 - this.parallaxOffsetX))) {
+                this.nextTargetX = ((((f - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - d_()) - (this.parallaxDepth * (f3 - this.parallaxOffsetX));
             } else {
-                this.nextTargetX = (((ScreenshotHelper - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - (this.w * (f3 - this.x));
+                this.nextTargetX = (((f - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - (this.parallaxDepth * (f3 - this.parallaxOffsetX));
             }
             this.nextTargetY = ((f2 - 4.0f) + (RANDOM.nextFloat() * 8.0f)) / this.scaleY;
             moveToTargetAtSpeed(1.0f);
@@ -133,10 +133,10 @@ public class FishSprite extends TiledAnimatedSprite {
             wanderToRandomPoint();
             return;
         }
-        if (ScreenshotHelper / this.scaleX > i() + (this.w * (f3 - this.x))) {
-            this.nextTargetX = ((((ScreenshotHelper - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - d_()) - (this.w * (f3 - this.x));
+        if (f / this.scaleX > i() + (this.parallaxDepth * (f3 - this.parallaxOffsetX))) {
+            this.nextTargetX = ((((f - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - d_()) - (this.parallaxDepth * (f3 - this.parallaxOffsetX));
         } else {
-            this.nextTargetX = (((ScreenshotHelper - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - (this.w * (f3 - this.x));
+            this.nextTargetX = (((f - 8.0f) + (RANDOM.nextFloat() * 16.0f)) / this.scaleX) - (this.parallaxDepth * (f3 - this.parallaxOffsetX));
         }
         this.nextTargetY = j();
         moveToTargetAtSpeed(1.0f);
@@ -151,7 +151,7 @@ public class FishSprite extends TiledAnimatedSprite {
             }
         }
         this.moveFinishedListener = new AnonymousClass3();
-        if (ScreenshotHelper < 0.0f) {
+        if (f < 0.0f) {
             this.fleeMaxX = Math.min((this.spriteWidth - d_()) / this.scaleX, i() + ((this.tankWidth * 0.375f) / this.scaleX));
             this.targetX = (RANDOM.nextFloat() * (this.fleeMaxX - i())) + i();
             this.fleeMinX = Math.max(0.0f, this.targetX - ((this.tankWidth * 0.375f) / this.scaleX));
@@ -182,7 +182,7 @@ public class FishSprite extends TiledAnimatedSprite {
         AnonymousClass3() {
         }
         @Override
-        public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+        public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
             FishSprite.this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
                 @Override
                 public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar2) {
@@ -224,7 +224,7 @@ public class FishSprite extends TiledAnimatedSprite {
             FishSprite.this.moveToTargetAtSpeed(4.0f);
         }
         @Override
-        public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+        public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
         }
     }
 
@@ -252,43 +252,43 @@ public class FishSprite extends TiledAnimatedSprite {
         if (this.acceptedFoodIds.contains(str)) {
             this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
                 @Override
-                public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+                public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                     FishSprite.this.isBusy = false;
                     FishSprite.this.startleAndFlee();
                 }
                 @Override
-                public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+                public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                 }
             };
         } else {
             this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
                 @Override
-                public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+                public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                     FishSprite.this.isBusy = false;
                     FishSprite.this.wanderToRandomPoint();
                 }
                 @Override
-                public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+                public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                 }
             };
         }
-        if (ScreenshotHelper > i()) {
+        if (f > i()) {
             this.facingRight = true;
             b(this.facingRight);
             com.bionicpanda.aquapets.utilities.LogUtil.a("PDURATION A " + f3, new Object[0]);
-            a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (ScreenshotHelper - (d_() * 0.75f)) + (0.2f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
+            a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (f - (d_() * 0.75f)) + (0.2f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
             return;
         }
         this.facingRight = false;
         b(this.facingRight);
         com.bionicpanda.aquapets.utilities.LogUtil.a("PDURATION A " + f3, new Object[0]);
-        a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (ScreenshotHelper - (d_() * 0.25f)) + (0.8f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
+        a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (f - (d_() * 0.25f)) + (0.8f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
     }
 
     public void startleAndFlee() {
-        org.anddev.andengine.d.a.TextureAtlas textureAtlasVar = new org.anddev.andengine.d.a.e() {
+        org.anddev.andengine.d.a.e eVar = new org.anddev.andengine.d.a.e() {
             @Override
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar) {
                 FishSprite.this.isStartled = false;
                 if (!FishSprite.this.isGlowingFlag) {
                     FishSprite.this.stopGlowing();
@@ -296,16 +296,16 @@ public class FishSprite extends TiledAnimatedSprite {
                 FishSprite.this.wanderToRandomPoint();
             }
             @Override
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar) {
             }
         };
         this.moveFinishedListener = new org.anddev.andengine.d.a.e() {
             @Override
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar) {
                 FishSprite.this.wanderToRandomPoint();
             }
             @Override
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar) {
             }
         };
         this.isStartled = true;
@@ -345,7 +345,7 @@ public class FishSprite extends TiledAnimatedSprite {
     protected void a(GL10 gl10) {
         org.anddev.andengine.f.d.b.i(gl10);
         float f = this.L;
-        if (ScreenshotHelper != 0.0f) {
+        if (f != 0.0f) {
             float f2 = this.M;
             float f3 = this.N;
             gl10.glTranslatef(f2, f3, 0.0f);
@@ -355,7 +355,7 @@ public class FishSprite extends TiledAnimatedSprite {
     }
 
     @Override
-    protected void b(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
+    protected void b(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
         super.b(gl10, aVar);
         org.anddev.andengine.f.d.b.h(gl10);
     }
