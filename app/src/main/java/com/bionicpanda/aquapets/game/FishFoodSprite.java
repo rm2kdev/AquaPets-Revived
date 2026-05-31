@@ -24,7 +24,7 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: b, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
             public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
-                com.bionicpanda.aquapets.utilities.c.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT DOWN IS FINISHED", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT DOWN IS FINISHED", new Object[0]);
                 FishFoodSprite.this.animateFloatUp();
             }
         };
@@ -37,7 +37,7 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
             @Override // org.anddev.andengine.g.a.f
             /* renamed from: b, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
             public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
-                com.bionicpanda.aquapets.utilities.c.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT UP IS CALLED", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("BWAAAAAAAAAAAAAAAAAAAAA FLOAT UP IS CALLED", new Object[0]);
                 FishFoodSprite.this.animateFloatDown();
             }
         };
@@ -46,13 +46,13 @@ public class FishFoodSprite extends org.anddev.andengine.d.e.a {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void animateFloatUp() {
-        com.bionicpanda.aquapets.utilities.c.a("FLOAT UP CALLED", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("FLOAT UP CALLED", new Object[0]);
         a(new org.anddev.andengine.d.a.f(this.floatDistance / 5.0f, i(), i(), j(), j() - this.floatDistance, this.onFloatUpFinished, org.anddev.andengine.g.a.a.d.a()));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void animateFloatDown() {
-        com.bionicpanda.aquapets.utilities.c.a("FLOAT DOWN CALLED", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("FLOAT DOWN CALLED", new Object[0]);
         a(new org.anddev.andengine.d.a.f(this.floatDistance / 5.0f, i(), i(), j(), j() + this.floatDistance, this.onFloatDownFinished, org.anddev.andengine.g.a.a.d.a()));
     }
 

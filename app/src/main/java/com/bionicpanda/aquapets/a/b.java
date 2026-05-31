@@ -2,7 +2,7 @@ package com.bionicpanda.aquapets.a;
 
 import android.view.animation.RotateAnimation;
 import android.view.animation.Transformation;
-import com.bionicpanda.aquapets.utilities.c;
+import com.bionicpanda.aquapets.utilities.LogUtil;
 
 /* loaded from: classes.dex */
 public class b extends RotateAnimation {

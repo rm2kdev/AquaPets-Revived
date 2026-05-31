@@ -74,7 +74,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        switch (com.bionicpanda.aquapets.servercommunication.g.h()) {
+        switch (com.bionicpanda.aquapets.servercommunication.SessionState.h()) {
             case 0:
                 b();
                 break;
@@ -92,14 +92,14 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 a(this.am.getString(R.string.registered_unconfirmed_email_title), this.am.getString(R.string.registered_unconfirmed_email_message), this.am.getString(R.string.register_unconfirmed_email_submessage));
                 break;
         }
-        com.bionicpanda.aquapets.utilities.c.a("OPENING REGISTRATION EMAIL LINKING ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING REGISTRATION EMAIL LINKING ACTIVITY DONE", new Object[0]);
     }
 
     private void a() {
         Account[] accountsByType = AccountManager.get(this).getAccountsByType("com.google");
         if (accountsByType.length > 0) {
             String[] strArr = new String[accountsByType.length];
-            com.bionicpanda.aquapets.servercommunication.g.b(true);
+            com.bionicpanda.aquapets.servercommunication.SessionState.b(true);
             for (int i = 0; i < accountsByType.length; i++) {
                 strArr[i] = accountsByType[i].name;
             }
@@ -142,7 +142,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
             }
             return;
         }
-        com.bionicpanda.aquapets.servercommunication.g.b(false);
+        com.bionicpanda.aquapets.servercommunication.SessionState.b(false);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -181,7 +181,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 H = this.w;
                 I = this.w;
                 y = false;
-                com.bionicpanda.aquapets.servercommunication.g.b(false);
+                com.bionicpanda.aquapets.servercommunication.SessionState.b(false);
             } else if (this.v > 0) {
                 y = true;
             } else {
@@ -191,14 +191,14 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 this.g.setVisibility(4);
                 this.h.setVisibility(4);
                 this.n.setVisibility(0);
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, this.w, al.toJson(), al.level, com.bionicpanda.aquapets.servercommunication.g.e(), al.getDefaultTankJson(), y);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, this.w, al.toJson(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson(), y);
                 return;
             }
             Toast.makeText(getApplicationContext(), this.am.getString(R.string.register_select_email), 0).show();
             return;
         }
         if (view == this.i) {
-            H = com.bionicpanda.aquapets.servercommunication.g.a();
+            H = com.bionicpanda.aquapets.servercommunication.SessionState.a();
             e();
             return;
         }
@@ -212,7 +212,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 this.v = id + 59000;
                 this.w = (String) findViewById(this.v).getTag();
                 this.t.setText(this.w);
-                com.bionicpanda.aquapets.utilities.c.a(PlayerData.csf + this.w, new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(PlayerData.csf + this.w, new Object[0]);
                 return;
             }
             if (findViewById(59000 + id).getVisibility() == 0) {
@@ -229,13 +229,13 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 Toast.makeText(getApplicationContext(), this.am.getString(R.string.register_enter_code), 0).show();
                 return;
             }
-            if (at.a(com.bionicpanda.aquapets.servercommunication.g.a())) {
+            if (at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                 str2 = !at.a(H) ? H : I;
             } else {
-                str2 = com.bionicpanda.aquapets.servercommunication.g.a();
+                str2 = com.bionicpanda.aquapets.servercommunication.SessionState.a();
             }
-            if (com.bionicpanda.aquapets.servercommunication.g.g()) {
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, str2, com.bionicpanda.aquapets.servercommunication.g.b(), this.u.getText().toString());
+            if (com.bionicpanda.aquapets.servercommunication.SessionState.g()) {
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, str2, com.bionicpanda.aquapets.servercommunication.SessionState.b(), this.u.getText().toString());
                 this.n.setVisibility(0);
                 this.k.setVisibility(4);
                 this.k.setOnClickListener(null);
@@ -244,24 +244,24 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
             this.n.setVisibility(0);
             this.k.setVisibility(4);
             this.k.setOnClickListener(null);
-            com.bionicpanda.aquapets.servercommunication.g.a(!at.a(H) ? H : I);
-            com.bionicpanda.aquapets.servercommunication.m.b((BPApplication) getApplication(), this, str2, com.bionicpanda.aquapets.servercommunication.g.b(), this.u.getText().toString());
+            com.bionicpanda.aquapets.servercommunication.SessionState.a(!at.a(H) ? H : I);
+            com.bionicpanda.aquapets.servercommunication.ApiClient.b((BPApplication) getApplication(), this, str2, com.bionicpanda.aquapets.servercommunication.SessionState.b(), this.u.getText().toString());
             return;
         }
         if (view == this.j) {
-            if (com.bionicpanda.aquapets.servercommunication.g.b(System.currentTimeMillis())) {
+            if (com.bionicpanda.aquapets.servercommunication.SessionState.b(System.currentTimeMillis())) {
                 this.j.setVisibility(4);
                 this.o.setVisibility(0);
                 if (this.B) {
                     this.A = true;
                 }
                 this.j.setOnClickListener(null);
-                if (com.bionicpanda.aquapets.servercommunication.g.a().length() > 0) {
-                    str = com.bionicpanda.aquapets.servercommunication.g.a();
+                if (com.bionicpanda.aquapets.servercommunication.SessionState.a().length() > 0) {
+                    str = com.bionicpanda.aquapets.servercommunication.SessionState.a();
                 } else {
                     str = !at.a(H) ? H : I;
                 }
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, str);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, str);
                 return;
             }
             Toast.makeText(getApplicationContext(), this.am.getString(R.string.sent_recovery_email_already), 1).show();
@@ -340,7 +340,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
             this.G = this.F.getText().toString().trim();
             if (!Pattern.compile("\\A[a-zA-Z0-9]\\w{3,14}[a-zA-Z0-9]\\z").matcher(this.G).matches()) {
                 Toast.makeText(getApplicationContext(), this.am.getString(R.string.nickname_invalid_message), 1).show();
-                com.bionicpanda.aquapets.utilities.c.c(String.format("NICKNAME '%s' INVALID", this.G));
+                com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("NICKNAME '%s' INVALID", this.G));
             } else {
                 f(3);
             }
@@ -349,7 +349,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
 
     private void b() {
         setContentView(R.layout.registration_link_account);
-        com.bionicpanda.aquapets.utilities.c.a("OPENING REGISTRATION EMAIL LINKING", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING REGISTRATION EMAIL LINKING", new Object[0]);
         this.n = (ProgressBar) findViewById(R.id.networkSpinner);
         this.n.setVisibility(4);
         this.c = (TextView) findViewById(R.id.textJoinParty);
@@ -461,7 +461,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
 
     private void f() {
         setContentView(R.layout.registration_retrieval_success);
-        com.bionicpanda.aquapets.utilities.c.c("Recover success view");
+        com.bionicpanda.aquapets.utilities.LogUtil.c("Recover success view");
         this.l = (Button) findViewById(R.id.saveButton);
         this.l.setVisibility(0);
         this.l.setTypeface(BPApplication.a());
@@ -508,7 +508,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         this.j.setTypeface(BPApplication.a());
         this.o = (ProgressBar) findViewById(R.id.sendCodeSpinner);
         this.o.setVisibility(4);
-        com.bionicpanda.aquapets.utilities.c.a("SWITCH TO SAVE FAIL RETRIEVE " + this.A + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.B, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("SWITCH TO SAVE FAIL RETRIEVE " + this.A + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.B, new Object[0]);
         if (this.A && this.B) {
             this.j.setVisibility(4);
             this.q.setText(this.am.getString(R.string.bpapi_another_pin_sent));
@@ -537,8 +537,8 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         this.g.setVisibility(0);
         this.g.setOnClickListener(this);
         if (this.G == null || this.G.length() <= 0) {
-            com.bionicpanda.aquapets.utilities.c.d("temp email: " + com.bionicpanda.aquapets.servercommunication.g.a());
-            this.G = com.bionicpanda.aquapets.servercommunication.g.a().split("@")[0];
+            com.bionicpanda.aquapets.utilities.LogUtil.d("temp email: " + com.bionicpanda.aquapets.servercommunication.SessionState.a());
+            this.G = com.bionicpanda.aquapets.servercommunication.SessionState.a().split("@")[0];
             Matcher matcher = Pattern.compile("[^\\w]").matcher(this.G);
             Random random = new Random();
             this.G = matcher.replaceAll(PlayerData.csf);
@@ -560,8 +560,8 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
     public void a(int i, String str, JSONObject jSONObject) {
-        com.bionicpanda.aquapets.utilities.c.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
-        com.bionicpanda.aquapets.utilities.c.d("RETURNED TO UI SUCCESS WITH CODE: " + i + " message:  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("RETURNED TO UI SUCCESS WITH CODE: " + i + " message:  " + str + "  " + jSONObject);
         if (this.n != null) {
             this.n.setVisibility(4);
         }
@@ -570,21 +570,21 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         }
         switch (i) {
             case 20000:
-                com.bionicpanda.aquapets.utilities.c.c("MESSAGE = " + str);
+                com.bionicpanda.aquapets.utilities.LogUtil.c("MESSAGE = " + str);
                 if (str.equalsIgnoreCase("bpapi_success_recovering_account")) {
-                    if (com.bionicpanda.aquapets.servercommunication.g.g()) {
+                    if (com.bionicpanda.aquapets.servercommunication.SessionState.g()) {
                         f();
                     } else if (z) {
-                        a(String.format(this.am.getString(R.string.register_welcome_name), com.bionicpanda.aquapets.servercommunication.g.c()), at.a(getApplicationContext(), str, this.am.getString(R.string.bpapi_success_default_message)), true);
+                        a(String.format(this.am.getString(R.string.register_welcome_name), com.bionicpanda.aquapets.servercommunication.SessionState.c()), at.a(getApplicationContext(), str, this.am.getString(R.string.bpapi_success_default_message)), true);
                     } else {
                         a(false);
                     }
                 }
                 if (str.equalsIgnoreCase("bpapi_success_check_secret_code")) {
-                    com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, al);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
                 }
                 if (str.equalsIgnoreCase("bpapi_success_get_token_unconfirmed_email")) {
-                    com.bionicpanda.aquapets.servercommunication.g.b(true);
+                    com.bionicpanda.aquapets.servercommunication.SessionState.b(true);
                     if (!z) {
                         a(false);
                         break;
@@ -593,7 +593,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                         break;
                     }
                 } else if (str.equalsIgnoreCase("bpapi_success_set_recover")) {
-                    com.bionicpanda.aquapets.servercommunication.g.a(System.currentTimeMillis());
+                    com.bionicpanda.aquapets.servercommunication.SessionState.a(System.currentTimeMillis());
                     if (this.r != null) {
                         this.r.setText(this.am.getString(R.string.bpapi_another_pin_sent));
                     }
@@ -605,31 +605,31 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     a(false);
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_send_unconfirmed_email")) {
-                    com.bionicpanda.aquapets.servercommunication.g.a(this.w);
+                    com.bionicpanda.aquapets.servercommunication.SessionState.a(this.w);
                     a(this.am.getString(R.string.registered_unconfirmed_email_title), this.am.getString(R.string.registered_unconfirmed_email_message), this.am.getString(R.string.register_unconfirmed_email_submessage));
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_set_nickname")) {
                     x = false;
-                    com.bionicpanda.aquapets.servercommunication.g.c(this.G);
-                    a(String.format(this.am.getString(R.string.register_welcome_name), com.bionicpanda.aquapets.servercommunication.g.c()), at.a(getApplicationContext(), str, this.am.getString(R.string.bpapi_success_default_message)), true);
+                    com.bionicpanda.aquapets.servercommunication.SessionState.c(this.G);
+                    a(String.format(this.am.getString(R.string.register_welcome_name), com.bionicpanda.aquapets.servercommunication.SessionState.c()), at.a(getApplicationContext(), str, this.am.getString(R.string.bpapi_success_default_message)), true);
                     PlayerData b = BPApplication.b();
                     String str2 = b.referrerId;
                     String str3 = b.giftId;
                     if (!at.a(str2)) {
-                        com.bionicpanda.aquapets.servercommunication.m.e((BPApplication) getApplication(), this, str2);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.e((BPApplication) getApplication(), this, str2);
                     }
                     if (!at.a(str3)) {
-                        com.bionicpanda.aquapets.servercommunication.m.i((BPApplication) getApplication(), this, str3);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.i((BPApplication) getApplication(), this, str3);
                     }
                     try {
                         JSONObject jSONObject2 = new JSONObject();
                         jSONObject2.put("Date", new Date(System.currentTimeMillis()).toString());
-                        com.bionicpanda.aquapets.utilities.a.a("Registration", jSONObject2);
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Registration", jSONObject2);
                     } catch (JSONException e) {
-                        com.bionicpanda.aquapets.utilities.c.c("ERROR trying to send event: %s", "Registration");
-                        com.bionicpanda.aquapets.utilities.c.c(e);
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("ERROR trying to send event: %s", "Registration");
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(e);
                     }
-                    com.bionicpanda.aquapets.utilities.a.a("Player Name", com.bionicpanda.aquapets.servercommunication.g.c());
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Name", com.bionicpanda.aquapets.servercommunication.SessionState.c());
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_accept_friend_req")) {
                     BPApplication.b().referrerId = PlayerData.csf;
@@ -642,11 +642,11 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 } else if (str.equalsIgnoreCase("bpapi_success_save_game") || str.equalsIgnoreCase("bpapi_success_load_game")) {
                     x = false;
                     al = BPApplication.b();
-                    if (com.bionicpanda.aquapets.servercommunication.g.a().length() <= 0 && H.length() > 0) {
-                        com.bionicpanda.aquapets.servercommunication.g.a(!at.a(H) ? H : I);
+                    if (com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0 && H.length() > 0) {
+                        com.bionicpanda.aquapets.servercommunication.SessionState.a(!at.a(H) ? H : I);
                     }
                     a(this.am.getString(R.string.register_welcome_noname), at.a(getApplicationContext(), str, this.am.getString(R.string.bpapi_success_default_message)), true);
-                    com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this);
                     SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("aqua_pets_PREFS", 0);
                     Calendar calendar = Calendar.getInstance();
                     calendar.setTimeInMillis(al.firstSessionEverRecorded);
@@ -657,14 +657,14 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     } catch (Exception e2) {
                     }
                     String str5 = sharedPreferences.getString("utm_source", PlayerData.csf) + "-" + sharedPreferences.getString("utm_medium", PlayerData.csf);
-                    com.bionicpanda.aquapets.utilities.a.a("Install Year-Month-Day", calendar.get(1) + "-" + (calendar.get(2) + 1) + "-" + (calendar.get(5) + 1));
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install Year-Month-Day", calendar.get(1) + "-" + (calendar.get(2) + 1) + "-" + (calendar.get(5) + 1));
                     if (str5.equals("-")) {
                         str5 = PlayerData.csf;
                     }
-                    com.bionicpanda.aquapets.utilities.a.a("Install Source-Medium", str5);
-                    com.bionicpanda.aquapets.utilities.a.a("Player Name", com.bionicpanda.aquapets.servercommunication.g.c());
-                    com.bionicpanda.aquapets.utilities.a.a("Player Level", al.level);
-                    com.bionicpanda.aquapets.utilities.a.a("APK Version", str4);
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install Source-Medium", str5);
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Name", com.bionicpanda.aquapets.servercommunication.SessionState.c());
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", al.level);
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("APK Version", str4);
                     break;
                 }
                 break;
@@ -673,8 +673,8 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
     public void a(int i, String str, JSONObject jSONObject, String str2) {
-        com.bionicpanda.aquapets.utilities.c.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
-        com.bionicpanda.aquapets.utilities.c.d("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
         this.n.setVisibility(4);
         switch (i) {
             case 50000:
@@ -693,10 +693,10 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 break;
             case 60000:
             case 60004:
-                com.bionicpanda.aquapets.utilities.c.c("Platform " + com.bionicpanda.aquapets.servercommunication.g.a());
+                com.bionicpanda.aquapets.utilities.LogUtil.c("Platform " + com.bionicpanda.aquapets.servercommunication.SessionState.a());
                 z = true;
-                H = com.bionicpanda.aquapets.servercommunication.g.a();
-                com.bionicpanda.aquapets.servercommunication.g.a(PlayerData.csf);
+                H = com.bionicpanda.aquapets.servercommunication.SessionState.a();
+                com.bionicpanda.aquapets.servercommunication.SessionState.a(PlayerData.csf);
                 ((BPApplication) getApplication()).b(al);
                 e();
                 break;
@@ -711,13 +711,13 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 a(this.am.getString(R.string.str_error), at.a(getApplicationContext(), "bpapi_session_invalid_message"), false);
                 break;
             case 60007:
-                a(com.bionicpanda.aquapets.servercommunication.g.g() ? this.am.getString(R.string.account_retrieval_title) : this.am.getString(R.string.unconfirmed_email_failed_pin_title), com.bionicpanda.aquapets.servercommunication.g.g() ? at.a(getApplicationContext(), str) : at.a(getApplicationContext(), "bpapi_invalid_recovery_pin"), com.bionicpanda.aquapets.servercommunication.g.g() ? this.am.getString(R.string.no_pin_submessage) : this.am.getString(R.string.incorrect_pin_submessage));
+                a(com.bionicpanda.aquapets.servercommunication.SessionState.g() ? this.am.getString(R.string.account_retrieval_title) : this.am.getString(R.string.unconfirmed_email_failed_pin_title), com.bionicpanda.aquapets.servercommunication.SessionState.g() ? at.a(getApplicationContext(), str) : at.a(getApplicationContext(), "bpapi_invalid_recovery_pin"), com.bionicpanda.aquapets.servercommunication.SessionState.g() ? this.am.getString(R.string.no_pin_submessage) : this.am.getString(R.string.incorrect_pin_submessage));
                 break;
             case 60008:
                 a(true);
                 break;
             case 60103:
-                a(com.bionicpanda.aquapets.servercommunication.g.g() ? this.am.getString(R.string.account_retrieval_fail_title) : this.am.getString(R.string.unconfirmed_email_failed_pin_title), at.a(getApplicationContext(), str), this.am.getString(R.string.incorrect_pin_submessage));
+                a(com.bionicpanda.aquapets.servercommunication.SessionState.g() ? this.am.getString(R.string.account_retrieval_fail_title) : this.am.getString(R.string.unconfirmed_email_failed_pin_title), at.a(getApplicationContext(), str), this.am.getString(R.string.incorrect_pin_submessage));
                 break;
             case 60104:
                 a(this.am.getString(R.string.str_error), at.a(getApplicationContext(), "bpapi_illegal_save_message"), false);
@@ -739,7 +739,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         this.l.setVisibility(4);
         this.m.setVisibility(4);
         this.n.setVisibility(0);
-        com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, al.toJson(), !at.a(H) ? H : I, al.level, com.bionicpanda.aquapets.servercommunication.g.e(), al.getDefaultTankJson());
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al.toJson(), !at.a(H) ? H : I, al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -747,15 +747,15 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         this.l.setVisibility(4);
         this.m.setVisibility(4);
         this.n.setVisibility(0);
-        com.bionicpanda.aquapets.utilities.c.c("TEMPORARY EMAIL = " + H);
-        com.bionicpanda.aquapets.utilities.c.d("TEMPORARY EMAIL = " + H);
-        com.bionicpanda.aquapets.servercommunication.m.b((BPApplication) getApplication(), this, !at.a(H) ? H : I);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("TEMPORARY EMAIL = " + H);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("TEMPORARY EMAIL = " + H);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.b((BPApplication) getApplication(), this, !at.a(H) ? H : I);
     }
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 1:
                 cVar.b(this.am.getString(R.string.recovery_save_precusor_title)).a(this.am.getString(R.string.recovery_save_precusor_message)).b(1).a(this.am.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RegistrationActivity.2
@@ -796,7 +796,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                         RegistrationActivity.this.g.setVisibility(4);
                         RegistrationActivity.this.D.setVisibility(4);
                         RegistrationActivity.this.C.setVisibility(4);
-                        com.bionicpanda.aquapets.servercommunication.m.d((BPApplication) RegistrationActivity.this.getApplication(), RegistrationActivity.this, RegistrationActivity.this.G);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.d((BPApplication) RegistrationActivity.this.getApplication(), RegistrationActivity.this, RegistrationActivity.this.G);
                         dialogInterface.dismiss();
                     }
                 }).b(this.am.getString(R.string.button_no), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RegistrationActivity.5
@@ -824,7 +824,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 3:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.am.getString(R.string.register_confirmname_text), this.G));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.register_confirmname_text), this.G));
                 break;
         }
         if (dialog != null) {

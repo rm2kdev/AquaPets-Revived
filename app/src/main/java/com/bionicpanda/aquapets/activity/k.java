@@ -42,14 +42,14 @@ class k extends BaseAdapter {
             com.bionicpanda.aquapets.game.FishDefinition vVar = hashMap.get(((com.bionicpanda.aquapets.game.u) arrayList3.get(i)).f325a);
             PlayerData b = BPApplication.b();
             arrayList4 = FishAchievementActivity.E;
-            return new com.bionicpanda.aquapets.widgets.f(context, vVar, b, (com.bionicpanda.aquapets.game.u) arrayList4.get(i));
+            return new com.bionicpanda.aquapets.widgets.CategoryFishRowWidget(context, vVar, b, (com.bionicpanda.aquapets.game.u) arrayList4.get(i));
         }
         HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> hashMap2 = FishAchievementActivity.b;
         arrayList = FishAchievementActivity.E;
         com.bionicpanda.aquapets.game.FishDefinition vVar2 = hashMap2.get(((com.bionicpanda.aquapets.game.u) arrayList.get(i)).f325a);
         Context context2 = this.f240a;
         arrayList2 = FishAchievementActivity.E;
-        ((com.bionicpanda.aquapets.widgets.f) view).a(vVar2, context2, (com.bionicpanda.aquapets.game.u) arrayList2.get(i));
+        ((com.bionicpanda.aquapets.widgets.CategoryFishRowWidget) view).a(vVar2, context2, (com.bionicpanda.aquapets.game.u) arrayList2.get(i));
         return view;
     }
 

@@ -5,7 +5,7 @@ import com.bionicpanda.aquapets.activity.GiftingActivity;
 import com.bionicpanda.aquapets.game.PlayerData;
 
 /* loaded from: classes.dex */
-public class aa extends d {
+public class aa extends FacebookLoginHelper {
     protected GiftingActivity d;
 
     public aa(GiftingActivity giftingActivity) {
@@ -13,7 +13,7 @@ public class aa extends d {
         this.d = giftingActivity;
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.d
+    @Override // com.bionicpanda.aquapets.utilities.FacebookLoginHelper
     public void a(Bundle bundle) {
         GiftingActivity giftingActivity = this.d;
         giftingActivity.getClass();
@@ -25,7 +25,7 @@ public class aa extends d {
         try {
             Bundle bundle = new Bundle();
             if (!at.a(str3)) {
-                bundle.putString(com.bionicpanda.aquapets.servercommunication.i.JSON_MESSAGE_TAG, str3);
+                bundle.putString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_MESSAGE_TAG, str3);
             }
             a("http://bit.ly/ICWv9q", str3, str);
         } catch (Exception e) {

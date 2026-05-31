@@ -39,19 +39,19 @@ class w extends BaseAdapter implements View.OnClickListener {
         ArrayList arrayList3;
         if (view != null) {
             arrayList = this.b.get().H;
-            ((com.bionicpanda.aquapets.widgets.m) view).a((com.bionicpanda.aquapets.game.FishDefinition) arrayList.get(i), this.f251a.get());
+            ((com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view).a((com.bionicpanda.aquapets.game.FishDefinition) arrayList.get(i), this.f251a.get());
             view2 = view;
         } else {
             StringBuilder append = new StringBuilder().append("FISH SORT LIST ");
             arrayList2 = this.b.get().H;
-            com.bionicpanda.aquapets.utilities.c.a(append.append(arrayList2.size()).toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a(append.append(arrayList2.size()).toString(), new Object[0]);
             Context context = this.f251a.get();
             arrayList3 = this.b.get().H;
-            view2 = new com.bionicpanda.aquapets.widgets.m(context, (com.bionicpanda.aquapets.game.FishDefinition) arrayList3.get(i), BPApplication.b());
+            view2 = new com.bionicpanda.aquapets.widgets.TankManageFishRowWidget(context, (com.bionicpanda.aquapets.game.FishDefinition) arrayList3.get(i), BPApplication.b());
         }
-        ((com.bionicpanda.aquapets.widgets.m) view2).a().setOnClickListener(this);
-        ((com.bionicpanda.aquapets.widgets.m) view2).b().setOnClickListener(this);
-        ((com.bionicpanda.aquapets.widgets.m) view2).c().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view2).a().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view2).b().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view2).c().setOnClickListener(this);
         return view2;
     }
 
@@ -64,20 +64,20 @@ class w extends BaseAdapter implements View.OnClickListener {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        com.bionicpanda.aquapets.widgets.m mVar;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar;
         com.bionicpanda.aquapets.game.FishDefinition vVar;
         com.bionicpanda.aquapets.game.FishDefinition vVar2;
         com.bionicpanda.aquapets.game.FishDefinition vVar3;
-        com.bionicpanda.aquapets.widgets.m mVar2;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar2;
         com.bionicpanda.aquapets.game.FishDefinition vVar4;
         com.bionicpanda.aquapets.game.FishDefinition vVar5;
         com.bionicpanda.aquapets.game.FishDefinition vVar6;
-        com.bionicpanda.aquapets.widgets.m mVar3;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar3;
         com.bionicpanda.aquapets.game.FishDefinition vVar7;
-        com.bionicpanda.aquapets.widgets.m mVar4;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar4;
         com.bionicpanda.aquapets.game.FishDefinition vVar8;
         com.bionicpanda.aquapets.game.FishDefinition vVar9;
-        com.bionicpanda.aquapets.widgets.m mVar5;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar5;
         com.bionicpanda.aquapets.game.FishDefinition vVar10;
         com.bionicpanda.aquapets.game.FishDefinition vVar11;
         com.bionicpanda.aquapets.game.FishDefinition vVar12;
@@ -85,15 +85,15 @@ class w extends BaseAdapter implements View.OnClickListener {
         com.bionicpanda.aquapets.game.FishDefinition vVar14;
         com.bionicpanda.aquapets.game.FishDefinition vVar15;
         com.bionicpanda.aquapets.game.FishDefinition vVar16;
-        com.bionicpanda.aquapets.widgets.m mVar6;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar6;
         com.bionicpanda.aquapets.game.FishDefinition vVar17;
-        com.bionicpanda.aquapets.widgets.m mVar7;
+        com.bionicpanda.aquapets.widgets.TankManageFishRowWidget mVar7;
         com.bionicpanda.aquapets.game.FishDefinition vVar18;
         com.bionicpanda.aquapets.game.FishDefinition vVar19;
-        com.bionicpanda.aquapets.utilities.c.a(PlayerData.csf + view.getId(), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(PlayerData.csf + view.getId(), new Object[0]);
         ManageTankActivity manageTankActivity = this.b.get();
         if (view.getId() == 3000) {
-            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.m) view.getParent().getParent();
+            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view.getParent().getParent();
             mVar5 = manageTankActivity.K;
             manageTankActivity.J = mVar5.f388a;
             int tankContentsSize = manageTankActivity.x.getTankContentsSize();
@@ -139,7 +139,7 @@ class w extends BaseAdapter implements View.OnClickListener {
             return;
         }
         if (view.getId() == 3008) {
-            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.m) view.getParent().getParent();
+            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view.getParent().getParent();
             mVar2 = manageTankActivity.K;
             manageTankActivity.J = mVar2.f388a;
             PlayerData playerData9 = manageTankActivity.x;
@@ -169,7 +169,7 @@ class w extends BaseAdapter implements View.OnClickListener {
             return;
         }
         if (view.getId() == 1051) {
-            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.m) view.getParent().getParent();
+            manageTankActivity.K = (com.bionicpanda.aquapets.widgets.TankManageFishRowWidget) view.getParent().getParent();
             mVar = manageTankActivity.K;
             manageTankActivity.J = mVar.f388a;
             PlayerData playerData14 = manageTankActivity.x;

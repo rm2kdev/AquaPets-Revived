@@ -24,7 +24,7 @@ public class u extends WallpaperService.Engine {
 
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onVisibilityChanged(boolean z) {
-        com.bionicpanda.aquapets.utilities.c.a("VISIBILITY CHANGED " + z + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.b.c, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("VISIBILITY CHANGED " + z + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.b.c, new Object[0]);
         if (z && this.b.c) {
             b();
         } else if (!z) {
@@ -36,32 +36,32 @@ public class u extends WallpaperService.Engine {
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onCreate(SurfaceHolder surfaceHolder) {
         super.onCreate(surfaceHolder);
-        com.bionicpanda.aquapets.utilities.c.a("GLENGINE. ONCREATE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("GLENGINE. ONCREATE", new Object[0]);
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onDestroy() {
         super.onDestroy();
-        com.bionicpanda.aquapets.utilities.c.a("GLENGINE. ONDESTROY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("GLENGINE. ONDESTROY", new Object[0]);
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onSurfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        com.bionicpanda.aquapets.utilities.c.a("onSurfaceChanged()", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("onSurfaceChanged()", new Object[0]);
         this.b.a(i2, i3);
         super.onSurfaceChanged(surfaceHolder, i, i2, i3);
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onSurfaceCreated(SurfaceHolder surfaceHolder) {
-        com.bionicpanda.aquapets.utilities.c.a("onSurfaceCreated()", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("onSurfaceCreated()", new Object[0]);
         this.b.a(surfaceHolder);
         super.onSurfaceCreated(surfaceHolder);
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine
     public void onSurfaceDestroyed(SurfaceHolder surfaceHolder) {
-        com.bionicpanda.aquapets.utilities.c.a("onSurfaceDestroyed()", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("onSurfaceDestroyed()", new Object[0]);
         this.b.a();
         super.onSurfaceDestroyed(surfaceHolder);
     }

@@ -104,7 +104,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         }
         if (intent.hasExtra(TapjoyConstants.TJC_TIMESTAMP)) {
             this.S = intent.getLongExtra(TapjoyConstants.TJC_TIMESTAMP, 0L);
-            com.bionicpanda.aquapets.utilities.c.a("currTime = " + new Date(this.S), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("currTime = " + new Date(this.S), new Object[0]);
         }
         this.u = (RelativeLayout) findViewById(R.id.userSelectionLayout);
         if (R) {
@@ -297,7 +297,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                     } else {
                         M = 3000;
-                        com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this, this.C[this.y], "username", this.N);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, this.C[this.y], "username", this.N);
                         break;
                     }
                 case R.id.buttonSend /* 2131230868 */:
@@ -344,10 +344,10 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         switch (this.x) {
             case 1:
                 if (M == 1000) {
-                    com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this, afVar.a(), "email", this.N);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "email", this.N);
                     break;
                 } else {
-                    com.bionicpanda.aquapets.servercommunication.m.h((BPApplication) getApplication(), this, afVar.a());
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.h((BPApplication) getApplication(), this, afVar.a());
                     break;
                 }
             case 2:
@@ -362,7 +362,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                     } else {
                         M = BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN;
-                        com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this, afVar.a(), "facebook", this.N);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "facebook", this.N);
                         k();
                         break;
                     }
@@ -379,7 +379,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                     } else {
                         M = 3000;
-                        com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this, afVar.a(), "username", this.N);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "username", this.N);
                         k();
                         break;
                     }
@@ -406,7 +406,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         }
                     }
                 }
-                if (this.N.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.a())) {
+                if (this.N.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                     a(8);
                     this.N = null;
                     M = 0;
@@ -415,9 +415,9 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(this.N);
                     if (M == 1000) {
-                        com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, "email", (ArrayList<String>) arrayList);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "email", (ArrayList<String>) arrayList);
                     } else {
-                        com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, "sms", (ArrayList<String>) arrayList);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "sms", (ArrayList<String>) arrayList);
                     }
                     k();
                     break;
@@ -432,7 +432,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     M = BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN;
                     ArrayList arrayList2 = new ArrayList();
                     arrayList2.add(this.N);
-                    com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, "facebook", (ArrayList<String>) arrayList2);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "facebook", (ArrayList<String>) arrayList2);
                     k();
                     break;
                 }
@@ -470,7 +470,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         this.P = new HashMap<>();
         if (sharedPreferences.contains("gifts")) {
             String string = sharedPreferences.getString("gifts", PlayerData.csf);
-            com.bionicpanda.aquapets.utilities.c.a("Gifting -- Parsing Gift history", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Gifting -- Parsing Gift history", new Object[0]);
             for (String str : string.split("\\&")) {
                 if (!at.a(str)) {
                     String[] split = str.split("\\=");
@@ -487,10 +487,10 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         z = true;
                     }
                     if (!z) {
-                        com.bionicpanda.aquapets.utilities.c.a(String.format("\t%s: %dms remaining", str2, Long.valueOf(this.S - parseLong)), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\t%s: %dms remaining", str2, Long.valueOf(this.S - parseLong)), new Object[0]);
                         this.P.put(str2, Long.valueOf(parseLong));
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a(String.format("\t%s: READY!!", str2), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\t%s: READY!!", str2), new Object[0]);
                     }
                 }
             }
@@ -498,7 +498,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         this.Q = new HashMap<>();
         if (sharedPreferences.contains("giftReceivers")) {
             String string2 = sharedPreferences.getString("giftReceivers", PlayerData.csf);
-            com.bionicpanda.aquapets.utilities.c.a("Gifting -- Parsing Gift Receiver history", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Gifting -- Parsing Gift Receiver history", new Object[0]);
             for (String str3 : string2.split("\\&")) {
                 if (!at.a(str3)) {
                     String[] split2 = str3.split("\\=");
@@ -515,16 +515,16 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         z2 = true;
                     }
                     if (!z2) {
-                        com.bionicpanda.aquapets.utilities.c.a(String.format("\t%s: %dms remaining", str4, Long.valueOf(this.S - parseLong2)), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\t%s: %dms remaining", str4, Long.valueOf(this.S - parseLong2)), new Object[0]);
                         this.Q.put(str4, Long.valueOf(parseLong2));
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a(String.format("\t%s: READY!!", str4), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\t%s: READY!!", str4), new Object[0]);
                     }
                 }
             }
         }
-        com.bionicpanda.aquapets.utilities.c.a("========================================================", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a(String.format("GIFTING -- # of Gifts: %d", Integer.valueOf(this.C.length)), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("========================================================", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("GIFTING -- # of Gifts: %d", Integer.valueOf(this.C.length)), new Object[0]);
         linearLayout.removeAllViews();
         int i = 0;
         while (true) {
@@ -532,7 +532,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             if (i2 < this.C.length) {
                 String str5 = this.C[i2];
                 af afVar = this.D.get(str5);
-                com.bionicpanda.aquapets.utilities.c.a(String.format("\tGift[%s]: %s", str5, afVar), new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\tGift[%s]: %s", str5, afVar), new Object[0]);
                 View a2 = afVar.a(layoutInflater);
                 if (j.level + 1 < afVar.d()) {
                     ((RelativeLayout) a2.findViewById(R.id.lockLayout)).setVisibility(0);
@@ -555,7 +555,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 linearLayout.addView(a2, layoutParams);
                 i = i2 + 1;
             } else {
-                com.bionicpanda.aquapets.utilities.c.a("========================================================", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("========================================================", new Object[0]);
                 return;
             }
         }
@@ -574,7 +574,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             sb.append(String.format("%s=%d", str, this.P.get(str)));
         }
         String sb2 = sb.toString();
-        com.bionicpanda.aquapets.utilities.c.a(String.format("Saving Gift History: %s", sb2), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Saving Gift History: %s", sb2), new Object[0]);
         StringBuilder sb3 = new StringBuilder();
         boolean z2 = true;
         for (String str2 : this.Q.keySet()) {
@@ -586,7 +586,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             sb3.append(String.format("%s=%d", str2, this.Q.get(str2)));
         }
         String sb4 = sb3.toString();
-        com.bionicpanda.aquapets.utilities.c.a(String.format("Saving Gift Receiver History: %s", sb4), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Saving Gift Receiver History: %s", sb4), new Object[0]);
         SharedPreferences.Editor edit = sharedPreferences.edit();
         edit.putString("gifts", sb2);
         edit.putString("giftReceivers", sb4);
@@ -632,15 +632,15 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
 
     @Override // com.bionicpanda.aquapets.utilities.BPListActivity, com.bionicpanda.aquapets.utilities.f
     public void a(int i, String str, JSONObject jSONObject) {
-        com.bionicpanda.aquapets.utilities.c.c(String.format("GiftingActivity - Network Success: CODE=%d MSG=%s BODY=%s", Integer.valueOf(i), str, jSONObject));
+        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GiftingActivity - Network Success: CODE=%d MSG=%s BODY=%s", Integer.valueOf(i), str, jSONObject));
         if ("bpapi_success_shorten_url".equalsIgnoreCase(str)) {
             try {
                 String string = jSONObject.getString("id");
-                com.bionicpanda.aquapets.utilities.c.c(String.format("Newly shortened URL: %s", string));
+                com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Newly shortened URL: %s", string));
                 switch (M) {
                     case PlacePickerFragment.DEFAULT_RADIUS_IN_METERS /* 1000 */:
                     case 1500:
-                        String format = String.format("%s %s", String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.g.c()), string);
+                        String format = String.format("%s %s", String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c()), string);
                         af afVar = this.D.get(this.C[this.y]);
                         String insertImage = MediaStore.Images.Media.insertImage(getContentResolver(), afVar.a(this.k), "title", afVar.a((BPApplication) getApplication()));
                         Intent intent = new Intent("android.intent.action.SEND");
@@ -667,20 +667,20 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         } else if (M == 1000) {
                             str2 = "Email";
                         }
-                        com.bionicpanda.aquapets.utilities.a.a(String.format("Gift/%s", str2));
-                        com.bionicpanda.aquapets.utilities.a.b(str2, afVar.a());
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a(String.format("Gift/%s", str2));
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b(str2, afVar.a());
                         a(2);
                         this.i.a(4);
                         a(true);
                         break;
                     case BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN /* 2000 */:
-                        String format2 = String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.g.c());
+                        String format2 = String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c());
                         af afVar2 = this.D.get(this.C[this.y]);
-                        com.bionicpanda.aquapets.utilities.c.c(String.format("Sending Gift to Facebook Friend: ID=%s URL=%s, MSG=%s, PIC=%s", this.N, string, format2, afVar2.a(this.k)));
-                        com.bionicpanda.aquapets.utilities.c.c(String.format("Posting Invite+Gift to wall.  Result = %s", this.B.a(this.N, string, format2, afVar2.b(this.k))));
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Sending Gift to Facebook Friend: ID=%s URL=%s, MSG=%s, PIC=%s", this.N, string, format2, afVar2.a(this.k)));
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Posting Invite+Gift to wall.  Result = %s", this.B.a(this.N, string, format2, afVar2.b(this.k))));
                         a(afVar2);
-                        com.bionicpanda.aquapets.utilities.a.a("Gift/Facebook");
-                        com.bionicpanda.aquapets.utilities.a.b("Facebook", afVar2.a());
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Gift/Facebook");
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Facebook", afVar2.a());
                         a(2);
                         this.i.a(4);
                         a(true);
@@ -690,8 +690,8 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                 }
             } catch (JSONException e) {
-                com.bionicpanda.aquapets.utilities.c.c(String.format("ERROR: Error attempting to get shortened URL from response. JSON=%s", jSONObject));
-                com.bionicpanda.aquapets.utilities.c.a(e);
+                com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("ERROR: Error attempting to get shortened URL from response. JSON=%s", jSONObject));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(e);
                 a(1);
                 this.i.a(7);
                 a(false);
@@ -716,11 +716,11 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                             sb.append(String.format("%s%s%s%s", "%2526", "invite_id", "%253D", this.O));
                         }
                         sb.append(String.format("%s%s%s%s", "%2526", "gift_id", "%253D", jSONObject.getJSONObject("gift").getString("uuid")));
-                        com.bionicpanda.aquapets.servercommunication.m.j((BPApplication) getApplication(), this, sb.toString());
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.j((BPApplication) getApplication(), this, sb.toString());
                         break;
                     } catch (JSONException e2) {
-                        com.bionicpanda.aquapets.utilities.c.c(String.format("ERROR: Error when attempting to parse Gift ID from response.  JSON=%s", jSONObject));
-                        com.bionicpanda.aquapets.utilities.c.a(e2);
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("ERROR: Error when attempting to parse Gift ID from response.  JSON=%s", jSONObject));
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(e2);
                         a(1);
                         this.i.a(7);
                         a(false);
@@ -731,7 +731,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     a(afVar3);
                     a(2);
                     this.i.a(4);
-                    com.bionicpanda.aquapets.utilities.a.b("Friend", afVar3.a());
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Friend", afVar3.a());
                     a(true);
                     break;
             }
@@ -745,8 +745,8 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         e();
                         break;
                     } catch (JSONException e3) {
-                        com.bionicpanda.aquapets.utilities.c.c("ERROR: JSON Exception while attempting to get Invite ID for gifting via sms/email/facebook");
-                        com.bionicpanda.aquapets.utilities.c.a(e3);
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("ERROR: JSON Exception while attempting to get Invite ID for gifting via sms/email/facebook");
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(e3);
                         a(1);
                         this.i.a(7);
                         a(false);
@@ -814,7 +814,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
 
     @Override // com.bionicpanda.aquapets.utilities.BPListActivity, com.bionicpanda.aquapets.utilities.f
     public void a(int i, String str, JSONObject jSONObject, String str2) {
-        com.bionicpanda.aquapets.utilities.c.c(String.format("GiftingActivity - Network Failure: err(%d) MSG=%s BODY=%s", Integer.valueOf(i), str, jSONObject));
+        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GiftingActivity - Network Failure: err(%d) MSG=%s BODY=%s", Integer.valueOf(i), str, jSONObject));
         switch (i) {
             case 50000:
                 a(1);
@@ -826,8 +826,8 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b bVar = null;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog bVar = null;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 1:
                 cVar.b(this.k.getString(R.string.gifting_networkfail_title)).a(this.k.getString(R.string.gifting_networkfail_text)).a(this.k.getDrawable(R.drawable.icon_character_crying));
@@ -925,7 +925,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
 
     @Override // android.app.Activity
     protected void onPrepareDialog(int i, Dialog dialog) {
-        com.bionicpanda.aquapets.widgets.b bVar = (com.bionicpanda.aquapets.widgets.b) dialog;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog bVar = (com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog;
         switch (i) {
             case 4:
                 bVar.c(String.format(this.k.getString(R.string.gifting_lowlevel_text), Integer.valueOf(this.z)));
@@ -947,12 +947,12 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 break;
             case 10:
                 this.W = true;
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(String.format(this.k.getString(R.string.rodshop_nocurrency_title), this.D.get(this.C[this.T]).i()));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.k.getString(R.string.rodshop_nocurrency_text), this.D.get(this.C[this.T]).i()));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.k.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(String.format(this.k.getString(R.string.rodshop_nocurrency_title), this.D.get(this.C[this.T]).i()));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.k.getString(R.string.rodshop_nocurrency_text), this.D.get(this.C[this.T]).i()));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.k.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
                 bVar.b(ay.a());
                 bVar.c(ay.b());
                 bVar.a(this.k.getDrawable(this.k.getIdentifier(ay.c(), "drawable", getPackageName())));
@@ -1082,9 +1082,9 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             startActivity(new Intent(getApplicationContext(), (Class<?>) CurrencyShopActivity.class).addFlags(65536));
         }
         if (R && !at.a(this.N)) {
-            com.bionicpanda.aquapets.utilities.c.a("*****************************", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("Arrived here!!!!  !!!!!! !!!!", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("*****************************", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("*****************************", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Arrived here!!!!  !!!!!! !!!!", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("*****************************", new Object[0]);
             if (!a(com.bionicpanda.aquapets.game.ae.d(this.N).get(0))) {
                 a(7);
             }
@@ -1180,7 +1180,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 j.pearls -= j;
                 e(-j);
             }
-            com.bionicpanda.aquapets.utilities.a.a("Gift Purchase", afVar.a(), afVar.i(), afVar.j());
+            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Gift Purchase", afVar.a(), afVar.i(), afVar.j());
         }
     }
 

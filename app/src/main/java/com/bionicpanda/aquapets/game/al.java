@@ -13,7 +13,7 @@ public class al extends AsyncTask<Void, Void, Void> {
     private a.a.e b;
     private a.a.d c;
 
-    public al(Context context, a.a.d dVar, a.a.e eVar) {
+    public al(Context context, a.a.TextureLoader textureLoaderVar, a.a.TextureAtlas textureAtlasVar) {
         this.f268a = context;
         this.c = dVar;
         this.b = eVar;
@@ -24,13 +24,13 @@ public class al extends AsyncTask<Void, Void, Void> {
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public Void doInBackground(Void... voidArr) {
         try {
-            com.bionicpanda.aquapets.utilities.c.a("Retrieving request token from Google servers", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Retrieving request token from Google servers", new Object[0]);
             String a2 = this.b.a(this.c, "aquapets://callback");
-            com.bionicpanda.aquapets.utilities.c.a("Popping a browser with the authorize URL : " + a2, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Popping a browser with the authorize URL : " + a2, new Object[0]);
             this.f268a.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(a2)).setFlags(1610612740));
             return null;
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("Error during OAUth retrieve request token: " + e.toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Error during OAUth retrieve request token: " + e.toString(), new Object[0]);
             return null;
         }
     }

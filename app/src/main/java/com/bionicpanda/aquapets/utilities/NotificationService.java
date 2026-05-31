@@ -34,7 +34,7 @@ public class NotificationService extends Service {
     protected static PlayerData c;
     private static NotificationManager g;
     private static Notification i;
-    private static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> j;
+    private static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> j;
     private static List<String> m;
     private static al n;
     private static boolean o;
@@ -105,10 +105,10 @@ public class NotificationService extends Service {
         c.b("SERVICE CREATED!!!!!! " + SystemClock.elapsedRealtime() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.e, new Object[0]);
         c.b("****************", new Object[0]);
         j = new ConcurrentHashMap<>();
-        o = com.bionicpanda.aquapets.servercommunication.g.h() == -1;
+        o = com.bionicpanda.aquapets.servercommunication.SessionState.h() == -1;
     }
 
-    public static void a(String str, com.bionicpanda.aquapets.servercommunication.a aVar) {
+    public static void a(String str, com.bionicpanda.aquapets.servercommunication.ServerEvent aVar) {
         c.c(String.format("Registering Event: %s (%s)", str, aVar.toString()));
         j.put(str, aVar);
     }
@@ -118,7 +118,7 @@ public class NotificationService extends Service {
         j.remove(str);
     }
 
-    public static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> a() {
+    public static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> a() {
         return j;
     }
 
@@ -141,27 +141,27 @@ public class NotificationService extends Service {
             c.b("CHECKING NOTIFICATIONS A", new Object[0]);
             if (b == null) {
                 if (!o) {
-                    com.bionicpanda.aquapets.servercommunication.m.a(bPApplication, n, c);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a(bPApplication, n, c);
                 } else {
                     if (c.notifyFriendRequests) {
                         k++;
                         c.b("Sending get friend requests", new Object[0]);
-                        com.bionicpanda.aquapets.servercommunication.m.d(bPApplication, n);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.d(bPApplication, n);
                     }
                     if (c.notifyRequestsAccepted) {
                         k++;
                         c.b("Sending get accepted friend requests", new Object[0]);
-                        com.bionicpanda.aquapets.servercommunication.m.a(bPApplication, n);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.a(bPApplication, n);
                     }
                     if (c.notifyGiftsReceived) {
                         k++;
                         c.b("Sending get gift notifications", new Object[0]);
-                        com.bionicpanda.aquapets.servercommunication.m.f(bPApplication, n);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.f(bPApplication, n);
                     }
                     if (c.notifyMessageReceived) {
                         k++;
                         c.b("Sending get messages notifications", new Object[0]);
-                        com.bionicpanda.aquapets.servercommunication.m.k(bPApplication, n, com.bionicpanda.aquapets.servercommunication.g.d());
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.k(bPApplication, n, com.bionicpanda.aquapets.servercommunication.SessionState.d());
                     }
                 }
             }

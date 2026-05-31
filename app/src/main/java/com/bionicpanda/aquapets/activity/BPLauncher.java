@@ -62,7 +62,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         String str;
         super.onCreate(bundle);
         this.m = BPApplication.b();
-        com.bionicpanda.aquapets.utilities.a.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
         as.a(this, false);
         FlurryAgent.onStartSession(this, "SF8WFZVDN8HF266R2TX9");
         f55a = false;
@@ -73,7 +73,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         k = false;
         ((WifiManager) getSystemService(TapjoyConstants.TJC_CONNECTION_TYPE_WIFI)).getConnectionInfo().getMacAddress();
         setContentView(R.layout.main);
-        com.bionicpanda.aquapets.utilities.c.a("CREATION OF BPLAUNCHER", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("CREATION OF BPLAUNCHER", new Object[0]);
         this.c = (ImageView) findViewById(R.id.titleImage);
         this.e = (ImageView) findViewById(R.id.tapStart);
         this.f = (ProgressBar) findViewById(R.id.loadProgress);
@@ -103,7 +103,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
                 jSONObject.put("Medium", b.referrerMedium);
                 jSONObject.put("Campaign", b.referrerCampaign);
                 jSONObject.put("Source", b.referrerSource);
-                com.bionicpanda.aquapets.utilities.a.a("Install", jSONObject);
+                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install", jSONObject);
             } catch (JSONException e) {
                 e.printStackTrace();
             }
@@ -122,44 +122,44 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         } catch (Exception e2) {
             str = null;
         }
-        String c = com.bionicpanda.aquapets.servercommunication.g.c();
+        String c = com.bionicpanda.aquapets.servercommunication.SessionState.c();
         if (c.startsWith("@")) {
             c = "<Unregistered>";
         }
         String str2 = sharedPreferences.getString("utm_source", PlayerData.csf) + "-" + sharedPreferences.getString("utm_medium", PlayerData.csf);
-        com.bionicpanda.aquapets.utilities.a.a("Install Year-Month-Day", calendar.get(1) + "-" + (calendar.get(2) + 1) + "-" + (calendar.get(5) + 1));
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install Year-Month-Day", calendar.get(1) + "-" + (calendar.get(2) + 1) + "-" + (calendar.get(5) + 1));
         if (str2.equals("-")) {
             str2 = PlayerData.csf;
         }
-        com.bionicpanda.aquapets.utilities.a.a("Install Source-Medium", str2);
-        com.bionicpanda.aquapets.utilities.a.a("Player Name", c);
-        com.bionicpanda.aquapets.utilities.a.a("Player Level", this.m.level);
-        com.bionicpanda.aquapets.utilities.a.a("APK Version", str);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install Source-Medium", str2);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Name", c);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", this.m.level);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("APK Version", str);
         try {
             JSONObject jSONObject2 = new JSONObject();
             jSONObject2.put("Date", new Date(System.currentTimeMillis()).toString());
-            com.bionicpanda.aquapets.utilities.a.a("Play Session", jSONObject2);
+            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Play Session", jSONObject2);
         } catch (JSONException e3) {
-            com.bionicpanda.aquapets.utilities.c.c("Error when attempting to track event: %s", "Play Session");
-            com.bionicpanda.aquapets.utilities.c.c(e3);
+            com.bionicpanda.aquapets.utilities.LogUtil.c("Error when attempting to track event: %s", "Play Session");
+            com.bionicpanda.aquapets.utilities.LogUtil.c(e3);
         }
-        if (!at.a(com.bionicpanda.aquapets.servercommunication.g.a())) {
-            com.bionicpanda.aquapets.utilities.c.c("ATTEMPTING TOKEN RETRIEVAL!!");
-            com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, this.m);
+        if (!at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
+            com.bionicpanda.aquapets.utilities.LogUtil.c("ATTEMPTING TOKEN RETRIEVAL!!");
+            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, this.m);
         }
-        if (at.a(com.bionicpanda.aquapets.servercommunication.g.a()) && !at.a(b.giftId)) {
-            b.addClaimableToRegistry(new com.bionicpanda.aquapets.servercommunication.f());
+        if (at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a()) && !at.a(b.giftId)) {
+            b.addClaimableToRegistry(new com.bionicpanda.aquapets.servercommunication.ServerErrorEvent());
         }
         ay.a(getApplicationContext().getResources().getBoolean(R.bool.is_device_kindle));
-        com.bionicpanda.aquapets.servercommunication.m.g((BPApplication) getApplication(), this);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.g((BPApplication) getApplication(), this);
     }
 
     private void c() {
         long currentTimeMillis = System.currentTimeMillis();
         long j2 = currentTimeMillis - this.m.lastSessionRecorded;
-        com.bionicpanda.aquapets.utilities.c.a("TRACKING SESSION A " + j2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + PlayerData.SESSION_INCREMENT, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TRACKING SESSION A " + j2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + PlayerData.SESSION_INCREMENT, new Object[0]);
         if (j2 / TapjoyConstants.RESUME_TOTAL_TIME > 0) {
-            com.bionicpanda.aquapets.utilities.c.a("TRACKING SESSION", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("TRACKING SESSION", new Object[0]);
             Date date = new Date(currentTimeMillis);
             Date date2 = new Date(this.m.lastSessionRecorded);
             boolean z = date.getDate() > date2.getDate();
@@ -171,11 +171,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
             }
             if (z) {
                 if (this.m.lastSessionRecorded == 0) {
-                    com.bionicpanda.aquapets.utilities.c.a("First session ever", new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("First session ever", new Object[0]);
                     this.m.firstSessionEverRecorded = currentTimeMillis;
                     BPApplication.o = new Date(this.m.firstSessionEverRecorded);
                 } else {
-                    com.bionicpanda.aquapets.utilities.c.a("New session for today", new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("New session for today", new Object[0]);
                     BPApplication.h = true;
                 }
                 this.m.lastSessionRecorded = currentTimeMillis;
@@ -192,11 +192,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     @Override // android.app.Activity, android.view.Window.Callback
     public void onWindowFocusChanged(boolean z) {
         if (z) {
-            com.bionicpanda.aquapets.utilities.c.a("BREAK 4", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("BREAK 4", new Object[0]);
             try {
                 this.l.start();
             } catch (Exception e) {
-                com.bionicpanda.aquapets.utilities.c.a(e.toString(), new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(e.toString(), new Object[0]);
             }
         }
     }
@@ -210,7 +210,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     @Override // android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        com.bionicpanda.aquapets.utilities.c.a("DESTROYING BPLAUNCHER", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("DESTROYING BPLAUNCHER", new Object[0]);
     }
 
     @Override // android.app.Activity
@@ -225,10 +225,10 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     }
 
     private void e() {
-        com.bionicpanda.aquapets.utilities.c.a("ANIMATION COMPLETE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ANIMATION COMPLETE", new Object[0]);
         f55a = true;
         f();
-        com.bionicpanda.aquapets.utilities.c.a("MAIN LOGO COMPLETED -" + com.bionicpanda.aquapets.servercommunication.g.a() + "-" + com.bionicpanda.aquapets.servercommunication.g.a().length(), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("MAIN LOGO COMPLETED -" + com.bionicpanda.aquapets.servercommunication.SessionState.a() + "-" + com.bionicpanda.aquapets.servercommunication.SessionState.a().length(), new Object[0]);
         this.b.setVisibility(4);
         this.c.setVisibility(0);
         if (!i) {
@@ -236,19 +236,19 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
             this.d.setVisibility(0);
         }
         this.d.setTextColor(-15132304);
-        com.bionicpanda.aquapets.utilities.c.a("***********BACKGROUND SHOULD BE SET, SPINNER IN FOREGROUND", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("***********BACKGROUND SHOULD BE SET, SPINNER IN FOREGROUND", new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void f() {
-        com.bionicpanda.aquapets.utilities.c.c(j + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.g.a().length());
+        com.bionicpanda.aquapets.utilities.LogUtil.c(j + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.SessionState.a().length());
         if (j && f55a && k) {
-            if (g || com.bionicpanda.aquapets.servercommunication.g.a().length() <= 0) {
+            if (g || com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0) {
                 i = true;
                 this.f.setVisibility(4);
                 this.d.setVisibility(4);
                 this.e.setVisibility(0);
-                com.bionicpanda.aquapets.utilities.c.a("*************SETTING THINGS TO INVISIBLE", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("*************SETTING THINGS TO INVISIBLE", new Object[0]);
             }
         }
     }
@@ -268,7 +268,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
             toast.setDuration(1);
             toast.show();
         }
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO START GAME", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO START GAME", new Object[0]);
         this.b.clearAnimation();
         this.b = null;
         this.l = null;
@@ -283,14 +283,14 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         if (i) {
             a();
         } else {
-            com.bionicpanda.aquapets.utilities.c.a("CLICKY HERE!", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("CLICKY HERE!", new Object[0]);
             e();
         }
     }
 
     @Override // android.view.animation.Animation.AnimationListener
     public void onAnimationEnd(Animation animation) {
-        com.bionicpanda.aquapets.utilities.c.a("animation ended", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("animation ended", new Object[0]);
         e();
     }
 
@@ -305,15 +305,15 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     @Override // com.bionicpanda.aquapets.utilities.f
     public void a(int i2, String str, JSONObject jSONObject) {
         AnonymousClass1 anonymousClass1 = null;
-        com.bionicpanda.aquapets.utilities.c.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
-        com.bionicpanda.aquapets.utilities.c.c("NO ERROR, needToStartRegistration = " + h);
+        com.bionicpanda.aquapets.utilities.LogUtil.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("NO ERROR, needToStartRegistration = " + h);
         if (20000 == i2 && str.equalsIgnoreCase("bpapi_sales_success")) {
             if (jSONObject != null) {
                 new b(this).execute(jSONObject.toString());
             }
         } else {
             if (!"bpapi_success_get_friend_list".equalsIgnoreCase(str)) {
-                com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), null);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), null);
             }
             g = true;
             f();
@@ -322,15 +322,15 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     @Override // com.bionicpanda.aquapets.utilities.f
     public void a(int i2, String str, JSONObject jSONObject, String str2) {
-        com.bionicpanda.aquapets.utilities.c.c("ENCOUNTERING ERROR, needToStartRegistration = " + h);
-        com.bionicpanda.aquapets.utilities.c.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
-        com.bionicpanda.aquapets.utilities.c.a("network failure " + i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("ENCOUNTERING ERROR, needToStartRegistration = " + h);
+        com.bionicpanda.aquapets.utilities.LogUtil.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("network failure " + i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str, new Object[0]);
         switch (i2) {
             case 60004:
             case 60006:
-                if (!at.a(com.bionicpanda.aquapets.servercommunication.g.b()) && !at.a(com.bionicpanda.aquapets.servercommunication.g.a())) {
+                if (!at.a(com.bionicpanda.aquapets.servercommunication.SessionState.b()) && !at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                     h = true;
-                    com.bionicpanda.aquapets.servercommunication.g.a(true);
+                    com.bionicpanda.aquapets.servercommunication.SessionState.a(true);
                     break;
                 }
                 break;
@@ -347,7 +347,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     }
 
     public void b() {
-        com.bionicpanda.aquapets.utilities.c.a("LOAD DICTIONARIES FINISHED", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("LOAD DICTIONARIES FINISHED", new Object[0]);
         j = true;
         a((BPApplication) getApplication());
         this.n = null;
@@ -379,11 +379,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
                     value2.o = true;
                 }
             }
-            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.ab>> it3 = ((BPApplication) getApplication()).u().a().entrySet().iterator();
+            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it3 = ((BPApplication) getApplication()).u().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap3 = this.o.get(SalesDataModel.FOOD_MAP);
             while (it3.hasNext()) {
-                com.bionicpanda.aquapets.game.ab value3 = it3.next().getValue();
-                SaleItem saleItem3 = hashMap3.get(value3.f258a);
+                com.bionicpanda.aquapets.game.FishFoodItem value3 = it3.next().getValue();
+                SaleItem saleItem3 = hashMap3.get(value3.id);
                 value3.d = value3.c;
                 if (saleItem3 != null) {
                     value3.c = saleItem3.purchaseCost;

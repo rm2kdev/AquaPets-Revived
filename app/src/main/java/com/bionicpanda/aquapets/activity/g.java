@@ -36,7 +36,7 @@ class g extends AsyncTask<PurchaseUpdatesResponse, Void, Boolean> {
             return false;
         }
         for (String str : purchaseUpdatesResponse.getRevokedSkus()) {
-            com.bionicpanda.aquapets.utilities.c.d("Revoked Sku:" + str);
+            com.bionicpanda.aquapets.utilities.LogUtil.d("Revoked Sku:" + str);
             a2 = this.f236a.a(str);
             b.putBoolean(a2, false);
             b.commit();
@@ -55,7 +55,7 @@ class g extends AsyncTask<PurchaseUpdatesResponse, Void, Boolean> {
                 b.putString("offset", offset.toString());
                 b.commit();
                 if (purchaseUpdatesResponse.isMore()) {
-                    com.bionicpanda.aquapets.utilities.c.d("Initiating Another Purchase Updates with offset: " + offset.toString());
+                    com.bionicpanda.aquapets.utilities.LogUtil.d("Initiating Another Purchase Updates with offset: " + offset.toString());
                     PurchasingManager.initiatePurchaseUpdatesRequest(offset);
                 }
                 break;

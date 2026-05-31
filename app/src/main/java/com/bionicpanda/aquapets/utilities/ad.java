@@ -30,7 +30,7 @@ public class ad {
     boolean f = false;
     String g = PlayerData.csf;
     Context h;
-    com.a.a.a.a i;
+    com.a.a.a.FlurryAnalytics i;
     ServiceConnection j;
     int k;
     String l;

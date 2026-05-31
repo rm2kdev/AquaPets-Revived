@@ -4,7 +4,7 @@ import android.os.Bundle;
 import com.bionicpanda.aquapets.activity.SocialActivity;
 
 /* loaded from: classes.dex */
-public class aq extends d {
+public class aq extends FacebookLoginHelper {
     private SocialActivity d;
 
     public aq(SocialActivity socialActivity) {
@@ -12,7 +12,7 @@ public class aq extends d {
         this.d = socialActivity;
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.d
+    @Override // com.bionicpanda.aquapets.utilities.FacebookLoginHelper
     public void a(Bundle bundle) {
         if (!this.d.f()) {
             this.d.g();

@@ -62,15 +62,15 @@ public class aj {
                     if (xml.getName().equalsIgnoreCase("id")) {
                         String nextText = xml.nextText();
                         if (nextText.length() <= 1) {
-                            com.bionicpanda.aquapets.utilities.c.a("=========SINGLE CHARACTER FISH ID IN LOOT TABLE: " + nextText + "  " + i, new Object[0]);
+                            com.bionicpanda.aquapets.utilities.LogUtil.a("=========SINGLE CHARACTER FISH ID IN LOOT TABLE: " + nextText + "  " + i, new Object[0]);
                         }
                         arrayList.add(nextText);
                     }
                 }
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("FAILED TO LOAD LOOT TABLE:", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.b(e);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD LOOT TABLE:", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.b(e);
             e.printStackTrace();
         }
         return arrayList;

@@ -47,7 +47,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     private int J;
 
     /* renamed from: a, reason: collision with root package name */
-    com.bionicpanda.aquapets.widgets.e[] f61a;
+    com.bionicpanda.aquapets.widgets.CurrencyRowWidget[] f61a;
     AlphaAnimation b;
     AlphaAnimation c;
     AlphaAnimation d;
@@ -79,19 +79,19 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     ag i = new ag() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.3
         @Override // com.bionicpanda.aquapets.utilities.ag
         public void a(aj ajVar, an anVar) {
-            com.bionicpanda.aquapets.utilities.c.a("Purchase finished: " + ajVar + ", purchase: " + anVar, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Purchase finished: " + ajVar + ", purchase: " + anVar, new Object[0]);
             if (ajVar.c()) {
                 boolean unused = CurrencyShopActivity.C = false;
-                com.bionicpanda.aquapets.utilities.c.b("Error purchasing: ", ajVar);
+                com.bionicpanda.aquapets.utilities.LogUtil.b("Error purchasing: ", ajVar);
             } else {
                 if (!CurrencyShopActivity.this.a(anVar)) {
                     boolean unused2 = CurrencyShopActivity.C = false;
-                    com.bionicpanda.aquapets.utilities.c.b("Error purchasing. Authenticity verification failed.", new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.b("Error purchasing. Authenticity verification failed.", new Object[0]);
                     return;
                 }
-                com.bionicpanda.aquapets.utilities.c.a("Purchase successful.", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("Purchase successful.", new Object[0]);
                 if (anVar.a().equals(CurrencyShopActivity.this.E)) {
-                    com.bionicpanda.aquapets.utilities.c.a("Purchased Item is %s", CurrencyShopActivity.this.E);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("Purchased Item is %s", CurrencyShopActivity.this.E);
                     CurrencyShopActivity.this.F.a(anVar, CurrencyShopActivity.this.j);
                 }
             }
@@ -140,14 +140,14 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
                 int unused9 = CurrencyShopActivity.x = 6;
                 z = true;
             } else {
-                com.bionicpanda.aquapets.utilities.c.a("RETURNED UNKNOWN ITEM ID", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("RETURNED UNKNOWN ITEM ID", new Object[0]);
                 z = false;
             }
             if (z) {
                 CurrencyShopActivity.this.f(0);
                 CurrencyShopActivity.al.purchased = true;
                 ((BPApplication) CurrencyShopActivity.this.getApplication()).b(CurrencyShopActivity.al);
-                com.bionicpanda.aquapets.utilities.a.a("Google In-App Billing", a2, CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
+                com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Google In-App Billing", a2, CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
                 as.a(CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
             }
         }
@@ -184,14 +184,14 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         this.v = (Button) findViewById(R.id.freeButton);
         this.u = (Button) findViewById(R.id.vipfreeButton);
         this.s = (ProgressBar) findViewById(R.id.storeProgress);
-        this.f61a = new com.bionicpanda.aquapets.widgets.e[7];
+        this.f61a = new com.bionicpanda.aquapets.widgets.CurrencyRowWidget[7];
         for (int i2 = 0; i2 < this.f61a.length; i2++) {
             if (i2 <= 3) {
                 i = R.drawable.icon_pearl_big;
             } else {
                 i = R.drawable.icon_coin_big;
             }
-            this.f61a[i2] = new com.bionicpanda.aquapets.widgets.e(getApplicationContext(), i, String.format(this.am.getString(B[i2]), A[1][i2]), A[0][i2], A[1][i2], i2);
+            this.f61a[i2] = new com.bionicpanda.aquapets.widgets.CurrencyRowWidget(getApplicationContext(), i, String.format(this.am.getString(B[i2]), A[1][i2]), A[0][i2], A[1][i2], i2);
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
             layoutParams.addRule(5);
             if (this.l.getChildCount() > 0) {
@@ -239,12 +239,12 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         this.e.setAnimationListener(this);
         this.f.setAnimationListener(this);
         this.g.setAnimationListener(this);
-        com.bionicpanda.aquapets.utilities.c.a("OPENING CURRENCY STORE ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING CURRENCY STORE ACTIVITY DONE", new Object[0]);
         if (getResources().getBoolean(R.bool.is_device_kindle)) {
             this.G = new HashMap<>();
             H = getResources().getString(R.string.KINDLE_SKUS).replaceAll(MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR, PlayerData.csf).split(",");
             D = true;
-            com.bionicpanda.aquapets.utilities.c.d("called with skus: " + H.toString());
+            com.bionicpanda.aquapets.utilities.LogUtil.d("called with skus: " + H.toString());
             return;
         }
         q();
@@ -253,16 +253,16 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     private void q() {
         this.F = new com.bionicpanda.aquapets.utilities.ad(this, this.z);
         this.F.a(false);
-        com.bionicpanda.aquapets.utilities.c.a("Starting setup.", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Starting setup.", new Object[0]);
         this.F.a(new ah() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.1
             @Override // com.bionicpanda.aquapets.utilities.ah
             public void a(aj ajVar) {
-                com.bionicpanda.aquapets.utilities.c.a("Setup finished.", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("Setup finished.", new Object[0]);
                 if (!ajVar.b()) {
-                    com.bionicpanda.aquapets.utilities.c.a("Problem setting up in-app billing: " + ajVar, new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("Problem setting up in-app billing: " + ajVar, new Object[0]);
                     CurrencyShopActivity.this.f(3);
                 } else {
-                    com.bionicpanda.aquapets.utilities.c.a("Setup successful. Querying inventory.", new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("Setup successful. Querying inventory.", new Object[0]);
                     boolean unused = CurrencyShopActivity.D = true;
                 }
             }
@@ -279,10 +279,10 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        com.bionicpanda.aquapets.utilities.c.a("View: " + view, new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("Pearls Bigger: " + this.f61a[0], new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("View: " + view, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Pearls Bigger: " + this.f61a[0], new Object[0]);
         if (view == this.m) {
-            com.bionicpanda.aquapets.utilities.c.a("EXIT CURRENCY SHOP", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("EXIT CURRENCY SHOP", new Object[0]);
             this.ak.a(6);
             finish();
         }
@@ -341,7 +341,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         for (int i = 0; i < this.f61a.length; i++) {
             if (view == this.f61a[i]) {
                 PurchasingManager.initiatePurchaseRequest(H[i]);
-                com.bionicpanda.aquapets.utilities.c.d("initiatePurchaseRequest called with sku: " + H[i]);
+                com.bionicpanda.aquapets.utilities.LogUtil.d("initiatePurchaseRequest called with sku: " + H[i]);
                 return;
             }
         }
@@ -359,7 +359,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
                 case 4:
                 case 5:
                 case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
-                    com.bionicpanda.aquapets.utilities.c.a("***** Tried a credit card payment for goods ****", new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("***** Tried a credit card payment for goods ****", new Object[0]);
                     try {
                         this.F.a(this, this.E, 10001, this.i, al.getDeviceInfo());
                         break;
@@ -394,8 +394,8 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
             PurchasingManager.initiateGetUserIdRequest();
         }
         nGage.getInstance().getPendingRewards();
-        com.bionicpanda.aquapets.utilities.c.d("initiateGetUserIdRequest");
-        com.bionicpanda.aquapets.utilities.c.a("CURRENCY SHOP ON RESUME", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("initiateGetUserIdRequest");
+        com.bionicpanda.aquapets.utilities.LogUtil.a("CURRENCY SHOP ON RESUME", new Object[0]);
         al = BPApplication.b();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
@@ -421,15 +421,15 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
         switch (i) {
             case 0:
-                com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar.b(this.am.getString(R.string.currency_success)).a(this.am.getString(R.string.currency_purchase_success)).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
                 a2 = cVar.a();
                 break;
             case 1:
-                com.bionicpanda.aquapets.widgets.c cVar2 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar2 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar2.b(this.am.getString(R.string.bpapi_generic_failure_title)).a(this.am.getString(R.string.payment_failed)).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 a2 = cVar2.a();
                 break;
@@ -438,12 +438,12 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
                 a2 = null;
                 break;
             case 3:
-                com.bionicpanda.aquapets.widgets.c cVar3 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar3 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar3.b(this.am.getString(R.string.bpapi_generic_failure_title)).a(this.am.getString(R.string.payment_setup_failed)).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 a2 = cVar3.a();
                 break;
             case 4:
-                com.bionicpanda.aquapets.widgets.c cVar4 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar4 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar4.b(this.am.getString(R.string.reward_success)).a(String.format(this.am.getString(R.string.reward_received_amount), this.t)).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
                 a2 = cVar4.a();
                 break;
@@ -460,29 +460,29 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 0:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.currency_success));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.currency_purchase_success));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.currency_success));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.currency_purchase_success));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
                 break;
             case 1:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.payment_failed));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.payment_failed));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 2:
             default:
                 dialog = null;
                 break;
             case 3:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.payment_setup_failed));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.payment_setup_failed));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 4:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.reward_success));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.am.getString(R.string.reward_received_amount), this.t));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.reward_success));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.reward_received_amount), this.t));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_pearlcoin));
                 break;
         }
         if (dialog != null) {

@@ -29,13 +29,13 @@ public class PrepareTwitterOAuthActivity extends Activity {
             this.e = new a.a.a.a("SkHu6LESTetaqdVv7MoZ9w", "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao");
             this.f = new a.a.a.b("https://api.twitter.com/oauth/request_token", "https://api.twitter.com/oauth/access_token", "https://api.twitter.com/oauth/authorize");
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("Error creating consumer / provider in PrepareRequestTokenActivity", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Error creating consumer / provider in PrepareRequestTokenActivity", new Object[0]);
         }
         this.h = PlayerData.csf;
         if (getIntent().hasExtra(f162a)) {
             this.h = getIntent().getStringExtra(f162a);
         }
-        com.bionicpanda.aquapets.utilities.c.a("Starting task to retrieve request token.", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Starting task to retrieve request token.", new Object[0]);
         new al(this, this.e, this.f).execute(new Void[0]);
     }
 
@@ -57,8 +57,8 @@ public class PrepareTwitterOAuthActivity extends Activity {
         g = BPApplication.b();
         Uri data = intent.getData();
         if (data != null && data.getScheme().equals("aquapets")) {
-            com.bionicpanda.aquapets.utilities.c.a("Callback received : " + data, new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("Retrieving Access Token", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Callback received : " + data, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Retrieving Access Token", new Object[0]);
             new x(this).execute(data.getQueryParameter("oauth_verifier"));
         }
     }

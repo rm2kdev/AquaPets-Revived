@@ -21,14 +21,14 @@ public class l implements Request.Callback {
     public void onCompleted(Response response) {
         PlayerData playerData;
         PlayerData playerData2;
-        com.bionicpanda.aquapets.utilities.c.a("Facebook Upload complete" + response, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Facebook Upload complete" + response, new Object[0]);
         try {
             JSONObject innerJSONObject = response.getGraphObject().getInnerJSONObject();
             if (innerJSONObject.isNull("error") && innerJSONObject.has("id")) {
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a(" FB SUCCESS! ", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a("Saving album id: " + innerJSONObject.getString("id"), new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(" FB SUCCESS! ", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("Saving album id: " + innerJSONObject.getString("id"), new Object[0]);
                 playerData = GameMainMenuActivity.al;
                 playerData.bragAlbumID = innerJSONObject.getString("id");
                 BPApplication bPApplication = (BPApplication) this.f241a.getApplication();
@@ -36,14 +36,14 @@ public class l implements Request.Callback {
                 bPApplication.b(playerData2);
                 this.f241a.aK();
             } else {
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a(" FB ERROR ", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(" FB ERROR ", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 this.f241a.ar.post(this.f241a.ai);
             }
         } catch (JSONException e) {
-            com.bionicpanda.aquapets.utilities.c.a("JSON Error in response", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("Error: " + e.getMessage(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("JSON Error in response", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Error: " + e.getMessage(), new Object[0]);
             this.f241a.ar.post(this.f241a.ah);
         }
     }

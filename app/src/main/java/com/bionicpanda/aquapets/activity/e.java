@@ -30,7 +30,7 @@ class e extends AsyncTask<ItemDataResponse, Void, Void> {
             case SUCCESSFUL_WITH_UNAVAILABLE_SKUS:
                 Iterator<String> it = itemDataResponse.getUnavailableSkus().iterator();
                 while (it.hasNext()) {
-                    com.bionicpanda.aquapets.utilities.c.d("Unavailable SKU:" + it.next());
+                    com.bionicpanda.aquapets.utilities.LogUtil.d("Unavailable SKU:" + it.next());
                 }
                 break;
             case SUCCESSFUL:
@@ -42,7 +42,7 @@ class e extends AsyncTask<ItemDataResponse, Void, Void> {
         Iterator<String> it2 = itemData.keySet().iterator();
         while (it2.hasNext()) {
             Item item = itemData.get(it2.next());
-            com.bionicpanda.aquapets.utilities.c.d(String.format("Item: %s\n Type: %s\n SKU: %s\n Price: %s\n Description: %s\n", item.getTitle(), item.getItemType(), item.getSku(), item.getPrice(), item.getDescription()));
+            com.bionicpanda.aquapets.utilities.LogUtil.d(String.format("Item: %s\n Type: %s\n SKU: %s\n Price: %s\n Description: %s\n", item.getTitle(), item.getItemType(), item.getSku(), item.getPrice(), item.getDescription()));
         }
         return null;
     }

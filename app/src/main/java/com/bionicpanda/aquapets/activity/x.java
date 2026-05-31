@@ -66,7 +66,7 @@ class x extends AsyncTask<String, Void, Void> {
             aVar4.a(a2, b);
             return null;
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("OAuth - Access Token Retrieval Error: " + e.toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("OAuth - Access Token Retrieval Error: " + e.toString(), new Object[0]);
             TankShareActivity.c = true;
             return null;
         }

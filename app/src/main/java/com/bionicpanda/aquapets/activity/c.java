@@ -26,44 +26,44 @@ public class c extends BasePurchasingObserver {
 
     @Override // com.amazon.inapp.purchasing.BasePurchasingObserver, com.amazon.inapp.purchasing.PurchasingObserver
     public void onSdkAvailable(boolean z) {
-        com.bionicpanda.aquapets.utilities.c.d("onSdkAvailable recieved: Response -" + z);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onSdkAvailable recieved: Response -" + z);
         PurchasingManager.initiateGetUserIdRequest();
     }
 
     @Override // com.amazon.inapp.purchasing.BasePurchasingObserver, com.amazon.inapp.purchasing.PurchasingObserver
     public void onGetUserIdResponse(GetUserIdResponse getUserIdResponse) {
-        com.bionicpanda.aquapets.utilities.c.d("onGetUserIdResponse recieved: Response -" + getUserIdResponse);
-        com.bionicpanda.aquapets.utilities.c.d("RequestId:" + getUserIdResponse.getRequestId());
-        com.bionicpanda.aquapets.utilities.c.d("IdRequestStatus:" + getUserIdResponse.getUserIdRequestStatus());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onGetUserIdResponse recieved: Response -" + getUserIdResponse);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("RequestId:" + getUserIdResponse.getRequestId());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("IdRequestStatus:" + getUserIdResponse.getUserIdRequestStatus());
         new d(this, null).execute(getUserIdResponse);
     }
 
     @Override // com.amazon.inapp.purchasing.BasePurchasingObserver, com.amazon.inapp.purchasing.PurchasingObserver
     public void onItemDataResponse(ItemDataResponse itemDataResponse) {
-        com.bionicpanda.aquapets.utilities.c.d("onItemDataResponse recieved");
-        com.bionicpanda.aquapets.utilities.c.d("ItemDataRequestStatus" + itemDataResponse.getItemDataRequestStatus());
-        com.bionicpanda.aquapets.utilities.c.d("ItemDataRequestId" + itemDataResponse.getRequestId());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onItemDataResponse recieved");
+        com.bionicpanda.aquapets.utilities.LogUtil.d("ItemDataRequestStatus" + itemDataResponse.getItemDataRequestStatus());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("ItemDataRequestId" + itemDataResponse.getRequestId());
         new e(this, null).execute(itemDataResponse);
     }
 
     @Override // com.amazon.inapp.purchasing.BasePurchasingObserver, com.amazon.inapp.purchasing.PurchasingObserver
     public void onPurchaseResponse(PurchaseResponse purchaseResponse) {
-        com.bionicpanda.aquapets.utilities.c.d("onPurchaseResponse recieved");
-        com.bionicpanda.aquapets.utilities.c.d("PurchaseRequestStatus:" + purchaseResponse.getPurchaseRequestStatus());
-        new f(this, null).execute(purchaseResponse);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onPurchaseResponse recieved");
+        com.bionicpanda.aquapets.utilities.LogUtil.d("PurchaseRequestStatus:" + purchaseResponse.getPurchaseRequestStatus());
+        new AmazonPurchaseTask(this, null).execute(purchaseResponse);
     }
 
     @Override // com.amazon.inapp.purchasing.BasePurchasingObserver, com.amazon.inapp.purchasing.PurchasingObserver
     public void onPurchaseUpdatesResponse(PurchaseUpdatesResponse purchaseUpdatesResponse) {
-        com.bionicpanda.aquapets.utilities.c.d("onPurchaseUpdatesRecived recieved: Response -" + purchaseUpdatesResponse);
-        com.bionicpanda.aquapets.utilities.c.d("PurchaseUpdatesRequestStatus:" + purchaseUpdatesResponse.getPurchaseUpdatesRequestStatus());
-        com.bionicpanda.aquapets.utilities.c.d("RequestID:" + purchaseUpdatesResponse.getRequestId());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onPurchaseUpdatesRecived recieved: Response -" + purchaseUpdatesResponse);
+        com.bionicpanda.aquapets.utilities.LogUtil.d("PurchaseUpdatesRequestStatus:" + purchaseUpdatesResponse.getPurchaseUpdatesRequestStatus());
+        com.bionicpanda.aquapets.utilities.LogUtil.d("RequestID:" + purchaseUpdatesResponse.getRequestId());
         new g(this, null).execute(purchaseUpdatesResponse);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(Receipt receipt) {
-        com.bionicpanda.aquapets.utilities.c.d(String.format("Receipt: ItemType: %s Sku: %s SubscriptionPeriod: %s", receipt.getItemType(), receipt.getSku(), receipt.getSubscriptionPeriod()));
+        com.bionicpanda.aquapets.utilities.LogUtil.d(String.format("Receipt: ItemType: %s Sku: %s SubscriptionPeriod: %s", receipt.getItemType(), receipt.getSku(), receipt.getSubscriptionPeriod()));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

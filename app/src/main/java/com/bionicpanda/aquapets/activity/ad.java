@@ -21,7 +21,7 @@ public class ad implements Request.Callback {
         PlayerData playerData2;
         PlayerData playerData3;
         boolean z = true;
-        com.bionicpanda.aquapets.utilities.c.a("Facebook Upload complete" + response, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Facebook Upload complete" + response, new Object[0]);
         try {
             if (response.getGraphObject().getInnerJSONObject().isNull("error")) {
                 Date date = new Date(System.currentTimeMillis());
@@ -37,13 +37,13 @@ public class ad implements Request.Callback {
                     playerData3.facebookNumPosts++;
                 }
                 this.f228a.a(this.f228a.h);
-                com.bionicpanda.aquapets.utilities.a.c("Facebook");
+                com.bionicpanda.aquapets.utilities.FlurryAnalytics.c("Facebook");
                 return;
             }
             this.f228a.a(this.f228a.j);
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("JSON Error in response", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("Error: " + e.getMessage(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("JSON Error in response", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Error: " + e.getMessage(), new Object[0]);
             this.f228a.a(this.f228a.i);
         }
     }

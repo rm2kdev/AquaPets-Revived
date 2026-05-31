@@ -15,22 +15,22 @@ public class o implements Request.Callback {
 
     @Override // com.facebook.Request.Callback
     public void onCompleted(Response response) {
-        com.bionicpanda.aquapets.utilities.c.a("Facebook Upload complete" + response, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Facebook Upload complete" + response, new Object[0]);
         try {
             if (response.getGraphObject().getInnerJSONObject().isNull("error")) {
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a(" FB SUCCESS! ", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(" FB SUCCESS! ", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 this.f244a.ar.post(this.f244a.ag);
             } else {
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a(" FB ERROR ", new Object[0]);
-                com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a(" FB ERROR ", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 this.f244a.ar.post(this.f244a.ai);
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("JSON Error in response", new Object[0]);
-            com.bionicpanda.aquapets.utilities.c.a("Error: " + e.getMessage(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("JSON Error in response", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Error: " + e.getMessage(), new Object[0]);
             this.f244a.ar.post(this.f244a.ah);
         }
     }

@@ -37,7 +37,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> H;
     private w I;
     private com.bionicpanda.aquapets.game.FishDefinition J;
-    private com.bionicpanda.aquapets.widgets.m K;
+    private com.bionicpanda.aquapets.widgets.TankManageFishRowWidget K;
     private int N;
     private int O;
     AlphaAnimation e;
@@ -50,7 +50,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     private RelativeLayout l;
     private ImageView m;
     private ImageView n;
-    private com.bionicpanda.aquapets.game.f o;
+    private com.bionicpanda.aquapets.game.ScreenshotHelper o;
     private ar p;
     private TextView q;
     private TextView r;
@@ -80,16 +80,16 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        com.bionicpanda.aquapets.utilities.c.a("CREATE TANK 1", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("CREATE TANK 1", new Object[0]);
         setContentView(R.layout.tankmanagement);
         this.l = (RelativeLayout) findViewById(R.id.tankMenu);
         this.x = BPApplication.b();
         d();
         this.p = ((BPApplication) getApplication()).j;
-        com.bionicpanda.aquapets.utilities.c.a("OPENING MANAGE TANK STORE ACTIVITY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING MANAGE TANK STORE ACTIVITY", new Object[0]);
         this.y = getApplicationContext().getResources();
         this.z = (ProgressBar) findViewById(R.id.TankContents);
-        com.bionicpanda.aquapets.utilities.c.a("TANK BAR " + this.x.getTankContentsSize() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.x.getMaxTank(), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TANK BAR " + this.x.getTankContentsSize() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.x.getMaxTank(), new Object[0]);
         this.z.setMax(this.x.getMaxTank());
         this.z.setProgress(0);
         this.z.setProgress(this.x.getTankContentsSize());
@@ -154,13 +154,13 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         if (this.x.needRunOneTimeTutorial(4)) {
             ay.a(10);
             this.x.setTutorialState(4);
-            com.bionicpanda.aquapets.utilities.c.a("OPENING TUTORIAL! 4", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING TUTORIAL! 4", new Object[0]);
             ((BPApplication) getApplication()).b(this.x);
             a(99);
         } else {
-            com.bionicpanda.aquapets.utilities.c.a("NOT OPENING TUTORIAL " + this.x.needRunOneTimeTutorial(1), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("NOT OPENING TUTORIAL " + this.x.needRunOneTimeTutorial(1), new Object[0]);
         }
-        com.bionicpanda.aquapets.utilities.c.a("OPENING MANAGE TANK STORE ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING MANAGE TANK STORE ACTIVITY DONE", new Object[0]);
         this.F = (ImageView) findViewById(R.id.tankSelectorArrow);
         this.F.setOnClickListener(this);
         if (this.x.getTanks().size() > 1) {
@@ -183,7 +183,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 ((ViewGroup) view).removeAllViews();
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("UNBIND FAILED" + e.getMessage());
+            com.bionicpanda.aquapets.utilities.LogUtil.a("UNBIND FAILED" + e.getMessage());
         }
     }
 
@@ -200,7 +200,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         if (this.x.musicOn && hasWindowFocus()) {
             this.o.a();
         }
-        com.bionicpanda.aquapets.utilities.c.a(String.format("manage tank resume - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("manage tank resume - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
     }
 
     @Override // android.app.Activity, android.view.Window.Callback
@@ -217,7 +217,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         this.q.setText(PlayerData.csf + this.x.coins);
         this.w.setText(PlayerData.csf + (this.x.level + 1));
         b();
-        com.bionicpanda.aquapets.utilities.c.a("TANK BAR " + this.x.getTankContentsSize() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.x.getMaxTank(), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TANK BAR " + this.x.getTankContentsSize() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.x.getMaxTank(), new Object[0]);
     }
 
     public void b() {
@@ -233,7 +233,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void e() {
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO POPULATE FISH LIST", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO POPULATE FISH LIST", new Object[0]);
         this.x = BPApplication.b();
         Iterator it = ((HashMap) this.x.getFishInventory()).entrySet().iterator();
         this.H = new ArrayList<>();
@@ -259,7 +259,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 break;
         }
         this.H.iterator();
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO POPULATE FISH LIST A", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO POPULATE FISH LIST A", new Object[0]);
         this.I = new w(getApplicationContext(), this);
         setListAdapter(this.I);
     }
@@ -361,8 +361,8 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 2:
                 cVar.b(this.y.getString(R.string.managetank_noroom_title)).a(this.y.getString(this.x.getMaxTank() < 50 ? R.string.managetank_noroom_copy_default : R.string.managetank_noroom_copy_maxed)).a(this.y.getDrawable(R.drawable.icon_character_crying));
@@ -382,14 +382,14 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                         ManageTankActivity.this.a();
                         dialogInterface.dismiss();
                         ManageTankActivity.this.p.a(5);
-                        com.bionicpanda.aquapets.utilities.c.a("TANK SIZE: " + ManageTankActivity.this.x.getTank().size(), new Object[0]);
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("TANK SIZE: " + ManageTankActivity.this.x.getTank().size(), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.y.getString(R.string.button_no), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.5
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                         ManageTankActivity.this.p.a(6);
                     }
                 });
@@ -402,13 +402,13 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         ManageTankActivity.this.c();
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.y.getString(R.string.button_no), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.3
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                         ManageTankActivity.this.p.a(6);
                     }
                 });
@@ -423,7 +423,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                         ManageTankActivity.this.M = true;
                         dialogInterface.dismiss();
                         ManageTankActivity.this.p.a(5);
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.y.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.1
                     @Override // android.content.DialogInterface.OnClickListener
@@ -431,7 +431,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                         ay.e();
                         ManageTankActivity.this.M = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                         ManageTankActivity.this.p.a(6);
                     }
                 });
@@ -454,27 +454,27 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 2:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.y.getString(R.string.managetank_noroom_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.y.getString(this.x.getMaxTank() < 50 ? R.string.managetank_noroom_copy_default : R.string.managetank_noroom_copy_maxed));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.y.getString(R.string.managetank_noroom_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.y.getString(this.x.getMaxTank() < 50 ? R.string.managetank_noroom_copy_default : R.string.managetank_noroom_copy_maxed));
                 break;
             case 3:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.y.getString(R.string.achievement_goal_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.y.getString(R.string.achievement_goal_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
                 this.p.a(4);
                 break;
             case 4:
                 break;
             case 5:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.y.getString(R.string.managetank_confirmsale_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.y.getString(R.string.managetank_confirmsale_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName())));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.y.getDrawable(this.y.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(ay.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -495,7 +495,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         if (this.o != null) {
             this.o.d();
         }
-        com.bionicpanda.aquapets.utilities.c.a(String.format("manage tank pause - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("manage tank pause - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
     }
 
     @Override // android.app.Activity
@@ -509,7 +509,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         super.onStop();
         ((BPApplication) getApplication()).b(this.x);
         this.I = null;
-        com.bionicpanda.aquapets.utilities.c.a(String.format("manage tank stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("manage tank stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
         FlurryAgent.onEndSession(this);
     }
 
@@ -517,9 +517,9 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     public void onDestroy() {
         super.onDestroy();
         ((BPApplication) getApplication()).b(this.x);
-        com.bionicpanda.aquapets.utilities.c.a(String.format("manage tank destroy - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("manage tank destroy - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1024))));
         a(this.l);
-        com.bionicpanda.aquapets.utilities.c.a("Unbind finished");
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Unbind finished");
     }
 
     @Override // android.app.Activity, android.view.KeyEvent.Callback

@@ -40,12 +40,12 @@ public class az {
                 try {
                     jSONObject = jSONArray.getJSONObject(i);
                     String string = jSONObject.getString(PropertyConfiguration.USER);
-                    z2 = (string == null || !string.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.d())) ? z : true;
+                    z2 = (string == null || !string.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.d())) ? z : true;
                 } catch (Exception e2) {
                     e = e2;
                 }
                 try {
-                    n nVar = new n(jSONObject.getString("uuid"), Long.valueOf(jSONObject.getLong(TapjoyConstants.TJC_TIMESTAMP) * 1000), jSONObject.getString(com.bionicpanda.aquapets.servercommunication.i.JSON_BODY_TAG), jSONObject.getString("commenter"), jSONObject.getString("icon"));
+                    n nVar = new n(jSONObject.getString("uuid"), Long.valueOf(jSONObject.getLong(TapjoyConstants.TJC_TIMESTAMP) * 1000), jSONObject.getString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_BODY_TAG), jSONObject.getString("commenter"), jSONObject.getString("icon"));
                     if (!f283a.contains(nVar)) {
                         f283a.add(nVar);
                     }

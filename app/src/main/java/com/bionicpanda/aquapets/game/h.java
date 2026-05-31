@@ -55,7 +55,7 @@ public class h extends org.anddev.andengine.d.a {
         try {
             return Bitmap.createBitmap(iArr2, i3, i4, Bitmap.Config.ARGB_8888);
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.b(e);
+            com.bionicpanda.aquapets.utilities.LogUtil.b(e);
             return null;
         } catch (OutOfMemoryError e2) {
             return Bitmap.createBitmap(iArr2, i3, i4, Bitmap.Config.RGB_565);

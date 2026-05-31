@@ -16,12 +16,12 @@ class p extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: collision with root package name */
     WeakReference<Context> f245a;
     WeakReference<GameMainMenuActivity> b;
-    ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> c;
+    ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> c;
 
     private p() {
     }
 
-    public void a(Context context, GameMainMenuActivity gameMainMenuActivity, ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.a> concurrentHashMap) {
+    public void a(Context context, GameMainMenuActivity gameMainMenuActivity, ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> concurrentHashMap) {
         this.f245a = new WeakReference<>(context);
         this.b = new WeakReference<>(gameMainMenuActivity);
         this.c = new ConcurrentHashMap<>(concurrentHashMap);
@@ -31,24 +31,24 @@ class p extends AsyncTask<Object, Integer, Object> {
     protected Object doInBackground(Object... objArr) {
         PlayerData playerData;
         ConcurrentHashMap concurrentHashMap;
-        com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("SET UP UI IN BACKGROUND", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("****************", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.c("EVENT REGISTRY LENGTH:" + this.c.size() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.c.values().size());
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.servercommunication.a>> it = this.c.entrySet().iterator();
+        com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("SET UP UI IN BACKGROUND", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("EVENT REGISTRY LENGTH:" + this.c.size() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.c.values().size());
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.servercommunication.ServerEvent>> it = this.c.entrySet().iterator();
         while (it.hasNext()) {
-            com.bionicpanda.aquapets.servercommunication.a value = it.next().getValue();
-            com.bionicpanda.aquapets.utilities.c.c("EVENT = " + value.toString());
+            com.bionicpanda.aquapets.servercommunication.ServerEvent value = it.next().getValue();
+            com.bionicpanda.aquapets.utilities.LogUtil.c("EVENT = " + value.toString());
             value.a(this.f245a.get());
             if (!value.a()) {
-                value.a((com.bionicpanda.aquapets.servercommunication.b) this.b.get());
+                value.a((com.bionicpanda.aquapets.servercommunication.ServerEventListener) this.b.get());
                 concurrentHashMap = this.b.get().aR;
                 concurrentHashMap.put(value.f331a, value);
             }
         }
-        com.bionicpanda.aquapets.utilities.c.a("*******************", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("MOVING TO SET UP UI", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("*******************", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("*******************", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("MOVING TO SET UP UI", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("*******************", new Object[0]);
         this.b.get().aC();
         BPApplication bPApplication = (BPApplication) this.b.get().getApplication();
         playerData = GameMainMenuActivity.al;

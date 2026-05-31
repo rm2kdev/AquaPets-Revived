@@ -45,7 +45,7 @@ class al implements f {
             concurrentHashMap4 = NotificationService.j;
             Iterator it = concurrentHashMap4.entrySet().iterator();
             while (it.hasNext()) {
-                if (((com.bionicpanda.aquapets.servercommunication.a) ((Map.Entry) it.next()).getValue()).b == 401) {
+                if (((com.bionicpanda.aquapets.servercommunication.ServerEvent) ((Map.Entry) it.next()).getValue()).b == 401) {
                     z4 = NotificationService.q;
                     if (!z4) {
                         c.b("ADDING NEW FRIENDS TO NOTIFICATION", new Object[0]);
@@ -61,7 +61,7 @@ class al implements f {
             concurrentHashMap3 = NotificationService.j;
             Iterator it2 = concurrentHashMap3.entrySet().iterator();
             while (it2.hasNext()) {
-                if (((com.bionicpanda.aquapets.servercommunication.a) ((Map.Entry) it2.next()).getValue()).b == 400) {
+                if (((com.bionicpanda.aquapets.servercommunication.ServerEvent) ((Map.Entry) it2.next()).getValue()).b == 400) {
                     z3 = NotificationService.r;
                     if (!z3) {
                         c.b("ADDING FRIEND REQUEST TO NOTIFICATION", new Object[0]);
@@ -77,7 +77,7 @@ class al implements f {
             concurrentHashMap2 = NotificationService.j;
             Iterator it3 = concurrentHashMap2.entrySet().iterator();
             while (it3.hasNext()) {
-                if (((com.bionicpanda.aquapets.servercommunication.a) ((Map.Entry) it3.next()).getValue()).b == 1000) {
+                if (((com.bionicpanda.aquapets.servercommunication.ServerEvent) ((Map.Entry) it3.next()).getValue()).b == 1000) {
                     z2 = NotificationService.s;
                     if (!z2) {
                         c.b("ADDING GIFT/REFUNDS TO NOTIFICATION", new Object[0]);
@@ -93,7 +93,7 @@ class al implements f {
             concurrentHashMap = NotificationService.j;
             Iterator it4 = concurrentHashMap.entrySet().iterator();
             while (it4.hasNext()) {
-                com.bionicpanda.aquapets.servercommunication.a aVar = (com.bionicpanda.aquapets.servercommunication.a) ((Map.Entry) it4.next()).getValue();
+                com.bionicpanda.aquapets.servercommunication.ServerEvent aVar = (com.bionicpanda.aquapets.servercommunication.ServerEvent) ((Map.Entry) it4.next()).getValue();
                 if (aVar.b == 600) {
                     z = NotificationService.t;
                     if (!z) {

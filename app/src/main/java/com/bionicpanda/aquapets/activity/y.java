@@ -15,6 +15,6 @@ class y extends Handler {
 
     @Override // android.os.Handler
     public void handleMessage(Message message) {
-        com.bionicpanda.aquapets.utilities.c.b("SETTINGS MENU, MESSAGE RECEIVED " + message, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.b("SETTINGS MENU, MESSAGE RECEIVED " + message, new Object[0]);
     }
 }

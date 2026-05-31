@@ -47,7 +47,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private RelativeLayout c;
     private ImageView d;
     private ImageView e;
-    private com.bionicpanda.aquapets.game.f f;
+    private com.bionicpanda.aquapets.game.ScreenshotHelper f;
     private ar g;
     private TextView h;
     private TextView i;
@@ -77,9 +77,9 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         this.v = BPApplication.b();
         c();
         this.g = ((BPApplication) getApplication()).j;
-        com.bionicpanda.aquapets.utilities.c.a("OPENING FISHOPEDIA ACTIVITY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING FISHOPEDIA ACTIVITY", new Object[0]);
         this.w = getApplicationContext().getResources();
-        com.bionicpanda.aquapets.utilities.c.a("Blah", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Blah", new Object[0]);
         this.h = (TextView) findViewById(R.id.cointext);
         this.h.setTypeface(BPApplication.a());
         this.i = (TextView) findViewById(R.id.pearltext);
@@ -122,7 +122,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         y = false;
         z = false;
         A = false;
-        com.bionicpanda.aquapets.utilities.c.a("OPENING FISHOPEDIA ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING FISHOPEDIA ACTIVITY DONE", new Object[0]);
     }
 
     @Override // android.app.Activity
@@ -166,12 +166,12 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
 
     private void i() {
         this.v = BPApplication.b();
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO CREATE FISHOPEDIA", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE FISHOPEDIA", new Object[0]);
         HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().a();
         b = a2;
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishDefinition>> it = a2.entrySet().iterator();
         J = new ArrayList<>();
-        com.bionicpanda.aquapets.utilities.c.a("TEST ONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TEST ONE", new Object[0]);
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         while (it.hasNext()) {
@@ -182,27 +182,27 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 arrayList2.add(value);
             }
         }
-        com.bionicpanda.aquapets.utilities.c.a("TEST TWO", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TEST TWO", new Object[0]);
         Collections.sort(arrayList);
         Collections.sort(arrayList2);
         J.addAll(arrayList);
         J.addAll(arrayList2);
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO CREATE FISHOPEDIA 1  " + J.size(), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE FISHOPEDIA 1  " + J.size(), new Object[0]);
         this.K = new i(getApplicationContext());
     }
 
     private void j() {
         this.v = BPApplication.b();
-        com.bionicpanda.aquapets.utilities.c.a("ATTEMPTING TO CREATE ACHIEVEMENTOPEDIA", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE ACHIEVEMENTOPEDIA", new Object[0]);
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.a>> it = ((BPApplication) getApplication()).n().a().entrySet().iterator();
         H = new ArrayList<>();
-        com.bionicpanda.aquapets.utilities.c.a("TEST ONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TEST ONE", new Object[0]);
         while (it.hasNext()) {
             H.add(it.next().getValue());
         }
-        com.bionicpanda.aquapets.utilities.c.a("TEST TWO", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("TEST TWO", new Object[0]);
         Collections.sort(H);
-        this.I = new h(getApplicationContext());
+        this.I = new FishAchievementFishAdapter(getApplicationContext());
     }
 
     private void k() {
@@ -213,7 +213,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             D.add(it.next().getValue());
         }
         Collections.sort(D);
-        this.F = new j(this);
+        this.F = new AchievementGiftAdapter(this);
     }
 
     @Override // android.app.Activity
@@ -245,7 +245,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         }
         if (view == this.j) {
             B = 7;
-            com.bionicpanda.aquapets.utilities.c.a("FISH BUTTON CLICK", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FISH BUTTON CLICK", new Object[0]);
             setListAdapter(this.K);
             this.s.setVisibility(0);
             this.t.setVisibility(0);
@@ -279,7 +279,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         }
         if (view == this.l) {
             B = 7;
-            com.bionicpanda.aquapets.utilities.c.a("ACHIEVEMENT BUTTON CLICK", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("ACHIEVEMENT BUTTON CLICK", new Object[0]);
             setListAdapter(this.I);
             this.s.setVisibility(8);
             this.t.setVisibility(8);
@@ -294,7 +294,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         if (view == this.c) {
             startActivity(new Intent(getApplicationContext(), (Class<?>) CurrencyShopActivity.class).addFlags(65536));
         } else if (view.getId() == 3000) {
-            L = ((com.bionicpanda.aquapets.widgets.h) view.getParent()).f383a;
+            L = ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view.getParent()).f383a;
             if (this.v.isFishUnlocked(L.id)) {
                 a(2);
             }
@@ -341,7 +341,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
         switch (i) {
             case 2:
                 int i2 = -1;
@@ -358,12 +358,12 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 if (this.v.getFishFromUnlocks(BPApplication.f.id) <= 0 && BPApplication.f.rarity.equalsIgnoreCase("legendary")) {
                     str = str.replace("[a-zA-Z]", "?");
                 }
-                com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar.b(BPApplication.f.name).c(i2).a(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.rarity, str)).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
                 a2 = cVar.a();
                 break;
             case 99:
-                com.bionicpanda.aquapets.widgets.c cVar2 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar2 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar2.b(ay.a()).a(ay.b()).a(this.w.getDrawable(this.w.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.w.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FishAchievementActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
@@ -371,7 +371,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                         boolean unused = FishAchievementActivity.M = true;
                         dialogInterface.dismiss();
                         FishAchievementActivity.this.g.a(5);
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.w.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FishAchievementActivity.1
                     @Override // android.content.DialogInterface.OnClickListener
@@ -379,7 +379,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                         ay.e();
                         boolean unused = FishAchievementActivity.M = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                         FishAchievementActivity.this.g.a(6);
                     }
                 });
@@ -412,16 +412,16 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 } else {
                     i2 = -735515;
                 }
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(i2);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(BPApplication.f.name);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.rarity, BPApplication.f.description));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(i2);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(BPApplication.f.name);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.w.getString(R.string.fishachieve_rarity), BPApplication.f.rarity, BPApplication.f.description));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.w.getDrawable(this.w.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.w.getDrawable(this.w.getIdentifier(ay.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -466,8 +466,8 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     @Override // android.widget.AdapterView.OnItemLongClickListener
     public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (y) {
-            com.bionicpanda.aquapets.utilities.c.a("LONG CLICKED " + view + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((com.bionicpanda.aquapets.widgets.h) view).f383a.b, new Object[0]);
-            BPApplication.f = ((com.bionicpanda.aquapets.widgets.h) view).f383a;
+            com.bionicpanda.aquapets.utilities.LogUtil.a("LONG CLICKED " + view + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a.b, new Object[0]);
+            BPApplication.f = ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a;
             if (this.v.isFishUnlocked(BPApplication.f.id)) {
                 a(2);
             }
@@ -478,7 +478,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (y) {
-            BPApplication.f = ((com.bionicpanda.aquapets.widgets.h) view).f383a;
+            BPApplication.f = ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a;
             if (this.v.isFishUnlocked(BPApplication.f.id)) {
                 a(2);
                 return;
@@ -486,10 +486,10 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             return;
         }
         if (z) {
-            f69a = ((com.bionicpanda.aquapets.widgets.g) view).f382a;
+            f69a = ((com.bionicpanda.aquapets.widgets.CategoryRowWidget) view).f382a;
             b();
         } else if (A) {
-            BPApplication.f = ((com.bionicpanda.aquapets.widgets.f) view).f381a;
+            BPApplication.f = ((com.bionicpanda.aquapets.widgets.CategoryFishRowWidget) view).f381a;
             a(2);
         }
     }

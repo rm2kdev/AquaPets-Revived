@@ -48,7 +48,7 @@ public class aw {
                     } else if (xml.getName().equalsIgnoreCase("description")) {
                         avVar.d = xml.nextText();
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a("UNKNOWN TAG IN TIP TABLE: " + xml.getName(), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN TIP TABLE: " + xml.getName(), new Object[0]);
                     }
                 }
             }
@@ -56,7 +56,7 @@ public class aw {
                 this.f278a.put(avVar.f277a, avVar);
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("FAILED TO LOAD TIP XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TIP XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
         }
     }
 }

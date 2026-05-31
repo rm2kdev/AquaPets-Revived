@@ -37,15 +37,15 @@ class ae extends BaseAdapter implements View.OnClickListener, View.OnLongClickLi
         if (view == null) {
             Context applicationContext = tankWallActivity.getApplicationContext();
             arrayList2 = tankWallActivity.q;
-            view2 = new com.bionicpanda.aquapets.widgets.p(applicationContext, (com.bionicpanda.aquapets.game.n) arrayList2.get(i), i);
+            view2 = new com.bionicpanda.aquapets.widgets.MessageRowWidget(applicationContext, (com.bionicpanda.aquapets.game.n) arrayList2.get(i), i);
         } else {
             Context applicationContext2 = tankWallActivity.getApplicationContext();
             arrayList = tankWallActivity.q;
-            ((com.bionicpanda.aquapets.widgets.p) view).a(applicationContext2, (com.bionicpanda.aquapets.game.n) arrayList.get(i), i);
+            ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view).a(applicationContext2, (com.bionicpanda.aquapets.game.n) arrayList.get(i), i);
             view2 = view;
         }
-        ((com.bionicpanda.aquapets.widgets.p) view2).a().setOnClickListener(this);
-        ((com.bionicpanda.aquapets.widgets.p) view2).b().setOnLongClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view2).a().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view2).b().setOnLongClickListener(this);
         return view2;
     }
 
@@ -60,8 +60,8 @@ class ae extends BaseAdapter implements View.OnClickListener, View.OnLongClickLi
     public void onClick(View view) {
         TankWallActivity tankWallActivity = this.f229a.get();
         if (view.getId() == 1000) {
-            tankWallActivity.p = ((com.bionicpanda.aquapets.widgets.p) view.getParent().getParent()).f391a;
-            if (com.bionicpanda.aquapets.servercommunication.g.d().equalsIgnoreCase(tankWallActivity.p.b())) {
+            tankWallActivity.p = ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view.getParent().getParent()).f391a;
+            if (com.bionicpanda.aquapets.servercommunication.SessionState.d().equalsIgnoreCase(tankWallActivity.p.b())) {
                 tankWallActivity.a(3);
             } else {
                 tankWallActivity.a(1);
@@ -81,8 +81,8 @@ class ae extends BaseAdapter implements View.OnClickListener, View.OnLongClickLi
     public boolean onLongClick(View view) {
         TankWallActivity tankWallActivity = this.f229a.get();
         if (view.getId() == 2001) {
-            tankWallActivity.p = ((com.bionicpanda.aquapets.widgets.p) view.getParent()).f391a;
-            if (com.bionicpanda.aquapets.servercommunication.g.d().equalsIgnoreCase(tankWallActivity.p.b())) {
+            tankWallActivity.p = ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view.getParent()).f391a;
+            if (com.bionicpanda.aquapets.servercommunication.SessionState.d().equalsIgnoreCase(tankWallActivity.p.b())) {
                 tankWallActivity.a(3);
                 return false;
             }

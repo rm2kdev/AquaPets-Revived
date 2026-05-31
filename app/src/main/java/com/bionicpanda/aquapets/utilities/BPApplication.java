@@ -22,7 +22,7 @@ public class BPApplication extends Application {
     public static com.bionicpanda.aquapets.game.FishDefinition f338a;
     public static com.bionicpanda.aquapets.game.j b;
     public static com.bionicpanda.aquapets.game.ap c;
-    public static com.bionicpanda.aquapets.game.a d;
+    public static com.bionicpanda.aquapets.game.FlurryAnalytics d;
     public static com.bionicpanda.aquapets.game.s e;
     public static com.bionicpanda.aquapets.game.FishDefinition f;
     public static boolean g = false;
@@ -33,25 +33,25 @@ public class BPApplication extends Application {
     public static Date o;
     public static boolean p;
     private static am s;
-    private static com.bionicpanda.aquapets.servercommunication.l t;
+    private static com.bionicpanda.aquapets.servercommunication.TransactionLogWriter t;
     private static PlayerData u;
     private com.bionicpanda.aquapets.game.aj A;
     private com.bionicpanda.aquapets.game.as B;
     private aw C;
-    private com.bionicpanda.aquapets.game.ac D;
+    private com.bionicpanda.aquapets.game.FishFoodCatalog D;
     private com.bionicpanda.aquapets.game.ah E;
     private int G;
     private int H;
     private int I;
     private int J;
     public ar j;
-    public com.bionicpanda.aquapets.game.f k;
-    public b l;
+    public com.bionicpanda.aquapets.game.ScreenshotHelper k;
+    public SoundLoaderTask l;
     public long q;
     public boolean r;
-    private com.bionicpanda.aquapets.game.b v;
+    private com.bionicpanda.aquapets.game.SoundLoaderTask v;
     private com.bionicpanda.aquapets.game.t w;
-    private com.bionicpanda.aquapets.game.w x;
+    private com.bionicpanda.aquapets.game.FishCatalog x;
     private com.bionicpanda.aquapets.game.aq y;
     private com.bionicpanda.aquapets.game.k z;
 
@@ -83,7 +83,7 @@ public class BPApplication extends Application {
             e3.printStackTrace();
         }
         s = new am();
-        t = new com.bionicpanda.aquapets.servercommunication.l();
+        t = new com.bionicpanda.aquapets.servercommunication.TransactionLogWriter();
         u = s.a(this);
         if (u.firstSessionEverRecorded > 0) {
             o = new Date(u.firstSessionEverRecorded);
@@ -93,9 +93,9 @@ public class BPApplication extends Application {
         }
         p = getResources().getBoolean(R.bool.is_device_kindle);
         this.j = new ar(u.soundOn);
-        this.l = new b(this);
+        this.l = new SoundLoaderTask(this);
         this.l.execute(new Object[0]);
-        this.k = new com.bionicpanda.aquapets.game.f();
+        this.k = new com.bionicpanda.aquapets.game.ScreenshotHelper();
         c.a("DEVICE INFO = " + u.getDeviceInfo(), new Object[0]);
         f();
         g();
@@ -106,13 +106,13 @@ public class BPApplication extends Application {
         Resources resources = getApplicationContext().getResources();
         a(new com.bionicpanda.aquapets.game.b(resources));
         a(new com.bionicpanda.aquapets.game.t(resources));
-        a(new com.bionicpanda.aquapets.game.w(resources));
+        a(new com.bionicpanda.aquapets.game.FishCatalog(resources));
         a(new com.bionicpanda.aquapets.game.aq(resources));
         a(new com.bionicpanda.aquapets.game.k(resources));
         a(new com.bionicpanda.aquapets.game.aj(resources));
         a(new com.bionicpanda.aquapets.game.as(resources));
         a(new aw(resources));
-        a(new com.bionicpanda.aquapets.game.ac(resources));
+        a(new com.bionicpanda.aquapets.game.FishFoodCatalog(resources));
         a(new com.bionicpanda.aquapets.game.ah(this, resources));
     }
 
@@ -219,19 +219,19 @@ public class BPApplication extends Application {
     public void x() {
     }
 
-    public com.bionicpanda.aquapets.game.w m() {
+    public com.bionicpanda.aquapets.game.FishCatalog m() {
         return this.x;
     }
 
-    public void a(com.bionicpanda.aquapets.game.w wVar) {
+    public void a(com.bionicpanda.aquapets.game.FishCatalog wVar) {
         this.x = wVar;
     }
 
-    public com.bionicpanda.aquapets.game.b n() {
+    public com.bionicpanda.aquapets.game.SoundLoaderTask n() {
         return this.v;
     }
 
-    public void a(com.bionicpanda.aquapets.game.b bVar) {
+    public void a(com.bionicpanda.aquapets.game.SoundLoaderTask bVar) {
         this.v = bVar;
     }
 
@@ -283,11 +283,11 @@ public class BPApplication extends Application {
         this.C = awVar;
     }
 
-    public com.bionicpanda.aquapets.game.ac u() {
+    public com.bionicpanda.aquapets.game.FishFoodCatalog u() {
         return this.D;
     }
 
-    public void a(com.bionicpanda.aquapets.game.ac acVar) {
+    public void a(com.bionicpanda.aquapets.game.FishFoodCatalog acVar) {
         this.D = acVar;
     }
 

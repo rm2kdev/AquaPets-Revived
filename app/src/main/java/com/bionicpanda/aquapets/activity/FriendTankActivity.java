@@ -19,7 +19,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class FriendTankActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.f, com.bionicpanda.aquapets.utilities.u, com.bionicpanda.aquapets.utilities.v {
+public class FriendTankActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.f, com.bionicpanda.aquapets.utilities.FriendTankEventListener, com.bionicpanda.aquapets.utilities.FriendTankSceneListener {
     private String l;
     private TankData m;
     private boolean n;
@@ -45,7 +45,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
             this.p = intent.getBooleanExtra("canAddAsFriend", false);
         }
         if (!c.friendsTreasureCollected(this.l) && !this.p) {
-            com.bionicpanda.aquapets.utilities.c.a("TURNING ON TREASURE", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("TURNING ON TREASURE", new Object[0]);
             this.tankSceneController.enableDailyPearlChest();
         }
         if (intent.hasExtra("invited")) {
@@ -87,26 +87,26 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         return this.tankSceneController.createSceneWithFriend(3, this.l);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.v
+    @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void a_() {
-        com.bionicpanda.aquapets.servercommunication.m.c((BPApplication) getApplication(), this, "bpapi_success_get_time_check");
+        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, "bpapi_success_get_time_check");
     }
 
-    @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, com.bionicpanda.aquapets.utilities.n
+    @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, com.bionicpanda.aquapets.utilities.TankEventListener
     public void a(int i) {
         c.coins += i;
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.u
+    @Override // com.bionicpanda.aquapets.utilities.FriendTankEventListener
     public void d() {
         c.collectTreasureFromFriend(this.l);
     }
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
-        com.bionicpanda.aquapets.utilities.c.a("CREATING DIALOG", new Object[0]);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("CREATING DIALOG", new Object[0]);
         try {
             switch (i) {
                 case 1:
@@ -115,7 +115,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                         @Override // android.content.DialogInterface.OnClickListener
                         public void onClick(DialogInterface dialogInterface, int i2) {
                             FriendTankActivity.b.a(5);
-                            com.bionicpanda.aquapets.utilities.c.c("GOING TO MARKET");
+                            com.bionicpanda.aquapets.utilities.LogUtil.c("GOING TO MARKET");
                             FriendTankActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://market.android.com/details?id=com.bionicpanda.aquapets")));
                             dialogInterface.dismiss();
                             FriendTankActivity.this.finish();
@@ -151,12 +151,12 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         String str2;
         String str3;
         JSONException e;
-        com.bionicpanda.aquapets.utilities.c.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
         switch (i) {
             case 20000:
                 if (str.equalsIgnoreCase("bpapi_success_send_friend_req")) {
                     showDialog(2);
-                    com.bionicpanda.aquapets.utilities.a.a("Random Tank");
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Random Tank");
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_get_random_tank")) {
                     try {
@@ -186,13 +186,13 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                         }
                     } catch (JSONException e4) {
                         e = e4;
-                        com.bionicpanda.aquapets.utilities.c.c("ERROR PARSING JSON FROM SERVER: " + e.toString());
-                        if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.c())) {
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("ERROR PARSING JSON FROM SERVER: " + e.toString());
+                        if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c())) {
                         }
                         e();
                         return;
                     }
-                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
+                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
                         e();
                     } else {
                         getIntent();
@@ -210,7 +210,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                     try {
                         j = ((long) jSONObject.getDouble(TapjoyConstants.TJC_TIMESTAMP)) * 1000;
                     } catch (JSONException e5) {
-                        com.bionicpanda.aquapets.utilities.c.a("timestamp value not available!", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("timestamp value not available!", new Object[0]);
                     }
                     Intent intent2 = new Intent(getApplicationContext(), (Class<?>) GiftingActivity.class);
                     intent2.putExtra("receiver", this.l);
@@ -226,23 +226,23 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
     public void a(int i, String str, JSONObject jSONObject, String str2) {
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.v
+    @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void e() {
-        com.bionicpanda.aquapets.servercommunication.m.e(this.d, this);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.e(this.d, this);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.v
+    @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void f() {
         ArrayList arrayList = new ArrayList();
         arrayList.add(this.l);
-        com.bionicpanda.aquapets.servercommunication.m.a(this.d, this, "username", (ArrayList<String>) arrayList);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a(this.d, this, "username", (ArrayList<String>) arrayList);
         getIntent().putExtra("invited", true);
         this.tankSceneController.hideOffscreenHudButtons();
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.v
+    @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void a(boolean z, boolean z2) {
-        if (com.bionicpanda.aquapets.servercommunication.g.h() == -1) {
+        if (com.bionicpanda.aquapets.servercommunication.SessionState.h() == -1) {
             Intent intent = new Intent(getApplicationContext(), (Class<?>) TankWallActivity.class);
             intent.addFlags(536870912);
             intent.putExtra("isSelf", z);

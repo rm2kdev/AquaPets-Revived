@@ -9,7 +9,7 @@ import com.facebook.Session;
 import com.tapjoy.TapjoyConstants;
 
 /* loaded from: classes.dex */
-public class o extends d {
+public class o extends FacebookLoginHelper {
     private GameMainMenuActivity d;
 
     public o(GameMainMenuActivity gameMainMenuActivity) {
@@ -17,7 +17,7 @@ public class o extends d {
         this.d = gameMainMenuActivity;
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.d
+    @Override // com.bionicpanda.aquapets.utilities.FacebookLoginHelper
     public void a(Bundle bundle) {
         c.a("COMPLETED FACEBOOK THING WHAT IS FLOW?", new Object[0]);
         this.d.k();
@@ -44,7 +44,7 @@ public class o extends d {
         try {
             Bundle bundle = new Bundle();
             if (str != null && !at.a(str)) {
-                bundle.putString(com.bionicpanda.aquapets.servercommunication.i.JSON_MESSAGE_TAG, str);
+                bundle.putString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_MESSAGE_TAG, str);
             }
             if (bArr != null) {
                 bundle.putByteArray("picture", bArr);

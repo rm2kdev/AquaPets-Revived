@@ -77,8 +77,8 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
                 return;
             }
             if (view.getId() == 2000) {
-                this.b = ((com.bionicpanda.aquapets.widgets.k) view.getParent().getParent()).f386a;
-                com.bionicpanda.aquapets.servercommunication.g.d(this.b.e);
+                this.b = ((com.bionicpanda.aquapets.widgets.InventoryFishRowWidget) view.getParent().getParent()).f386a;
+                com.bionicpanda.aquapets.servercommunication.SessionState.d(this.b.e);
                 BPApplication.b().userIcon = this.b.e;
                 startActivity(new Intent(getApplicationContext(), (Class<?>) SocialActivity.class));
             }
@@ -119,7 +119,7 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
             if (i2 > 0) {
                 layoutParams.addRule(3, d.getChildAt(i2 - 1).getId());
             }
-            com.bionicpanda.aquapets.widgets.k kVar = new com.bionicpanda.aquapets.widgets.k(getApplicationContext(), this.f154a.get(i3), al, i3);
+            com.bionicpanda.aquapets.widgets.InventoryFishRowWidget kVar = new com.bionicpanda.aquapets.widgets.InventoryFishRowWidget(getApplicationContext(), this.f154a.get(i3), al, i3);
             kVar.setId(i2 + PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
             i2++;
             d.addView(kVar, layoutParams);

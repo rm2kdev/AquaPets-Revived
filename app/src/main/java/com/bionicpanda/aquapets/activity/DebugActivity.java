@@ -60,7 +60,7 @@ public class DebugActivity extends Activity implements View.OnClickListener {
                     g.level = Integer.parseInt(r0) - 1;
                 }
             } catch (NumberFormatException e2) {
-                com.bionicpanda.aquapets.utilities.c.a("invalid level number", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("invalid level number", new Object[0]);
             }
             String obj = b.getText().toString();
             try {
@@ -68,7 +68,7 @@ public class DebugActivity extends Activity implements View.OnClickListener {
                     g.experience = Integer.parseInt(obj);
                 }
             } catch (NumberFormatException e3) {
-                com.bionicpanda.aquapets.utilities.c.a("invalid experience number", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("invalid experience number", new Object[0]);
             }
             String obj2 = c.getText().toString();
             try {
@@ -76,7 +76,7 @@ public class DebugActivity extends Activity implements View.OnClickListener {
                     g.pearls = Integer.parseInt(obj2);
                 }
             } catch (NumberFormatException e4) {
-                com.bionicpanda.aquapets.utilities.c.a("invalid pearl number", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("invalid pearl number", new Object[0]);
             }
             String obj3 = d.getText().toString();
             try {
@@ -84,7 +84,7 @@ public class DebugActivity extends Activity implements View.OnClickListener {
                     g.coins = Integer.parseInt(obj3);
                 }
             } catch (NumberFormatException e5) {
-                com.bionicpanda.aquapets.utilities.c.a("invalid coin number", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("invalid coin number", new Object[0]);
             }
             startActivity(new Intent(getApplicationContext(), (Class<?>) GameMainMenuActivity.class));
             return;

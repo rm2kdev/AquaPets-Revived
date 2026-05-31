@@ -28,16 +28,16 @@ public class s extends AsyncTask<Object, Object, Object> {
     @Override // android.os.AsyncTask
     protected Object doInBackground(Object... objArr) {
         com.bionicpanda.aquapets.utilities.aa aaVar;
-        com.bionicpanda.aquapets.utilities.c.c("RUNNING FACEBOOK TASK");
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING FACEBOOK TASK");
         try {
             aaVar = this.f248a.B;
             JSONArray a2 = aaVar.a(0);
-            com.bionicpanda.aquapets.utilities.c.c("GIFTING FACEBOOK DATA LENGTH: " + a2.length());
+            com.bionicpanda.aquapets.utilities.LogUtil.c("GIFTING FACEBOOK DATA LENGTH: " + a2.length());
             com.bionicpanda.aquapets.game.p.a(a2, a2.length() < 50 ? false : false);
         } catch (Exception e) {
             e.printStackTrace();
-            com.bionicpanda.aquapets.utilities.c.c("RUNNING FACEBOOK TASK ERROR");
-            com.bionicpanda.aquapets.utilities.c.a(e);
+            com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING FACEBOOK TASK ERROR");
+            com.bionicpanda.aquapets.utilities.LogUtil.a(e);
         }
         publishProgress(new Object[0]);
         return null;
@@ -49,7 +49,7 @@ public class s extends AsyncTask<Object, Object, Object> {
         Collections.sort(this.f248a.G);
         this.f248a.H.a(this.f248a.G);
         this.f248a.setListAdapter(this.f248a.H);
-        com.bionicpanda.aquapets.utilities.c.c("GIFTING FACEBOOK PROGRESS UPDATE: " + this.f248a.G.size());
+        com.bionicpanda.aquapets.utilities.LogUtil.c("GIFTING FACEBOOK PROGRESS UPDATE: " + this.f248a.G.size());
     }
 
     @Override // android.os.AsyncTask

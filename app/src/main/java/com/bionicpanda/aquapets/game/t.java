@@ -97,7 +97,7 @@ public class t {
                         str = str2;
                         sVar = sVar2;
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
                     }
                     String str3 = str;
                     eventType = xml.next();
@@ -115,7 +115,7 @@ public class t {
                 this.b.put(sVar2.f323a, sVar2);
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
         }
     }
 }

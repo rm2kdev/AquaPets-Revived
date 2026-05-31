@@ -130,7 +130,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.tankshare);
-        com.bionicpanda.aquapets.utilities.c.a("OPENING TANK SHARING ACTIVITY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING TANK SHARING ACTIVITY", new Object[0]);
         this.q = (RelativeLayout) findViewById(R.id.tankshareContent);
         this.t = (TextView) findViewById(R.id.cointext);
         this.t.setTypeface(BPApplication.a());
@@ -202,7 +202,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         this.n.setAnimationListener(this);
         this.o.setAnimationListener(this);
         this.p.setAnimationListener(this);
-        com.bionicpanda.aquapets.utilities.c.a("OPENING TANK SHARE STORE ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING TANK SHARE STORE ACTIVITY DONE", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -210,14 +210,14 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         super.onResume();
         al = BPApplication.b();
         Intent intent = getIntent();
-        com.bionicpanda.aquapets.utilities.c.a("Tank Share intent not null = " + (intent != null), new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("Tank Share intent screengrab not null = " + (intent.getByteArrayExtra("screengrab") != null), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent not null = " + (intent != null), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent screengrab not null = " + (intent.getByteArrayExtra("screengrab") != null), new Object[0]);
         if (intent != null && intent.getByteArrayExtra("screengrab") != null) {
             this.R = intent.getByteArrayExtra("screengrab");
         }
-        com.bionicpanda.aquapets.utilities.c.a("Tank Share screengrab not null = " + (this.R != null), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share screengrab not null = " + (this.R != null), new Object[0]);
         if (f186a) {
-            com.bionicpanda.aquapets.utilities.c.a("Twitter Success = " + b, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Twitter Success = " + b, new Object[0]);
             if (b) {
                 d();
             }
@@ -230,8 +230,8 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 }.run();
             }
         }
-        com.bionicpanda.aquapets.utilities.c.a("RESUME TANK SHARE ACTIVITY", new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a(String.format("share resume - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))));
+        com.bionicpanda.aquapets.utilities.LogUtil.a("RESUME TANK SHARE ACTIVITY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("share resume - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))));
         a();
         f186a = false;
         S = false;
@@ -250,8 +250,8 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void onStop() {
         super.onStop();
         ((BPApplication) getApplication()).b(al);
-        com.bionicpanda.aquapets.utilities.c.a(String.format("share stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
-        com.bionicpanda.aquapets.utilities.c.a("tank share stop", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("share stop - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("tank share stop", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -260,12 +260,12 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         if (T.length() > 0) {
             getContentResolver().delete(Uri.parse(T), null, null);
         }
-        com.bionicpanda.aquapets.utilities.c.a(String.format("share destroy - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("share destroy - Memory Used: %d MB", Integer.valueOf((int) (Debug.getNativeHeapAllocatedSize() / 1048576))), new Object[0]);
         a(this.q);
         System.gc();
         System.runFinalization();
         System.gc();
-        com.bionicpanda.aquapets.utilities.c.a("tank share destroy", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("tank share destroy", new Object[0]);
     }
 
     private void a(View view) {
@@ -346,13 +346,13 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         Intent intent = new Intent("android.intent.action.SEND");
         intent.putExtra("sms_body", String.format(this.am.getString(R.string.tankshare_general_message), "http://bit.ly/IonIz9"));
         T = MediaStore.Images.Media.insertImage(getContentResolver(), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), "title", (String) null);
-        com.bionicpanda.aquapets.utilities.c.a("Saving happened", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Saving happened", new Object[0]);
         if (T.length() > 0) {
             intent.putExtra("android.intent.extra.STREAM", Uri.parse(T));
             intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.tankshare_mms_body), "http://bit.ly/IonIz9"));
             intent.setType("image/png");
             startActivityForResult(intent.addFlags(65536), 2);
-            com.bionicpanda.aquapets.utilities.a.c("Email/SMS");
+            com.bionicpanda.aquapets.utilities.FlurryAnalytics.c("Email/SMS");
             return;
         }
         Toast.makeText(getApplicationContext(), this.am.getString(R.string.tankshare_sdcard_error), 1).show();
@@ -394,9 +394,9 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                         TankShareActivity.al.facebookNumPosts++;
                     }
                     TankShareActivity.this.a(TankShareActivity.this.d);
-                    com.bionicpanda.aquapets.utilities.a.c("Twitter");
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.c("Twitter");
                 } catch (Exception e) {
-                    com.bionicpanda.aquapets.utilities.c.a("Verification Return from Twitter (with saved access token) FAIL: " + e.toString(), new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("Verification Return from Twitter (with saved access token) FAIL: " + e.toString(), new Object[0]);
                     TankShareActivity.this.a(TankShareActivity.this.e);
                 }
             }
@@ -446,8 +446,8 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 0:
                 cVar.b(this.am.getString(R.string.tankshare_facebook_success_title)).a(this.am.getString(R.string.tankshare_facebook_success_text));
@@ -492,7 +492,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                         ay.d();
                         boolean unused = TankShareActivity.W = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.12
                     @Override // android.content.DialogInterface.OnClickListener
@@ -500,7 +500,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                         ay.e();
                         boolean unused = TankShareActivity.W = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                     }
                 });
                 a2 = cVar.a();
@@ -522,33 +522,33 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 0:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.tankshare_facebook_success_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.tankshare_facebook_success_text));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_facebook_success_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_facebook_success_text));
                 this.ak.a(4);
                 break;
             case 1:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.tankshare_facebook_fail_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.tankshare_facebook_fail_text));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_facebook_fail_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_facebook_fail_text));
                 break;
             case 2:
                 this.ak.a(4);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.achievement_goal_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), V.c, Integer.valueOf(V.e), V.f));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(this.am.getIdentifier(V.b, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.achievement_goal_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), V.c, Integer.valueOf(V.e), V.f));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(V.b, "drawable", getPackageName())));
                 break;
             case 5:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.tankshare_twitter_fail_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.tankshare_twitter_fail_text));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_twitter_fail_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_twitter_fail_text));
                 break;
             case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.tankshare_twitter_error_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.tankshare_twitter_error_text));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_twitter_error_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_twitter_error_text));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -568,7 +568,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
             System.gc();
             return;
         }
-        com.bionicpanda.aquapets.utilities.c.a("Back pressed, but disabled", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Back pressed, but disabled", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -577,7 +577,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     }
 
     public void e() {
-        com.bionicpanda.aquapets.utilities.c.a("FACEBOOK ON COMPLETE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("FACEBOOK ON COMPLETE", new Object[0]);
         f();
         U.a(String.format(this.am.getString(R.string.tankshare_facebook_post), "http://bit.ly/ICWv9q"), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), new ad(this));
     }
@@ -640,7 +640,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                     java.lang.StringBuilder r4 = r4.append(r3)
                     java.lang.String r4 = r4.toString()
                     java.lang.Object[] r5 = new java.lang.Object[r2]
-                    com.bionicpanda.aquapets.utilities.c.a(r4, r5)
+                    com.bionicpanda.aquapets.utilities.LogUtil.a(r4, r5)
                     if (r0 == 0) goto L8d
                     if (r3 == 0) goto L8d
                     java.lang.String r4 = "null"
@@ -674,7 +674,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                     java.lang.StringBuilder r3 = r3.append(r4)
                     java.lang.StringBuilder r0 = r3.append(r0)
                     java.lang.String r0 = r0.toString()
-                    com.bionicpanda.aquapets.utilities.c.c(r0)
+                    com.bionicpanda.aquapets.utilities.LogUtil.c(r0)
                 L8d:
                     r0 = r2
                     goto L6e

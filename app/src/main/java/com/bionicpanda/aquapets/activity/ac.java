@@ -21,18 +21,18 @@ class ac extends AsyncTask<Object, Integer, Object> {
     protected Object doInBackground(Object... objArr) {
         aq aqVar;
         ArrayList arrayList;
-        com.bionicpanda.aquapets.utilities.c.c("RUNNING FACEBOOK TASK");
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING FACEBOOK TASK");
         try {
             aqVar = SocialActivity.af;
             JSONArray a2 = aqVar.a(0);
             ArrayList<String> a3 = com.bionicpanda.aquapets.game.p.a(a2, a2.length() < 50 ? false : false);
             arrayList = SocialActivity.as;
             arrayList.addAll(a3);
-            com.bionicpanda.aquapets.utilities.c.c("ADDING FRIENDS " + a3);
+            com.bionicpanda.aquapets.utilities.LogUtil.c("ADDING FRIENDS " + a3);
         } catch (Exception e) {
             e.printStackTrace();
-            com.bionicpanda.aquapets.utilities.c.c("RUNNING FACEBOOK TASK ERROR");
-            com.bionicpanda.aquapets.utilities.c.a(e);
+            com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING FACEBOOK TASK ERROR");
+            com.bionicpanda.aquapets.utilities.LogUtil.a(e);
         }
         publishProgress(new Integer[0]);
         return null;
@@ -65,7 +65,7 @@ class ac extends AsyncTask<Object, Integer, Object> {
     public void onProgressUpdate(Integer... numArr) {
         RelativeLayout relativeLayout;
         if (SocialActivity.au == 4) {
-            com.bionicpanda.aquapets.utilities.c.c("PROGRESS UPDATE SET LIST ADAPTER");
+            com.bionicpanda.aquapets.utilities.LogUtil.c("PROGRESS UPDATE SET LIST ADAPTER");
             relativeLayout = this.f227a.p;
             relativeLayout.setVisibility(8);
             boolean unused = SocialActivity.ao = false;

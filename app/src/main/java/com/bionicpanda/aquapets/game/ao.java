@@ -49,7 +49,7 @@ class ao extends DefaultHandler {
         this.b = attributes;
         if (!str2.equalsIgnoreCase("coins") && !str2.equalsIgnoreCase("experience") && !str2.equalsIgnoreCase("musicOn") && !str2.equalsIgnoreCase("lastBaitAwarded") && !str2.equalsIgnoreCase("soundOn") && !str2.equalsIgnoreCase("notifyCurrencyReceived") && !str2.equalsIgnoreCase("notifyHappyFish") && !str2.equalsIgnoreCase("notifyTimerMinutes") && !str2.equalsIgnoreCase("vibrationOn") && !str2.equalsIgnoreCase("tankChanged") && !str2.equalsIgnoreCase("wallpaperChanged") && !str2.equalsIgnoreCase("tutorialState") && !str2.equalsIgnoreCase("currentRod") && !str2.equalsIgnoreCase("currentBait") && !str2.equalsIgnoreCase("currentFishFood") && !str2.equalsIgnoreCase("pearls") && !str2.equalsIgnoreCase("rodUnlocked") && !str2.equalsIgnoreCase("achievementUnlocked") && !str2.equalsIgnoreCase("categoriesUnlocked") && !str2.equalsIgnoreCase("tankSize") && !str2.equalsIgnoreCase("lifetimeCommonFishCaught") && !str2.equalsIgnoreCase("lifetimeUnCommonFishCaught") && !str2.equalsIgnoreCase("lifetimeRareFishCaught") && !str2.equalsIgnoreCase("lifetimeLegendaryFishCaught") && !str2.equalsIgnoreCase("lifetimeFishCaught") && !str2.equalsIgnoreCase("lifetimeFishSold") && !str2.equalsIgnoreCase("tankUpgradesBought") && !str2.equalsIgnoreCase("tankBackgroundsBought")) {
             if (str2.equalsIgnoreCase("tankContents")) {
-                com.bionicpanda.aquapets.utilities.c.b("Old save game, Tank Contents");
+                com.bionicpanda.aquapets.utilities.LogUtil.b("Old save game, Tank Contents");
                 a();
                 return;
             }
@@ -59,12 +59,12 @@ class ao extends DefaultHandler {
                     return;
                 }
                 if (str2.equalsIgnoreCase("currentTankBackground")) {
-                    com.bionicpanda.aquapets.utilities.c.b("Old save game, Tank Background");
+                    com.bionicpanda.aquapets.utilities.LogUtil.b("Old save game, Tank Background");
                     a();
                     return;
                 }
                 if (str2.equalsIgnoreCase("fishInTank")) {
-                    com.bionicpanda.aquapets.utilities.c.b("Old save game, Fish Tank");
+                    com.bionicpanda.aquapets.utilities.LogUtil.b("Old save game, Fish Tank");
                     a();
                     this.e = this.b.getValue("number");
                     return;
@@ -263,7 +263,7 @@ class ao extends DefaultHandler {
         }
         if (str2.equalsIgnoreCase("baitOwned")) {
             String str4 = this.f270a;
-            com.bionicpanda.aquapets.utilities.c.b("ADDING BAIT: " + str4 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.e);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("ADDING BAIT: " + str4 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + this.e);
             this.f.addBaitToInventory(str4, new Integer(this.e).intValue());
             return;
         }
@@ -325,19 +325,19 @@ class ao extends DefaultHandler {
             return;
         }
         if (str2.equalsIgnoreCase("claimableEvent")) {
-            this.f.addClaimableToRegistry(com.bionicpanda.aquapets.servercommunication.a.a(this.f270a));
+            this.f.addClaimableToRegistry(com.bionicpanda.aquapets.servercommunication.ServerEvent.a(this.f270a));
             return;
         }
         if (str2.equalsIgnoreCase("emailLink")) {
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL LINK = " + this.f270a);
-            com.bionicpanda.aquapets.servercommunication.g.a(this.f270a);
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL LINK = " + com.bionicpanda.aquapets.servercommunication.g.a());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL LINK = " + this.f270a);
+            com.bionicpanda.aquapets.servercommunication.SessionState.a(this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL LINK = " + com.bionicpanda.aquapets.servercommunication.SessionState.a());
             return;
         }
         if (str2.equalsIgnoreCase("emailPassword")) {
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL PASSWORD = " + this.f270a);
-            com.bionicpanda.aquapets.servercommunication.g.b(this.f270a);
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL PASSWORD = " + com.bionicpanda.aquapets.servercommunication.g.b());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL PASSWORD = " + this.f270a);
+            com.bionicpanda.aquapets.servercommunication.SessionState.b(this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL PASSWORD = " + com.bionicpanda.aquapets.servercommunication.SessionState.b());
             return;
         }
         if (str2.equalsIgnoreCase("lastNotificationCheck")) {
@@ -367,19 +367,19 @@ class ao extends DefaultHandler {
         if (str2.equalsIgnoreCase("tankData")) {
             StringBuilder append = new StringBuilder().append("GETTING TANK DATA ");
             list = this.f.playerTanks;
-            com.bionicpanda.aquapets.utilities.c.b(append.append(list.size()).append(": ").append(this.f270a).toString());
+            com.bionicpanda.aquapets.utilities.LogUtil.b(append.append(list.size()).append(": ").append(this.f270a).toString());
             TankData tankData = (TankData) this.c.a(this.f270a, TankData.class);
-            com.bionicpanda.aquapets.utilities.c.b("NEW TANK: " + tankData);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("NEW TANK: " + tankData);
             this.f.addTank(tankData);
             return;
         }
         if (str2.equalsIgnoreCase("currentTankIndex")) {
-            com.bionicpanda.aquapets.utilities.c.b("Tank Index = " + this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("Tank Index = " + this.f270a);
             this.f.currentTankIndex = Integer.parseInt(this.f270a);
             return;
         }
         if (str2.equalsIgnoreCase("defaultTankIndex")) {
-            com.bionicpanda.aquapets.utilities.c.b("Tank Index = " + this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("Tank Index = " + this.f270a);
             this.f.defaultTankIndex = Integer.parseInt(this.f270a);
             return;
         }
@@ -394,16 +394,16 @@ class ao extends DefaultHandler {
             return;
         }
         if (str2.equalsIgnoreCase("userNickname")) {
-            com.bionicpanda.aquapets.utilities.c.b("USER NICKNAME = " + this.f270a);
-            com.bionicpanda.aquapets.servercommunication.g.c(this.f270a);
-            com.bionicpanda.aquapets.utilities.c.b("USER NICKNAME = " + com.bionicpanda.aquapets.servercommunication.g.c());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("USER NICKNAME = " + this.f270a);
+            com.bionicpanda.aquapets.servercommunication.SessionState.c(this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("USER NICKNAME = " + com.bionicpanda.aquapets.servercommunication.SessionState.c());
             return;
         }
         if (str2.equalsIgnoreCase("userIcon")) {
-            com.bionicpanda.aquapets.utilities.c.b("USER ICON = " + this.f270a);
-            com.bionicpanda.aquapets.servercommunication.g.d(this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("USER ICON = " + this.f270a);
+            com.bionicpanda.aquapets.servercommunication.SessionState.d(this.f270a);
             this.f.userIcon = this.f270a;
-            com.bionicpanda.aquapets.utilities.c.b("USER ICON = " + com.bionicpanda.aquapets.servercommunication.g.e());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("USER ICON = " + com.bionicpanda.aquapets.servercommunication.SessionState.e());
             return;
         }
         if (str2.equalsIgnoreCase("gameSig")) {
@@ -411,12 +411,12 @@ class ao extends DefaultHandler {
             return;
         }
         if (str2.equalsIgnoreCase("referrer")) {
-            com.bionicpanda.aquapets.utilities.c.b("REFERRER ID = " + this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("REFERRER ID = " + this.f270a);
             this.f.referrerId = this.f270a;
             return;
         }
         if (str2.equalsIgnoreCase("fbid")) {
-            com.bionicpanda.aquapets.utilities.c.b("FACEBOOK ID = " + this.f270a);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("FACEBOOK ID = " + this.f270a);
             this.f.fbId = this.f270a;
             return;
         }
@@ -469,9 +469,9 @@ class ao extends DefaultHandler {
             return;
         }
         if (str2.equalsIgnoreCase("confirmedEmail")) {
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL confirmed = " + this.f270a);
-            com.bionicpanda.aquapets.servercommunication.g.b(Boolean.valueOf(this.f270a).booleanValue());
-            com.bionicpanda.aquapets.utilities.c.b("EMAIL confirmed = " + com.bionicpanda.aquapets.servercommunication.g.g());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL confirmed = " + this.f270a);
+            com.bionicpanda.aquapets.servercommunication.SessionState.b(Boolean.valueOf(this.f270a).booleanValue());
+            com.bionicpanda.aquapets.utilities.LogUtil.b("EMAIL confirmed = " + com.bionicpanda.aquapets.servercommunication.SessionState.g());
         } else if (str2.equalsIgnoreCase("purchased")) {
             this.f.purchased = Integer.parseInt(this.f270a) > 0;
         }

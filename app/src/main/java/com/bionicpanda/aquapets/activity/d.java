@@ -33,7 +33,7 @@ class d extends AsyncTask<GetUserIdResponse, Void, Boolean> {
             currencyShopActivity.a(userId);
             return true;
         }
-        com.bionicpanda.aquapets.utilities.c.d("onGetUserIdResponse: Unable to get user ID.");
+        com.bionicpanda.aquapets.utilities.LogUtil.d("onGetUserIdResponse: Unable to get user ID.");
         return false;
     }
 

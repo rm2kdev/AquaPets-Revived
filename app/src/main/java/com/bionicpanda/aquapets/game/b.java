@@ -14,7 +14,7 @@ public class b {
     private HashMap<String, a> f284a;
 
     public a a(String str) {
-        com.bionicpanda.aquapets.utilities.c.a("GET ROD " + str, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("GET ROD " + str, new Object[0]);
         return this.f284a.get(str);
     }
 
@@ -61,7 +61,7 @@ public class b {
                         aVar.b = xml.nextText();
                         aVar.b = aVar.b.substring(0, aVar.b.indexOf("."));
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
                     }
                 }
             }
@@ -69,7 +69,7 @@ public class b {
                 this.f284a.put(aVar.f257a, aVar);
             }
         } catch (Exception e) {
-            com.bionicpanda.aquapets.utilities.c.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
         }
     }
 }

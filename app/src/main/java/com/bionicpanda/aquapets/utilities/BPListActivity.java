@@ -13,7 +13,7 @@ import org.json.JSONObject;
 public class BPListActivity extends ListActivity implements MediaPlayer.OnErrorListener, f {
     protected static PlayerData j;
     protected static String l;
-    protected com.bionicpanda.aquapets.game.f h;
+    protected com.bionicpanda.aquapets.game.ScreenshotHelper h;
     protected ar i;
     protected Resources k;
 

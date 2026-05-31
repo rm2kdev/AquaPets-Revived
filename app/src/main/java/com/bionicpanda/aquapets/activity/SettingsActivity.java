@@ -89,7 +89,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.settings);
-        com.bionicpanda.aquapets.utilities.c.a("OPENING SETTINGS ACTIVITY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING SETTINGS ACTIVITY", new Object[0]);
         this.h = (TextView) findViewById(R.id.cointext);
         this.h.setTypeface(BPApplication.a());
         this.i = (TextView) findViewById(R.id.pearltext);
@@ -161,7 +161,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         this.H = (Button) findViewById(R.id.newMessageButton);
         this.H.setOnClickListener(this);
         this.j = (TextView) findViewById(R.id.emailText);
-        switch (com.bionicpanda.aquapets.servercommunication.g.h()) {
+        switch (com.bionicpanda.aquapets.servercommunication.SessionState.h()) {
             case 0:
                 this.D.setText(this.am.getString(R.string.settings_save_button_text_link));
                 break;
@@ -174,7 +174,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         }
         this.I = (ProgressBar) findViewById(R.id.networkSpinner);
         a();
-        com.bionicpanda.aquapets.utilities.c.a("OPENING SETTINGS ACTIVITY DONE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING SETTINGS ACTIVITY DONE", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
@@ -196,8 +196,8 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         if (al.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
-        if (com.bionicpanda.aquapets.servercommunication.g.h() != 0) {
-            this.j.setText(String.format(this.am.getString(R.string.settings_email_link_text), com.bionicpanda.aquapets.servercommunication.g.a()));
+        if (com.bionicpanda.aquapets.servercommunication.SessionState.h() != 0) {
+            this.j.setText(String.format(this.am.getString(R.string.settings_email_link_text), com.bionicpanda.aquapets.servercommunication.SessionState.a()));
             this.j.setTypeface(BPApplication.a());
         } else {
             this.j.setVisibility(4);
@@ -273,12 +273,12 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
 
     private void d() {
         if (NotificationService.b()) {
-            com.bionicpanda.aquapets.utilities.c.b("SERVICE IS RUNNING, BIND IT", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("SERVICE IS RUNNING, BIND IT", new Object[0]);
             b();
         } else {
             getApplicationContext().startService(new Intent(getApplicationContext(), (Class<?>) NotificationService.class));
             b();
-            com.bionicpanda.aquapets.utilities.c.b("SERVICE IS NOT RUNNING", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("SERVICE IS NOT RUNNING", new Object[0]);
         }
     }
 
@@ -306,7 +306,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 Message obtain = Message.obtain((Handler) null, i);
                 obtain.replyTo = this.b;
                 this.f175a.send(obtain);
-                com.bionicpanda.aquapets.utilities.c.b("SENT CHECK NOTIFICATION MESSAGE", new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.b("SENT CHECK NOTIFICATION MESSAGE", new Object[0]);
             } catch (RemoteException e) {
             }
         }
@@ -440,30 +440,30 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
             intent.setType("plain/text");
             intent.putExtra("android.intent.extra.EMAIL", new String[]{"support@bionicpandagames.com"});
             intent.putExtra("android.intent.extra.SUBJECT", this.am.getString(R.string.settings_feedback_subject));
-            if (com.bionicpanda.aquapets.servercommunication.g.c().isEmpty()) {
+            if (com.bionicpanda.aquapets.servercommunication.SessionState.c().isEmpty()) {
                 intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content), Build.MANUFACTURER, Build.MODEL, al.getUUID(), ((BPApplication) getApplication()).d()));
             } else {
-                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content_with_username), com.bionicpanda.aquapets.servercommunication.g.c(), Build.MANUFACTURER, Build.MODEL, al.getUUID(), ((BPApplication) getApplication()).d()));
+                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content_with_username), com.bionicpanda.aquapets.servercommunication.SessionState.c(), Build.MANUFACTURER, Build.MODEL, al.getUUID(), ((BPApplication) getApplication()).d()));
             }
             startActivity(Intent.createChooser(intent, this.am.getString(R.string.settings_feedback_thanks)).setFlags(65536));
             return;
         }
         if (view == this.D) {
-            int h = com.bionicpanda.aquapets.servercommunication.g.h();
+            int h = com.bionicpanda.aquapets.servercommunication.SessionState.h();
             if (h == -1 || h == 3) {
-                com.bionicpanda.aquapets.utilities.c.c("CLICKING SAVE BUTTON!");
+                com.bionicpanda.aquapets.utilities.LogUtil.c("CLICKING SAVE BUTTON!");
                 this.I.setVisibility(0);
                 this.D.setVisibility(4);
                 String json = al.toJson();
-                com.bionicpanda.aquapets.utilities.c.c("pdString = " + json);
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.g.a(), al.level, com.bionicpanda.aquapets.servercommunication.g.e(), al.getDefaultTankJson());
+                com.bionicpanda.aquapets.utilities.LogUtil.c("pdString = " + json);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
                 return;
             }
             if (h == 2) {
-                com.bionicpanda.aquapets.utilities.c.c("CLICKING SAVE BUTTON!");
+                com.bionicpanda.aquapets.utilities.LogUtil.c("CLICKING SAVE BUTTON!");
                 this.I.setVisibility(0);
                 this.D.setVisibility(4);
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, al);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al);
                 return;
             }
             startActivity(new Intent(getApplicationContext(), (Class<?>) RegistrationActivity.class));
@@ -480,22 +480,22 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
 
     @Override // android.content.DialogInterface.OnCancelListener
     public void onCancel(DialogInterface dialogInterface) {
-        com.bionicpanda.aquapets.utilities.c.a("DIALOG CANCELLED", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("DIALOG CANCELLED", new Object[0]);
         e();
         this.d = false;
     }
 
     @Override // android.content.DialogInterface.OnDismissListener
     public void onDismiss(DialogInterface dialogInterface) {
-        com.bionicpanda.aquapets.utilities.c.a("DIALOG DISMISSED!", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("DIALOG DISMISSED!", new Object[0]);
         e();
         this.d = false;
     }
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 1:
                 cVar.b(this.am.getString(R.string.bpapi_save_upload_success_title)).a(this.am.getString(R.string.bpapi_save_upload_success_message));
@@ -540,7 +540,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                         ay.d();
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                         SettingsActivity.this.ak.a(5);
                     }
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SettingsActivity.2
@@ -550,7 +550,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                         ay.e();
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                         SettingsActivity.this.ak.a(6);
                     }
                 });
@@ -573,53 +573,53 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 1:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_save_upload_success_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_save_upload_success_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_save_upload_success_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_save_upload_success_message));
                 break;
             case 2:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_server_unavailable_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_failure_server_not_available));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_server_unavailable_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_failure_server_not_available));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 3:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_session_invalid_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_session_invalid_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_session_invalid_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_session_invalid_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 4:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_email_invalid_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_email_invalid_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_email_invalid_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_email_invalid_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 5:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_illegal_save_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_illegal_save_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_illegal_save_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_illegal_save_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_invalid_signature_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_invalid_signature_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_invalid_signature_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_invalid_signature_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 7:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_maintenance_mode_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_maintenance_mode_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_maintenance_mode_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_maintenance_mode_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 8:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_generic_failure_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_generic_failure_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_generic_failure_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
             case 9:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(this.am.getString(R.string.bpapi_default_failure_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(this.am.getString(R.string.bpapi_default_failure_message));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.bpapi_default_failure_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.bpapi_default_failure_message));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -643,8 +643,8 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 }
                 if (str.equalsIgnoreCase("bpapi_success_get_token")) {
                     String json = al.toJson();
-                    com.bionicpanda.aquapets.utilities.c.c("pdString = " + json);
-                    com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.g.a(), al.level, com.bionicpanda.aquapets.servercommunication.g.e(), al.getDefaultTankJson());
+                    com.bionicpanda.aquapets.utilities.LogUtil.c("pdString = " + json);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
                     break;
                 }
                 break;

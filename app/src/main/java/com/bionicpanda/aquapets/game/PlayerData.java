@@ -516,14 +516,14 @@ public final class PlayerData {
         this.purchased = false;
         SAXParserFactory newInstance = SAXParserFactory.newInstance();
         initializeDataStructures();
-        com.bionicpanda.aquapets.utilities.c.b("GETTING SAVE GAME FROM FILE");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("GETTING SAVE GAME FROM FILE");
         try {
             XMLReader xMLReader = newInstance.newSAXParser().getXMLReader();
             xMLReader.setContentHandler(new ao(this));
             InputSource inputSource = new InputSource(fileInputStream);
-            com.bionicpanda.aquapets.utilities.c.a(csf + inputSource, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a(csf + inputSource, new Object[0]);
             xMLReader.parse(inputSource);
-            com.bionicpanda.aquapets.utilities.c.b("DONE GETTING SAVE GAME");
+            com.bionicpanda.aquapets.utilities.LogUtil.b("DONE GETTING SAVE GAME");
             postProcessSave();
         } catch (IOException e) {
             throw e;
@@ -643,7 +643,7 @@ public final class PlayerData {
         this.playerTutorialState |= i;
     }
 
-    public s checkForCategoryAchievements(t tVar, w wVar, String str) {
+    public s checkForCategoryAchievements(t tVar, FishCatalog fishCatalogVar, String str) {
         HashMap<String, s> a2 = tVar.a();
         String str2 = wVar.a(str).c;
         if (isCategoryUnlocked(str2)) {
@@ -670,11 +670,11 @@ public final class PlayerData {
         return null;
     }
 
-    public a checkForPlayerAchievements(b bVar, w wVar) {
+    public a checkForPlayerAchievements(b bVar, FishCatalog fishCatalogVar) {
         return checkForPlayerAchievements(bVar, wVar, null);
     }
 
-    public a checkForPlayerAchievements(b bVar, w wVar, String str) {
+    public a checkForPlayerAchievements(b bVar, FishCatalog fishCatalogVar, String str) {
         Iterator<Map.Entry<String, a>> it = bVar.a().entrySet().iterator();
         while (it.hasNext()) {
             a value = it.next().getValue();
@@ -1050,7 +1050,7 @@ public final class PlayerData {
 
     public void addFishToInventory(String str, ArrayList<String> arrayList) {
         if (str.length() <= 1) {
-            com.bionicpanda.aquapets.utilities.c.b("ATTEMPTING TO ADD SINGLE CHARACTER FISH! " + str);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("ATTEMPTING TO ADD SINGLE CHARACTER FISH! " + str);
         }
         if (this.fishOwned.get(str) != null) {
             Integer valueOf = Integer.valueOf(this.fishOwned.get(str).intValue() + 1);
@@ -1076,7 +1076,7 @@ public final class PlayerData {
 
     public void addFishToUnlocks(String str, int i) {
         if (this.fishUnlocked.get(str) != null) {
-            com.bionicpanda.aquapets.utilities.c.b("ERROR UNLOCKING FISH " + str);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("ERROR UNLOCKING FISH " + str);
         } else {
             this.fishUnlocked.put(str, new Integer(i));
         }
@@ -1103,7 +1103,7 @@ public final class PlayerData {
             this.lifetimeFishSold++;
             return;
         }
-        com.bionicpanda.aquapets.utilities.c.b("ATTEMPTED TO REMOVE NON EXISTENT FISH FROM INVENTORY");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("ATTEMPTED TO REMOVE NON EXISTENT FISH FROM INVENTORY");
     }
 
     public void removeBaitFromInventory(String str, int i) {
@@ -1116,26 +1116,26 @@ public final class PlayerData {
             }
             return;
         }
-        com.bionicpanda.aquapets.utilities.c.b("ATTEMPTED TO REMOVE NON EXISTENT BAIT");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("ATTEMPTED TO REMOVE NON EXISTENT BAIT");
     }
 
     public void removeFishFromTank(String str, int i) {
         if (getTank().get(str) != null) {
-            com.bionicpanda.aquapets.utilities.c.b("FISH IN TANK RIGHT NOW " + getTank().get(str));
+            com.bionicpanda.aquapets.utilities.LogUtil.b("FISH IN TANK RIGHT NOW " + getTank().get(str));
             Integer valueOf = Integer.valueOf(r0.intValue() - 1);
             getTank().remove(str);
             modifyTankContentsSize(-i);
-            com.bionicpanda.aquapets.utilities.c.b("REMOVING FISH FROM TANK, FISH LEFT " + valueOf);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("REMOVING FISH FROM TANK, FISH LEFT " + valueOf);
             if (valueOf.intValue() > 0) {
                 getTank().put(str, valueOf);
-                com.bionicpanda.aquapets.utilities.c.b("REPLACING FISH");
+                com.bionicpanda.aquapets.utilities.LogUtil.b("REPLACING FISH");
             }
             removeGlowingFish(str);
             this.tankChanged = true;
             this.wallpaperChanged = true;
             return;
         }
-        com.bionicpanda.aquapets.utilities.c.b("ATTEMPTED TO REMOVE NON EXISTENT FISH FROM TANK");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("ATTEMPTED TO REMOVE NON EXISTENT FISH FROM TANK");
     }
 
     public void setCurrentTankBackground(String str) {
@@ -1215,7 +1215,7 @@ public final class PlayerData {
         return this.rodsUnlocked.size();
     }
 
-    public void addClaimableToRegistry(com.bionicpanda.aquapets.servercommunication.a aVar) {
+    public void addClaimableToRegistry(com.bionicpanda.aquapets.servercommunication.ServerEvent aVar) {
         this.claimableEventRegistry.put(aVar.f331a, aVar.toString());
     }
 
@@ -1227,9 +1227,9 @@ public final class PlayerData {
         return new ConcurrentHashMap<>(this.claimableEventRegistry);
     }
 
-    public void setClaimableEventRegistry(Map<String, com.bionicpanda.aquapets.servercommunication.a> map) {
+    public void setClaimableEventRegistry(Map<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> map) {
         this.claimableEventRegistry = new ConcurrentHashMap();
-        for (com.bionicpanda.aquapets.servercommunication.a aVar : map.values()) {
+        for (com.bionicpanda.aquapets.servercommunication.ServerEvent aVar : map.values()) {
             this.claimableEventRegistry.put(aVar.f331a, aVar.toString());
         }
     }
@@ -1278,7 +1278,7 @@ public final class PlayerData {
         this.friendsTanksViewed.checkNewVisit(j);
     }
 
-    public void initializeFishMetaData(w wVar) {
+    public void initializeFishMetaData(FishCatalog fishCatalogVar) {
         this.fishOfType = new HashMap();
         this.distinctFishOfType = new HashMap();
         for (String str : this.fishUnlocked.keySet()) {
@@ -1313,19 +1313,19 @@ public final class PlayerData {
     /* JADX INFO: Access modifiers changed from: private */
     public void checkData() {
         String encodedPlayer = encodedPlayer();
-        com.bionicpanda.aquapets.utilities.c.b("PLAYER DATA SIGNING");
-        com.bionicpanda.aquapets.utilities.c.b("CheckString = " + checkString);
-        com.bionicpanda.aquapets.utilities.c.b("PDEncoding1 = " + encodedPlayer);
+        com.bionicpanda.aquapets.utilities.LogUtil.b("PLAYER DATA SIGNING");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("CheckString = " + checkString);
+        com.bionicpanda.aquapets.utilities.LogUtil.b("PDEncoding1 = " + encodedPlayer);
         if (!checkString.equalsIgnoreCase(encodedPlayer) && !checkString.equalsIgnoreCase("#@sadw#@27((22dasdasASa&D^SA5a5sdsa9D*S)^AS&^Sd5a76sd5^D%&%AD^&DSaJa3kj5*1^^3hdas@#")) {
-            com.bionicpanda.aquapets.utilities.c.b("********************");
-            com.bionicpanda.aquapets.utilities.c.b("*** KAMEHAMEHA!! ***");
-            com.bionicpanda.aquapets.utilities.c.b("********************");
+            com.bionicpanda.aquapets.utilities.LogUtil.b("********************");
+            com.bionicpanda.aquapets.utilities.LogUtil.b("*** KAMEHAMEHA!! ***");
+            com.bionicpanda.aquapets.utilities.LogUtil.b("********************");
             dataError();
             return;
         }
-        com.bionicpanda.aquapets.utilities.c.b("******************");
-        com.bionicpanda.aquapets.utilities.c.b("*** GOT HERE!! ***");
-        com.bionicpanda.aquapets.utilities.c.b("******************");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("******************");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("*** GOT HERE!! ***");
+        com.bionicpanda.aquapets.utilities.LogUtil.b("******************");
     }
 
     public XmlSerializer getXMLFileSerializer(FileOutputStream fileOutputStream) {
@@ -1453,13 +1453,13 @@ public final class PlayerData {
             newSerializer.text(String.valueOf(this.dailyPearlClaim ? "1" : "0"));
             newSerializer.endTag(null, PEARL_CLAIM_TAG);
             newSerializer.startTag(null, EMAIL_LINK_TAG);
-            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.g.a()));
+            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.SessionState.a()));
             newSerializer.endTag(null, EMAIL_LINK_TAG);
             newSerializer.startTag(null, EMAIL_PASSWORD_TAG);
-            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.g.b()));
+            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.SessionState.b()));
             newSerializer.endTag(null, EMAIL_PASSWORD_TAG);
             newSerializer.startTag(null, EMAIL_IS_CONFIRMED);
-            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.g.g()));
+            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.SessionState.g()));
             newSerializer.endTag(null, EMAIL_IS_CONFIRMED);
             newSerializer.startTag(null, PURCHASED_PEARLS);
             newSerializer.text(String.valueOf(this.purchased ? "1" : "0"));
@@ -1489,10 +1489,10 @@ public final class PlayerData {
             newSerializer.text(String.valueOf(this.defaultTankIndex));
             newSerializer.endTag(null, DEFAULT_TANK_INDEX_TAG);
             newSerializer.startTag(null, USER_NICKNAME_TAG);
-            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.g.d()));
+            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.SessionState.d()));
             newSerializer.endTag(null, USER_NICKNAME_TAG);
             newSerializer.startTag(null, USER_ICON_TAG);
-            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.g.e()));
+            newSerializer.text(String.valueOf(com.bionicpanda.aquapets.servercommunication.SessionState.e()));
             newSerializer.endTag(null, USER_ICON_TAG);
             newSerializer.startTag(null, REFERRER_ID);
             newSerializer.text(String.valueOf(this.referrerId));
@@ -1618,7 +1618,7 @@ public final class PlayerData {
                 newSerializer.startTag(null, TANK_DATA_TAG);
                 TankData tankData = this.playerTanks.get(i8);
                 newSerializer.text(tankData.toJson());
-                com.bionicpanda.aquapets.utilities.c.b("SAVING TANK " + i8 + ": " + tankData.toJson());
+                com.bionicpanda.aquapets.utilities.LogUtil.b("SAVING TANK " + i8 + ": " + tankData.toJson());
                 newSerializer.endTag(null, TANK_DATA_TAG);
             }
             if (this.friendsTanksViewed != null) {
@@ -1629,9 +1629,9 @@ public final class PlayerData {
                     newSerializer.endTag(null, FRIEND_TREASURE_COLLECTED_TAG);
                 }
             }
-            com.bionicpanda.aquapets.utilities.c.b("PERSISTENCE MANAGER SIGNING");
+            com.bionicpanda.aquapets.utilities.LogUtil.b("PERSISTENCE MANAGER SIGNING");
             String encodedPlayer = encodedPlayer();
-            com.bionicpanda.aquapets.utilities.c.b("PMEncoding1 = " + encodedPlayer);
+            com.bionicpanda.aquapets.utilities.LogUtil.b("PMEncoding1 = " + encodedPlayer);
             newSerializer.startTag(null, GAME_SIG_TAG);
             newSerializer.text(encodedPlayer);
             newSerializer.endTag(null, GAME_SIG_TAG);

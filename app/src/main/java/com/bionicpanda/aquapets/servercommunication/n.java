@@ -3,7 +3,7 @@ package com.bionicpanda.aquapets.servercommunication;
 import android.content.Context;
 
 /* loaded from: classes.dex */
-public class n extends a {
+public class n extends ServerEvent {
     public n() {
         this.b = 900;
         this.d = 1002;
@@ -11,15 +11,15 @@ public class n extends a {
         a(false);
     }
 
-    @Override // com.bionicpanda.aquapets.servercommunication.a
+    @Override // com.bionicpanda.aquapets.servercommunication.ServerEvent
     public void a(Context context) {
     }
 
-    @Override // com.bionicpanda.aquapets.servercommunication.a
+    @Override // com.bionicpanda.aquapets.servercommunication.ServerEvent
     public void b(Context context) {
     }
 
-    @Override // com.bionicpanda.aquapets.servercommunication.a
+    @Override // com.bionicpanda.aquapets.servercommunication.ServerEvent
     public String toString() {
         return null;
     }

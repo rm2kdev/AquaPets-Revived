@@ -275,18 +275,18 @@ public class FishSprite extends am {
         if (f > i()) {
             this.facingRight = true;
             b(this.facingRight);
-            com.bionicpanda.aquapets.utilities.c.a("PDURATION A " + f3, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("PDURATION A " + f3, new Object[0]);
             a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (f - (d_() * 0.75f)) + (0.2f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
             return;
         }
         this.facingRight = false;
         b(this.facingRight);
-        com.bionicpanda.aquapets.utilities.c.a("PDURATION A " + f3, new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("PDURATION A " + f3, new Object[0]);
         a(new org.anddev.andengine.d.a.i(this.moveFinishedListener, new org.anddev.andengine.d.a.g(f3, i(), (f - (d_() * 0.25f)) + (0.8f * f4), org.anddev.andengine.g.a.a.c.a()), new org.anddev.andengine.d.a.h(f3, j(), f2, org.anddev.andengine.g.a.a.e.a())));
     }
 
     public void startleAndFlee() {
-        org.anddev.andengine.d.a.e eVar = new org.anddev.andengine.d.a.e() {
+        org.anddev.andengine.d.a.TextureAtlas textureAtlasVar = new org.anddev.andengine.d.a.e() {
             @Override
             public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar2, org.anddev.andengine.d.b bVar) {
                 FishSprite.this.isStartled = false;

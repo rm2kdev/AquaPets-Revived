@@ -6,17 +6,27 @@ Decompiled Android game being deobfuscated on branch **`deobfuscation`**.
 
 - **Repo:** AquaPets-Revived (Gradle Android app)
 - **Package focus:** `com.bionicpanda.aquapets.game`
-- **Build:** Open in Android Studio and sync Gradle, or add `gradlew` wrapper then run `.\gradlew.bat assembleDebug` (requires Android SDK). This repo currently has no Gradle wrapper checked in.
+- **Build:** `.\gradlew.bat assembleDebug` (requires Android SDK). Gradle 8.9 wrapper in repo.
 
 ## Key classes (obfuscated → target names)
 
-| Was | Target | Role |
-|-----|--------|------|
+| Was | Now | Role |
+|-----|-----|------|
 | `game.l` | `TankSceneController` | Tank scene, engine setup, touch/feed/HUD |
 | `game.q` | `FishSprite` | Swimming fish entity |
 | `game.v` | `FishDefinition` | Fish species record (fishopedia XML) |
 | `game.ax` | `FishFoodSprite` | Food pellet sprite |
-| `BaseGameCanvas.h` | `tankSceneController` | Field holding tank controller instance |
+| `game.am` | `TiledAnimatedSprite` | Tiled animation base |
+| `game.m` | `TankFishSlot` | Fish slot in tank load queue |
+| `game.x` | `FoodPelletProjectile` | Dropped food pellet |
+| `game.w` | `FishCatalog` | Fishopedia loader |
+| `game.ab` | `FishFoodItem` | Food shop item |
+| `game.ac` | `FishFoodCatalog` | Food XML loader |
+| `game.k` | `BaitCatalog` | Bait shop loader |
+| `game.aq` | `RodCatalog` | Rod shop loader |
+| `game.ar` / `as` | `TankBackgroundDefinition` / `TankBackgroundCatalog` | Tank store items |
+| `game.ad` / `ae` | `FriendProfile` / `FriendList` | Social friends |
+| `BaseGameCanvas.h` | `tankSceneController` | Tank controller instance |
 
 ## Entry points
 
@@ -28,66 +38,69 @@ Decompiled Android game being deobfuscated on branch **`deobfuscation`**.
 
 Read `.cursor/rules/deobfuscation.mdc` before any rename batch.
 
-## Cursor agent setup (Part 0)
+## Batch status (Full Program Roadmap)
 
-### Permissions (configure once in Cursor Settings → Agent)
+### Section 0 — Core anchors — **complete**
 
-| Setting | Recommended |
-|---------|-------------|
-| Auto-run mode | Start with **Ask before running**; move to **Run in sandbox** after a few good batches |
-| Terminal allowlist | `git status`, `git diff`, `git log`, `rg`, `grep` (not `git push` / `git reset --hard`) |
-| Java: Import Gradle | Enabled (Extension Pack for Java) |
+`FishDefinition`, `FishFoodSprite`, `FishSprite`, `TankSceneController` (first pass), `BaseGameCanvas.tankSceneController`.
 
-Approve **network** / **all** when Gradle or SDK paths are blocked in sandbox.
+### Section 1 — Sprite support — **complete**
 
-### Bootstrap verification (completed)
+`TiledAnimatedSprite`, `AnimationFinishedListener`, `TankFishSlot`, `FoodPelletProjectile`; inherited fields `parallaxDepth`, `parallaxOffsetX`, `mirrorHorizontally`.
 
-- Branch: `deobfuscation`
-- No remaining `com.bionicpanda.aquapets.game.v|ax|q|l` type references in aquapets code
-- Core classes renamed: `FishDefinition`, `FishFoodSprite`, `FishSprite`, `TankSceneController`
+### Section 2 — Catalogs — **complete**
 
-### Workflow (L2 supervised)
+`FishCatalog`, `FishFoodItem`, `FishFoodCatalog`, `BaitDefinition`, `BaitCatalog`, `RodDefinition`, `RodLootEntry`, `RodCatalog`, `TankBackgroundDefinition`, `TankBackgroundCatalog`, `FriendProfile`, `FriendList`. BPApplication getters: `getFishCatalog()`, `getFoodCatalog()`, `getBaitCatalog()`, `getRodCatalog()`, `getTankBackgroundCatalog()`, etc.
 
-1. Agent executes one batch (class + fields + references + grep).
-2. You review diff in Source Control.
-3. Say **commit** when satisfied (agent does not commit unless asked).
+### Section 3 — TankSceneController deep pass — **complete (high-confidence)**
 
-Suggested commit messages (one batch per commit):
+Touch/pellet: `lastTouchX/Y`, `lastTapTime`, `pelletFishIndex`…`pelletDuration`. Layers: `fishEntityLayer`, `renderHelper`, `hudSceneLayer`, `pelletEntityLayer`. `BaseGameCanvas`: `musicPlayer`, `salesTracker`, `application`, `wasPaused`.
 
-- `deobfuscate: rename game.v to FishDefinition`
-- `deobfuscate: rename game.ax to FishFoodSprite`
-- `deobfuscate: rename game.q to FishSprite`
-- `deobfuscate: rename game.l to TankSceneController`
-- `deobfuscate: wire BaseGameCanvas tankSceneController field`
+### Section 4 — Scene helpers — **complete**
 
-## Batch status
+`ParallaxScroller`, `ParallaxLayer`, `EntityLayer`, `TextureLoader`, `TextureAtlas`, `ScreenshotHelper`, `RenderHelper`.
 
-### Batch 1 — FishDefinition (`game.v`) — **complete**
+### Section 5 — Fishing minigame — **complete (class/symbol pass)**
 
-Fields: `f326a`→`id`, `b`→`name`, `c`→`category`, `d`→`graphicPath`, `e`→`iconName`, `f`→`maxSpeed`, `g`→`acceleration`, `h`→`parallaxLayer`, `i`→`isStationary`, `j`→`tankZonePreferred`, `k`→`prefersUpperZone`, `l`→`tankZoneElasticity`, `m`→`description`, `n`→`isNew`, `o`→`flockSize`, `p`→`avoidFishId`, `q`→`harassFishId`, `r`→`rarity`, `s`→`displaySize`, `t`→`acceptedFoodIds`, `u`→`schoolMateIds`. Method: `a()` → `getRarityBaseValue()`.
+`FishingMinigame`, `FishingCatchState`, `FishingRodState`, `FishingIconResolver`, comparators `FishRarityComparator`, `FishNameComparator`, `FishIdComparator`, `FishCategoryComparator`. Bodies with decompilation stubs unchanged.
 
-### Batch 2 — FishFoodSprite (`game.ax`) — **complete**
+### Section 6 — Named activities — **partial**
 
-Class `ax` → `FishFoodSprite`. Fields: `f279a`→`pulsePhase`, `b`→`floatDistance`, `c`→`onFloatDownFinished`, `d`→`onFloatUpFinished`. Methods: `a()`→`startBobbingCycle`, private `b()`→`animateFloatUp`, private `c()`→`animateFloatDown`. Skip: `a(float f)` AndEngine override.
+High-confidence UI fields renamed in `GameMainMenuActivity`, `ManageTankActivity`, `TankShopActivity`, `SocialActivity`. Many fields/methods remain obfuscated.
 
-### Batch 3 — FishSprite (`game.q`) — **complete**
+### Section 7 — Activity helpers — **partial**
 
-Class `q` → `FishSprite`. Key fields: `f312a`→`targetX`, `b`→`targetY`, `e`→`swimSpeed`, `s`→`isBusy`, `u`→`fishId`, `v`→`acceptedFoodIds`, etc. Key methods: `b()`→`wanderToRandomPoint`, `a(f,f,f)`→`reactToNearbyTap`, `a(f,f,f,f,String)`→`swimToFoodPellet`, `f()`→`isGlowing()`. Skip AndEngine overrides.
+Renamed: `BPLauncherInitTask`, `SalesDataLoadTask`, `AmazonPurchaseTask`, `FishAchievementFishAdapter`, `AchievementGiftAdapter`. ~20+ obfuscated `activity/*.java` helpers remain.
 
-### Batch 4 — TankSceneController (`game.l`) — **complete (first pass)**
+### Section 8 — Widgets — **complete**
 
-Class `l` → `TankSceneController`. High-confidence fields: `f291a`→`camera`, `h`→`fishSprites`, `aX`→`fishFoodSprite`, `aG`→`fishCatalog`, `G`/`H`→`touchScaleX`/`touchScaleY`, etc. Public API: `createEngine`, `loadFishIntoTank`, `onTouchFeedFish`, `onAccelerometerShake`, etc. Second pass (~80 remaining single-letter fields) deferred.
+16 widget classes → `FishopediaRowWidget`, `AquaPetsDialog`, `FishFoodShopRowWidget`, etc.
 
-### Batch 5 — BaseGameCanvas wiring — **complete**
+### Section 9 — Utilities — **partial**
 
-Field `h` → `tankSceneController` (type `TankSceneController`). Updated `GameCanvasActivity`, `FriendTankActivity`, `LiveWallpaperActivity` call sites.
+Callback interfaces: `FinishListener`, `TankEventListener`, `CoinListener`, `GameCanvasListener`, `OwnTankSceneListener`, etc. Batch a–e: `FlurryAnalytics`, `LogUtil`, `FacebookLoginHelper`, … Many utility letter classes remain.
 
-## Baseline build
+### Section 10 — Server communication — **complete**
 
-No `gradlew` in repo. Run **Android Studio → Sync Project with Gradle Files → Build → Make Project** to verify compile. Record any pre-existing decompilation stub errors separately from rename regressions.
+`ApiClient`, `SessionState`, `ServerEvent`, `ApiRequestTask`, `HttpMethod`, event model classes, etc.
 
-## Do not touch (yet)
+### Section 11 — Decompilation repair — **deferred**
 
-- `org.anddev.andengine.*`
-- Decompilation stub method bodies (`UnsupportedOperationException`)
-- Static `BaseGameCanvas.f255a` → `musicPlayer` (later phase)
+~20 methods still throw `UnsupportedOperationException("Method not decompiled…")` (e.g. `FishingMinigame`, `GameCanvasActivity.onResume`, `GameMainMenuActivity`). Requires JADX/smali re-decompile; separate commits per method.
+
+### Section 12 — AndEngine — **skipped (optional)**
+
+`org.anddev.andengine.*` left obfuscated per roadmap scope.
+
+## Verification
+
+1. Grep for stale short class names under `com.bionicpanda.aquapets.*`
+2. `.\gradlew.bat assembleDebug` or Android Studio Make Project
+3. Do **not** commit unless user says **commit**
+
+## Helper scripts (`tools/`)
+
+- `deobfuscate_roadmap.py` — Sections 2, 4, 5 class renames
+- `deobfuscate_sections_8_10.py` — Widgets, utilities, server
+- `cleanup_deobfuscation.py` — Remove duplicate obfuscated files
+- `fix_stale_refs.py` — TankSceneController / BaseGameCanvas reference repair

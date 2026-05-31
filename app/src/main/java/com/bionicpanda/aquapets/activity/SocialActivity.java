@@ -106,7 +106,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private aa ay;
     public boolean c = false;
     int d = 0;
-    private com.bionicpanda.aquapets.game.f e;
+    private com.bionicpanda.aquapets.game.ScreenshotHelper e;
     private PlayerData f;
     private RelativeLayout g;
     private RelativeLayout h;
@@ -236,7 +236,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         ((TextView) findViewById(R.id.inviteBy)).setTypeface(BPApplication.a());
         ((TextView) findViewById(R.id.shareBy)).setTypeface(BPApplication.a());
         this.E = (TextView) findViewById(R.id.nickname);
-        this.E.setText(com.bionicpanda.aquapets.servercommunication.g.c());
+        this.E.setText(com.bionicpanda.aquapets.servercommunication.SessionState.c());
         this.E.setTypeface(BPApplication.a());
         this.F = (TextView) findViewById(R.id.iconTitle);
         this.F.setTypeface(BPApplication.a());
@@ -286,7 +286,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         BPApplication bPApplication = (BPApplication) getApplication();
         bPApplication.b(1);
         if (bPApplication.i() || System.currentTimeMillis() - com.bionicpanda.aquapets.game.ae.c() > TapjoyConstants.PAID_APP_TIME) {
-            com.bionicpanda.aquapets.servercommunication.m.c(bPApplication, this);
+            com.bionicpanda.aquapets.servercommunication.ApiClient.c(bPApplication, this);
             bPApplication.j();
             bPApplication.l();
         }
@@ -392,11 +392,11 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     ao = true;
                 }
                 if (!af.c()) {
-                    com.bionicpanda.aquapets.utilities.c.c(" AUTHORIZING FACEBOOK");
+                    com.bionicpanda.aquapets.utilities.LogUtil.c(" AUTHORIZING FACEBOOK");
                     af.a();
                     break;
                 } else {
-                    com.bionicpanda.aquapets.utilities.c.c("START FACEBOOK TASK");
+                    com.bionicpanda.aquapets.utilities.LogUtil.c("START FACEBOOK TASK");
                     new ac(this).execute(new Object[0]);
                     break;
                 }
@@ -468,9 +468,9 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     }
 
     private void u() {
-        this.ax.get(this.d).a(com.bionicpanda.aquapets.servercommunication.g.c());
+        this.ax.get(this.d).a(com.bionicpanda.aquapets.servercommunication.SessionState.c());
         this.ax.get(this.d).b(String.valueOf(this.f.level + 1));
-        this.ax.get(this.d).c(com.bionicpanda.aquapets.servercommunication.g.e());
+        this.ax.get(this.d).c(com.bionicpanda.aquapets.servercommunication.SessionState.e());
         this.ax.get(this.d).d(PlayerData.csf);
     }
 
@@ -532,7 +532,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     if (this.ab.getText().length() > 0) {
                         ArrayList arrayList = new ArrayList();
                         ar = this.ab.getText().toString();
-                        if (ar.compareTo(com.bionicpanda.aquapets.servercommunication.g.c()) != 0) {
+                        if (ar.compareTo(com.bionicpanda.aquapets.servercommunication.SessionState.c()) != 0) {
                             if (com.bionicpanda.aquapets.game.ae.c(ar)) {
                                 showDialog(12);
                             } else {
@@ -540,7 +540,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                                 this.p.setVisibility(0);
                                 ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(at.getString(R.string.loadingEmail));
                                 ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-                                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, "username", (ArrayList<String>) arrayList);
+                                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "username", (ArrayList<String>) arrayList);
                             }
                         } else {
                             showDialog(8);
@@ -550,14 +550,14 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 } else {
                     if (this.Z.getText().length() > 0) {
                         String obj = this.Z.getText().toString();
-                        if (!obj.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.a())) {
+                        if (!obj.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                             ah.add(obj);
                         }
                         this.Z.setText(PlayerData.csf);
                     }
                     if (this.aa.getText().length() > 0) {
                         String obj2 = this.aa.getText().toString();
-                        if (!obj2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.a())) {
+                        if (!obj2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                             ah.add(obj2);
                         }
                         this.aa.setText(PlayerData.csf);
@@ -598,7 +598,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 return;
             }
             if (view == this.X) {
-                com.bionicpanda.aquapets.utilities.c.d("+++++++++++++++++++++++++++ twitter");
+                com.bionicpanda.aquapets.utilities.LogUtil.d("+++++++++++++++++++++++++++ twitter");
                 d();
             } else if (view == this.ad) {
                 b();
@@ -656,21 +656,21 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         this.p.setVisibility(0);
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(String.format(at.getString(R.string.loadingFrndzTank), str));
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-        com.bionicpanda.aquapets.servercommunication.m.f((BPApplication) getApplication(), this, str);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.f((BPApplication) getApplication(), this, str);
     }
 
     public void b(String str) {
         this.p.setVisibility(0);
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(String.format(at.getString(R.string.loadingFrndzWall), str));
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-        com.bionicpanda.aquapets.servercommunication.m.k((BPApplication) getApplication(), this, str);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.k((BPApplication) getApplication(), this, str);
     }
 
     public void b() {
         this.p.setVisibility(0);
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(String.format(at.getString(R.string.loadingRandomTank), new Object[0]));
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-        com.bionicpanda.aquapets.servercommunication.m.e((BPApplication) getApplication(), this);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.e((BPApplication) getApplication(), this);
     }
 
     private void v() {
@@ -683,8 +683,8 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
 
     @Override // android.app.Activity
     protected Dialog onCreateDialog(int i) {
-        com.bionicpanda.aquapets.widgets.b a2;
-        com.bionicpanda.aquapets.widgets.c cVar = new com.bionicpanda.aquapets.widgets.c(this);
+        com.bionicpanda.aquapets.widgets.AquaPetsDialog a2;
+        com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
         switch (i) {
             case 3:
                 cVar.b(at.getString(R.string.invitedTitle)).a(String.format(at.getString(R.string.fbPosted), Integer.valueOf(ai.size())));
@@ -715,7 +715,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 a2.setOnDismissListener(this);
                 break;
             case 9:
-                com.bionicpanda.aquapets.widgets.c cVar2 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar2 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar2.b(at.getString(R.string.bpapi_username_not_found_title)).a(String.format(at.getString(R.string.bpapi_username_not_found_text), ar, ar)).a(at.getDrawable(R.drawable.icon_character_crying));
                 a2 = cVar2.a();
                 break;
@@ -735,7 +735,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 a2.setOnDismissListener(this);
                 break;
             case 13:
-                com.bionicpanda.aquapets.widgets.c cVar3 = new com.bionicpanda.aquapets.widgets.c(this);
+                com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar3 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
                 cVar3.b(at.getString(R.string.bpapi_random_not_found_title)).a(String.format(at.getString(R.string.bpapi_random_not_found_text), new Object[0])).a(at.getDrawable(R.drawable.icon_character_crying));
                 a2 = cVar3.a();
                 break;
@@ -747,7 +747,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         ay.d();
                         boolean unused = SocialActivity.aF = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" YES CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(at.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SocialActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
@@ -756,7 +756,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         ay.e();
                         boolean unused = SocialActivity.aF = true;
                         dialogInterface.dismiss();
-                        com.bionicpanda.aquapets.utilities.c.a(" NO CLICKED ", new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
                     }
                 });
                 a2 = cVar.a();
@@ -778,30 +778,30 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     protected void onPrepareDialog(int i, Dialog dialog) {
         switch (i) {
             case 3:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(at.getString(R.string.invitedTitle));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(at.getString(R.string.fbPosted), Integer.valueOf(ai.size())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.fbPosted), Integer.valueOf(ai.size())));
                 break;
             case 4:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(at.getString(R.string.invitedTitle));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(at.getString(R.string.SMSSent), Integer.valueOf(ag.size())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.SMSSent), Integer.valueOf(ag.size())));
                 break;
             case 5:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(at.getString(R.string.invitedTitle));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(at.getString(R.string.emailSent), Integer.valueOf(ah.size())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.emailSent), Integer.valueOf(ah.size())));
                 break;
             case 7:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(at.getString(R.string.invitedTitle));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(at.getString(R.string.frndReqSent), ar));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.invitedTitle));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.frndReqSent), ar));
                 break;
             case 9:
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(at.getString(R.string.bpapi_username_not_found_title));
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(String.format(at.getString(R.string.bpapi_username_not_found_text), ar, ar));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(at.getString(R.string.bpapi_username_not_found_title));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.bpapi_username_not_found_text), ar, ar));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.c.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.b) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.b) dialog).a(at.getDrawable(at.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(at.getDrawable(at.getIdentifier(ay.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -815,13 +815,13 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     }
 
     private void w() {
-        com.bionicpanda.aquapets.utilities.c.a("POPULATING FRIENDS", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("POPULATING FRIENDS", new Object[0]);
         this.f = BPApplication.b();
         this.ax = new ArrayList<>(com.bionicpanda.aquapets.game.ae.a());
         com.bionicpanda.aquapets.game.ad adVar = new com.bionicpanda.aquapets.game.ad();
-        adVar.a(com.bionicpanda.aquapets.servercommunication.g.c());
+        adVar.a(com.bionicpanda.aquapets.servercommunication.SessionState.c());
         adVar.b(String.valueOf(this.f.level + 1));
-        adVar.c(com.bionicpanda.aquapets.servercommunication.g.e());
+        adVar.c(com.bionicpanda.aquapets.servercommunication.SessionState.e());
         adVar.d(PlayerData.csf);
         this.ax.add(adVar);
         Collections.sort(this.ax, Collections.reverseOrder());
@@ -843,12 +843,12 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
             aq = af.b();
             HashMap hashMap = new HashMap();
             hashMap.put("fbid", aq);
-            com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, hashMap);
+            com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, hashMap);
         }
         Iterator<String> it = as.iterator();
         while (it.hasNext()) {
             if (!com.bionicpanda.aquapets.game.ae.b(it.next())) {
-                com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, as);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, as);
             }
         }
     }
@@ -880,7 +880,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private void z() {
         SmsManager smsManager = SmsManager.getDefault();
         for (int i = 0; i < ag.size(); i++) {
-            smsManager.sendTextMessage(ag.get(i), null, String.format(at.getString(R.string.SMSBody), com.bionicpanda.aquapets.servercommunication.g.c()) + at.getString(R.string.inviteLink), null, null);
+            smsManager.sendTextMessage(ag.get(i), null, String.format(at.getString(R.string.SMSBody), com.bionicpanda.aquapets.servercommunication.SessionState.c()) + at.getString(R.string.inviteLink), null, null);
         }
         showDialog(4);
         ag.clear();
@@ -893,22 +893,22 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         this.p.setVisibility(0);
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(at.getString(R.string.loadingEmail));
         ((TextView) findViewById(R.id.friendsLoadingMsg)).setTextColor(-12303292);
-        com.bionicpanda.aquapets.servercommunication.m.a((BPApplication) getApplication(), this, "email", ah);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, "email", ah);
         al = false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void B() {
-        af.a("http://bit.ly/ICWv9q", String.format(at.getString(R.string.wallPostBody), com.bionicpanda.aquapets.servercommunication.g.c()), ai);
+        af.a("http://bit.ly/ICWv9q", String.format(at.getString(R.string.wallPostBody), com.bionicpanda.aquapets.servercommunication.SessionState.c()), ai);
         showDialog(3);
         for (int size = ai.size(); size > 0; size--) {
-            com.bionicpanda.aquapets.utilities.a.a("Facebook");
+            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Facebook");
         }
         ai.clear();
     }
 
     public void c() {
-        af.a("http://bit.ly/ICWv9q", String.format(at.getString(R.string.fbSelfWall), com.bionicpanda.aquapets.servercommunication.g.c()));
+        af.a("http://bit.ly/ICWv9q", String.format(at.getString(R.string.fbSelfWall), com.bionicpanda.aquapets.servercommunication.SessionState.c()));
         showDialog(10);
     }
 
@@ -919,7 +919,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 boolean z = false;
                 String twitterToken = SocialActivity.this.f.getTwitterToken();
                 String twitterTokenSecret = SocialActivity.this.f.getTwitterTokenSecret();
-                com.bionicpanda.aquapets.utilities.c.a("TOKEN, SECRET: " + twitterToken + "," + twitterTokenSecret, new Object[0]);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN, SECRET: " + twitterToken + "," + twitterTokenSecret, new Object[0]);
                 if (twitterToken != null && twitterTokenSecret != null && !twitterToken.equals(DataFileConstants.NULL_CODEC) && !twitterTokenSecret.equals(DataFileConstants.NULL_CODEC)) {
                     AccessToken accessToken = new AccessToken(twitterToken, twitterTokenSecret);
                     Twitter twitterFactory = new TwitterFactory().getInstance();
@@ -929,7 +929,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         twitterFactory.getAccountSettings();
                         z = true;
                     } catch (TwitterException e) {
-                        com.bionicpanda.aquapets.utilities.c.c("TWITTER ERROR: " + e);
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("TWITTER ERROR: " + e);
                     }
                 }
                 if (z) {
@@ -951,7 +951,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 ConfigurationBuilder configurationBuilder = new ConfigurationBuilder();
                 configurationBuilder.setOAuthConsumerKey("SkHu6LESTetaqdVv7MoZ9w").setOAuthConsumerSecret("ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao").setOAuthAccessToken(SocialActivity.this.f.getTwitterToken()).setOAuthAccessTokenSecret(SocialActivity.this.f.getTwitterTokenSecret());
                 try {
-                    Status updateStatus = new TwitterFactory(configurationBuilder.build()).getInstance().updateStatus(String.format(SocialActivity.at.getString(R.string.fbSelfWall), com.bionicpanda.aquapets.servercommunication.g.c()));
+                    Status updateStatus = new TwitterFactory(configurationBuilder.build()).getInstance().updateStatus(String.format(SocialActivity.at.getString(R.string.fbSelfWall), com.bionicpanda.aquapets.servercommunication.SessionState.c()));
                     if (updateStatus.getId() != 0) {
                         SocialActivity.this.av.post(new Runnable() { // from class: com.bionicpanda.aquapets.activity.SocialActivity.5.1
                             @Override // java.lang.Runnable
@@ -960,10 +960,10 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                             }
                         });
                     } else {
-                        com.bionicpanda.aquapets.utilities.c.a("Return from Twitter FAILED: " + updateStatus.toString(), new Object[0]);
+                        com.bionicpanda.aquapets.utilities.LogUtil.a("Return from Twitter FAILED: " + updateStatus.toString(), new Object[0]);
                     }
                 } catch (Exception e) {
-                    com.bionicpanda.aquapets.utilities.c.a("Verification Return from Twitter (with saved access token) FAIL: " + e.toString(), new Object[0]);
+                    com.bionicpanda.aquapets.utilities.LogUtil.a("Verification Return from Twitter (with saved access token) FAIL: " + e.toString(), new Object[0]);
                 }
             }
         }.start();
@@ -974,11 +974,11 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         String str2;
         String str3;
         JSONException e;
-        com.bionicpanda.aquapets.utilities.c.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
         switch (i) {
             case 20000:
                 if ("bpapi_success_get_friend_list".equalsIgnoreCase(str)) {
-                    com.bionicpanda.aquapets.utilities.c.c("SocialActivity -- Updating Friends List with new data from server.");
+                    com.bionicpanda.aquapets.utilities.LogUtil.c("SocialActivity -- Updating Friends List with new data from server.");
                     w();
                     if (au == 0) {
                         a(0);
@@ -991,18 +991,18 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                             if (ah != null && ah.size() > 0) {
                                 Intent intent = new Intent("android.intent.action.SEND");
                                 String a2 = at.a(ah, ",");
-                                String format = String.format("%s %s%s%s%s%s", String.format(getString(R.string.invite_copy), com.bionicpanda.aquapets.servercommunication.g.c()), getString(R.string.referral_url_email), "%2526", "invite_id", "%253D", string);
-                                com.bionicpanda.aquapets.utilities.c.c("=====================================================");
-                                com.bionicpanda.aquapets.utilities.c.c("CREATING INVITE EMAIL TO: " + a2);
-                                com.bionicpanda.aquapets.utilities.c.c("BODY:" + format);
-                                com.bionicpanda.aquapets.utilities.c.c("=====================================================");
+                                String format = String.format("%s %s%s%s%s%s", String.format(getString(R.string.invite_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c()), getString(R.string.referral_url_email), "%2526", "invite_id", "%253D", string);
+                                com.bionicpanda.aquapets.utilities.LogUtil.c("=====================================================");
+                                com.bionicpanda.aquapets.utilities.LogUtil.c("CREATING INVITE EMAIL TO: " + a2);
+                                com.bionicpanda.aquapets.utilities.LogUtil.c("BODY:" + format);
+                                com.bionicpanda.aquapets.utilities.LogUtil.c("=====================================================");
                                 intent.setType("plain/text");
                                 intent.putExtra("android.intent.extra.SUBJECT", at.getString(R.string.emailSubject));
                                 intent.putExtra("android.intent.extra.TEXT", format);
                                 intent.putExtra("android.intent.extra.EMAIL", (String[]) ah.toArray(new String[ah.size()]));
                                 startActivity(Intent.createChooser(intent, "Sending emails..."));
                                 for (int size = ah.size(); size > 0; size--) {
-                                    com.bionicpanda.aquapets.utilities.a.a("Email");
+                                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Email");
                                 }
                                 ah.clear();
                                 this.p.setVisibility(8);
@@ -1010,7 +1010,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         } else if (au == 5 && !at.a(ar)) {
                             this.p.setVisibility(8);
                             showDialog(7);
-                            com.bionicpanda.aquapets.utilities.a.a("Username");
+                            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Username");
                         }
                     } catch (JSONException e2) {
                         e2.printStackTrace();
@@ -1034,7 +1034,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                             this.f.checkNewVisit(((long) jSONObject.getDouble(TapjoyConstants.TJC_TIMESTAMP)) * 1000);
                         }
                     } catch (JSONException e3) {
-                        com.bionicpanda.aquapets.utilities.c.c("ERROR PARSING JSON FROM SERVER: " + e3.toString());
+                        com.bionicpanda.aquapets.utilities.LogUtil.c("ERROR PARSING JSON FROM SERVER: " + e3.toString());
                     }
                     if (str4 == null || str4.length() <= 0 || str4.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
                         b(6);
@@ -1069,8 +1069,8 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                                 }
                             } catch (JSONException e4) {
                                 e = e4;
-                                com.bionicpanda.aquapets.utilities.c.c("ERROR PARSING JSON FROM SERVER: " + e.toString());
-                                if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.c())) {
+                                com.bionicpanda.aquapets.utilities.LogUtil.c("ERROR PARSING JSON FROM SERVER: " + e.toString());
+                                if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c())) {
                                 }
                                 b();
                                 return;
@@ -1084,7 +1084,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                         str3 = PlayerData.csf;
                         e = e6;
                     }
-                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.g.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
+                    if (!str2.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.c()) || com.bionicpanda.aquapets.game.ae.c(str2) || str2 == null || str2.length() <= 0 || str2.equalsIgnoreCase(DataFileConstants.NULL_CODEC) || str3 == null || str3.length() <= 0 || str3.equalsIgnoreCase(DataFileConstants.NULL_CODEC)) {
                         b();
                     } else {
                         Intent intent3 = new Intent(getApplicationContext(), (Class<?>) FriendTankActivity.class);
@@ -1120,7 +1120,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
 
     @Override // com.bionicpanda.aquapets.utilities.f
     public void a(int i, String str, JSONObject jSONObject, String str2) {
-        com.bionicpanda.aquapets.utilities.c.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
         this.p.setVisibility(8);
         this.h.setVisibility(0);
         switch (i) {
@@ -1135,7 +1135,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     }
 
     private String C() {
-        String e = com.bionicpanda.aquapets.servercommunication.g.e();
+        String e = com.bionicpanda.aquapets.servercommunication.SessionState.e();
         if (e.length() == 0) {
             Map<String, Integer> unlockedFish = this.f.getUnlockedFish();
             Iterator<Map.Entry<String, Integer>> it = unlockedFish.entrySet().iterator();
@@ -1149,8 +1149,8 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 }
                 e = it.next().getKey();
             }
-            com.bionicpanda.aquapets.servercommunication.g.d("fish_icon_" + e);
-            BPApplication.b().userIcon = com.bionicpanda.aquapets.servercommunication.g.e();
+            com.bionicpanda.aquapets.servercommunication.SessionState.d("fish_icon_" + e);
+            BPApplication.b().userIcon = com.bionicpanda.aquapets.servercommunication.SessionState.e();
         }
         return e;
     }

@@ -53,9 +53,9 @@ class ab extends BaseAdapter implements View.OnClickListener {
                 arrayList4 = SocialActivity.aA;
                 oVar2 = (com.bionicpanda.aquapets.game.o) arrayList4.get(i);
             }
-            view2 = new com.bionicpanda.aquapets.widgets.l(applicationContext, oVar2, socialActivity.f, i);
+            view2 = new com.bionicpanda.aquapets.widgets.InviteContactRowWidget(applicationContext, oVar2, socialActivity.f, i);
         } else {
-            com.bionicpanda.aquapets.widgets.l lVar = (com.bionicpanda.aquapets.widgets.l) view;
+            com.bionicpanda.aquapets.widgets.InviteContactRowWidget lVar = (com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view;
             z = SocialActivity.aE;
             if (z) {
                 arrayList3 = SocialActivity.aC;
@@ -70,7 +70,7 @@ class ab extends BaseAdapter implements View.OnClickListener {
             lVar.a(oVar, socialActivity.getApplicationContext(), i);
             view2 = view;
         }
-        ((com.bionicpanda.aquapets.widgets.l) view2).a().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view2).a().setOnClickListener(this);
         return view2;
     }
 
@@ -114,9 +114,9 @@ class ab extends BaseAdapter implements View.OnClickListener {
         ArrayList arrayList8;
         ArrayList arrayList9;
         ArrayList arrayList10;
-        com.bionicpanda.aquapets.game.o unused = SocialActivity.az = ((com.bionicpanda.aquapets.widgets.l) view.getParent().getParent()).f387a;
-        if (view.getId() == ((com.bionicpanda.aquapets.widgets.l) view.getParent().getParent()).c()) {
-            ((com.bionicpanda.aquapets.widgets.l) view.getParent().getParent()).b();
+        com.bionicpanda.aquapets.game.o unused = SocialActivity.az = ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).f387a;
+        if (view.getId() == ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).c()) {
+            ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).b();
             oVar = SocialActivity.az;
             oVar2 = SocialActivity.az;
             oVar.a(!oVar2.f());
@@ -135,7 +135,7 @@ class ab extends BaseAdapter implements View.OnClickListener {
                 this.f226a.B();
                 arrayList9 = SocialActivity.ai;
                 arrayList9.remove(a2);
-                ((com.bionicpanda.aquapets.widgets.l) view.getParent().getParent()).b();
+                ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).b();
                 return;
             }
             oVar4 = SocialActivity.az;

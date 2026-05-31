@@ -9,7 +9,7 @@ public class v extends u {
     private com.bionicpanda.aquapets.utilities.ab d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v(LiveWallpaperActivity liveWallpaperActivity, com.bionicpanda.aquapets.utilities.ab abVar) {
+    public v(LiveWallpaperActivity liveWallpaperActivity, com.bionicpanda.aquapets.utilities.ab foodItem) {
         super(liveWallpaperActivity);
         org.anddev.andengine.c.a aVar;
         this.b = liveWallpaperActivity;
@@ -19,7 +19,7 @@ public class v extends u {
         this.c = new org.anddev.andengine.f.f.j(aVar);
         a(this.c);
         a(1);
-        this.d = abVar;
+        this.d = foodItem;
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine
@@ -37,7 +37,7 @@ public class v extends u {
         super.b();
         this.b.i().k();
         this.b.e();
-        com.bionicpanda.aquapets.utilities.c.a("LIVE WALLPAPER RESUME", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER RESUME", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.activity.u
@@ -45,7 +45,7 @@ public class v extends u {
         super.a();
         this.b.i().l();
         this.b.f();
-        com.bionicpanda.aquapets.utilities.c.a("LIVE WALLPAPER PAUSE", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER PAUSE", new Object[0]);
     }
 
     @Override // com.bionicpanda.aquapets.activity.u, android.service.wallpaper.WallpaperService.Engine
@@ -54,7 +54,7 @@ public class v extends u {
         if (this.c != null) {
         }
         this.c = null;
-        com.bionicpanda.aquapets.utilities.c.a("LIVE WALLPAPER DESTROY", new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER DESTROY", new Object[0]);
     }
 
     @Override // android.service.wallpaper.WallpaperService.Engine

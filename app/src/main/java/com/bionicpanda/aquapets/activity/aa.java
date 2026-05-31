@@ -38,15 +38,15 @@ class aa extends BaseAdapter implements View.OnClickListener, AbsListView.OnScro
         if (view == null) {
             Context applicationContext = socialActivity.getApplicationContext();
             arrayList2 = socialActivity.ax;
-            view2 = new com.bionicpanda.aquapets.widgets.j(applicationContext, (com.bionicpanda.aquapets.game.ad) arrayList2.get(i), socialActivity.f, i);
+            view2 = new com.bionicpanda.aquapets.widgets.FriendRowWidget(applicationContext, (com.bionicpanda.aquapets.game.ad) arrayList2.get(i), socialActivity.f, i);
         } else {
             arrayList = socialActivity.ax;
-            ((com.bionicpanda.aquapets.widgets.j) view).a((com.bionicpanda.aquapets.game.ad) arrayList.get(i), socialActivity.getApplicationContext());
+            ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view).a((com.bionicpanda.aquapets.game.ad) arrayList.get(i), socialActivity.getApplicationContext());
             view2 = view;
         }
-        ((com.bionicpanda.aquapets.widgets.j) view2).a().setOnClickListener(this);
-        ((com.bionicpanda.aquapets.widgets.j) view2).c().setOnClickListener(this);
-        ((com.bionicpanda.aquapets.widgets.j) view2).b().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view2).a().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view2).c().setOnClickListener(this);
+        ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view2).b().setOnClickListener(this);
         return view2;
     }
 
@@ -64,7 +64,7 @@ class aa extends BaseAdapter implements View.OnClickListener, AbsListView.OnScro
         com.bionicpanda.aquapets.game.ad adVar3;
         com.bionicpanda.aquapets.game.ad adVar4;
         SocialActivity socialActivity = this.f225a.get();
-        com.bionicpanda.aquapets.game.ad unused = SocialActivity.aw = ((com.bionicpanda.aquapets.widgets.j) view.getParent()).f385a;
+        com.bionicpanda.aquapets.game.ad unused = SocialActivity.aw = ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view.getParent()).f385a;
         if (view.getId() == 5000) {
             adVar4 = SocialActivity.aw;
             socialActivity.a(adVar4.a());
@@ -75,8 +75,8 @@ class aa extends BaseAdapter implements View.OnClickListener, AbsListView.OnScro
             boolean f = adVar2.f();
             BPApplication bPApplication = (BPApplication) socialActivity.getApplication();
             adVar3 = SocialActivity.aw;
-            com.bionicpanda.aquapets.servercommunication.m.b(bPApplication, socialActivity, adVar3.a(), !f);
-            ((com.bionicpanda.aquapets.widgets.j) view.getParent()).a(socialActivity.getApplicationContext(), f ? false : true);
+            com.bionicpanda.aquapets.servercommunication.ApiClient.b(bPApplication, socialActivity, adVar3.a(), !f);
+            ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view.getParent()).a(socialActivity.getApplicationContext(), f ? false : true);
             return;
         }
         if (view.getId() == 8000) {
