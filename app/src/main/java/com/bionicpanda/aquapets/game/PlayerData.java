@@ -643,100 +643,100 @@ public final class PlayerData {
         this.playerTutorialState |= i;
     }
 
-    public s checkForCategoryAchievements(t tVar, FishCatalog fishCatalogVar, String str) {
-        HashMap<String, s> a2 = tVar.a();
-        String str2 = wVar.a(str).c;
+    public CategoryAchievementDefinition checkForCategoryAchievements(CategoryAchievementCatalog categoryCatalog, FishCatalog fishCatalog, String str) {
+        HashMap<String, CategoryAchievementDefinition> categories = categoryCatalog.getAllCategories();
+        String str2 = fishCatalog.getFish(str).c;
         if (isCategoryUnlocked(str2)) {
             return null;
         }
-        if (a2.containsKey(str2)) {
-            s sVar = a2.get(str2);
-            Iterator<Map.Entry<String, u>> it = sVar.n.entrySet().iterator();
+        if (categories.containsKey(str2)) {
+            CategoryAchievementDefinition category = categories.get(str2);
+            Iterator<Map.Entry<String, CategoryFishRequirement>> it = category.fishRequirements.entrySet().iterator();
             int i = 0;
             while (true) {
                 int i2 = i;
                 if (it.hasNext()) {
-                    u value = it.next().getValue();
-                    if (getFishFromInventory(value.f325a) + getFishFromTank(value.f325a) < value.b) {
+                    CategoryFishRequirement requirement = it.next().getValue();
+                    if (getFishFromInventory(requirement.fishId) + getFishFromTank(requirement.fishId) < requirement.b) {
                         return null;
                     }
                     i = i2 + 1;
-                } else if (i2 >= sVar.n.size()) {
+                } else if (i2 >= category.fishRequirements.size()) {
                     unlockCategory(str2);
-                    return sVar;
+                    return category;
                 }
             }
         }
         return null;
     }
 
-    public a checkForPlayerAchievements(b bVar, FishCatalog fishCatalogVar) {
-        return checkForPlayerAchievements(bVar, wVar, null);
+    public PlayerAchievementDefinition checkForPlayerAchievements(PlayerAchievementCatalog achievementCatalog, FishCatalog fishCatalog) {
+        return checkForPlayerAchievements(achievementCatalog, fishCatalog, null);
     }
 
-    public a checkForPlayerAchievements(b bVar, FishCatalog fishCatalogVar, String str) {
-        Iterator<Map.Entry<String, a>> it = bVar.a().entrySet().iterator();
+    public PlayerAchievementDefinition checkForPlayerAchievements(PlayerAchievementCatalog achievementCatalog, FishCatalog fishCatalog, String str) {
+        Iterator<Map.Entry<String, PlayerAchievementDefinition>> it = achievementCatalog.getAllAchievements().entrySet().iterator();
         while (it.hasNext()) {
-            a value = it.next().getValue();
-            if (!isAchievementUnlocked(value.f257a)) {
-                if (value.g.equalsIgnoreCase("buy_tank_upgrade")) {
-                    if (value.h <= this.tankUpgradesBought) {
-                        unlockAchievement(value.f257a);
-                        return value;
+            PlayerAchievementDefinition achievement = it.next().getValue();
+            if (!isAchievementUnlocked(achievement.id)) {
+                if (achievement.g.equalsIgnoreCase("buy_tank_upgrade")) {
+                    if (achievement.h <= this.tankUpgradesBought) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("buy_tank_background")) {
-                    if (value.h <= this.tankBackgroundsBought) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("buy_tank_background")) {
+                    if (achievement.h <= this.tankBackgroundsBought) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("sell_any_fish")) {
-                    if (value.h <= this.lifetimeFishSold) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("sell_any_fish")) {
+                    if (achievement.h <= this.lifetimeFishSold) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("catch_different_fish")) {
-                    if (value.h <= this.fishUnlocked.size()) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("catch_different_fish")) {
+                    if (achievement.h <= this.fishUnlocked.size()) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (str != null && value.g.equalsIgnoreCase("catch_fish_type_total")) {
-                    if (value.i != null && this.fishOfType.get(value.i) != null && this.fishOfType.get(value.i).intValue() >= value.h) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (str != null && achievement.g.equalsIgnoreCase("catch_fish_type_total")) {
+                    if (achievement.i != null && this.fishOfType.get(achievement.i) != null && this.fishOfType.get(achievement.i).intValue() >= achievement.h) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (str != null && value.g.equalsIgnoreCase("catch_fish_type_distinct")) {
-                    if (value.i != null && this.distinctFishOfType.get(value.i) != null && this.distinctFishOfType.get(value.i).intValue() >= value.h) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (str != null && achievement.g.equalsIgnoreCase("catch_fish_type_distinct")) {
+                    if (achievement.i != null && this.distinctFishOfType.get(achievement.i) != null && this.distinctFishOfType.get(achievement.i).intValue() >= achievement.h) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("buy_rod")) {
-                    if (value.h <= this.rodsUnlocked.size()) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("buy_rod")) {
+                    if (achievement.h <= this.rodsUnlocked.size()) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("catch_common_fish")) {
-                    if (value.h <= this.lifetimeCommonFishCaught) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("catch_common_fish")) {
+                    if (achievement.h <= this.lifetimeCommonFishCaught) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("catch_uncommon_fish")) {
-                    if (value.h <= this.lifetimeUncommonFishCaught) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("catch_uncommon_fish")) {
+                    if (achievement.h <= this.lifetimeUncommonFishCaught) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("catch_rare_fish")) {
-                    if (value.h <= this.lifetimeRareFishCaught) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("catch_rare_fish")) {
+                    if (achievement.h <= this.lifetimeRareFishCaught) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("catch_legendary_fish")) {
-                    if (value.h <= this.lifetimeLegendaryFishCaught) {
-                        unlockAchievement(value.f257a);
-                        return value;
+                } else if (achievement.g.equalsIgnoreCase("catch_legendary_fish")) {
+                    if (achievement.h <= this.lifetimeLegendaryFishCaught) {
+                        unlockAchievement(achievement.id);
+                        return achievement;
                     }
-                } else if (value.g.equalsIgnoreCase("share_tank_facebook") && value.h <= this.facebookNumPosts) {
-                    unlockAchievement(value.f257a);
-                    return value;
+                } else if (achievement.g.equalsIgnoreCase("share_tank_facebook") && achievement.h <= this.facebookNumPosts) {
+                    unlockAchievement(achievement.id);
+                    return achievement;
                 }
             }
         }

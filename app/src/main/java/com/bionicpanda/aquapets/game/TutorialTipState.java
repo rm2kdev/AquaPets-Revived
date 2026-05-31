@@ -1,7 +1,7 @@
 package com.bionicpanda.aquapets.game;
 
 /* loaded from: classes.dex */
-public class ay {
+public class TutorialTipState {
 
     /* renamed from: a, reason: collision with root package name */
     public static final String[] f282a = {"icon_tip01", "icon_tip02", "icon_tip03", "icon_tip04", "icon_tip05", "icon_tip06", "icon_tip07", "icon_tip08", "icon_tip09", "icon_tip10", "icon_tip11", "icon_tip12", "icon_tip13", "icon_tip14", "icon_tip15", "icon_tip16", "icon_tip17", "icon_tip18", "icon_tip19", "icon_tip20", "icon_tip21", "icon_tip22", "icon_tip23"};

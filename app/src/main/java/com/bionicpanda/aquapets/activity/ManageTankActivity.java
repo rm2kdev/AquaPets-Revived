@@ -20,7 +20,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.ar;
 import com.flurry.android.FlurryAgent;
@@ -74,7 +74,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     public final int c = 2;
     public final int d = 3;
     private int G = 0;
-    private com.bionicpanda.aquapets.game.a L = null;
+    private com.bionicpanda.aquapets.game.PlayerAchievementDefinition L = null;
     private boolean M = false;
 
     @Override // android.app.Activity
@@ -152,7 +152,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         this.j.setAnimationListener(this);
         e();
         if (this.x.needRunOneTimeTutorial(4)) {
-            ay.a(10);
+            TutorialTipState.a(10);
             this.x.setTutorialState(4);
             com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING TUTORIAL! 4", new Object[0]);
             ((BPApplication) getApplication()).b(this.x);
@@ -251,7 +251,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 break;
             case 2:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_name), "⇩"));
-                Collections.sort(this.H, new com.bionicpanda.aquapets.game.r());
+                Collections.sort(this.H, new com.bionicpanda.aquapets.game.FishRarityComparator());
                 break;
             case 3:
                 this.v.setText(String.format(this.y.getString(R.string.managetank_sort_name), "⇧"));
@@ -268,7 +268,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     public void onClick(View view) {
         if (view == this.n) {
             this.p.a(5);
-            ay.a(10);
+            TutorialTipState.a(10);
             a(99);
             return;
         }
@@ -303,7 +303,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     }
 
     private void f() {
-        com.bionicpanda.aquapets.game.a checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m());
+        com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
             if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
@@ -345,7 +345,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         this.K.b(this.x.getFishFromTank(this.J.id));
         this.K.a(this.x.getFishFromInventory(this.J.id) - this.x.getFishFromTank(this.J.id));
         b();
-        com.bionicpanda.aquapets.game.a checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m());
+        com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
             if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
@@ -416,10 +416,10 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 a2.category(120);
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.y.getDrawable(this.y.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.y.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.2
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.y.getDrawable(this.y.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.y.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.d();
+                        TutorialTipState.d();
                         ManageTankActivity.this.M = true;
                         dialogInterface.dismiss();
                         ManageTankActivity.this.p.a(5);
@@ -428,7 +428,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 }).b(this.y.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.1
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.e();
+                        TutorialTipState.e();
                         ManageTankActivity.this.M = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -471,10 +471,10 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName())));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -591,13 +591,13 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
 
     protected void d() {
         if (!((BPApplication) getApplication()).r) {
-            ((BPApplication) getApplication()).n().a(getResources());
+            ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).m().a(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
-            ((BPApplication) getApplication()).r().a(getResources());
+            ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
-            ((BPApplication) getApplication()).t().a(getResources());
+            ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).u().a(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;

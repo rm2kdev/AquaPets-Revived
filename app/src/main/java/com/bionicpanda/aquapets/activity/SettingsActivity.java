@@ -21,7 +21,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.NotificationService;
@@ -323,7 +323,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         }
         if (view == this.g) {
             this.ak.a(5);
-            ay.a(0);
+            TutorialTipState.a(0);
             f(99);
             return;
         }
@@ -533,11 +533,11 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 a2 = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SettingsActivity.3
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SettingsActivity.3
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         SettingsActivity.this.d = true;
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
@@ -547,7 +547,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         SettingsActivity.this.d = true;
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -616,10 +616,10 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;

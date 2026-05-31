@@ -12,15 +12,15 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class p {
+public class InviteContactDirectory {
 
     /* renamed from: a, reason: collision with root package name */
     public static boolean f311a;
     public static boolean b;
-    private static ArrayList<o> c = new ArrayList<>();
-    private static ArrayList<o> d = new ArrayList<>();
+    private static ArrayList<InviteContact> c = new ArrayList<>();
+    private static ArrayList<InviteContact> d = new ArrayList<>();
 
-    public static ArrayList<o> a(boolean z) {
+    public static ArrayList<InviteContact> a(boolean z) {
         return z ? d : c;
     }
 
@@ -35,7 +35,7 @@ public class p {
                 }
                 JSONObject jSONObject = jSONArray.getJSONObject(i2);
                 String string = jSONObject.getString("id");
-                d.add(new o(string, jSONObject.getString(TapjoyConstants.TJC_EVENT_IAP_NAME), null, null, true));
+                d.add(new InviteContact(string, jSONObject.getString(TapjoyConstants.TJC_EVENT_IAP_NAME), null, null, true));
                 if (jSONObject.has("installed")) {
                     arrayList.add(string);
                 }
@@ -73,18 +73,18 @@ public class p {
                 }
                 query3.close();
                 if (!com.bionicpanda.aquapets.utilities.at.a(str) || !com.bionicpanda.aquapets.utilities.at.a(str3)) {
-                    c.add(new o(string, string2, str, str3, false));
+                    c.add(new InviteContact(string, string2, str, str3, false));
                 }
             }
         }
         f311a = true;
     }
 
-    public static ArrayList<o> a(String str, boolean z) {
-        ArrayList<o> arrayList = new ArrayList<>();
-        Iterator<o> it = z ? d.iterator() : c.iterator();
+    public static ArrayList<InviteContact> a(String str, boolean z) {
+        ArrayList<InviteContact> arrayList = new ArrayList<>();
+        Iterator<InviteContact> it = z ? d.iterator() : c.iterator();
         while (it.hasNext()) {
-            o next = it.next();
+            InviteContact next = it.next();
             if (next.b().toLowerCase().contains(str.toLowerCase())) {
                 arrayList.add(next);
             }

@@ -8,111 +8,111 @@ import com.tapjoy.TapjoyConstants;
 import java.util.HashMap;
 
 /* loaded from: classes.dex */
-public class t {
+public class CategoryAchievementCatalog {
 
     /* renamed from: a, reason: collision with root package name */
-    u f324a = null;
-    private HashMap<String, s> b;
+    CategoryFishRequirement currentFishScratch = null;
+    private HashMap<String, CategoryAchievementDefinition> categoriesById;
 
-    public HashMap<String, s> a() {
-        return this.b;
+    public HashMap<String, CategoryAchievementDefinition> getAllCategories() {
+        return this.categoriesById;
     }
 
-    public t() {
+    public CategoryAchievementCatalog() {
     }
 
-    public t(Resources resources) {
-        a(resources);
+    public CategoryAchievementCatalog(Resources resources) {
+        loadFromResources(resources);
     }
 
-    public void a(Resources resources) {
+    public void loadFromResources(Resources resources) {
         String str;
-        s sVar;
-        this.b = new HashMap<>();
+        CategoryAchievementDefinition category;
+        this.categoriesById = new HashMap<>();
         XmlResourceParser xml = resources.getXml(R.xml.fishcategorylist);
         try {
             int eventType = xml.getEventType();
-            s sVar2 = null;
+            CategoryAchievementDefinition currentCategory = null;
             String str2 = PlayerData.csf;
             while (eventType != 1) {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
-                        if (sVar2 != null) {
-                            this.b.put(sVar2.f323a, sVar2);
+                        if (currentCategory != null) {
+                            this.categoriesById.put(currentCategory.id, currentCategory);
                         }
                         str = str2;
-                        sVar = new s();
+                        category = new CategoryAchievementDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        sVar2.c = xml.nextText();
+                        currentCategory.c = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        sVar2.f323a = xml.nextText();
+                        currentCategory.id = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("reward")) {
-                        sVar2.g = Integer.parseInt(xml.nextText());
+                        currentCategory.g = Integer.parseInt(xml.nextText());
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("RewardType")) {
-                        sVar2.f = xml.nextText();
+                        currentCategory.f = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Action")) {
-                        sVar2.i = xml.nextText();
+                        currentCategory.i = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Type")) {
-                        sVar2.k = xml.nextText();
+                        currentCategory.k = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Order")) {
-                        sVar2.l = Integer.parseInt(xml.nextText());
+                        currentCategory.sortOrder = Integer.parseInt(xml.nextText());
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("ActionQuantity")) {
-                        sVar2.j = Integer.parseInt(xml.nextText());
+                        currentCategory.j = Integer.parseInt(xml.nextText());
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("RewardQuantity")) {
-                        sVar2.e = Integer.parseInt(xml.nextText());
+                        currentCategory.e = Integer.parseInt(xml.nextText());
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        sVar2.b = xml.nextText();
-                        sVar2.b = sVar2.b.substring(0, sVar2.b.indexOf("."));
+                        currentCategory.b = xml.nextText();
+                        currentCategory.b = currentCategory.b.substring(0, currentCategory.b.indexOf("."));
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        sVar2.m = xml.nextText();
+                        currentCategory.m = xml.nextText();
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("fishID")) {
                         String nextText = xml.nextText();
-                        sVar2.n.put(nextText, new u(nextText));
+                        currentCategory.fishRequirements.put(nextText, new CategoryFishRequirement(nextText));
                         str = nextText;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("count")) {
-                        sVar2.n.get(str2).b = Integer.parseInt(xml.nextText());
+                        currentCategory.fishRequirements.get(str2).b = Integer.parseInt(xml.nextText());
                         str = str2;
-                        sVar = sVar2;
+                        category = currentCategory;
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
                     }
                     String str3 = str;
                     eventType = xml.next();
-                    sVar2 = sVar;
+                    currentCategory = category;
                     str2 = str3;
                 }
                 str = str2;
-                sVar = sVar2;
+                category = currentCategory;
                 String str32 = str;
                 eventType = xml.next();
-                sVar2 = sVar;
+                currentCategory = category;
                 str2 = str32;
             }
-            if (sVar2 != null) {
-                this.b.put(sVar2.f323a, sVar2);
+            if (currentCategory != null) {
+                this.categoriesById.put(currentCategory.id, currentCategory);
             }
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);

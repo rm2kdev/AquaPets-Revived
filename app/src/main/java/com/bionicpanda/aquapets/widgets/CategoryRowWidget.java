@@ -10,8 +10,8 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.s;
-import com.bionicpanda.aquapets.game.u;
+import com.bionicpanda.aquapets.game.CategoryAchievementDefinition;
+import com.bionicpanda.aquapets.game.CategoryFishRequirement;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -21,7 +21,7 @@ import java.util.Map;
 public class CategoryRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public s f382a;
+    public CategoryAchievementDefinition categoryAchievement;
     private ImageView b;
     private ImageView c;
     private ImageView d;
@@ -143,7 +143,7 @@ public class CategoryRowWidget extends RelativeLayout {
                 this.h.setVisibility(8);
                 addView(this.h, layoutParams11);
             }
-            if (playerData.isCategoryUnlocked(sVar.f323a)) {
+            if (playerData.isCategoryUnlocked(sVar.id)) {
                 this.d.setVisibility(0);
                 this.k.setVisibility(8);
                 if (Build.VERSION.SDK_INT >= 11) {
@@ -161,7 +161,7 @@ public class CategoryRowWidget extends RelativeLayout {
             int i = 0;
             while (it.hasNext()) {
                 u value = it.next().getValue();
-                int fishFromInventory = playerData.getFishFromInventory(value.f325a) + playerData.getFishFromTank(value.f325a);
+                int fishFromInventory = playerData.getFishFromInventory(value.fishId) + playerData.getFishFromTank(value.fishId);
                 i = (fishFromInventory > value.b ? value.b : fishFromInventory) + i;
             }
             this.k.setVisibility(0);
@@ -184,7 +184,7 @@ public class CategoryRowWidget extends RelativeLayout {
         this.f382a = sVar;
         Resources resources = activity.getResources();
         PlayerData b = BPApplication.b();
-        if (b.isCategoryUnlocked(sVar.f323a)) {
+        if (b.isCategoryUnlocked(sVar.id)) {
             this.d.setVisibility(0);
             this.k.setVisibility(8);
             if (Build.VERSION.SDK_INT >= 11) {
@@ -200,7 +200,7 @@ public class CategoryRowWidget extends RelativeLayout {
             int i = 0;
             while (it.hasNext()) {
                 u value = it.next().getValue();
-                int fishFromInventory = b.getFishFromInventory(value.f325a) + b.getFishFromTank(value.f325a);
+                int fishFromInventory = b.getFishFromInventory(value.fishId) + b.getFishFromTank(value.fishId);
                 i = (fishFromInventory > value.b ? value.b : fishFromInventory) + i;
             }
             this.k.setVisibility(0);

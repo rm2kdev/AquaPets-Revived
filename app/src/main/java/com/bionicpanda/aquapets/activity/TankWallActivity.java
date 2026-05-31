@@ -18,8 +18,8 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
-import com.bionicpanda.aquapets.game.az;
+import com.bionicpanda.aquapets.game.TutorialTipState;
+import com.bionicpanda.aquapets.game.TankWallCommentStore;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.at;
 import com.flurry.android.FlurryAgent;
@@ -48,9 +48,9 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     private ListView e;
     private EditText f;
     private RelativeLayout k;
-    private com.bionicpanda.aquapets.game.n n;
-    private com.bionicpanda.aquapets.game.n p;
-    private ArrayList<com.bionicpanda.aquapets.game.n> q;
+    private com.bionicpanda.aquapets.game.TankWallComment n;
+    private com.bionicpanda.aquapets.game.TankWallComment p;
+    private ArrayList<com.bionicpanda.aquapets.game.TankWallComment> q;
     private ae r;
 
     @Override // android.app.Activity
@@ -153,7 +153,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.helpButton /* 2131230764 */:
-                ay.a(0);
+                TutorialTipState.a(0);
                 a(99);
                 break;
             case R.id.tankWallBack /* 2131231135 */:
@@ -165,7 +165,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
             case R.id.postButton /* 2131231141 */:
                 if (this.f.getText().length() > 0) {
                     String a2 = at.a(this.f.getText().toString(), true);
-                    this.n = new com.bionicpanda.aquapets.game.n(Long.valueOf(System.currentTimeMillis()), a2, com.bionicpanda.aquapets.servercommunication.SessionState.d(), com.bionicpanda.aquapets.servercommunication.SessionState.e());
+                    this.n = new com.bionicpanda.aquapets.game.TankWallComment(Long.valueOf(System.currentTimeMillis()), a2, com.bionicpanda.aquapets.servercommunication.SessionState.d(), com.bionicpanda.aquapets.servercommunication.SessionState.e());
                     com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, j, a2);
                     this.k.setVisibility(0);
                     break;
@@ -310,11 +310,11 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                 bVar = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(g.getDrawable(g.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(g.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.8
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(g.getDrawable(g.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(g.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankWallActivity.8
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
                         TankWallActivity.this.b = true;
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = TankWallActivity.o = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
@@ -323,7 +323,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
                         TankWallActivity.this.b = true;
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = TankWallActivity.o = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -369,10 +369,10 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(g.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(g.getDrawable(g.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(g.getDrawable(g.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;

@@ -15,7 +15,7 @@ import com.bionicpanda.aquapets.utilities.BPApplication;
 public class AchievementRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public com.bionicpanda.aquapets.game.AchievementRowWidget f365a;
+    public com.bionicpanda.aquapets.game.PlayerAchievementDefinition f365a;
     private ImageView b;
     private ImageView c;
     private RelativeLayout d;
@@ -24,11 +24,11 @@ public class AchievementRowWidget extends RelativeLayout {
     private TextView g;
     private ImageView h;
 
-    public AchievementRowWidget(Context context, com.bionicpanda.aquapets.game.AchievementRowWidget aVar, PlayerData playerData) {
+    public AchievementRowWidget(Context context, com.bionicpanda.aquapets.game.PlayerAchievementDefinition aVar, PlayerData playerData) {
         super(context);
         int totalFishOfType;
         this.f365a = aVar;
-        boolean achievementUnlocked = playerData.achievementUnlocked(this.f365a.f257a);
+        boolean achievementUnlocked = playerData.achievementUnlocked(this.f365a.id);
         try {
             Resources resources = context.getResources();
             new RelativeLayout.LayoutParams(-2, -2);
@@ -134,12 +134,12 @@ public class AchievementRowWidget extends RelativeLayout {
         }
     }
 
-    public void a(com.bionicpanda.aquapets.game.AchievementRowWidget aVar, Context context) {
+    public void a(com.bionicpanda.aquapets.game.PlayerAchievementDefinition aVar, Context context) {
         int totalFishOfType;
         this.f365a = aVar;
         Resources resources = context.getResources();
         PlayerData b = BPApplication.b();
-        boolean achievementUnlocked = b.achievementUnlocked(aVar.f257a);
+        boolean achievementUnlocked = b.achievementUnlocked(aVar.id);
         if (aVar.g.equalsIgnoreCase("buy_tank_upgrade")) {
             totalFishOfType = b.tankUpgradesBought;
         } else if (aVar.g.equalsIgnoreCase("buy_tank_background")) {

@@ -3,16 +3,16 @@ package com.bionicpanda.aquapets.game;
 import java.util.Comparator;
 
 /* loaded from: classes.dex */
-public class n implements Comparable<n>, Comparator<n> {
+public class TankWallComment implements Comparable<TankWallComment>, Comparator<TankWallComment> {
 
     /* renamed from: a, reason: collision with root package name */
-    private String f309a;
+    private String uuid;
     private Long b;
     private String c;
     private String d;
     private String e;
 
-    public n(String str, Long l, String str2, String str3, String str4) {
+    public TankWallComment(String str, Long l, String str2, String str3, String str4) {
         d(str);
         a(l);
         a(str2);
@@ -21,7 +21,7 @@ public class n implements Comparable<n>, Comparator<n> {
         c(str4);
     }
 
-    public n(Long l, String str, String str2, String str3) {
+    public TankWallComment(Long l, String str, String str2, String str3) {
         a(l);
         a(str);
         b(str2);
@@ -62,11 +62,11 @@ public class n implements Comparable<n>, Comparator<n> {
     }
 
     public String e() {
-        return this.f309a;
+        return this.uuid;
     }
 
     public void d(String str) {
-        this.f309a = str;
+        this.uuid = str;
     }
 
     public String toString() {
@@ -75,21 +75,21 @@ public class n implements Comparable<n>, Comparator<n> {
 
     @Override // java.lang.Comparable
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compareTo(n nVar) {
-        return this.b.compareTo(nVar.b);
+    public int compareTo(TankWallComment other) {
+        return this.b.compareTo(other.b);
     }
 
     @Override // java.util.Comparator
     public boolean equals(Object obj) {
-        if (obj instanceof n) {
-            return this.f309a.equalsIgnoreCase(((n) obj).e());
+        if (obj instanceof TankWallComment) {
+            return this.uuid.equalsIgnoreCase(((TankWallComment) obj).e());
         }
         return false;
     }
 
     @Override // java.util.Comparator
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compare(n nVar, n nVar2) {
-        return this.b.compareTo(nVar2.b);
+    public int compare(TankWallComment left, TankWallComment right) {
+        return left.b.compareTo(right.b);
     }
 }

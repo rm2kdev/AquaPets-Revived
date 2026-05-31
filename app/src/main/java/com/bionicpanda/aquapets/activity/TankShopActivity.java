@@ -18,7 +18,7 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TankData;
 import com.bionicpanda.aquapets.game.ar;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
@@ -66,7 +66,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     /* renamed from: a, reason: collision with root package name */
     HashMap<Integer, com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget> f202a = new HashMap<>();
     ArrayList<com.bionicpanda.aquapets.game.FishFoodItem> b = new ArrayList<>();
-    private com.bionicpanda.aquapets.game.a E = null;
+    private com.bionicpanda.aquapets.game.PlayerAchievementDefinition E = null;
     private boolean F = false;
     private boolean G = false;
     private boolean H = false;
@@ -257,7 +257,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
         }
         if (view == this.m) {
             this.ak.a(5);
-            ay.a(11);
+            TutorialTipState.a(11);
             f(99);
             return;
         }
@@ -366,7 +366,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             this.w.setImageResource(R.drawable.button_submenu_blue);
             this.x.setImageResource(R.drawable.button_submenu_yellow);
             if (al.needRunOneTimeTutorial(16)) {
-                ay.a(17);
+                TutorialTipState.a(17);
                 al.setTutorialState(16);
                 f(99);
                 return;
@@ -520,7 +520,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                                 TankShopActivity.this.E();
                             }
                         }
-                        if (TankShopActivity.this.E = TankShopActivity.al.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).n(), ((BPApplication) TankShopActivity.this.getApplication()).m()) != null) {
+                        if (TankShopActivity.this.E = TankShopActivity.al.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m()) != null) {
                             if (TankShopActivity.this.E.f.equalsIgnoreCase("pearls")) {
                                 TankShopActivity.al.pearls += TankShopActivity.this.E.e;
                                 TankShopActivity.this.b(TankShopActivity.this.E.e + this.b);
@@ -590,10 +590,10 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 a2 = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.2
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.d();
+                        TutorialTipState.d();
                         TankShopActivity.this.F = true;
                         dialogInterface.dismiss();
                         TankShopActivity.this.ak.a(5);
@@ -602,7 +602,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.1
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.e();
+                        TutorialTipState.e();
                         TankShopActivity.this.F = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -671,10 +671,10 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(this.y.l, "drawable", getPackageName())));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;

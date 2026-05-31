@@ -8,19 +8,19 @@ import org.json.JSONObject;
 import twitter4j.conf.PropertyConfiguration;
 
 /* loaded from: classes.dex */
-public class az {
+public class TankWallCommentStore {
 
     /* renamed from: a, reason: collision with root package name */
-    private static ArrayList<n> f283a;
+    private static ArrayList<TankWallComment> f283a;
 
-    public az() {
+    public TankWallCommentStore() {
         if (f283a == null || f283a.isEmpty()) {
             return;
         }
         f283a.clear();
     }
 
-    public ArrayList<n> a() {
+    public ArrayList<TankWallComment> a() {
         return f283a;
     }
 
@@ -45,9 +45,9 @@ public class az {
                     e = e2;
                 }
                 try {
-                    n nVar = new n(jSONObject.getString("uuid"), Long.valueOf(jSONObject.getLong(TapjoyConstants.TJC_TIMESTAMP) * 1000), jSONObject.getString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_BODY_TAG), jSONObject.getString("commenter"), jSONObject.getString("icon"));
-                    if (!f283a.contains(nVar)) {
-                        f283a.add(nVar);
+                    TankWallComment comment = new TankWallComment(jSONObject.getString("uuid"), Long.valueOf(jSONObject.getLong(TapjoyConstants.TJC_TIMESTAMP) * 1000), jSONObject.getString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_BODY_TAG), jSONObject.getString("commenter"), jSONObject.getString("icon"));
+                    if (!f283a.contains(comment)) {
+                        f283a.add(comment);
                     }
                     i++;
                     z = z2;
@@ -65,23 +65,23 @@ public class az {
         return z;
     }
 
-    public void a(n nVar) {
+    public void a(TankWallComment comment) {
         if (f283a == null || f283a.size() == 0) {
             f283a = new ArrayList<>();
         }
-        f283a.add(nVar);
+        f283a.add(comment);
     }
 
-    public void b(n nVar) {
-        if (f283a.contains(nVar)) {
-            f283a.remove(nVar);
+    public void b(TankWallComment comment) {
+        if (f283a.contains(comment)) {
+            f283a.remove(comment);
         }
     }
 
     public void b(String str) {
-        Iterator<n> it = f283a.iterator();
+        Iterator<TankWallComment> it = f283a.iterator();
         while (it.hasNext()) {
-            n next = it.next();
+            TankWallComment next = it.next();
             if (next != null && next.b() != null && !com.bionicpanda.aquapets.utilities.at.a(next.b()) && next.b().equalsIgnoreCase(str)) {
                 it.remove();
             }

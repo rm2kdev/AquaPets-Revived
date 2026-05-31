@@ -13,7 +13,7 @@ import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.ap;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
@@ -196,7 +196,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
         }
         if (view == this.l) {
             this.ak.a(5);
-            ay.a(4);
+            TutorialTipState.a(4);
             f(99);
             return;
         }
@@ -321,7 +321,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 a2 = cVar.a();
                 break;
             case 3:
-                cVar.b(this.am.getString(R.string.achievement_goal_title)).a(String.format(this.am.getString(R.string.achievement_goal_text), BPApplication.d.c, Integer.valueOf(BPApplication.d.e), BPApplication.d.f)).a(this.am.getDrawable(this.am.getIdentifier(BPApplication.d.b, "drawable", getPackageName())));
+                cVar.b(this.am.getString(R.string.achievement_goal_title)).a(String.format(this.am.getString(R.string.achievement_goal_text), BPApplication.pendingPlayerAchievement.c, Integer.valueOf(BPApplication.pendingPlayerAchievement.e), BPApplication.pendingPlayerAchievement.f)).a(this.am.getDrawable(this.am.getIdentifier(BPApplication.pendingPlayerAchievement.b, "drawable", getPackageName())));
                 a2 = cVar.a();
                 break;
             case 9:
@@ -329,11 +329,11 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 a2 = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RodShopActivity.2
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RodShopActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         RodShopActivity.this.b = true;
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = RodShopActivity.u = true;
                         dialogInterface.dismiss();
                         RodShopActivity.this.ak.a(5);
@@ -343,7 +343,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         RodShopActivity.this.b = true;
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = RodShopActivity.u = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -386,8 +386,8 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 break;
             case 3:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.achievement_goal_title));
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), BPApplication.d.c, Integer.valueOf(BPApplication.d.e), BPApplication.d.f));
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(BPApplication.d.b, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), BPApplication.pendingPlayerAchievement.c, Integer.valueOf(BPApplication.pendingPlayerAchievement.e), BPApplication.pendingPlayerAchievement.f));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(BPApplication.pendingPlayerAchievement.b, "drawable", getPackageName())));
                 break;
             case 9:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.rodshop_lowlevel_title));
@@ -395,10 +395,10 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;

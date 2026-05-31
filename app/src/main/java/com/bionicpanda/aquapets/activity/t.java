@@ -24,7 +24,7 @@ public class t extends AsyncTask<Object, Object, Object> {
 
     @Override // android.os.AsyncTask
     protected Object doInBackground(Object... objArr) {
-        com.bionicpanda.aquapets.game.p.a(this.f249a.getContentResolver(), this.f249a.getApplicationContext().checkCallingOrSelfPermission("android.permission.SEND_SMS") == 0);
+        com.bionicpanda.aquapets.game.InviteContactDirectory.a(this.f249a.getContentResolver(), this.f249a.getApplicationContext().checkCallingOrSelfPermission("android.permission.SEND_SMS") == 0);
         return null;
     }
 
@@ -34,7 +34,7 @@ public class t extends AsyncTask<Object, Object, Object> {
         this.f249a.K = false;
         progressBar = this.f249a.v;
         progressBar.setVisibility(4);
-        this.f249a.E = com.bionicpanda.aquapets.game.p.a(false);
+        this.f249a.E = com.bionicpanda.aquapets.game.InviteContactDirectory.a(false);
         Collections.sort(this.f249a.E);
         this.f249a.I.a(this.f249a.E);
     }

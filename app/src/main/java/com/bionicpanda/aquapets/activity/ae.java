@@ -37,11 +37,11 @@ class ae extends BaseAdapter implements View.OnClickListener, View.OnLongClickLi
         if (view == null) {
             Context applicationContext = tankWallActivity.getApplicationContext();
             arrayList2 = tankWallActivity.q;
-            view2 = new com.bionicpanda.aquapets.widgets.MessageRowWidget(applicationContext, (com.bionicpanda.aquapets.game.n) arrayList2.get(i), i);
+            view2 = new com.bionicpanda.aquapets.widgets.MessageRowWidget(applicationContext, (com.bionicpanda.aquapets.game.TankWallComment) arrayList2.get(i), i);
         } else {
             Context applicationContext2 = tankWallActivity.getApplicationContext();
             arrayList = tankWallActivity.q;
-            ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view).a(applicationContext2, (com.bionicpanda.aquapets.game.n) arrayList.get(i), i);
+            ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view).a(applicationContext2, (com.bionicpanda.aquapets.game.TankWallComment) arrayList.get(i), i);
             view2 = view;
         }
         ((com.bionicpanda.aquapets.widgets.MessageRowWidget) view2).a().setOnClickListener(this);

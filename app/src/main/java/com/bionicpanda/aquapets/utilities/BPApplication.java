@@ -7,7 +7,7 @@ import android.graphics.Typeface;
 import android.telephony.TelephonyManager;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.aw;
+import com.bionicpanda.aquapets.game.DailyTipCatalog;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import java.io.PrintWriter;
@@ -22,8 +22,8 @@ public class BPApplication extends Application {
     public static com.bionicpanda.aquapets.game.FishDefinition f338a;
     public static com.bionicpanda.aquapets.game.j b;
     public static com.bionicpanda.aquapets.game.ap c;
-    public static com.bionicpanda.aquapets.game.FlurryAnalytics d;
-    public static com.bionicpanda.aquapets.game.s e;
+    public static com.bionicpanda.aquapets.game.PlayerAchievementDefinition pendingPlayerAchievement;
+    public static com.bionicpanda.aquapets.game.CategoryAchievementDefinition pendingCategoryAchievement;
     public static com.bionicpanda.aquapets.game.FishDefinition f;
     public static boolean g = false;
     public static boolean h = false;
@@ -35,9 +35,9 @@ public class BPApplication extends Application {
     private static am s;
     private static com.bionicpanda.aquapets.servercommunication.TransactionLogWriter t;
     private static PlayerData u;
-    private com.bionicpanda.aquapets.game.aj A;
+    private com.bionicpanda.aquapets.game.RodLootTableRegistry rodLootTableRegistry;
     private com.bionicpanda.aquapets.game.as B;
-    private aw C;
+    private DailyTipCatalog dailyTipCatalog;
     private com.bionicpanda.aquapets.game.FishFoodCatalog D;
     private com.bionicpanda.aquapets.game.ah E;
     private int G;
@@ -49,8 +49,8 @@ public class BPApplication extends Application {
     public SoundLoaderTask l;
     public long q;
     public boolean r;
-    private com.bionicpanda.aquapets.game.SoundLoaderTask v;
-    private com.bionicpanda.aquapets.game.t w;
+    private com.bionicpanda.aquapets.game.PlayerAchievementCatalog achievementCatalog;
+    private com.bionicpanda.aquapets.game.CategoryAchievementCatalog categoryCatalog;
     private com.bionicpanda.aquapets.game.FishCatalog x;
     private com.bionicpanda.aquapets.game.aq y;
     private com.bionicpanda.aquapets.game.k z;
@@ -104,14 +104,14 @@ public class BPApplication extends Application {
         this.q = 0L;
         this.r = false;
         Resources resources = getApplicationContext().getResources();
-        a(new com.bionicpanda.aquapets.game.b(resources));
-        a(new com.bionicpanda.aquapets.game.t(resources));
+        setAchievementCatalog(new com.bionicpanda.aquapets.game.PlayerAchievementCatalog(resources));
+        setCategoryCatalog(new com.bionicpanda.aquapets.game.CategoryAchievementCatalog(resources));
         a(new com.bionicpanda.aquapets.game.FishCatalog(resources));
         a(new com.bionicpanda.aquapets.game.aq(resources));
         a(new com.bionicpanda.aquapets.game.k(resources));
-        a(new com.bionicpanda.aquapets.game.aj(resources));
+        setRodLootTableRegistry(new com.bionicpanda.aquapets.game.RodLootTableRegistry(resources));
         a(new com.bionicpanda.aquapets.game.as(resources));
-        a(new aw(resources));
+        setDailyTipCatalog(new DailyTipCatalog(resources));
         a(new com.bionicpanda.aquapets.game.FishFoodCatalog(resources));
         a(new com.bionicpanda.aquapets.game.ah(this, resources));
     }
@@ -227,20 +227,20 @@ public class BPApplication extends Application {
         this.x = wVar;
     }
 
-    public com.bionicpanda.aquapets.game.SoundLoaderTask n() {
-        return this.v;
+    public com.bionicpanda.aquapets.game.PlayerAchievementCatalog getAchievementCatalog() {
+        return this.achievementCatalog;
     }
 
-    public void a(com.bionicpanda.aquapets.game.SoundLoaderTask bVar) {
-        this.v = bVar;
+    public void setAchievementCatalog(com.bionicpanda.aquapets.game.PlayerAchievementCatalog catalog) {
+        this.achievementCatalog = catalog;
     }
 
-    public void a(com.bionicpanda.aquapets.game.t tVar) {
-        this.w = tVar;
+    public void setCategoryCatalog(com.bionicpanda.aquapets.game.CategoryAchievementCatalog catalog) {
+        this.categoryCatalog = catalog;
     }
 
-    public com.bionicpanda.aquapets.game.t o() {
-        return this.w;
+    public com.bionicpanda.aquapets.game.CategoryAchievementCatalog getCategoryCatalog() {
+        return this.categoryCatalog;
     }
 
     public com.bionicpanda.aquapets.game.aq p() {
@@ -259,12 +259,12 @@ public class BPApplication extends Application {
         this.z = kVar;
     }
 
-    public com.bionicpanda.aquapets.game.aj r() {
-        return this.A;
+    public com.bionicpanda.aquapets.game.RodLootTableRegistry getRodLootTableRegistry() {
+        return this.rodLootTableRegistry;
     }
 
-    public void a(com.bionicpanda.aquapets.game.aj ajVar) {
-        this.A = ajVar;
+    public void setRodLootTableRegistry(com.bionicpanda.aquapets.game.RodLootTableRegistry registry) {
+        this.rodLootTableRegistry = registry;
     }
 
     public com.bionicpanda.aquapets.game.as s() {
@@ -275,12 +275,12 @@ public class BPApplication extends Application {
         this.B = asVar;
     }
 
-    public aw t() {
-        return this.C;
+    public DailyTipCatalog getDailyTipCatalog() {
+        return this.dailyTipCatalog;
     }
 
-    public void a(aw awVar) {
-        this.C = awVar;
+    public void setDailyTipCatalog(DailyTipCatalog catalog) {
+        this.dailyTipCatalog = catalog;
     }
 
     public com.bionicpanda.aquapets.game.FishFoodCatalog u() {

@@ -14,7 +14,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.ar;
 import com.flurry.android.FlurryAgent;
@@ -28,14 +28,14 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class FishAchievementActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener {
     private static boolean A;
-    private static ArrayList<com.bionicpanda.aquapets.game.s> D;
-    private static ArrayList<com.bionicpanda.aquapets.game.u> E;
-    private static ArrayList<com.bionicpanda.aquapets.game.a> H;
+    private static ArrayList<com.bionicpanda.aquapets.game.CategoryAchievementDefinition> D;
+    private static ArrayList<com.bionicpanda.aquapets.game.CategoryFishRequirement> E;
+    private static ArrayList<com.bionicpanda.aquapets.game.PlayerAchievementDefinition> H;
     private static ArrayList<com.bionicpanda.aquapets.game.FishDefinition> J;
     private static com.bionicpanda.aquapets.game.FishDefinition L;
 
     /* renamed from: a, reason: collision with root package name */
-    public static com.bionicpanda.aquapets.game.s f69a;
+    public static com.bionicpanda.aquapets.game.CategoryAchievementDefinition f69a;
     public static HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> b;
     private static boolean y;
     private static boolean z;
@@ -194,7 +194,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private void j() {
         this.v = BPApplication.b();
         com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE ACHIEVEMENTOPEDIA", new Object[0]);
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.a>> it = ((BPApplication) getApplication()).n().a().entrySet().iterator();
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.PlayerAchievementDefinition>> it = ((BPApplication) getApplication()).getAchievementCatalog().getAllAchievements().entrySet().iterator();
         H = new ArrayList<>();
         com.bionicpanda.aquapets.utilities.LogUtil.a("TEST ONE", new Object[0]);
         while (it.hasNext()) {
@@ -207,7 +207,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
 
     private void k() {
         this.v = BPApplication.b();
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.s>> it = ((BPApplication) getApplication()).o().a().entrySet().iterator();
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.CategoryAchievementDefinition>> it = ((BPApplication) getApplication()).getCategoryCatalog().getAllCategories().entrySet().iterator();
         D = new ArrayList<>();
         while (it.hasNext()) {
             D.add(it.next().getValue());
@@ -239,7 +239,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         }
         if (view == this.e) {
             this.g.a(5);
-            ay.a(B);
+            TutorialTipState.a(B);
             a(99);
             return;
         }
@@ -262,7 +262,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             B = 22;
             if (this.v.isCollectionTutorialEnabled) {
                 this.v.isCollectionTutorialEnabled = false;
-                ay.a(22);
+                TutorialTipState.a(22);
                 a(99);
             }
             setListAdapter(this.F);
@@ -303,7 +303,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
 
     public void b() {
         if (f69a != null) {
-            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.u>> it = ((BPApplication) getApplication()).o().a().get(f69a.f323a).n.entrySet().iterator();
+            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.CategoryFishRequirement>> it = ((BPApplication) getApplication()).getCategoryCatalog().getAllCategories().get(f69a.id).fishRequirements.entrySet().iterator();
             E = new ArrayList<>();
             while (it.hasNext()) {
                 E.add(it.next().getValue());
@@ -364,10 +364,10 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 break;
             case 99:
                 com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder cVar2 = new com.bionicpanda.aquapets.widgets.AquaPetsDialogBuilder(this);
-                cVar2.b(ay.a()).a(ay.b()).a(this.w.getDrawable(this.w.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.w.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FishAchievementActivity.2
+                cVar2.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.w.getDrawable(this.w.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.w.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FishAchievementActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = FishAchievementActivity.M = true;
                         dialogInterface.dismiss();
                         FishAchievementActivity.this.g.a(5);
@@ -376,7 +376,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 }).b(this.w.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FishAchievementActivity.1
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i3) {
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = FishAchievementActivity.M = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -418,10 +418,10 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.w.getDrawable(this.w.getIdentifier(BPApplication.f.iconName, "drawable", getPackageName())));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.w.getDrawable(this.w.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.w.getDrawable(this.w.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -502,13 +502,13 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
 
     protected void c() {
         if (!((BPApplication) getApplication()).r) {
-            ((BPApplication) getApplication()).n().a(getResources());
+            ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).m().a(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
-            ((BPApplication) getApplication()).r().a(getResources());
+            ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
-            ((BPApplication) getApplication()).t().a(getResources());
+            ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).u().a(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;

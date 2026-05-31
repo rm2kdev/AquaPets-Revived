@@ -21,7 +21,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.ap;
@@ -39,7 +39,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     private static boolean S;
     private static String T;
     private static ap U;
-    private static com.bionicpanda.aquapets.game.a V = null;
+    private static com.bionicpanda.aquapets.game.PlayerAchievementDefinition V = null;
     private static boolean W = false;
 
     /* renamed from: a, reason: collision with root package name */
@@ -307,7 +307,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         }
         if (view == this.s) {
             this.ak.a(5);
-            ay.a(11);
+            TutorialTipState.a(11);
             f(99);
             return;
         }
@@ -415,7 +415,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     }
 
     private void s() {
-        com.bionicpanda.aquapets.game.a checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m());
+        com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         V = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
             if (V.f.equalsIgnoreCase("pearls")) {
@@ -486,10 +486,10 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 a2 = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.13
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.am.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.13
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = TankShareActivity.W = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
@@ -497,7 +497,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShareActivity.12
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = TankShareActivity.W = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -545,10 +545,10 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_twitter_error_text));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;

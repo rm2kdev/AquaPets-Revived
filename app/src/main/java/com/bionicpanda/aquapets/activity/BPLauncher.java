@@ -20,7 +20,7 @@ import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.SalesDataModel;
 import com.bionicpanda.aquapets.game.ap;
 import com.bionicpanda.aquapets.game.ar;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.SaleItem;
 import com.bionicpanda.aquapets.utilities.as;
@@ -150,7 +150,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         if (at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a()) && !at.a(b.giftId)) {
             b.addClaimableToRegistry(new com.bionicpanda.aquapets.servercommunication.ServerErrorEvent());
         }
-        ay.a(getApplicationContext().getResources().getBoolean(R.bool.is_device_kindle));
+        TutorialTipState.a(getApplicationContext().getResources().getBoolean(R.bool.is_device_kindle));
         com.bionicpanda.aquapets.servercommunication.ApiClient.g((BPApplication) getApplication(), this);
     }
 

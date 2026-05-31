@@ -18,14 +18,14 @@ public class InviteContactRowWidget extends RelativeLayout {
     public static PlayerData b;
 
     /* renamed from: a, reason: collision with root package name */
-    public com.bionicpanda.aquapets.game.TankBackgroundShopRowWidget f387a;
+    public com.bionicpanda.aquapets.game.InviteContact f387a;
     private RelativeLayout c;
     private TextView d;
     private ImageView e;
     private Button f;
     private ImageView g;
 
-    public InviteContactRowWidget(Context context, com.bionicpanda.aquapets.game.TankBackgroundShopRowWidget oVar, PlayerData playerData, int i) {
+    public InviteContactRowWidget(Context context, com.bionicpanda.aquapets.game.InviteContact oVar, PlayerData playerData, int i) {
         super(context);
         b = playerData;
         this.f387a = oVar;
@@ -86,7 +86,7 @@ public class InviteContactRowWidget extends RelativeLayout {
         }
     }
 
-    public void a(com.bionicpanda.aquapets.game.TankBackgroundShopRowWidget oVar, Context context, int i) {
+    public void a(com.bionicpanda.aquapets.game.InviteContact oVar, Context context, int i) {
         Resources resources = context.getResources();
         this.d.setText(oVar.b());
         this.d.setTextColor(-1);

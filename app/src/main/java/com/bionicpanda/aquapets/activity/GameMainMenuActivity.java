@@ -36,7 +36,7 @@ import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.af;
 import com.bionicpanda.aquapets.game.ag;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.NotificationService;
@@ -1087,12 +1087,12 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.ab.setAnimationListener(this);
         this.ac.setAnimationListener(this);
         BPApplication.f338a = this.aK.m().a("anthias01").clone();
-        BPApplication.d = this.aK.n().a("achievement01");
+        BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
         this.bh = new n();
         this.bh.a(getApplicationContext(), this);
         this.bh.execute(new Object[0]);
         if (al.needRunOneTimeTutorial(1)) {
-            ay.a(0);
+            TutorialTipState.a(0);
             al.setTutorialState(1);
             f(99);
         } else if (BPApplication.g) {
@@ -1211,11 +1211,11 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         }
         BPApplication.c = ((BPApplication) getApplication()).p().a(al.currentRod);
         BPApplication.b = ((BPApplication) getApplication()).q().a(al.currentBait);
-        ((BPApplication) getApplication()).r().a(getResources(), BPApplication.c.d.get(0).f267a);
+        ((BPApplication) getApplication()).getRodLootTableRegistry().loadLootTableForRod(getResources(), BPApplication.c.d.get(0).f267a);
         aH = "morning";
         com.bionicpanda.aquapets.utilities.LogUtil.a("ON RESUME", new Object[0]);
         BPApplication.f338a = this.aK.m().a("anthias01").clone();
-        BPApplication.d = this.aK.n().a("achievement01");
+        BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
         h();
         long currentTimeMillis = System.currentTimeMillis();
         if (currentTimeMillis - al.tipLastDisplayed >= 21600000) {
@@ -1440,7 +1440,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> b(String str) {
-        ArrayList<String> a2 = ((BPApplication) getApplication()).r().a();
+        ArrayList<String> a2 = ((BPApplication) getApplication()).getRodLootTableRegistry().getCurrentLootTable();
         com.bionicpanda.aquapets.utilities.LogUtil.a("fishList = " + a2, new Object[0]);
         ArrayList<com.bionicpanda.aquapets.game.FishDefinition> arrayList = new ArrayList<>();
         Iterator<String> it = a2.iterator();
@@ -1478,7 +1478,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         break;
                     } else if (view == this.k) {
                         this.ak.a(5);
-                        ay.a(0);
+                        TutorialTipState.a(0);
                         f(99);
                         break;
                     } else if (view == this.b) {
@@ -1932,48 +1932,48 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     private void aG() {
-        com.bionicpanda.aquapets.game.s checkForCategoryAchievements = al.checkForCategoryAchievements(((BPApplication) getApplication()).o(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
-        BPApplication.e = checkForCategoryAchievements;
+        com.bionicpanda.aquapets.game.CategoryAchievementDefinition checkForCategoryAchievements = al.checkForCategoryAchievements(((BPApplication) getApplication()).getCategoryCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
+        BPApplication.pendingCategoryAchievement = checkForCategoryAchievements;
         if (checkForCategoryAchievements != null) {
             this.ak.a(4);
             f(37);
-            if (BPApplication.e.f.equalsIgnoreCase("pearls")) {
-                al.pearls += BPApplication.e.g;
-                j(BPApplication.e.g);
-            } else if (BPApplication.e.f.equalsIgnoreCase("coins")) {
-                al.coins += BPApplication.e.g;
-                i(BPApplication.e.g);
+            if (BPApplication.pendingCategoryAchievement.f.equalsIgnoreCase("pearls")) {
+                al.pearls += BPApplication.pendingCategoryAchievement.g;
+                j(BPApplication.pendingCategoryAchievement.g);
+            } else if (BPApplication.pendingCategoryAchievement.f.equalsIgnoreCase("coins")) {
+                al.coins += BPApplication.pendingCategoryAchievement.g;
+                i(BPApplication.pendingCategoryAchievement.g);
             }
         } else if (al.level < PlayerData.XP_TO_NEXT_LEVEL.length - 1 && al.experience >= PlayerData.XP_TO_NEXT_LEVEL[al.level] && al.level < 100) {
             aF();
         } else if (al.level >= PlayerData.XP_TO_NEXT_LEVEL.length - 1 && al.level < (PlayerData.XP_TO_NEXT_LEVEL.length - 1) + com.bionicpanda.aquapets.game.ae.b() && al.level < 998 && al.experience >= (al.level / 10) * 100) {
             aF();
         } else {
-            com.bionicpanda.aquapets.game.a checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).n(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
-            BPApplication.d = checkForPlayerAchievements;
+            com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = al.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m(), BPApplication.f338a.id);
+            BPApplication.pendingPlayerAchievement = checkForPlayerAchievements;
             if (checkForPlayerAchievements != null) {
-                BPApplication.d = BPApplication.d.clone();
+                BPApplication.pendingPlayerAchievement = BPApplication.pendingPlayerAchievement.clone();
                 this.ak.a(4);
                 f(3);
-                if (BPApplication.d.f.equalsIgnoreCase("pearls")) {
-                    al.pearls += BPApplication.d.e;
-                    j(BPApplication.d.e);
-                } else if (BPApplication.d.f.equalsIgnoreCase("coins")) {
-                    al.coins += BPApplication.d.e;
-                    i(BPApplication.d.e);
+                if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("pearls")) {
+                    al.pearls += BPApplication.pendingPlayerAchievement.e;
+                    j(BPApplication.pendingPlayerAchievement.e);
+                } else if (BPApplication.pendingPlayerAchievement.f.equalsIgnoreCase("coins")) {
+                    al.coins += BPApplication.pendingPlayerAchievement.e;
+                    i(BPApplication.pendingPlayerAchievement.e);
                 }
             } else if (!al.isBaitUnlocked(BPApplication.b.f289a)) {
                 this.ak.a(7);
                 f(5);
                 al.currentBait = PlayerData.DEFAULT_BAIT;
             } else if (al.getUnlockedFish().size() == 1 && al.needRunOneTimeTutorial(8)) {
-                ay.a(8);
+                TutorialTipState.a(8);
                 al.setTutorialState(8);
                 f(99);
             } else if (aG && al.needRunOneTimeTutorial(2)) {
                 aG = false;
                 al.setTutorialState(2);
-                ay.a(9);
+                TutorialTipState.a(9);
                 f(99);
             } else if (bx) {
                 f(99);

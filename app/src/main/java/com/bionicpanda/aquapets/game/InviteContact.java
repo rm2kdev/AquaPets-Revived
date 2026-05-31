@@ -1,18 +1,18 @@
 package com.bionicpanda.aquapets.game;
 
 /* loaded from: classes.dex */
-public class o implements Comparable<o> {
+public class InviteContact implements Comparable<InviteContact> {
 
     /* renamed from: a, reason: collision with root package name */
-    private String f310a;
+    private String contactId;
     private String b;
     private String c;
     private String d;
     private boolean e;
     private boolean f;
 
-    public o(String str, String str2, String str3, String str4, boolean z) {
-        this.f310a = str;
+    public InviteContact(String str, String str2, String str3, String str4, boolean z) {
+        this.contactId = str;
         this.b = str2;
         this.c = str3;
         this.d = str4;
@@ -20,7 +20,7 @@ public class o implements Comparable<o> {
     }
 
     public String a() {
-        return this.f310a;
+        return this.contactId;
     }
 
     public String b() {
@@ -37,12 +37,12 @@ public class o implements Comparable<o> {
 
     @Override // java.lang.Comparable
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compareTo(o oVar) {
-        return this.b.compareToIgnoreCase(oVar.b);
+    public int compareTo(InviteContact other) {
+        return this.b.compareToIgnoreCase(other.b);
     }
 
     public String toString() {
-        return "ID: " + this.f310a + " -- name: " + this.b + " -- phone number: " + this.c + " -- email: " + this.d + "-- facebook:" + this.e;
+        return "ID: " + this.contactId + " -- name: " + this.b + " -- phone number: " + this.c + " -- email: " + this.d + "-- facebook:" + this.e;
     }
 
     public boolean e() {

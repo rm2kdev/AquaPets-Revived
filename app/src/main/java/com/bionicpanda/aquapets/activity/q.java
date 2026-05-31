@@ -18,17 +18,17 @@ import java.util.ArrayList;
 public class q extends BaseAdapter implements View.OnClickListener {
 
     /* renamed from: a, reason: collision with root package name */
-    protected ArrayList<com.bionicpanda.aquapets.game.o> f246a;
+    protected ArrayList<com.bionicpanda.aquapets.game.InviteContact> f246a;
     protected WeakReference<BPListActivity> b;
-    protected com.bionicpanda.aquapets.game.o c;
+    protected com.bionicpanda.aquapets.game.InviteContact c;
     protected View d;
 
-    public q(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.o> arrayList) {
+    public q(BPListActivity bPListActivity, ArrayList<com.bionicpanda.aquapets.game.InviteContact> arrayList) {
         this.b = new WeakReference<>(bPListActivity);
         this.f246a = arrayList;
     }
 
-    public void a(ArrayList<com.bionicpanda.aquapets.game.o> arrayList) {
+    public void a(ArrayList<com.bionicpanda.aquapets.game.InviteContact> arrayList) {
         a();
         this.f246a = arrayList;
         notifyDataSetChanged();
@@ -52,7 +52,7 @@ public class q extends BaseAdapter implements View.OnClickListener {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         BPListActivity bPListActivity = this.b.get();
-        com.bionicpanda.aquapets.game.o oVar = this.f246a.get(i);
+        com.bionicpanda.aquapets.game.InviteContact oVar = this.f246a.get(i);
         if (view == null) {
             view = ((LayoutInflater) bPListActivity.getSystemService("layout_inflater")).inflate(R.layout.contactwidget, (ViewGroup) null);
         }
@@ -89,7 +89,7 @@ public class q extends BaseAdapter implements View.OnClickListener {
         if (i == 0) {
             z = giftingActivity.K;
             if (!z) {
-                com.bionicpanda.aquapets.game.o oVar = this.f246a.get(view.getId());
+                com.bionicpanda.aquapets.game.InviteContact oVar = this.f246a.get(view.getId());
                 if (!giftingActivity.a(oVar)) {
                     giftingActivity.showDialog(7);
                     return;
@@ -117,7 +117,7 @@ public class q extends BaseAdapter implements View.OnClickListener {
         }
     }
 
-    public com.bionicpanda.aquapets.game.o b() {
+    public com.bionicpanda.aquapets.game.InviteContact b() {
         return this.c;
     }
 }

@@ -25,7 +25,7 @@ class ac extends AsyncTask<Object, Integer, Object> {
         try {
             aqVar = SocialActivity.af;
             JSONArray a2 = aqVar.a(0);
-            ArrayList<String> a3 = com.bionicpanda.aquapets.game.p.a(a2, a2.length() < 50 ? false : false);
+            ArrayList<String> a3 = com.bionicpanda.aquapets.game.InviteContactDirectory.a(a2, a2.length() < 50 ? false : false);
             arrayList = SocialActivity.as;
             arrayList.addAll(a3);
             com.bionicpanda.aquapets.utilities.LogUtil.c("ADDING FRIENDS " + a3);
@@ -51,7 +51,7 @@ class ac extends AsyncTask<Object, Integer, Object> {
             z = SocialActivity.aE;
             if (z) {
                 editText = this.f227a.Y;
-                ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.p.a(editText.getText().toString(), SocialActivity.au == 4);
+                ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editText.getText().toString(), SocialActivity.au == 4);
                 this.f227a.aD = new ab(this.f227a);
             }
             this.f227a.setListAdapter(this.f227a.aD);

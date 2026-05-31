@@ -20,7 +20,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.aq;
 import com.bionicpanda.aquapets.utilities.at;
@@ -47,9 +47,9 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
 
     /* renamed from: a, reason: collision with root package name */
     public static boolean f179a;
-    private static ArrayList<com.bionicpanda.aquapets.game.o> aA;
-    private static ArrayList<com.bionicpanda.aquapets.game.o> aB;
-    private static ArrayList<com.bionicpanda.aquapets.game.o> aC;
+    private static ArrayList<com.bionicpanda.aquapets.game.InviteContact> aA;
+    private static ArrayList<com.bionicpanda.aquapets.game.InviteContact> aB;
+    private static ArrayList<com.bionicpanda.aquapets.game.InviteContact> aC;
     private static boolean aE;
     private static aq af;
     private static ArrayList<String> ag;
@@ -67,7 +67,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     private static ArrayList<String> as;
     private static Resources at;
     private static com.bionicpanda.aquapets.game.ad aw;
-    private static com.bionicpanda.aquapets.game.o az;
+    private static com.bionicpanda.aquapets.game.InviteContact az;
     public static boolean b;
     private TextView A;
     private TextView B;
@@ -198,7 +198,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     SocialActivity.this.aD = new ab(SocialActivity.this);
                     SocialActivity.this.setListAdapter(SocialActivity.this.aD);
                 } else if (editable.length() > 0) {
-                    ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.p.a(editable.toString(), SocialActivity.au == 4);
+                    ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editable.toString(), SocialActivity.au == 4);
                     boolean unused3 = SocialActivity.aE = true;
                     SocialActivity.this.aD = new ab(SocialActivity.this);
                     SocialActivity.this.setListAdapter(SocialActivity.this.aD);
@@ -387,7 +387,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 this.T.setImageResource(R.drawable.button_submenu_blue);
                 this.V.setImageResource(R.drawable.button_submenu_blue);
                 ((TextView) findViewById(R.id.friendsLoadingMsg)).setText(at.getString(R.string.loadingFrndz));
-                if (!at.a(this.f.fbId) && !com.bionicpanda.aquapets.game.p.b && !am) {
+                if (!at.a(this.f.fbId) && !com.bionicpanda.aquapets.game.InviteContactDirectory.b && !am) {
                     this.p.setVisibility(0);
                     ao = true;
                 }
@@ -491,7 +491,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 return;
             }
             if (view == this.K) {
-                ay.a(0);
+                TutorialTipState.a(0);
                 b(99);
                 return;
             }
@@ -583,7 +583,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 return;
             }
             if (view == this.S) {
-                aC = com.bionicpanda.aquapets.game.p.a(this.Y.getText().toString(), au == 4);
+                aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(this.Y.getText().toString(), au == 4);
                 aE = true;
                 this.aD = new ab(this);
                 setListAdapter(this.aD);
@@ -740,11 +740,11 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 a2 = cVar3.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(at.getDrawable(at.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(at.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SocialActivity.3
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(at.getDrawable(at.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(at.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SocialActivity.3
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         SocialActivity.this.c = true;
-                        ay.d();
+                        TutorialTipState.d();
                         boolean unused = SocialActivity.aF = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
@@ -753,7 +753,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         SocialActivity.this.c = true;
-                        ay.e();
+                        TutorialTipState.e();
                         boolean unused = SocialActivity.aF = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
@@ -798,10 +798,10 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(at.getString(R.string.bpapi_username_not_found_text), ar, ar));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(ay.a());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(ay.b());
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(at.getDrawable(at.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(TutorialTipState.a());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(TutorialTipState.b());
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(at.getDrawable(at.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
             default:
                 dialog = null;
@@ -834,7 +834,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         aA = new ArrayList<>();
         aB = new ArrayList<>();
         aE = false;
-        com.bionicpanda.aquapets.game.p.a(getContentResolver(), an);
+        com.bionicpanda.aquapets.game.InviteContactDirectory.a(getContentResolver(), an);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -856,7 +856,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
     /* JADX INFO: Access modifiers changed from: private */
     public void d(boolean z) {
         if (!z) {
-            aA = com.bionicpanda.aquapets.game.p.a(z);
+            aA = com.bionicpanda.aquapets.game.InviteContactDirectory.a(z);
             if (aA.size() > 0) {
                 Collections.sort(aA);
                 this.aD = new ab(this);
@@ -872,7 +872,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
             this.i.setVisibility(0);
             return;
         }
-        aB = com.bionicpanda.aquapets.game.p.a(z);
+        aB = com.bionicpanda.aquapets.game.InviteContactDirectory.a(z);
         Collections.sort(aB);
         this.aD = new ab(this);
     }

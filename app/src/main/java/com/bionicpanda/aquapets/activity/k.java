@@ -39,17 +39,17 @@ class k extends BaseAdapter {
             Context context = this.f240a;
             HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> hashMap = FishAchievementActivity.b;
             arrayList3 = FishAchievementActivity.E;
-            com.bionicpanda.aquapets.game.FishDefinition vVar = hashMap.get(((com.bionicpanda.aquapets.game.u) arrayList3.get(i)).f325a);
+            com.bionicpanda.aquapets.game.FishDefinition vVar = hashMap.get(((com.bionicpanda.aquapets.game.CategoryFishRequirement) arrayList3.get(i)).fishId);
             PlayerData b = BPApplication.b();
             arrayList4 = FishAchievementActivity.E;
-            return new com.bionicpanda.aquapets.widgets.CategoryFishRowWidget(context, vVar, b, (com.bionicpanda.aquapets.game.u) arrayList4.get(i));
+            return new com.bionicpanda.aquapets.widgets.CategoryFishRowWidget(context, vVar, b, (com.bionicpanda.aquapets.game.CategoryFishRequirement) arrayList4.get(i));
         }
         HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> hashMap2 = FishAchievementActivity.b;
         arrayList = FishAchievementActivity.E;
-        com.bionicpanda.aquapets.game.FishDefinition vVar2 = hashMap2.get(((com.bionicpanda.aquapets.game.u) arrayList.get(i)).f325a);
+        com.bionicpanda.aquapets.game.FishDefinition vVar2 = hashMap2.get(((com.bionicpanda.aquapets.game.CategoryFishRequirement) arrayList.get(i)).fishId);
         Context context2 = this.f240a;
         arrayList2 = FishAchievementActivity.E;
-        ((com.bionicpanda.aquapets.widgets.CategoryFishRowWidget) view).a(vVar2, context2, (com.bionicpanda.aquapets.game.u) arrayList2.get(i));
+        ((com.bionicpanda.aquapets.widgets.CategoryFishRowWidget) view).a(vVar2, context2, (com.bionicpanda.aquapets.game.CategoryFishRequirement) arrayList2.get(i));
         return view;
     }
 

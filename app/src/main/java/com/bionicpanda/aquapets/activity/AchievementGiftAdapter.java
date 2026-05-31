@@ -34,10 +34,10 @@ class AchievementGiftAdapter extends BaseAdapter {
         if (view == null) {
             Activity activity = this.f239a;
             arrayList2 = FishAchievementActivity.D;
-            return new com.bionicpanda.aquapets.widgets.CategoryRowWidget(activity, (com.bionicpanda.aquapets.game.s) arrayList2.get(i), BPApplication.b());
+            return new com.bionicpanda.aquapets.widgets.CategoryRowWidget(activity, (com.bionicpanda.aquapets.game.CategoryAchievementDefinition) arrayList2.get(i), BPApplication.b());
         }
         arrayList = FishAchievementActivity.D;
-        ((com.bionicpanda.aquapets.widgets.CategoryRowWidget) view).a((com.bionicpanda.aquapets.game.s) arrayList.get(i), this.f239a);
+        ((com.bionicpanda.aquapets.widgets.CategoryRowWidget) view).a((com.bionicpanda.aquapets.game.CategoryAchievementDefinition) arrayList.get(i), this.f239a);
         return view;
     }
 

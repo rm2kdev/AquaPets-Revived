@@ -16,7 +16,7 @@ import java.util.Date;
 public class MessageRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
-    public com.bionicpanda.aquapets.game.RodShopRowWidget f391a;
+    public com.bionicpanda.aquapets.game.TankWallComment f391a;
     private RelativeLayout b;
     private RelativeLayout c;
     private TextView d;
@@ -25,7 +25,7 @@ public class MessageRowWidget extends RelativeLayout {
     private ImageView g;
     private ImageView h;
 
-    public MessageRowWidget(Context context, com.bionicpanda.aquapets.game.RodShopRowWidget nVar, int i) {
+    public MessageRowWidget(Context context, com.bionicpanda.aquapets.game.TankWallComment nVar, int i) {
         super(context);
         this.f391a = nVar;
         Resources resources = context.getResources();
@@ -104,7 +104,7 @@ public class MessageRowWidget extends RelativeLayout {
         return this.b;
     }
 
-    public void a(Context context, com.bionicpanda.aquapets.game.RodShopRowWidget nVar, int i) {
+    public void a(Context context, com.bionicpanda.aquapets.game.TankWallComment nVar, int i) {
         Resources resources = context.getResources();
         this.b.setBackgroundColor(Color.parseColor(i % 2 == 0 ? "#BEE6F4" : "#99D6EC"));
         this.d.setText(nVar.b());

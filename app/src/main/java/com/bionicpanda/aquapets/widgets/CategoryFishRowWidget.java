@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
-import com.bionicpanda.aquapets.game.u;
+import com.bionicpanda.aquapets.game.CategoryFishRequirement;
 import com.bionicpanda.aquapets.game.FishDefinition;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 

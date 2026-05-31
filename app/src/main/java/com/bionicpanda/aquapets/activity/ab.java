@@ -30,13 +30,13 @@ class ab extends BaseAdapter implements View.OnClickListener {
     public View getView(int i, View view, ViewGroup viewGroup) {
         boolean z;
         ArrayList arrayList;
-        com.bionicpanda.aquapets.game.o oVar;
+        com.bionicpanda.aquapets.game.InviteContact oVar;
         ArrayList arrayList2;
         View view2;
         ArrayList arrayList3;
         boolean z2;
         ArrayList arrayList4;
-        com.bionicpanda.aquapets.game.o oVar2;
+        com.bionicpanda.aquapets.game.InviteContact oVar2;
         ArrayList arrayList5;
         ArrayList arrayList6;
         SocialActivity socialActivity = this.f226a;
@@ -45,13 +45,13 @@ class ab extends BaseAdapter implements View.OnClickListener {
             z2 = SocialActivity.aE;
             if (z2) {
                 arrayList6 = SocialActivity.aC;
-                oVar2 = (com.bionicpanda.aquapets.game.o) arrayList6.get(i);
+                oVar2 = (com.bionicpanda.aquapets.game.InviteContact) arrayList6.get(i);
             } else if (SocialActivity.au == 4) {
                 arrayList5 = SocialActivity.aB;
-                oVar2 = (com.bionicpanda.aquapets.game.o) arrayList5.get(i);
+                oVar2 = (com.bionicpanda.aquapets.game.InviteContact) arrayList5.get(i);
             } else {
                 arrayList4 = SocialActivity.aA;
-                oVar2 = (com.bionicpanda.aquapets.game.o) arrayList4.get(i);
+                oVar2 = (com.bionicpanda.aquapets.game.InviteContact) arrayList4.get(i);
             }
             view2 = new com.bionicpanda.aquapets.widgets.InviteContactRowWidget(applicationContext, oVar2, socialActivity.f, i);
         } else {
@@ -59,13 +59,13 @@ class ab extends BaseAdapter implements View.OnClickListener {
             z = SocialActivity.aE;
             if (z) {
                 arrayList3 = SocialActivity.aC;
-                oVar = (com.bionicpanda.aquapets.game.o) arrayList3.get(i);
+                oVar = (com.bionicpanda.aquapets.game.InviteContact) arrayList3.get(i);
             } else if (SocialActivity.au == 4) {
                 arrayList2 = SocialActivity.aB;
-                oVar = (com.bionicpanda.aquapets.game.o) arrayList2.get(i);
+                oVar = (com.bionicpanda.aquapets.game.InviteContact) arrayList2.get(i);
             } else {
                 arrayList = SocialActivity.aA;
-                oVar = (com.bionicpanda.aquapets.game.o) arrayList.get(i);
+                oVar = (com.bionicpanda.aquapets.game.InviteContact) arrayList.get(i);
             }
             lVar.a(oVar, socialActivity.getApplicationContext(), i);
             view2 = view;
@@ -96,25 +96,25 @@ class ab extends BaseAdapter implements View.OnClickListener {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        com.bionicpanda.aquapets.game.o oVar;
-        com.bionicpanda.aquapets.game.o oVar2;
-        com.bionicpanda.aquapets.game.o oVar3;
-        com.bionicpanda.aquapets.game.o oVar4;
-        com.bionicpanda.aquapets.game.o oVar5;
-        com.bionicpanda.aquapets.game.o oVar6;
+        com.bionicpanda.aquapets.game.InviteContact oVar;
+        com.bionicpanda.aquapets.game.InviteContact oVar2;
+        com.bionicpanda.aquapets.game.InviteContact oVar3;
+        com.bionicpanda.aquapets.game.InviteContact oVar4;
+        com.bionicpanda.aquapets.game.InviteContact oVar5;
+        com.bionicpanda.aquapets.game.InviteContact oVar6;
         ArrayList arrayList;
         ArrayList arrayList2;
         ArrayList arrayList3;
-        com.bionicpanda.aquapets.game.o oVar7;
+        com.bionicpanda.aquapets.game.InviteContact oVar7;
         ArrayList arrayList4;
         ArrayList arrayList5;
         ArrayList arrayList6;
-        com.bionicpanda.aquapets.game.o oVar8;
+        com.bionicpanda.aquapets.game.InviteContact oVar8;
         ArrayList arrayList7;
         ArrayList arrayList8;
         ArrayList arrayList9;
         ArrayList arrayList10;
-        com.bionicpanda.aquapets.game.o unused = SocialActivity.az = ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).f387a;
+        com.bionicpanda.aquapets.game.InviteContact unused = SocialActivity.az = ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).f387a;
         if (view.getId() == ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).c()) {
             ((com.bionicpanda.aquapets.widgets.InviteContactRowWidget) view.getParent().getParent()).b();
             oVar = SocialActivity.az;

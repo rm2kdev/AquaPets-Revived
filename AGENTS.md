@@ -26,6 +26,10 @@ Decompiled Android game being deobfuscated on branch **`deobfuscation`**.
 | `game.aq` | `RodCatalog` | Rod shop loader |
 | `game.ar` / `as` | `TankBackgroundDefinition` / `TankBackgroundCatalog` | Tank store items |
 | `game.ad` / `ae` | `FriendProfile` / `FriendList` | Social friends |
+| `game.a` / `b` / `s` / `t` / `u` | `PlayerAchievementDefinition` / `PlayerAchievementCatalog` / `CategoryAchievementDefinition` / `CategoryAchievementCatalog` / `CategoryFishRequirement` | Achievements |
+| `game.ay` / `aw` / `av` / `aj` | `TutorialTipState` / `DailyTipCatalog` / `DailyTipDefinition` / `RodLootTableRegistry` | Tutorial tips + rod loot tables |
+| `game.h` / `i` / `g` | `GlScreenshotCapture` / `ScreenshotCaptureCallback` / `RenderHelper` | Tank screenshot capture |
+| `game.o` / `p` / `n` / `az` | `InviteContact` / `InviteContactDirectory` / `TankWallComment` / `TankWallCommentStore` | Invites + tank wall |
 | `BaseGameCanvas.h` | `tankSceneController` | Tank controller instance |
 
 ## Entry points
@@ -92,6 +96,28 @@ Callback interfaces: `FinishListener`, `TankEventListener`, `CoinListener`, `Gam
 
 `org.anddev.andengine.*` left obfuscated per roadmap scope.
 
+## Ongoing chunk deobfuscation (uncommitted)
+
+### Chunk 1 — Achievements — **complete**
+
+Renamed `a/b/s/t/u` achievement types; `BPApplication.getAchievementCatalog()`, `getCategoryCatalog()`, `pendingPlayerAchievement`, `pendingCategoryAchievement`. Scripts: `tools/chunk1_achievements.py`, `tools/fix_achievement_calls.py`. Use boundary-safe FQN replace (`game.a(?![a-z])`) to avoid corrupting `aq`, `ad`, etc.
+
+### Chunk 2 — Tips + rod loot — **complete**
+
+Renamed `ay/aw/av/aj`; `BPApplication.getDailyTipCatalog()`, `getRodLootTableRegistry()`. Script: `tools/chunk2_tips_loot.py`. Do **not** blindly replace `.r()` — it corrupts `game.r` comparator references.
+
+### Chunk 3 — Screenshot capture — **complete**
+
+Renamed `h`→`GlScreenshotCapture`, `i`→`ScreenshotCaptureCallback`; fixed `RenderHelper` callback wiring (`utilities.g`). Script: `tools/chunk3_screenshot.py`.
+
+### Chunk 4 — Social + tank wall — **complete**
+
+Renamed `o/p/n/az`→`InviteContact`, `InviteContactDirectory`, `TankWallComment`, `TankWallCommentStore`. Script: `tools/chunk4_social_wall.py`.
+
+### Chunk 5+ — **pending**
+
+Activity helpers (~21 obfuscated `activity/*.java` files).
+
 ## Verification
 
 1. Grep for stale short class names under `com.bionicpanda.aquapets.*`
@@ -104,3 +130,7 @@ Callback interfaces: `FinishListener`, `TankEventListener`, `CoinListener`, `Gam
 - `deobfuscate_sections_8_10.py` — Widgets, utilities, server
 - `cleanup_deobfuscation.py` — Remove duplicate obfuscated files
 - `fix_stale_refs.py` — TankSceneController / BaseGameCanvas reference repair
+- `chunk1_achievements.py` / `fix_achievement_calls.py` — Achievement batch
+- `chunk2_tips_loot.py` — Tutorial tips + rod loot batch
+- `chunk3_screenshot.py` — GL screenshot capture batch
+- `chunk4_social_wall.py` — Invite + tank wall batch

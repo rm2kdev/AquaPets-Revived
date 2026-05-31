@@ -101,13 +101,13 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
             c.a("DICTIONARIES NOT LOADED! LOADING THEM", new Object[0]);
             c.a("*************************************", new Object[0]);
             c.a("*************************************", new Object[0]);
-            ((BPApplication) getApplication()).n().a(getResources());
+            ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).m().a(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
-            ((BPApplication) getApplication()).r().a(getResources());
+            ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
-            ((BPApplication) getApplication()).t().a(getResources());
+            ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).u().a(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;

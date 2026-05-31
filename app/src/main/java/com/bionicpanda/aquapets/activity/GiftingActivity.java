@@ -24,7 +24,7 @@ import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.af;
-import com.bionicpanda.aquapets.game.ay;
+import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.BPListActivity;
 import com.bionicpanda.aquapets.utilities.at;
@@ -80,9 +80,9 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
     private int y = -1;
     private int z = 0;
     private int A = 0;
-    private ArrayList<com.bionicpanda.aquapets.game.o> E = new ArrayList<>();
+    private ArrayList<com.bionicpanda.aquapets.game.InviteContact> E = new ArrayList<>();
     private ArrayList<com.bionicpanda.aquapets.game.ad> F = new ArrayList<>();
-    private ArrayList<com.bionicpanda.aquapets.game.o> G = new ArrayList<>();
+    private ArrayList<com.bionicpanda.aquapets.game.InviteContact> G = new ArrayList<>();
     private boolean K = false;
     private boolean L = false;
     private boolean W = false;
@@ -138,11 +138,11 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 String obj = editable.toString();
                 switch (GiftingActivity.this.x) {
                     case 1:
-                        GiftingActivity.this.E = com.bionicpanda.aquapets.game.p.a(obj, false);
+                        GiftingActivity.this.E = com.bionicpanda.aquapets.game.InviteContactDirectory.a(obj, false);
                         GiftingActivity.this.I.a(GiftingActivity.this.E);
                         break;
                     case 2:
-                        GiftingActivity.this.G = com.bionicpanda.aquapets.game.p.a(obj, true);
+                        GiftingActivity.this.G = com.bionicpanda.aquapets.game.InviteContactDirectory.a(obj, true);
                         GiftingActivity.this.H.a(GiftingActivity.this.G);
                         break;
                     case 3:
@@ -279,7 +279,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             switch (id) {
                 case R.id.helpButton /* 2131230764 */:
                     this.i.a(5);
-                    ay.a(7);
+                    TutorialTipState.a(7);
                     a(99);
                     break;
                 case R.id.backButton /* 2131230857 */:
@@ -351,7 +351,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     break;
                 }
             case 2:
-                com.bionicpanda.aquapets.game.o b = this.H.b();
+                com.bionicpanda.aquapets.game.InviteContact b = this.H.b();
                 if (b == null) {
                     a(6);
                     break;
@@ -393,7 +393,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 this.N = this.n.getText().toString().trim();
                 M = PlacePickerFragment.DEFAULT_RADIUS_IN_METERS;
                 if (at.a(this.N)) {
-                    com.bionicpanda.aquapets.game.o b = this.I.b();
+                    com.bionicpanda.aquapets.game.InviteContact b = this.I.b();
                     if (b == null) {
                         a(6);
                         M = 0;
@@ -423,7 +423,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     break;
                 }
             case 2:
-                com.bionicpanda.aquapets.game.o b2 = this.H.b();
+                com.bionicpanda.aquapets.game.InviteContact b2 = this.H.b();
                 if (b2 == null) {
                     a(6);
                     break;
@@ -894,10 +894,10 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 bVar = cVar.a();
                 break;
             case 99:
-                cVar.b(ay.a()).a(ay.b()).a(this.k.getDrawable(this.k.getIdentifier(ay.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.k.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GiftingActivity.4
+                cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.k.getDrawable(this.k.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.k.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GiftingActivity.4
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.d();
+                        TutorialTipState.d();
                         GiftingActivity.this.f148a = true;
                         dialogInterface.dismiss();
                         GiftingActivity.this.i.a(5);
@@ -905,7 +905,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 }).b(this.k.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GiftingActivity.3
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
-                        ay.e();
+                        TutorialTipState.e();
                         GiftingActivity.this.f148a = true;
                         dialogInterface.dismiss();
                         GiftingActivity.this.i.a(6);
@@ -952,10 +952,10 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.k.getDrawable(R.drawable.icon_character_crying));
                 break;
             case 99:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(ay.a(), new Object[0]);
-                bVar.b(ay.a());
-                bVar.c(ay.b());
-                bVar.a(this.k.getDrawable(this.k.getIdentifier(ay.c(), "drawable", getPackageName())));
+                com.bionicpanda.aquapets.utilities.LogUtil.a(TutorialTipState.a(), new Object[0]);
+                bVar.b(TutorialTipState.a());
+                bVar.c(TutorialTipState.b());
+                bVar.a(this.k.getDrawable(this.k.getIdentifier(TutorialTipState.c(), "drawable", getPackageName())));
                 break;
         }
         if (bVar != null) {
@@ -966,7 +966,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         }
     }
 
-    public boolean a(com.bionicpanda.aquapets.game.o oVar) {
+    public boolean a(com.bionicpanda.aquapets.game.InviteContact oVar) {
         if (oVar == null) {
             return false;
         }
@@ -1100,13 +1100,13 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
 
     private void n() {
         if (!((BPApplication) getApplication()).r) {
-            ((BPApplication) getApplication()).n().a(getResources());
+            ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).m().a(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
-            ((BPApplication) getApplication()).r().a(getResources());
+            ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
-            ((BPApplication) getApplication()).t().a(getResources());
+            ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).u().a(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
