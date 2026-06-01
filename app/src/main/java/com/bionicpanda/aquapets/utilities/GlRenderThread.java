@@ -11,7 +11,7 @@ public class GlRenderThread extends Thread {
 
     /* renamed from: a, reason: collision with root package name */
     public SurfaceHolder f363a;
-    private GlRenderThread e;
+    GlRenderThread e;
     private final GLSurfaceView.EGLConfigChooser f;
     private final GLSurfaceView.EGLContextFactory g;
     private final GLSurfaceView.EGLWindowSurfaceFactory h;
@@ -60,7 +60,7 @@ public class GlRenderThread extends Thread {
         }
     }
 
-    private void e() throws InterruptedException {
+    void e() throws InterruptedException {
         this.u = new EglHelper(this.f, this.g, this.h, this.i);
         try {
             GL10 gl10 = null;

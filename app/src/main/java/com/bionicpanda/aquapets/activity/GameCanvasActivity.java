@@ -89,8 +89,8 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         long now = System.currentTimeMillis();
         Date today = new Date(now);
         Date previous = new Date(c.lastLocalFeedCheckTime);
-        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous + ",lastServerCheckTime = " + new Date(this.application.lastServerCheckTimeMs));
-        if (this.application != null && now - this.application.lastServerCheckTimeMs > 3600000L && isFeedCheckDue(today, previous)) {
+        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous + ",lastServerCheckTime = " + new Date(this.application.q));
+        if (this.application != null && now - this.application.q > 3600000L && isFeedCheckDue(today, previous)) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("GETTING HERE");
             d("bpapi_success_get_time_check");
         }
@@ -125,7 +125,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GameCanvasActivity: onNetworkSuccess: %s", str));
         switch (i) {
             case 20000:
-                this.application.lastServerCheckTimeMs = System.currentTimeMillis();
+                this.application.q = System.currentTimeMillis();
                 if (str.equals("bpapi_success_get_time_check")) {
                     try {
                         a(((long) jSONObject.getDouble(TapjoyConstants.TJC_TIMESTAMP)) * 1000);
@@ -189,11 +189,11 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             c.markGlowingFish();
             int i2 = -1;
             String str = null;
-            HashMap<String, com.bionicpanda.aquapets.game.FishFoodItem> a2 = this.application.u().getFood();
+            HashMap<String, com.bionicpanda.aquapets.game.FishFoodItem> a2 = this.application.u().getAllFood();
             for (String str2 : c.getFoodLastFed()) {
                 com.bionicpanda.aquapets.game.FishFoodItem foodItem = a2.get(str2);
-                if (foodItem.c > i2) {
-                    i = foodItem.c;
+                if (foodItem.coinCost > i2) {
+                    i = foodItem.coinCost;
                 } else {
                     str2 = str;
                     i = i2;
@@ -201,8 +201,8 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
                 str = str2;
                 i2 = i;
             }
-            if (!at.a(str)) {
-                if (l.nextFloat() < a2.get(str).n) {
+            if (!com.bionicpanda.aquapets.utilities.StringUtil.a(str)) {
+                if (l.nextFloat() < a2.get(str).dailyPearlChance) {
                     c.dailyPearlClaim = true;
                 } else {
                     c.dailyPearlClaim = false;

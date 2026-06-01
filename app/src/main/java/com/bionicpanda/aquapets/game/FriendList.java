@@ -30,29 +30,29 @@ public class FriendList {
                 FriendProfile friendProfileVar = new FriendProfile();
                 JSONObject jSONObject = jSONArray.getJSONObject(i);
                 if (jSONObject.has("username")) {
-                    adVar.a(jSONObject.getString("username"));
+                    friendProfileVar.a(jSONObject.getString("username"));
                 }
                 if (jSONObject.has("level")) {
-                    adVar.b(jSONObject.getString("level"));
+                    friendProfileVar.b(jSONObject.getString("level"));
                 }
                 if (jSONObject.has("icon")) {
-                    adVar.c(jSONObject.getString("icon"));
+                    friendProfileVar.c(jSONObject.getString("icon"));
                 }
                 if (jSONObject.has("tank_changed_at")) {
-                    adVar.a(Long.valueOf(jSONObject.getLong("tank_changed_at") * 1000));
+                    friendProfileVar.a(Long.valueOf(jSONObject.getLong("tank_changed_at") * 1000));
                 }
                 if (jSONObject.has("muted")) {
-                    adVar.a(jSONObject.getBoolean("muted"));
+                    friendProfileVar.a(jSONObject.getBoolean("muted"));
                 }
                 if (jSONObject.has("friends_count")) {
-                    adVar.e(jSONObject.getString("friends_count"));
+                    friendProfileVar.e(jSONObject.getString("friends_count"));
                 }
                 if (jSONObject.has("fbID")) {
-                    adVar.d(jSONObject.getString("fbID"));
+                    friendProfileVar.d(jSONObject.getString("fbID"));
                 }
-                com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Adding Friend: %s", adVar));
-                com.bionicpanda.aquapets.utilities.LogUtil.a("ADDING FRIEND " + adVar.a(), new Object[0]);
-                f261a.add(adVar);
+                com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Adding Friend: %s", friendProfileVar));
+                com.bionicpanda.aquapets.utilities.LogUtil.a("ADDING FRIEND " + friendProfileVar.a(), new Object[0]);
+                f261a.add(friendProfileVar);
             }
         } catch (JSONException e) {
             e.printStackTrace();
@@ -60,7 +60,7 @@ public class FriendList {
     }
 
     public static void a(FriendProfile friendProfileVar) {
-        f261a.add(adVar);
+        f261a.add(friendProfileVar);
     }
 
     public static boolean b(String str) {

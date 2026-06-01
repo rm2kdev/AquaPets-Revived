@@ -9,7 +9,7 @@ class SocialRefreshTask extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ SocialActivity f254a;
 
-    private SocialRefreshTask(SocialActivity socialActivity) {
+    SocialRefreshTask(SocialActivity socialActivity) {
         this.f254a = socialActivity;
     }
 

@@ -149,7 +149,7 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         try {
             this.f663a.acquire();
         } catch (SecurityException e) {
-            org.anddev.andengine.g.org.anddev.andengine.g.c.c("You have to add\n\t<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>\nto your AndroidManifest.xml !", e);
+            org.anddev.andengine.g.c.c("You have to add\n\t<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>\nto your AndroidManifest.xml !", e);
         }
     }
 

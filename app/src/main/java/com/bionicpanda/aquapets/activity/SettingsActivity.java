@@ -65,7 +65,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
 
     /* renamed from: a, reason: collision with root package name */
     Messenger f175a = null;
-    final Messenger b = new Messenger(new y(this));
+    final Messenger b = new Messenger(new SettingsMessengerHandler(this));
     private final ServiceConnection J = new ServiceConnection() { // from class: com.bionicpanda.aquapets.activity.SettingsActivity.1
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {

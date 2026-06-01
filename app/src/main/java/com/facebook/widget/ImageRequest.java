@@ -69,7 +69,7 @@ class ImageRequest {
         return this.callerTag;
     }
 
-    class Builder {
+    static class Builder {
         private boolean allowCachedRedirects;
         private Callback callback;
         private Object callerTag;

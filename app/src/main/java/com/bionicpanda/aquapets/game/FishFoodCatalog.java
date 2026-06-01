@@ -35,6 +35,7 @@ public class FishFoodCatalog {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
                         if (foodItem != null) {
+                            foodItem.syncLegacyFieldAliases();
                             this.foodById.put(foodItem.id, foodItem);
                         }
                         foodItem = new FishFoodItem();
@@ -75,6 +76,7 @@ public class FishFoodCatalog {
                 }
             }
             if (foodItem != null) {
+                foodItem.syncLegacyFieldAliases();
                 this.foodById.put(foodItem.id, foodItem);
             }
         } catch (Exception e) {

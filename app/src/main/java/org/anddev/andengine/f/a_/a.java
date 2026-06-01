@@ -63,11 +63,11 @@ public abstract class a {
     }
 
     public void e() {
-        b.a().a(this);
+        org.anddev.andengine.f.a_.b.a().a(this);
     }
 
     public void f() {
-        b.a().b(this);
+        org.anddev.andengine.f.a_.b.a().b(this);
     }
 
     public void b(GL11 gl11) {

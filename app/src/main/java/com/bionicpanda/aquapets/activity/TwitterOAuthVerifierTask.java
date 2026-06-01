@@ -10,7 +10,7 @@ class TwitterOAuthVerifierTask extends AsyncTask<String, Void, Void> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ PrepareTwitterOAuthActivity f252a;
 
-    private TwitterOAuthVerifierTask(PrepareTwitterOAuthActivity prepareTwitterOAuthActivity) {
+    TwitterOAuthVerifierTask(PrepareTwitterOAuthActivity prepareTwitterOAuthActivity) {
         this.f252a = prepareTwitterOAuthActivity;
     }
 
@@ -55,13 +55,13 @@ class TwitterOAuthVerifierTask extends AsyncTask<String, Void, Void> {
                     }
                 } else {
                     GameMainMenuActivity.Q = true;
-                    GameMainMenuActivity.R = true;
+                    GameMainMenuActivity.pendingRodPurchase = true;
                 }
             } else {
                 TankShareActivity.f186a = true;
                 TankShareActivity.b = true;
             }
-            GameMainMenuActivity.R = true;
+            GameMainMenuActivity.pendingRodPurchase = true;
             aVar4 = this.f252a.e;
             aVar4.a(a2, b);
             return null;

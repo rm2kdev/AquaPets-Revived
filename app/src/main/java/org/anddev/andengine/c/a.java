@@ -15,12 +15,12 @@ import org.anddev.andengine.f.c.e;
 
 /* loaded from: classes.dex */
 public class a implements SensorEventListener, LocationListener, View.OnTouchListener, d {
-    private static final org.anddev.andengine.sensor.b e = org.anddev.andengine.sensor.b_.GAME;
+    private static final org.anddev.andengine.sensor.b e = org.anddev.andengine.sensor.b.GAME;
 
     /* renamed from: a, reason: collision with root package name */
     protected final org.anddev.andengine.c.a_.a f592a;
     protected org.anddev.andengine.d.c.b b;
-    private final org.anddev.andengine.c.c_.a l;
+    final org.anddev.andengine.c.c_.a l;
     private org.anddev.andengine.e.a.a_.c m;
     private org.anddev.andengine.a.b_.b n;
     private org.anddev.andengine.a.a_.b o;
@@ -44,7 +44,7 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
     protected int d = 1;
 
     public a(org.anddev.andengine.c.c_.a aVar) {
-        org.anddev.andengine.f.c.a_.a_.a_.a();
+        // texture factory init stub
         org.anddev.andengine.a.b_.a.a();
         org.anddev.andengine.a.a_.a.a();
         org.anddev.andengine.f.b.b.a();

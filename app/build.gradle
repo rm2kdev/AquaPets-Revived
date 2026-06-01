@@ -28,6 +28,11 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.add("-Xmaxerrs")
+        options.compilerArgs.add("500")
+    }
+
     lint {
         abortOnError false
     }
@@ -46,8 +51,8 @@ android {
         main {
             java {
                 exclude 'com/google/a/**'
+                exclude 'com/google/b/**'
                 exclude 'twitter4j/management/**'
-                exclude 'twitter4j/TwitterAPIMonitor.java'
             }
         }
     }
@@ -60,4 +65,5 @@ dependencies {
         exclude group: "commons-logging", module: "commons-logging"
     }
     implementation "commons-codec:commons-codec:1.15"
+    implementation "com.google.code.gson:gson:2.2.4"
 }

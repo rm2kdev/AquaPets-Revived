@@ -2,6 +2,7 @@ package com.bionicpanda.aquapets.game;
 
 import com.bionicpanda.aquapets.utilities.SaleItem;
 import com.bionicpanda.aquapets.utilities.Sales;
+import com.google.gson.Gson;
 import java.util.HashMap;
 
 /* loaded from: classes.dex */
@@ -13,7 +14,7 @@ public class SalesDataModel {
     private Sales sales;
 
     public static HashMap<String, HashMap<String, SaleItem>> fromJson(String str) {
-        SalesDataModel salesDataModel = (SalesDataModel) new com.google.b.aq().a(str, SalesDataModel.class);
+        SalesDataModel salesDataModel = (SalesDataModel) new Gson().fromJson(str, SalesDataModel.class);
         HashMap<String, SaleItem> hashMap = new HashMap<>();
         for (SaleItem saleItem : salesDataModel.sales.rods) {
             hashMap.put(saleItem.itemId, saleItem);

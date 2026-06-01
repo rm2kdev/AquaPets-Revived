@@ -9,7 +9,7 @@ class g extends Thread {
 
     /* renamed from: a, reason: collision with root package name */
     public SurfaceHolder f582a;
-    private g d;
+    g d;
     private final GLSurfaceView.EGLConfigChooser e;
     private final GLSurfaceView.EGLContextFactory f;
     private final GLSurfaceView.EGLWindowSurfaceFactory g;

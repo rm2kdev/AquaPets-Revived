@@ -3,6 +3,8 @@ package com.bionicpanda.aquapets.game;
 import android.util.Xml;
 import com.facebook.android.R;
 import com.flurry.org.apache.avro.file.DataFileConstants;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -137,7 +139,7 @@ public final class PlayerData {
     private static final String VIBRATION_ON_TAG = "vibrationOn";
     private static final String WALLPAPER_CHANGED_TAG = "wallpaperChanged";
     public static final int[] XP_TO_NEXT_LEVEL = new int[100];
-    private static String checkString = null;
+    static String checkString = null;
     public static final String csa = "DSaJa3kj5*1^^3hdas@#";
     public static final String csb = "#@sadw#@27((22das";
     public static final String csc = "fGJGASUsjm*&^55sa";
@@ -150,257 +152,89 @@ public final class PlayerData {
     public static final String csj = "DAS^&%sat78^S*DA&^AS&*";
     public static final String csk = "^AS&^Sd5a76sd5^D%&%AD^&";
     public static final String csl = "MSDdxjd8sa97(*D&SA*Ssd8";
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> achievementsUnlocked;
-
-    @com.google.b.a_.c(a = 1.0201d)
     public double apkVersion;
-
-    @com.google.b.a_.c(a = 1.0306d)
     public int askForFBLike;
-
-    @com.google.b.a_.c(a = 1.0302d)
     public int askForRate;
-
-    @com.google.b.a_.c(a = 1.0302d)
     public int askForReview;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> baitOwned;
-
-    @com.google.b.a_.c(a = 1.0304d)
     public String bragAlbumID;
-
-    @com.google.b.a_.c(a = 1.0318d)
     private List<String> categoriesUnlocked;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, String> claimableEventRegistry;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int coins;
-
-    @com.google.b.a_.c(a = 1.02d)
     public String currentBait;
-
-    @com.google.b.a_.c(a = 1.02d)
     private String currentFishFood;
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> currentPurchasedFood;
-
-    @com.google.b.a_.c(a = 1.02d)
     public String currentRod;
-
-    @com.google.b.a_.c(a = 1.0204d)
-    private int currentTankIndex;
-
-    @com.google.b.a_.c(a = 1.02d)
+    int currentTankIndex;
     public boolean dailyPearlClaim;
-
-    @com.google.b.a_.c(a = 1.0204d)
-    private int defaultTankIndex;
-
-    @com.google.b.a_.c(a = 1.02d)
+    int defaultTankIndex;
     private String deviceInfo;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> distinctFishOfType;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public int energy;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int experience;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long facebookLastPost;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int facebookNumPosts;
-
-    @com.google.b.a_.c(a = 1.0204d)
     public String fbId;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long firstSessionEverRecorded;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> fishGlowing;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> fishOfType;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> fishOwned;
-
-    @com.google.b.a_.c(a = 1.02d)
     private Map<String, Integer> fishUnlocked;
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> foodCurrentFed;
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> foodLastFed;
-
-    @com.google.b.a_.c(a = 1.0204d)
-    private TankViewData friendsTanksViewed;
-
-    @com.google.b.a_.c(a = 1.0305d)
+    TankViewData friendsTanksViewed;
     public String giftId;
-
-    @com.google.b.a_.c(a = SAVE_VERSION)
     public boolean isCollectionTutorialEnabled;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long lastBaitAwarded;
-
-    @com.google.b.a_.c(a = 1.0304d)
     public long lastBraggedTime;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long lastDateSessionRecorded;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public long lastEnergyAwarded;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long lastFeedCheckTime;
-
-    @com.google.b.a_.c(a = 1.0201d)
     public long lastLocalFeedCheckTime;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public long lastNotificationCheckTime;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long lastSessionRecorded;
-
-    @com.google.b.a_.c(a = 1.0307d)
     public long lastWallVisitedTime;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int level;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeCommonFishCaught;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeFishCaught;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeFishSold;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeLegendaryFishCaught;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeRareFishCaught;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int lifetimeUncommonFishCaught;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public int luck;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public long luckTimeCutoff;
-
-    @com.google.b.a_.c(a = 1.0202d)
     public int luckyCastsLeft;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int maxTank;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean musicOn;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean notifyCurrencyReceived;
-
-    @com.google.b.a_.c(a = 1.0305d)
     public boolean notifyFriendRequests;
-
-    @com.google.b.a_.c(a = 1.0305d)
     public boolean notifyGiftsReceived;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean notifyHappyFish;
-
-    @com.google.b.a_.c(a = 1.0307d)
     public boolean notifyMessageReceived;
-
-    @com.google.b.a_.c(a = 1.0305d)
     public boolean notifyRequestsAccepted;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int notifyScheduleTimeMinutes;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int pearls;
-
-    @com.google.b.a_.c(a = 1.0204d)
-    private List<TankData> playerTanks;
-
-    @com.google.b.a_.c(a = 1.02d)
+    List<TankData> playerTanks;
     public int playerTutorialState;
-
-    @com.google.b.a_.c(a = 1.0317d)
     public boolean purchased;
-
-    @com.google.b.a_.c(a = 1.0302d)
     public String referrerCampaign;
-
-    @com.google.b.a_.c(a = 1.0204d)
     public String referrerId;
-
-    @com.google.b.a_.c(a = 1.0204d)
     public String referrerMedium;
-
-    @com.google.b.a_.c(a = 1.0204d)
     public String referrerSource;
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> rodsUnlocked;
-
-    @com.google.b.a_.c(a = 1.0309d)
     public boolean showNotificationsAtStartup;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean soundOn;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int tankBackgroundsBought;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean tankChanged;
-
-    @com.google.b.a_.c(a = 1.02d)
     public int tankUpgradesBought;
-
-    @com.google.b.a_.c(a = 1.02d)
     private List<String> tankUpgradesUnlocked;
-
-    @com.google.b.a_.c(a = 1.02d)
     public long tipLastDisplayed;
-
-    @com.google.b.a_.c(a = 1.02d)
     private String twitter_oauthToken;
-
-    @com.google.b.a_.c(a = 1.02d)
     private String twitter_oauthToken_secret;
-
-    @com.google.b.a_.c(a = 1.03d)
     public String userIcon;
-
-    @com.google.b.a_.c(a = 1.02d)
     private String uuid;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean vibrationOn;
-
-    @com.google.b.a_.c(a = 1.02d)
     public boolean wallpaperChanged;
 
     static {
@@ -1647,8 +1481,8 @@ public final class PlayerData {
     }
 
     public String encodedPlayer() {
-        com.google.b.aq a2 = new com.google.b.ar().a(1.0319d).a();
-        PlayerData playerData = (PlayerData) a2.a(a2.b(this, PlayerData.class), PlayerData.class);
+        Gson gson = new GsonBuilder().setVersion(1.0319).create();
+        PlayerData playerData = gson.fromJson(gson.toJson(this, PlayerData.class), PlayerData.class);
         ArrayList arrayList = new ArrayList();
         arrayList.add(String.valueOf(playerData.coins));
         arrayList.add(String.valueOf(playerData.pearls));
@@ -1749,7 +1583,7 @@ public final class PlayerData {
     }
 
     public String toJson() {
-        return new com.google.b.ar().a(1.0319d).a().b(this, PlayerData.class);
+        return new GsonBuilder().setVersion(1.0319).create().toJson(this, PlayerData.class);
     }
 
     public void setTankToDefault() {

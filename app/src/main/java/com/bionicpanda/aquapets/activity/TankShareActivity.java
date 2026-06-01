@@ -56,7 +56,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     private TextView E;
     private RelativeLayout F;
     private boolean G;
-    private byte[] R;
+    byte[] shareScreenshotBytes;
     private int X;
     private int Y;
     Handler g;
@@ -216,9 +216,9 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent not null = " + (intent != null), new Object[0]);
         com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share intent screengrab not null = " + (intent.getByteArrayExtra("screengrab") != null), new Object[0]);
         if (intent != null && intent.getByteArrayExtra("screengrab") != null) {
-            this.R = intent.getByteArrayExtra("screengrab");
+            this.shareScreenshotBytes = intent.getByteArrayExtra("screengrab");
         }
-        com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share screengrab not null = " + (this.R != null), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Tank Share screengrab not null = " + (this.shareScreenshotBytes != null), new Object[0]);
         if (f186a) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("Twitter Success = " + b, new Object[0]);
             if (b) {
@@ -303,7 +303,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void onClick(View view) {
         if (view == this.r) {
             this.ar.a(6);
-            this.R = null;
+            this.shareScreenshotBytes = null;
             finish();
             System.gc();
             return;
@@ -348,7 +348,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
         });
         Intent intent = new Intent("android.intent.action.SEND");
         intent.putExtra("sms_body", String.format(this.am.getString(R.string.tankshare_general_message), "http://bit.ly/IonIz9"));
-        T = MediaStore.Images.Media.insertImage(getContentResolver(), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), "title", (String) null);
+        T = MediaStore.Images.Media.insertImage(getContentResolver(), BitmapFactory.decodeByteArray(this.shareScreenshotBytes, 0, this.shareScreenshotBytes.length), "title", (String) null);
         com.bionicpanda.aquapets.utilities.LogUtil.a("Saving happened", new Object[0]);
         if (T.length() > 0) {
             intent.putExtra("android.intent.extra.STREAM", Uri.parse(T));
@@ -386,7 +386,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 Configuration build = configurationBuilder.build();
                 ImageUpload imageUploadFactory = new ImageUploadFactory(build).getInstance(MediaProvider.TWITPIC);
                 try {
-                    new TwitterFactory(build).getInstance().updateStatus(String.format(TankShareActivity.this.am.getString(R.string.tankshare_twitter_update), imageUploadFactory.upload("lala", new ByteArrayInputStream(TankShareActivity.this.R), String.format(TankShareActivity.this.am.getString(R.string.tankshare_general_message), "http://bit.ly/Ho7VN3")), "http://bit.ly/Ho7VN3"));
+                    new TwitterFactory(build).getInstance().updateStatus(String.format(TankShareActivity.this.am.getString(R.string.tankshare_twitter_update), imageUploadFactory.upload("lala", new ByteArrayInputStream(TankShareActivity.this.shareScreenshotBytes), String.format(TankShareActivity.this.am.getString(R.string.tankshare_general_message), "http://bit.ly/Ho7VN3")), "http://bit.ly/Ho7VN3"));
                     Date date = new Date(System.currentTimeMillis());
                     Date date2 = new Date(TankShareActivity.playerData.facebookLastPost);
                     if ((date.getDate() <= date2.getDate() || date.getMonth() < date2.getMonth() || date.getYear() < date2.getYear()) && ((date.getMonth() <= date2.getMonth() || date.getYear() != date2.getYear()) && date.getYear() <= date2.getYear())) {
@@ -566,7 +566,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     @Override // android.app.Activity
     public void onBackPressed() {
         if (this.G) {
-            this.R = null;
+            this.shareScreenshotBytes = null;
             super.onBackPressed();
             System.gc();
             return;
@@ -582,7 +582,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void e() {
         com.bionicpanda.aquapets.utilities.LogUtil.a("FACEBOOK ON COMPLETE", new Object[0]);
         f();
-        U.a(String.format(this.am.getString(R.string.tankshare_facebook_post), "http://bit.ly/ICWv9q"), BitmapFactory.decodeByteArray(this.R, 0, this.R.length), new TankShareFacebookCallback(this));
+        U.a(String.format(this.am.getString(R.string.tankshare_facebook_post), "http://bit.ly/ICWv9q"), BitmapFactory.decodeByteArray(this.shareScreenshotBytes, 0, this.shareScreenshotBytes.length), new TankShareFacebookCallback(this));
     }
 
     public void f() {
@@ -644,7 +644,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
                 TankShareActivity.b = false;
                 TankShareActivity.f186a = true;
                 Intent intent = new Intent(TankShareActivity.this.getApplicationContext(), (Class<?>) PrepareTwitterOAuthActivity.class);
-                intent.putExtra("screengrab", TankShareActivity.this.R);
+                intent.putExtra("screengrab", TankShareActivity.this.shareScreenshotBytes);
                 intent.putExtra(PrepareTwitterOAuthActivity.f162a, PrepareTwitterOAuthActivity.c);
                 TankShareActivity.this.startActivity(intent.addFlags(65536));
             }

@@ -7,7 +7,7 @@ import javax.microedition.khronos.opengles.GL10;
 public class j implements g {
 
     /* renamed from: a, reason: collision with root package name */
-    private final org.anddev.andengine.c.a f645a;
+    final org.anddev.andengine.c.a f645a;
 
     public j(org.anddev.andengine.c.a aVar) {
         this.f645a = aVar;

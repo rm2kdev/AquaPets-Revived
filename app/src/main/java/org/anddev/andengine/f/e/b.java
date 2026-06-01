@@ -60,7 +60,7 @@ public class b extends c {
                 int i6 = a2.b + i2;
                 int floatToRawIntBits2 = Float.floatToRawIntBits(i2);
                 int floatToRawIntBits3 = Float.floatToRawIntBits(i6);
-                int floatToRawIntBits4 = Float.floatToRawIntBits(r9 + b);
+                int floatToRawIntBits4 = Float.floatToRawIntBits((float) b);
                 int i7 = i3 + 1;
                 iArr2[i3] = floatToRawIntBits2;
                 int i8 = i7 + 1;

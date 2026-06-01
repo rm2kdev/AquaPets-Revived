@@ -32,26 +32,26 @@ import org.json.JSONObject;
 
 /* loaded from: classes.dex */
 public class TankWallActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback {
-    private static Resources g;
-    private static boolean h;
-    private static boolean i;
-    private static String j;
-    private static boolean l;
-    private static String m;
-    private static boolean o = false;
+    static Resources g;
+    static boolean h;
+    static boolean i;
+    static String j;
+    static boolean l;
+    static String m;
+    static boolean o = false;
 
     /* renamed from: a, reason: collision with root package name */
     TankWallCommentStore f209a;
     public boolean b = false;
-    private com.bionicpanda.aquapets.game.ScreenshotHelper c;
-    private PlayerData d;
-    private ListView e;
-    private EditText f;
-    private RelativeLayout k;
-    private com.bionicpanda.aquapets.game.TankWallComment n;
-    private com.bionicpanda.aquapets.game.TankWallComment p;
-    private ArrayList<com.bionicpanda.aquapets.game.TankWallComment> q;
-    private TankWallCommentAdapter r;
+    com.bionicpanda.aquapets.game.ScreenshotHelper c;
+    PlayerData d;
+    ListView e;
+    EditText f;
+    RelativeLayout k;
+    com.bionicpanda.aquapets.game.TankWallComment n;
+    com.bionicpanda.aquapets.game.TankWallComment p;
+    ArrayList<com.bionicpanda.aquapets.game.TankWallComment> q;
+    TankWallCommentAdapter r;
 
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {
@@ -198,7 +198,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
     public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j2) {
     }
 
-    private void b() {
+    void b() {
         if (o) {
             a(99);
             o = false;
@@ -385,7 +385,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         }
     }
 
-    private void c() {
+    void c() {
         this.q = this.f209a.a();
         Collections.sort(this.q, Collections.reverseOrder());
         this.r = new TankWallCommentAdapter(this);
@@ -485,7 +485,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
         a(intent);
     }
 
-    private void a(Intent intent) {
+    void a(Intent intent) {
         if (intent.hasExtra("isSelf")) {
             h = intent.getBooleanExtra("isSelf", false);
         }

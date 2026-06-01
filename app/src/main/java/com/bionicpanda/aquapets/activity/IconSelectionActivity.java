@@ -78,8 +78,8 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
             }
             if (view.getId() == 2000) {
                 this.b = ((com.bionicpanda.aquapets.widgets.InventoryFishRowWidget) view.getParent().getParent()).f386a;
-                com.bionicpanda.aquapets.servercommunication.SessionState.d(this.b.e);
-                BPApplication.b().userIcon = this.b.e;
+                com.bionicpanda.aquapets.servercommunication.SessionState.d(this.b.iconName);
+                BPApplication.b().userIcon = this.b.iconName;
                 startActivity(new Intent(getApplicationContext(), (Class<?>) SocialActivity.class));
             }
         }

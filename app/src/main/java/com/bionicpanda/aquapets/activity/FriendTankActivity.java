@@ -12,7 +12,8 @@ import com.bionicpanda.aquapets.game.TankData;
 import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.apache.avro.file.DataFileConstants;
-import com.google.b.ar;
+import com.google.gson.GsonBuilder;
+import com.google.gson.Gson;
 import com.tapjoy.TapjoyConstants;
 import java.util.ArrayList;
 import org.json.JSONException;
@@ -20,11 +21,11 @@ import org.json.JSONObject;
 
 /* loaded from: classes.dex */
 public class FriendTankActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.FriendTankEventListener, com.bionicpanda.aquapets.utilities.FriendTankSceneListener {
-    private String l;
-    private TankData m;
-    private boolean n;
-    private boolean o;
-    private boolean p;
+    String l;
+    TankData m;
+    boolean n;
+    boolean o;
+    boolean p;
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
     protected void onCreate(Bundle bundle) {

@@ -298,6 +298,10 @@ public class BPApplication extends Application {
         return this.D;
     }
 
+    public com.bionicpanda.aquapets.game.FishFoodCatalog getFoodCatalog() {
+        return this.D;
+    }
+
     public void a(com.bionicpanda.aquapets.game.FishFoodCatalog acVar) {
         this.D = acVar;
     }

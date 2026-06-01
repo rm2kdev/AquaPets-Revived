@@ -13,7 +13,7 @@ public class ComponentSizeEglConfigChooser extends EglConfigChooserBase {
     protected int e;
     protected int f;
     protected int g;
-    private final int[] h;
+    final int[] h;
 
     public ComponentSizeEglConfigChooser(int i, int i2, int i3, int i4, int i5, int i6) {
         super(new int[]{12324, i, 12323, i2, 12322, i3, 12321, i4, 12325, i5, 12326, i6, 12344});
@@ -57,7 +57,7 @@ public class ComponentSizeEglConfigChooser extends EglConfigChooserBase {
         return eGLConfig;
     }
 
-    private int a(EGL10 egl10, EGLDisplay eGLDisplay, EGLConfig eGLConfig, int i, int i2) {
+    int a(EGL10 egl10, EGLDisplay eGLDisplay, EGLConfig eGLConfig, int i, int i2) {
         if (egl10.eglGetConfigAttrib(eGLDisplay, eGLConfig, i, this.h)) {
             return this.h[0];
         }

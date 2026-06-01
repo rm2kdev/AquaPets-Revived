@@ -34,22 +34,22 @@ import java.util.concurrent.ConcurrentHashMap;
 public class NotificationService extends Service {
     static Messenger b;
     protected static PlayerData c;
-    private static NotificationManager g;
-    private static Notification i;
-    private static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> j;
-    private static List<String> m;
-    private static NotificationApiCallback n;
-    private static boolean o;
-    private static WeakReference<BPApplication> p;
-    private static boolean q;
-    private static boolean r;
-    private static boolean s;
-    private static boolean t;
+    static NotificationManager g;
+    static Notification i;
+    static ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> j;
+    static List<String> m;
+    static NotificationApiCallback n;
+    static boolean o;
+    static WeakReference<BPApplication> p;
+    static boolean q;
+    static boolean r;
+    static boolean s;
+    static boolean t;
     PendingIntent d;
     long e;
-    private static boolean h = false;
-    private static int k = 0;
-    private static String l = "Aqua Pets Activity!";
+    static boolean h = false;
+    static int k = 0;
+    static String l = "Aqua Pets Activity!";
 
     /* renamed from: a, reason: collision with root package name */
     final Messenger f339a = new Messenger(new NotificationServiceHandler(this));

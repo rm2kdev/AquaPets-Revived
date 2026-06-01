@@ -32,7 +32,7 @@ class f extends Thread {
         Semaphore semaphore2;
         try {
             try {
-                semaphore2 = d.f641a;
+                semaphore2 = org.anddev.andengine.f.f.d.f641a;
                 semaphore2.acquire();
                 try {
                     f();
@@ -41,7 +41,7 @@ class f extends Thread {
             } catch (InterruptedException e2) {
             }
         } finally {
-            semaphore = d.f641a;
+            semaphore = org.anddev.andengine.f.f.d.f641a;
             semaphore.release();
         }
     }

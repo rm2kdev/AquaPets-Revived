@@ -49,7 +49,7 @@ public class LoginButton extends Button {
         void onUserInfoFetched(GraphUser graphUser);
     }
 
-    class LoginButtonProperties {
+    static class LoginButtonProperties {
         private OnErrorListener onErrorListener;
         private Session.StatusCallback sessionStatusCallback;
         private SessionDefaultAudience defaultAudience = SessionDefaultAudience.FRIENDS;

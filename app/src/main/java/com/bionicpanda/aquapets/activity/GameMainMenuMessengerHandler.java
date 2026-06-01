@@ -21,7 +21,7 @@ class GameMainMenuMessengerHandler extends Handler {
         switch (message.what) {
             case 1:
                 com.bionicpanda.aquapets.utilities.LogUtil.b("FOOD AVAILABLE", new Object[0]);
-                this.f242a.aF = true;
+                this.f242a.setFoodNotificationPending(true);
                 this.f242a.ay();
                 break;
             case 2:

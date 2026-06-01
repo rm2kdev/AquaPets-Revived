@@ -16,19 +16,19 @@ public class FishFoodShopRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
     public FishFoodItem f384a;
-    private ImageView b;
-    private ImageView c;
-    private ImageView d;
-    private ImageView e;
-    private ImageView f;
-    private ImageView g;
-    private TextView h;
-    private ImageView i;
-    private RelativeLayout j;
-    private RelativeLayout k;
-    private TextView l;
-    private TextView m;
-    private TextView n;
+    ImageView b;
+    ImageView c;
+    ImageView d;
+    ImageView e;
+    ImageView f;
+    ImageView g;
+    TextView h;
+    ImageView i;
+    RelativeLayout j;
+    RelativeLayout k;
+    TextView l;
+    TextView m;
+    TextView n;
 
     public ImageView a() {
         return this.c;

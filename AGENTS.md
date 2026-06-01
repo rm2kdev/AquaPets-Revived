@@ -165,7 +165,9 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 - **AndEngine:** MUST compile — `_` subpackage clash fix + ongoing JADX corruption in `BaseGameActivity`, `g/k.java`, `c/a_/a.java` (float/boolean dereference).
 - **Gradle:** AGP 8.7.2, HttpClient deps, `packaging { excludes META-INF/DEPENDENCIES }`.
 - **assembleDebug (2026-06-01 batch 6–7):** **resource merge passes** (nine-patch demotion + duplicate PNG dedupe); javac cap **100 errors** (~83 bionicpanda, ~16 AndEngine, 0 Facebook in cap). Fixed: TSC `R` field shadow, HUD labels, touch-feed food fields, `GameCanvasActivity`/`GiftingActivity` `R`/`d` shadows, sprite `cVar`/`PlayerAchievementCatalog`, `ParallaxScroller`/`FloatMath`, Facebook `FeedDialogBuilder` static + `WebDialog.setTheme` cast, OAuth `IOException` stub.
-- **Scripts added:** `chunk17_fix_ninepatch.py`, `chunk17_fix_compile_batch6.py`, `batch6b.py`, `batch7.py` (plus prior batch2–5).
+- **Batch 8 (2026-06-01):** **TankSceneController + AndEngine compile clean** (0 errors each in javac output). GiftingActivity `afVar`/`at`/R-shadow repair; `FishSprite`/`FishFoodItem` legacy aliases; OAuth HttpRequest/Response adapters; rbgrn GL wallpaper engines merged as inner classes (`GLWallpaperService.i`, `BaseLiveWallpaperService.a`, `LiveWallpaperActivity.LiveWallpaperGlEngine`); ManageTankActivity achievement/sell-price; SocialActivity R→`shopBadgeIcon`, package-visible fields; `-Xmaxerrs 500` in `app/build.gradle`.
+- **Batch 9 (2026-06-01):** **Gson bundled → Maven** (`com.google.code.gson:gson:2.2.4`, exclude `com/google/b/**`); `AquaPetsDialog` package-visible fields; `ApiClient`/`ApiRequestTask` SessionState/HttpMethod/`StringUtil`/`Sha1HashUtil` FQN repair (use `(?<![a-zA-Z])g\.` regex — naive `g.` replace corrupts `org.`); `FriendList` `adVar` fix; Facebook `ImageRequest.Builder`/`LoginButtonProperties` static; `TwitterAPIMonitor` compile stub; TankShop achievement-if + food catalog getters. **assembleDebug javac: ~190 errors** (bionicpanda **27**, Facebook 38, AndEngine 36, tinidream 37, twitter4j ~38).
+- **Scripts added:** `chunk17_fix_ninepatch.py`, `chunk17_fix_compile_batch6.py`, `batch6b.py`, `batch7.py`, `batch8.py`–`batch8e.py`, `batch9.py`, `batch9f.py` (plus prior batch2–5).
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
@@ -241,4 +243,6 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `chunk17_fix_compile_batch3.py` — Rod/Bait/GMM/FishingIconResolver
 - `chunk17_fix_compile_batch4.py` — BPApplication getter aliases, GMM animation fields
 - `chunk17_fix_compile_batch5.py` — GMM deep fixes, Facebook SDK static inners, FishAchievement adapters
+- `chunk17_fix_compile_batch8.py` / `batch8b`–`batch8e.py` — TSC/AndEngine/Gifting/Social/wallpaper inner-class merge
+- `chunk17_fix_compile_batch9.py` / `batch9f.py` — Gson Maven migration, ApiClient SessionState, dialog/Facebook static inners
 - `chunk17_fix_stale_utility_imports.py` — fix missed chunk7 IAB utility import names

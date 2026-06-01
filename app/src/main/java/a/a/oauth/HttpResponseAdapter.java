@@ -14,7 +14,11 @@ public class HttpResponseAdapter implements c {
 
     @Override
     public InputStream a() {
-        return this.response.getEntity().getContent();
+        try {
+            return this.response.getEntity().getContent();
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

@@ -1,78 +1,21 @@
 package twitter4j;
 
-import java.lang.management.ManagementFactory;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.management.InstanceAlreadyExistsException;
-import javax.management.MBeanRegistrationException;
-import javax.management.MBeanServer;
-import javax.management.MalformedObjectNameException;
-import javax.management.NotCompliantMBeanException;
-import javax.management.ObjectName;
-import twitter4j.conf.ConfigurationContext;
-import twitter4j.internal.logging.Logger;
-import twitter4j.management.APIStatistics;
-import twitter4j.management.APIStatisticsMBean;
-import twitter4j.management.APIStatisticsOpenMBean;
+import twitter4j.internal.http.HttpResponse;
 
-/* loaded from: classes.dex */
-public class TwitterAPIMonitor {
-    private static final Logger logger = Logger.getLogger(TwitterAPIMonitor.class);
-    private static final Pattern pattern = Pattern.compile("https?:\\/\\/[^\\/]+\\/[0-9.]*\\/([a-zA-Z_\\.]*).*");
-    private static final TwitterAPIMonitor SINGLETON = new TwitterAPIMonitor();
-    private static final APIStatistics STATISTICS = new APIStatistics(100);
-
-    static {
-        boolean z = true;
-        boolean z2 = false;
-        try {
-            String property = System.getProperty("java.specification.version");
-            if (property != null && 1.5d > Double.parseDouble(property)) {
-                z2 = true;
-            }
-            if (ConfigurationContext.getInstance().isDalvik()) {
-                System.setProperty("http.keepAlive", "false");
-            }
-            z = z2;
-        } catch (SecurityException e) {
-        }
-        try {
-            MBeanServer platformMBeanServer = ManagementFactory.getPlatformMBeanServer();
-            if (z) {
-                platformMBeanServer.registerMBean(STATISTICS, new ObjectName("twitter4j.mbean:type=APIStatistics"));
-            } else {
-                platformMBeanServer.registerMBean(new APIStatisticsOpenMBean(STATISTICS), new ObjectName("twitter4j.mbean:type=APIStatisticsOpenMBean"));
-            }
-        } catch (MBeanRegistrationException e2) {
-            e2.printStackTrace();
-            logger.error(e2.getMessage());
-        } catch (MalformedObjectNameException e3) {
-            e3.printStackTrace();
-            logger.error(e3.getMessage());
-        } catch (NotCompliantMBeanException e4) {
-            e4.printStackTrace();
-            logger.error(e4.getMessage());
-        } catch (InstanceAlreadyExistsException e5) {
-            e5.printStackTrace();
-            logger.error(e5.getMessage());
-        }
-    }
+/** Compile stub — bundled monitor excluded from build. */
+public final class TwitterAPIMonitor {
+    private static final TwitterAPIMonitor INSTANCE = new TwitterAPIMonitor();
 
     private TwitterAPIMonitor() {
     }
 
     public static TwitterAPIMonitor getInstance() {
-        return SINGLETON;
+        return INSTANCE;
     }
 
-    public APIStatisticsMBean getStatistics() {
-        return STATISTICS;
+    public void methodCalled(String str, long j, boolean z) {
     }
 
-    void methodCalled(String str, long j, boolean z) {
-        Matcher matcher = pattern.matcher(str);
-        if (matcher.matches() && matcher.groupCount() > 0) {
-            STATISTICS.methodCalled(matcher.group(1), j, z);
-        }
+    public void methodCalled(String str, long j, HttpResponse httpResponse) {
     }
 }

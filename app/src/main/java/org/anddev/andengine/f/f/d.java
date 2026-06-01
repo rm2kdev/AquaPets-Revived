@@ -9,10 +9,10 @@ import java.util.concurrent.Semaphore;
 public class d extends SurfaceView implements SurfaceHolder.Callback {
 
     /* renamed from: a, reason: collision with root package name */
-    private static final Semaphore f641a = new Semaphore(1);
+    static final Semaphore f641a = new Semaphore(1);
     private f b;
-    private c c;
-    private h d;
+    c c;
+    h d;
     private int e;
     private g f;
     private int g;

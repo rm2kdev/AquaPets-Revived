@@ -1,18 +1,14 @@
 package com.bionicpanda.aquapets.game;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import java.util.HashMap;
 import java.util.Map;
 
 /* loaded from: classes.dex */
 public class TankData {
-
-    @com.google.b.a_.c(a = 1.0204d)
     private Map<String, Integer> fishInTank = new HashMap();
-
-    @com.google.b.a_.c(a = 1.0204d)
     private String tankBackground = PlayerData.DEFAULT_TANK_BACKGROUND;
-
-    @com.google.b.a_.c(a = 1.0204d)
     private int tankContents = 0;
 
     public Map<String, Integer> getFishInTank() {
@@ -49,6 +45,6 @@ public class TankData {
     }
 
     public String toJson() {
-        return new com.google.b.ar().a(1.0319d).a().b(this, TankData.class);
+        return new GsonBuilder().setVersion(1.0319).create().toJson(this, TankData.class);
     }
 }

@@ -28,11 +28,7 @@ public class HttpOAuthProvider extends AbstractOAuthProvider {
     @Override
     protected c a(b bVar) {
         try {
-            try {
             return new HttpResponseAdapter(this.httpClient.execute((HttpUriRequest) bVar.e()));
-        } catch (IOException e) {
-            throw new a.a.b.d(e);
-        }
         } catch (IOException e) {
             throw new a.a.b.d(e);
         }

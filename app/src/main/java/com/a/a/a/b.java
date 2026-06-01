@@ -20,7 +20,7 @@ public abstract class b extends Binder implements a {
     }
 
     @Override // android.os.Binder
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         Bundle bundle;
         switch (i) {
             case 1:

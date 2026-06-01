@@ -217,7 +217,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     private void F() {
         playerData = BPApplication.b();
         this.k.removeViews(0, this.k.getChildCount());
-        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it = ((BPApplication) getApplication()).u().a().entrySet().iterator();
+        Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it = ((BPApplication) getApplication()).getFoodCatalog().getAllFood().entrySet().iterator();
         while (it.hasNext()) {
             this.b.add(it.next().getValue());
         }
@@ -522,7 +522,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                                 TankShopActivity.this.E();
                             }
                         }
-                        if (TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m()) != null) {
+                        TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m());
+                        if (TankShopActivity.this.E != null) {
                             if (TankShopActivity.this.E.f.equalsIgnoreCase("pearls")) {
                                 TankShopActivity.playerData.pearls += TankShopActivity.this.E.e;
                                 TankShopActivity.this.b(TankShopActivity.this.E.e + this.b);
@@ -604,7 +605,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                             com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Food Purchase", substring + "_" + trim, TankShopActivity.this.y.e, TankShopActivity.this.y.c);
                             ((BPApplication) TankShopActivity.this.getApplication()).b(TankShopActivity.playerData);
                         }
-                        if ((TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m())) != null) {
+                        TankShopActivity.this.E = TankShopActivity.playerData.checkForPlayerAchievements(((BPApplication) TankShopActivity.this.getApplication()).getAchievementCatalog(), ((BPApplication) TankShopActivity.this.getApplication()).m());
+                        if (TankShopActivity.this.E != null) {
                             if (TankShopActivity.this.E.f.equalsIgnoreCase("pearls")) {
                                 TankShopActivity.playerData.pearls += TankShopActivity.this.E.e;
                                 TankShopActivity.this.b(TankShopActivity.this.E.e + this.b);

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickListener {
 
     /* renamed from: a, reason: collision with root package name */
-    private final SocialActivity f226a;
+    final SocialActivity f226a;
 
     public SocialInviteContactAdapter(SocialActivity socialActivity) {
         this.f226a = socialActivity;
@@ -46,7 +46,7 @@ class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickList
             if (z2) {
                 arrayList6 = SocialActivity.aC;
                 oVar2 = (com.bionicpanda.aquapets.game.InviteContact) arrayList6.get(i);
-            } else if (SocialActivity.au == 4) {
+            } else if (SocialActivity.ParallaxLayer == 4) {
                 arrayList5 = SocialActivity.aB;
                 oVar2 = (com.bionicpanda.aquapets.game.InviteContact) arrayList5.get(i);
             } else {
@@ -60,7 +60,7 @@ class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickList
             if (z) {
                 arrayList3 = SocialActivity.aC;
                 oVar = (com.bionicpanda.aquapets.game.InviteContact) arrayList3.get(i);
-            } else if (SocialActivity.au == 4) {
+            } else if (SocialActivity.ParallaxLayer == 4) {
                 arrayList2 = SocialActivity.aB;
                 oVar = (com.bionicpanda.aquapets.game.InviteContact) arrayList2.get(i);
             } else {
@@ -86,7 +86,7 @@ class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickList
             return arrayList3.size();
         }
         SocialActivity socialActivity = this.f226a;
-        if (SocialActivity.au == 4) {
+        if (SocialActivity.ParallaxLayer == 4) {
             arrayList2 = SocialActivity.aB;
             return arrayList2.size();
         }

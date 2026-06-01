@@ -36,10 +36,10 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class ManageTankActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
     private ImageView F;
-    private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> H;
-    private ManageTankFishAdapter I;
-    private com.bionicpanda.aquapets.game.FishDefinition J;
-    private com.bionicpanda.aquapets.widgets.TankManageFishRowWidget K;
+    ArrayList<com.bionicpanda.aquapets.game.FishDefinition> H;
+    ManageTankFishAdapter I;
+    com.bionicpanda.aquapets.game.FishDefinition J;
+    com.bionicpanda.aquapets.widgets.TankManageFishRowWidget K;
     private int N;
     private int O;
     AlphaAnimation e;
@@ -53,7 +53,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     private ImageView m;
     private ImageView n;
     private com.bionicpanda.aquapets.game.ScreenshotHelper o;
-    private SoundEffectPlayer p;
+    SoundEffectPlayer p;
     private TextView q;
     private TextView r;
     private TextView s;
@@ -61,7 +61,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     private Button u;
     private Button v;
     private TextView w;
-    private PlayerData x;
+    PlayerData x;
     private Resources y;
     private ProgressBar z;
     private final int A = 2;
@@ -308,12 +308,12 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
-            if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
-                c(this.L.iconName);
-                this.x.pearls += this.L.iconName;
-            } else if (this.L.maxSpeed.equalsIgnoreCase("coins")) {
-                b(this.L.iconName);
-                this.x.coins += this.L.iconName;
+            if (this.L.f.equalsIgnoreCase("pearls")) {
+                c(this.L.e);
+                this.x.pearls += this.L.e;
+            } else if (this.L.f.equalsIgnoreCase("coins")) {
+                b(this.L.e);
+                this.x.coins += this.L.e;
             }
             a(3);
         } else if (this.M) {
@@ -350,12 +350,12 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         com.bionicpanda.aquapets.game.PlayerAchievementDefinition checkForPlayerAchievements = this.x.checkForPlayerAchievements(((BPApplication) getApplication()).getAchievementCatalog(), ((BPApplication) getApplication()).m());
         this.L = checkForPlayerAchievements;
         if (checkForPlayerAchievements != null) {
-            if (this.L.maxSpeed.equalsIgnoreCase("pearls")) {
-                this.x.pearls += this.L.iconName;
-                c(this.L.iconName);
-            } else if (this.L.maxSpeed.equalsIgnoreCase("coins")) {
-                this.x.coins += this.L.iconName;
-                b(this.L.iconName + a2);
+            if (this.L.f.equalsIgnoreCase("pearls")) {
+                this.x.pearls += this.L.e;
+                c(this.L.e);
+            } else if (this.L.f.equalsIgnoreCase("coins")) {
+                this.x.coins += this.L.e;
+                b(this.L.e + a2);
             }
             a(3);
         }
@@ -371,7 +371,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 a2 = cVar.a();
                 break;
             case 3:
-                cVar.b(this.y.getString(R.string.achievement_goal_title)).a(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed)).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
+                cVar.b(this.y.getString(R.string.achievement_goal_title)).a(String.format(this.y.getString(R.string.achievement_goal_text), this.L.c, Integer.valueOf(this.L.e), this.L.f)).a(this.y.getDrawable(this.y.getIdentifier(this.L.b, "drawable", getPackageName())));
                 a2 = cVar.a();
                 break;
             case 4:
@@ -396,7 +396,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.category(120);
+                a2.a(120);
                 break;
             case 5:
                 cVar.b(this.y.getString(R.string.managetank_confirmsale_title)).a(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary)).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName()))).a(this.y.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.4
@@ -415,7 +415,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.category(120);
+                a2.a(120);
                 break;
             case 99:
                 cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.y.getDrawable(this.y.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.y.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.2
@@ -461,8 +461,8 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                 break;
             case 3:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.y.getString(R.string.achievement_goal_title));
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.category, Integer.valueOf(this.L.iconName), this.L.maxSpeed));
-                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.name, "drawable", getPackageName())));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.y.getString(R.string.achievement_goal_text), this.L.c, Integer.valueOf(this.L.e), this.L.f));
+                ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.y.getDrawable(this.y.getIdentifier(this.L.b, "drawable", getPackageName())));
                 this.p.a(4);
                 break;
             case 4:
@@ -594,7 +594,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     protected void d() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().getFish(getResources());
+            ((BPApplication) getApplication()).m().loadFromResources(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());

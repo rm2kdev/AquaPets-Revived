@@ -13,18 +13,17 @@ class SocialFacebookFriendsTask extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ SocialActivity f227a;
 
-    private SocialFacebookFriendsTask(SocialActivity socialActivity) {
+    SocialFacebookFriendsTask(SocialActivity socialActivity) {
         this.f227a = socialActivity;
     }
 
     @Override // android.os.AsyncTask
     protected Object doInBackground(Object... objArr) {
-        RodCatalog rodCatalogVar;
         ArrayList arrayList;
         com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING FACEBOOK TASK");
         try {
-            aqVar = SocialActivity.af;
-            JSONArray a2 = aqVar.a(0);
+            SocialFacebookHelper facebookHelper = SocialActivity.af;
+            JSONArray a2 = facebookHelper.a(0);
             ArrayList<String> a3 = com.bionicpanda.aquapets.game.InviteContactDirectory.a(a2, a2.length() < 50 ? false : false);
             arrayList = SocialActivity.as;
             arrayList.addAll(a3);
@@ -47,11 +46,11 @@ class SocialFacebookFriendsTask extends AsyncTask<Object, Integer, Object> {
         relativeLayout.setVisibility(8);
         boolean unused = SocialActivity.ao = false;
         this.f227a.d(true);
-        if (SocialActivity.au == 4) {
+        if (SocialActivity.ParallaxLayer == 4) {
             z = SocialActivity.aE;
             if (z) {
                 editText = this.f227a.Y;
-                ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editText.getText().toString(), SocialActivity.au == 4);
+                ArrayList unused2 = SocialActivity.aC = com.bionicpanda.aquapets.game.InviteContactDirectory.a(editText.getText().toString(), SocialActivity.ParallaxLayer == 4);
                 this.f227a.aD = new SocialInviteContactAdapter(this.f227a);
             }
             this.f227a.setListAdapter(this.f227a.aD);
@@ -64,7 +63,7 @@ class SocialFacebookFriendsTask extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public void onProgressUpdate(Integer... numArr) {
         RelativeLayout relativeLayout;
-        if (SocialActivity.au == 4) {
+        if (SocialActivity.ParallaxLayer == 4) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("PROGRESS UPDATE SET LIST ADAPTER");
             relativeLayout = this.f227a.p;
             relativeLayout.setVisibility(8);

@@ -44,11 +44,11 @@ import org.json.JSONObject;
 public class GiftingActivity extends BPListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
     static int M = 0;
     private static boolean isTabletGiftUi;
-    private com.bionicpanda.aquapets.utilities.GiftingFacebookHelper B;
+    com.bionicpanda.aquapets.utilities.GiftingFacebookHelper B;
     private String[] C;
     private HashMap<String, FishingCatchState> D;
-    private InviteContactListAdapter H;
-    private InviteContactListAdapter I;
+    InviteContactListAdapter H;
+    InviteContactListAdapter I;
     private FriendProfileListAdapter J;
     private String N;
     private String O;
@@ -76,16 +76,16 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
     private Button s;
     private TextView t;
     private RelativeLayout u;
-    private ProgressBar v;
+    ProgressBar v;
     private ProgressBar w;
-    private int x;
+    int x;
     private int y = -1;
     private int z = 0;
     private int A = 0;
-    private ArrayList<com.bionicpanda.aquapets.game.InviteContact> E = new ArrayList<>();
+    ArrayList<com.bionicpanda.aquapets.game.InviteContact> E = new ArrayList<>();
     private ArrayList<com.bionicpanda.aquapets.game.FriendProfile> F = new ArrayList<>();
-    private ArrayList<com.bionicpanda.aquapets.game.InviteContact> G = new ArrayList<>();
-    private boolean K = false;
+    ArrayList<com.bionicpanda.aquapets.game.InviteContact> G = new ArrayList<>();
+    boolean K = false;
     private boolean L = false;
     private boolean W = false;
 
@@ -193,7 +193,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         super.onResume();
         n();
         i();
-        if (R && !a(com.bionicpanda.aquapets.game.FriendList.d(this.N).get(0))) {
+        if (isTabletGiftUi && !a(com.bionicpanda.aquapets.game.FriendList.d(this.N).get(0))) {
             a(7);
         }
         this.h = ((BPApplication) getApplicationContext()).k;
@@ -288,7 +288,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     finish();
                     break;
                 case R.id.buttonSendKnown /* 2131230865 */:
-                    if (at.a(this.N)) {
+                    if (StringUtil.a(this.N)) {
                         a(7);
                         break;
                     } else if (this.y < 0) {
@@ -346,15 +346,15 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         switch (this.x) {
             case 1:
                 if (M == 1000) {
-                    com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "email", this.N);
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, fishingCatchStateVar.a(), "email", this.N);
                     break;
                 } else {
-                    com.bionicpanda.aquapets.servercommunication.ApiClient.h((BPApplication) getApplication(), this, afVar.a());
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.h((BPApplication) getApplication(), this, fishingCatchStateVar.a());
                     break;
                 }
             case 2:
                 com.bionicpanda.aquapets.game.InviteContact b = this.H.b();
-                if (PlayerAchievementCatalog == null) {
+                if (b == null) {
                     a(6);
                     break;
                 } else {
@@ -364,7 +364,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                     } else {
                         M = BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN;
-                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "facebook", this.N);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, fishingCatchStateVar.a(), "facebook", this.N);
                         k();
                         break;
                     }
@@ -381,7 +381,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         break;
                     } else {
                         M = 3000;
-                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, afVar.a(), "username", this.N);
+                        com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, fishingCatchStateVar.a(), "username", this.N);
                         k();
                         break;
                     }
@@ -394,15 +394,15 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             case 1:
                 this.N = this.n.getText().toString().trim();
                 M = PlacePickerFragment.DEFAULT_RADIUS_IN_METERS;
-                if (at.a(this.N)) {
+                if (StringUtil.a(this.N)) {
                     com.bionicpanda.aquapets.game.InviteContact b = this.I.b();
-                    if (PlayerAchievementCatalog == null) {
+                    if (b == null) {
                         a(6);
                         M = 0;
                         break;
                     } else {
                         this.N = b.d();
-                        if (at.a(this.N)) {
+                        if (StringUtil.a(this.N)) {
                             this.N = b.c();
                             M = 1500;
                         }
@@ -474,7 +474,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             String string = sharedPreferences.getString("gifts", PlayerData.csf);
             com.bionicpanda.aquapets.utilities.LogUtil.a("Gifting -- Parsing Gift history", new Object[0]);
             for (String str : string.split("\\&")) {
-                if (!at.a(str)) {
+                if (!StringUtil.a(str)) {
                     String[] split = str.split("\\=");
                     String str2 = split[0];
                     long parseLong = Long.parseLong(split[1]);
@@ -502,7 +502,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             String string2 = sharedPreferences.getString("giftReceivers", PlayerData.csf);
             com.bionicpanda.aquapets.utilities.LogUtil.a("Gifting -- Parsing Gift Receiver history", new Object[0]);
             for (String str3 : string2.split("\\&")) {
-                if (!at.a(str3)) {
+                if (!StringUtil.a(str3)) {
                     String[] split2 = str3.split("\\=");
                     String str4 = split2[0];
                     long parseLong2 = Long.parseLong(split2[1]);
@@ -534,13 +534,13 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             if (i2 < this.C.length) {
                 String str5 = this.C[i2];
                 FishingCatchState fishingCatchStateVar = this.D.get(str5);
-                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\tGift[%s]: %s", str5, afVar), new Object[0]);
-                View a2 = afVar.a(layoutInflater);
-                if (j.level + 1 < afVar.d()) {
+                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("\tGift[%s]: %s", str5, fishingCatchStateVar), new Object[0]);
+                View a2 = fishingCatchStateVar.a(layoutInflater);
+                if (j.level + 1 < fishingCatchStateVar.d()) {
                     ((RelativeLayout) a2.findViewById(R.id.lockLayout)).setVisibility(0);
-                } else if (com.bionicpanda.aquapets.game.FriendList.b() < afVar.k()) {
+                } else if (com.bionicpanda.aquapets.game.FriendList.b() < fishingCatchStateVar.k()) {
                     ((ImageView) a2.findViewById(R.id.imageLock)).setImageResource(R.drawable.icon_social_lock);
-                    ((TextView) a2.findViewById(R.id.textLevel)).setText(PlayerData.csf + afVar.k());
+                    ((TextView) a2.findViewById(R.id.textLevel)).setText(PlayerData.csf + fishingCatchStateVar.k());
                     ((RelativeLayout) a2.findViewById(R.id.lockLayout)).setVisibility(0);
                 } else {
                     ((RelativeLayout) a2.findViewById(R.id.lockLayout)).setVisibility(8);
@@ -606,24 +606,24 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 this.y = -1;
                 return;
             }
-            this.z = afVar.d();
-            this.A = afVar.k();
+            this.z = fishingCatchStateVar.d();
+            this.A = fishingCatchStateVar.k();
             if (this.z > j.level + 1) {
                 a(4);
                 return;
             }
-            if (afVar.k() > com.bionicpanda.aquapets.game.FriendList.b()) {
+            if (fishingCatchStateVar.k() > com.bionicpanda.aquapets.game.FriendList.b()) {
                 this.T = i2;
                 a(9);
                 return;
             }
-            if (afVar.i().equalsIgnoreCase("coins") && afVar.j() > j.coins) {
+            if (fishingCatchStateVar.i().equalsIgnoreCase("coins") && fishingCatchStateVar.j() > j.coins) {
                 this.T = i2;
                 a(10);
-            } else if (afVar.i().equalsIgnoreCase("pearls") && afVar.j() > j.pearls) {
+            } else if (fishingCatchStateVar.i().equalsIgnoreCase("pearls") && fishingCatchStateVar.j() > j.pearls) {
                 this.T = i2;
                 a(10);
-            } else if (this.P.containsKey(afVar.a())) {
+            } else if (this.P.containsKey(fishingCatchStateVar.a())) {
                 a(3);
             } else {
                 ((ImageView) findViewById(i).findViewById(R.id.imageSelected)).setVisibility(0);
@@ -644,9 +644,9 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     case 1500:
                         String format = String.format("%s %s", String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c()), string);
                         FishingCatchState fishingCatchStateVar = this.D.get(this.C[this.y]);
-                        String insertImage = MediaStore.Images.Media.insertImage(getContentResolver(), afVar.a(this.k), "title", afVar.a((BPApplication) getApplication()));
+                        String insertImage = MediaStore.Images.Media.insertImage(getContentResolver(), fishingCatchStateVar.a(this.k), "title", fishingCatchStateVar.a((BPApplication) getApplication()));
                         Intent intent = new Intent("android.intent.action.SEND");
-                        if (!at.a(insertImage)) {
+                        if (!StringUtil.a(insertImage)) {
                             intent.putExtra("android.intent.extra.STREAM", Uri.parse(insertImage));
                             intent.setType("image/png");
                         } else {
@@ -660,7 +660,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                             intent.putExtra("sms-body", format);
                         }
                         startActivity(Intent.createChooser(intent, "Sending emails..."));
-                        a(afVar);
+                        a(fishingCatchStateVar);
                         String str2 = "SMS";
                         if (M == 2000) {
                             str2 = "Facebook";
@@ -670,7 +670,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                             str2 = "Email";
                         }
                         com.bionicpanda.aquapets.utilities.FlurryAnalytics.a(String.format("Gift/%s", str2));
-                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b(str2, afVar.a());
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b(str2, fishingCatchStateVar.a());
                         a(2);
                         this.i.a(4);
                         a(true);
@@ -678,11 +678,11 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                     case BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN /* 2000 */:
                         String format2 = String.format(this.k.getString(R.string.gifting_copy), com.bionicpanda.aquapets.servercommunication.SessionState.c());
                         FishingCatchState fishingCatchStateVar2 = this.D.get(this.C[this.y]);
-                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Sending Gift to Facebook Friend: ID=%s URL=%s, MSG=%s, PIC=%s", this.N, string, format2, afVar2.a(this.k)));
-                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Posting Invite+Gift to wall.  Result = %s", this.B.a(this.N, string, format2, afVar2.b(this.k))));
-                        a(afVar2);
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Sending Gift to Facebook Friend: ID=%s URL=%s, MSG=%s, PIC=%s", this.N, string, format2, fishingCatchStateVar2.a(this.k)));
+                        com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Posting Invite+Gift to wall.  Result = %s", this.B.a(this.N, string, format2, fishingCatchStateVar2.b(this.k))));
+                        a(fishingCatchStateVar2);
                         com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Gift/Facebook");
-                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Facebook", afVar2.a());
+                        com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Facebook", fishingCatchStateVar2.a());
                         a(2);
                         this.i.a(4);
                         a(true);
@@ -729,11 +729,11 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                         return;
                     }
                 case 3000:
-                    FishingCatchState afVar3 = this.D.get(this.C[this.y]);
-                    a(afVar3);
+                    FishingCatchState fishingCatchStateVar3 = this.D.get(this.C[this.y]);
+                    a(fishingCatchStateVar3);
                     a(2);
                     this.i.a(4);
-                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Friend", afVar3.a());
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.b("Friend", fishingCatchStateVar3.a());
                     a(true);
                     break;
             }
@@ -975,9 +975,9 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         String str = PlayerData.csf;
         if (oVar.e()) {
             str = String.format("%d|%s", Integer.valueOf(BufferRecycler.DEFAULT_WRITE_CONCAT_BUFFER_LEN), oVar.a());
-        } else if (!at.a(oVar.d())) {
+        } else if (!StringUtil.a(oVar.d())) {
             str = String.format("%d|%s", Integer.valueOf(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS), oVar.d());
-        } else if (!at.a(oVar.c())) {
+        } else if (!StringUtil.a(oVar.c())) {
             str = String.format("%d|%s", 1500, oVar.c());
         }
         return a(str);
@@ -1037,7 +1037,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             this.W = false;
             startActivity(new Intent(getApplicationContext(), (Class<?>) CurrencyShopActivity.class).addFlags(65536));
         }
-        if (R && !at.a(this.N)) {
+        if (isTabletGiftUi && !StringUtil.a(this.N)) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("*****************************", new Object[0]);
             com.bionicpanda.aquapets.utilities.LogUtil.a("Arrived here!!!!  !!!!!! !!!!", new Object[0]);
             com.bionicpanda.aquapets.utilities.LogUtil.a("*****************************", new Object[0]);
@@ -1057,13 +1057,13 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
     private void n() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().getFish(getResources());
+            ((BPApplication) getApplication()).m().loadFromResources(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
             ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).getFoodCatalog().loadFromResources(getResources());
+            ((BPApplication) getApplication()).u().loadFromResources(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }
@@ -1126,17 +1126,17 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         textView.startAnimation(this.e);
     }
 
-    private void a(FishingCatchState afVar) {
-        int j = afVar.j();
-        if (BaitDefinition > 0) {
-            if (afVar.i().equalsIgnoreCase("coins")) {
-                j.coins -= j;
-                d(-j);
-            } else if (afVar.i().equals("pearls")) {
-                j.pearls -= j;
-                e(-j);
+    private void a(FishingCatchState fishingCatchStateVar) {
+        int cost = fishingCatchStateVar.j();
+        if (cost > 0) {
+            if (fishingCatchStateVar.i().equalsIgnoreCase("coins")) {
+                j.coins -= cost;
+                d(-cost);
+            } else if (fishingCatchStateVar.i().equals("pearls")) {
+                j.pearls -= cost;
+                e(-cost);
             }
-            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Gift Purchase", afVar.a(), afVar.i(), afVar.j());
+            com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Gift Purchase", fishingCatchStateVar.a(), fishingCatchStateVar.i(), fishingCatchStateVar.j());
         }
     }
 

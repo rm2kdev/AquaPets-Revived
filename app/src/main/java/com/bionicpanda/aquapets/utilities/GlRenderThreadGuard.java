@@ -6,7 +6,7 @@ class GlRenderThreadGuard {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ GlRenderThread f364a;
 
-    private GlRenderThreadGuard(GlRenderThread wVar) {
+    GlRenderThreadGuard(GlRenderThread wVar) {
         this.f364a = wVar;
     }
 

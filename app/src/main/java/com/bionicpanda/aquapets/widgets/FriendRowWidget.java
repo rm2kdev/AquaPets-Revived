@@ -18,16 +18,16 @@ public class FriendRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
     public FriendProfile f385a;
-    private RelativeLayout c;
-    private ImageView d;
-    private ImageView e;
-    private ImageView f;
-    private ImageView g;
-    private ImageView h;
-    private TextView i;
-    private TextView j;
-    private TextView k;
-    private TextView l;
+    RelativeLayout c;
+    ImageView d;
+    ImageView e;
+    ImageView f;
+    ImageView g;
+    ImageView h;
+    TextView i;
+    TextView j;
+    TextView k;
+    TextView l;
 
     public FriendRowWidget(Context context, FriendProfile adVar, PlayerData playerData, int i) {
         super(context);
@@ -228,7 +228,7 @@ public class FriendRowWidget extends RelativeLayout {
         return this.f;
     }
 
-    private String a(Context context, FriendProfile adVar) {
+    String a(Context context, FriendProfile adVar) {
         Resources resources = context.getResources();
         Long valueOf = Long.valueOf(System.currentTimeMillis() - adVar.e().longValue());
         if (valueOf.longValue() <= 86400000) {

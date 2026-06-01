@@ -9,13 +9,14 @@ import com.bionicpanda.aquapets.game.FriendList;
 import com.bionicpanda.aquapets.game.TankWallCommentStore;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.NotificationService;
+import com.bionicpanda.aquapets.servercommunication.HttpMethod;
 import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.facebook.android.FacebookError;
 import com.facebook.android.Util;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.flurry.org.apache.http.entity.mime.MIME;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
-import com.google.b.ar;
+import com.google.gson.GsonBuilder;
 import com.tapjoy.TapjoyConstants;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
@@ -95,7 +96,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             e.printStackTrace();
             str = "well... crap";
         }
-        DefaultHttpClient newInstance = DefaultHttpClient.newInstance("Aqua Pets Client " + Build.VERSION.CODENAME + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.VERSION.SDK + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.MODEL + "APK:" + str);
+        DefaultHttpClient newInstance = new DefaultHttpClient();
         try {
             switch (this.f) {
                 case POST:
@@ -105,7 +106,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("\t%s: %s", nameValuePair.getName(), nameValuePair.getValue()));
                     }
                     httpPost.setEntity(new UrlEncodedFormEntity(this.l));
-                    a2 = at.a(newInstance.execute(httpPost).getEntity().getContent());
+                    a2 = StringUtil.a(newInstance.execute(httpPost).getEntity().getContent());
                     break;
                 case JSON_POST:
                     HttpPost httpPost2 = new HttpPost(this.c);
@@ -117,14 +118,14 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                     }
                     httpPost2.setEntity(new StringEntity(jSONObject.toString()));
                     httpPost2.setHeader(MIME.CONTENT_TYPE, "application/json");
-                    a2 = at.a(newInstance.execute(httpPost2).getEntity().getContent());
+                    a2 = StringUtil.a(newInstance.execute(httpPost2).getEntity().getContent());
                     break;
                 default:
                     if (this.l != null) {
                         this.c += "?" + URLEncodedUtils.format(this.l, "utf-8");
                     }
                     com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("URLConnections - Running AsyncTask [GET] on url: %s", this.c));
-                    a2 = at.a(newInstance.execute(new HttpGet(this.c)).getEntity().getContent());
+                    a2 = StringUtil.a(newInstance.execute(new HttpGet(this.c)).getEntity().getContent());
                     break;
             }
             com.bionicpanda.aquapets.utilities.LogUtil.c("RESPONSE = " + a2);
@@ -149,7 +150,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                 this.j = parseJson.getJSONObject(JSON_DATA_TAG);
                 a(this.j);
             }
-            if (this.f == j.JSON_POST) {
+            if (this.f == HttpMethod.JSON_POST) {
                 this.d = !parseJson.has("error");
                 this.j = parseJson;
             }
@@ -167,7 +168,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             this.h = "Unable to connect to server, please try again.";
             this.j = null;
         }
-        newInstance.close();
+        newInstance.getConnectionManager().shutdown();
         return null;
     }
 
@@ -260,7 +261,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
 
     public void dispatchgame_data(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("DISPATCHING SAVE GAME");
-        PlayerData playerData = (PlayerData) new ar().a(1.0319d).a().a(str, PlayerData.class);
+        PlayerData playerData = new GsonBuilder().setVersion(1.0319).create().fromJson(str, PlayerData.class);
         if (playerData.apkVersion > BPApplication.m) {
             this.d = false;
             this.g = 60107;
@@ -268,7 +269,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
         } else {
             this.b.get().a(playerData);
             this.b.get().b(playerData);
-            g.d(playerData.userIcon);
+            SessionState.d(playerData.userIcon);
         }
         BPApplication.h = false;
     }
@@ -290,16 +291,16 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
 
     public void dispatchtoken(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("SETTING TOKEN: " + str);
-        g.e(str);
+        SessionState.e(str);
         if (this.k != null) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN GET! NOW PREPARING TO EXECUTE BY ADDING TOKEN TAG", new Object[0]);
-            ((i) this.k).addParameter(new BasicNameValuePair("user[token]", str));
+            ((ApiRequestTask) this.k).addParameter(new BasicNameValuePair("user[token]", str));
         }
     }
 
     public void dispatchfriendlist(String str) {
-        ae.a(str);
-        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Friends", ae.b());
+        FriendList.a(str);
+        com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Friends", FriendList.b());
         if (this.k != null) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("TOKEN GET! NOW PREPARING TO EXECUTE BY ADDING TOKEN TAG", new Object[0]);
         }
@@ -317,9 +318,9 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                 JSONArray jSONArray = new JSONArray(str);
                 for (int i = 0; i < jSONArray.length(); i++) {
                     JSONObject jSONObject = jSONArray.getJSONObject(i);
-                    MessageEvent dVar; new MessageEvent();
+                    MessageEvent dVar = new MessageEvent();
                     dVar.a(jSONObject);
-                    if (!at.a(g.d()) && !dVar.f.equalsIgnoreCase(g.d()) && dVar.e.longValue() > valueOf.longValue()) {
+                    if (!StringUtil.a(SessionState.d()) && !dVar.f.equalsIgnoreCase(SessionState.d()) && dVar.e.longValue() > valueOf.longValue()) {
                         NotificationService.a(dVar.f331a, dVar);
                     }
                 }
@@ -347,7 +348,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                     com.bionicpanda.aquapets.utilities.LogUtil.c("Handling: " + jSONObject2);
                     if ("news_action".equalsIgnoreCase(string)) {
                         com.bionicpanda.aquapets.utilities.LogUtil.c("has news action tag");
-                        NewsEvent eVar; new NewsEvent();
+                        NewsEvent eVar = new NewsEvent();
                         eVar.a(jSONObject2);
                         NotificationService.a(eVar.f331a, eVar);
                     }
@@ -365,7 +366,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             for (int i = 0; i < jSONArray.length(); i++) {
                 JSONObject jSONObject = jSONArray.getJSONObject(i);
                 com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Friend Request: %s", jSONObject.toString()));
-                FriendRequestEvent cVar; new FriendRequestEvent();
+                FriendRequestEvent cVar = new FriendRequestEvent();
                 cVar.a(jSONObject);
                 com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Parsed Friend: %s", cVar.e.toString()));
                 NotificationService.a(cVar.f331a, cVar);
@@ -383,7 +384,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             for (int i = 0; i < jSONArray.length(); i++) {
                 JSONObject jSONObject = jSONArray.getJSONObject(i);
                 com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Accepted Friend Request: %s", jSONObject.toString()));
-                FriendRequestEvent cVar; new FriendRequestEvent();
+                FriendRequestEvent cVar = new FriendRequestEvent();
                 cVar.b = HttpResponseCode.UNAUTHORIZED;
                 cVar.a(jSONObject);
                 com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Parsed Friend: %s", cVar.e.toString()));
@@ -401,7 +402,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
                 for (int i = 0; i < jSONArray.length(); i++) {
                     try {
                         JSONObject jSONObject2 = jSONArray.getJSONObject(i);
-                        TapjoyPearlEvent kVar; new TapjoyPearlEvent();
+                        TapjoyPearlEvent kVar = new TapjoyPearlEvent();
                         kVar.a(jSONObject2);
                         com.bionicpanda.aquapets.utilities.LogUtil.c("Adding an event of " + kVar.f + " pearls");
                         NotificationService.a(kVar.f331a, kVar);
@@ -418,7 +419,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
 
     public void dispatchplayer_username(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("OBTAINING USERNAME FROM RESULTS: %s", str));
-        g.c(str);
+        SessionState.c(str);
     }
 
     public void dispatchgifts(String str) {
@@ -426,7 +427,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             JSONArray jSONArray = new JSONArray(str);
             for (int i = 0; i < jSONArray.length(); i++) {
                 JSONObject jSONObject = jSONArray.getJSONObject(i);
-                GiftEvent hVar; new GiftEvent();
+                GiftEvent hVar = new GiftEvent();
                 hVar.a(jSONObject);
                 NotificationService.a(hVar.f331a, hVar);
             }

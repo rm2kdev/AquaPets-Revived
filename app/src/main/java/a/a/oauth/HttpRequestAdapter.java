@@ -57,7 +57,11 @@ public class HttpRequestAdapter implements b {
         if (this.entity == null) {
             return null;
         }
-        return this.entity.getContent();
+        try {
+            return this.entity.getContent();
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

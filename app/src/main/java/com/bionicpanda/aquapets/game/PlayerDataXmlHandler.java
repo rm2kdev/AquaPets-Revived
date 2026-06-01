@@ -1,6 +1,7 @@
 package com.bionicpanda.aquapets.game;
 
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
+import com.google.gson.GsonBuilder;
 import java.util.List;
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
@@ -11,7 +12,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
     /* renamed from: a, reason: collision with root package name */
     String f270a;
     Attributes b;
-    com.google.b.aq c;
+    com.google.gson.Gson c;
     boolean d;
     String e;
     final /* synthetic */ PlayerData f;
@@ -23,7 +24,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
 
     @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
     public void startDocument() {
-        this.c = new com.google.b.ar().a(1.0319d).a();
+        this.c = new GsonBuilder().setVersion(1.0319).create();
         this.d = true;
     }
 
@@ -368,7 +369,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
             StringBuilder append = new StringBuilder().append("GETTING TANK DATA ");
             list = this.f.playerTanks;
             com.bionicpanda.aquapets.utilities.LogUtil.b(append.append(list.size()).append(": ").append(this.f270a).toString());
-            TankData tankData = (TankData) this.c.a(this.f270a, TankData.class);
+            TankData tankData = (TankData) this.c.fromJson(this.f270a, TankData.class);
             com.bionicpanda.aquapets.utilities.LogUtil.b("NEW TANK: " + tankData);
             this.f.addTank(tankData);
             return;

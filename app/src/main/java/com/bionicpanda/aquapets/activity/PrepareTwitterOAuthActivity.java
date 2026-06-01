@@ -17,10 +17,10 @@ public class PrepareTwitterOAuthActivity extends Activity {
     public static String b = "fromMainMenu";
     public static String c = "fromTankShare";
     public static String d = "fromSocialActivity";
-    private static PlayerData g;
-    private a.a.a.a e;
-    private a.a.oauth.HttpOAuthProvider f;
-    private String h;
+    static PlayerData g;
+    a.a.a.a e;
+    a.a.oauth.HttpOAuthProvider f;
+    String h;
 
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {

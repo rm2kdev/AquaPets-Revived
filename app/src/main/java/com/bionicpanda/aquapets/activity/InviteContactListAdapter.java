@@ -59,9 +59,9 @@ public class InviteContactListAdapter extends BaseAdapter implements View.OnClic
         if (oVar.e()) {
             ((ImageView) view.findViewById(R.id.imageContact)).setImageResource(R.drawable.icon_facebook);
             ((ImageView) view.findViewById(R.id.imageContact)).setVisibility(8);
-        } else if (!at.a(oVar.d())) {
+        } else if (!com.bionicpanda.aquapets.utilities.StringUtil.a(oVar.d())) {
             ((ImageView) view.findViewById(R.id.imageContact)).setImageResource(R.drawable.icon_contact_email);
-        } else if (!at.a(oVar.c())) {
+        } else if (!com.bionicpanda.aquapets.utilities.StringUtil.a(oVar.c())) {
             ((ImageView) view.findViewById(R.id.imageContact)).setImageResource(R.drawable.icon_contact_phone);
         }
         ((TextView) view.findViewById(R.id.textContactName)).setText(oVar.b());

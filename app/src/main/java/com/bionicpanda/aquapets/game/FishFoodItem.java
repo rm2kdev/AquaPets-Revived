@@ -22,6 +22,23 @@ public class FishFoodItem implements Comparable<FishFoodItem> {
     public String description;
     public boolean onSale;
 
+    /** Legacy decompiled field aliases — kept for JADX call sites; synced in {@link FishFoodCatalog}. */
+    public String b;
+    public int c;
+    public String e;
+    public String l;
+    public float n;
+    public String p;
+
+    public void syncLegacyFieldAliases() {
+        this.b = this.name;
+        this.c = this.coinCost;
+        this.e = this.currencyType;
+        this.l = this.iconName;
+        this.n = this.dailyPearlChance;
+        this.p = this.description;
+    }
+
     @Override // java.lang.Comparable
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public int compareTo(FishFoodItem other) {

@@ -183,6 +183,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     private boolean aD = false;
     private boolean aE = false;
     private boolean aF = false;
+
+    void setFoodNotificationPending(boolean value) {
+        this.aF = value;
+    }
     private boolean aI = false;
     private String aL = "0";
     Messenger N = null;

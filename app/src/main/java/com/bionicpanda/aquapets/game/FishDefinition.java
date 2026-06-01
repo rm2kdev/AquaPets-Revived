@@ -26,6 +26,10 @@ public class FishDefinition implements Cloneable, Comparable<FishDefinition> {
     public ArrayList<String> acceptedFoodIds = new ArrayList<>();
     public ArrayList<String> schoolMateIds = new ArrayList<>();
 
+    public int a() {
+        return getRarityBaseValue();
+    }
+
     public int getRarityBaseValue() {
         if (this.rarity.equalsIgnoreCase("common")) return 1;
         if (this.rarity.equalsIgnoreCase("uncommon")) return 5;

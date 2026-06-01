@@ -68,7 +68,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // org.anddev.andengine.d.c.d
     public boolean a(org.anddev.andengine.d.c.b bVar, org.anddev.andengine.e.a.a aVar) {
-        this.tankController.onTouchFeed(aVar.b(), aVar.c());
+        this.tankController.onTouchFeed(aVar.b(), aVar.c(), System.currentTimeMillis());
         return true;
     }
 
@@ -83,12 +83,12 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
         long now = System.currentTimeMillis();
         Date today = new Date(now);
         Date previous = new Date(c.lastLocalFeedCheckTime);
-        LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous);
+        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous);
         if (now - ((BPApplication) getApplication()).q > 3600000L && isFeedCheckDue(today, previous)) {
             com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this, "bpapi_success_get_time_check");
         }
         if (c.wallpaperChanged) {
-            LogUtil.a("FULL RELOAD!!!!!!!", new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("FULL RELOAD!!!!!!!", new Object[0]);
             System.gc();
             a();
             this.f615a.b(b());
@@ -134,7 +134,7 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
 
     @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService, net.rbgrn.opengl.GLWallpaperService, android.service.wallpaper.WallpaperService
     public WallpaperService.Engine onCreateEngine() {
-        return new LiveWallpaperGlEngine(this, this);
+        return new LiveWallpaperGlEngine();
     }
 
     @Override // com.bionicpanda.aquapets.utilities.FoodDropListener
@@ -197,10 +197,10 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
                             c.markDefaultGlowingFish();
                             com.bionicpanda.aquapets.utilities.LogUtil.a("GLOWING FISHIES MARKED! SIZE = " + c.getGlowingFish().size(), new Object[0]);
                             com.bionicpanda.aquapets.game.FishFoodCatalog u = ((BPApplication) getApplication()).u();
-                            if (CategoryFishRequirement == null) {
+                            if (u == null) {
                                 u = new com.bionicpanda.aquapets.game.FishFoodCatalog(getApplicationContext().getResources());
                             }
-                            HashMap hashMap = new HashMap(u.a());
+                            HashMap hashMap = new HashMap(u.getAllFood());
                             int i2 = 0;
                             int i3 = -1;
                             int i4 = -1;
@@ -208,14 +208,14 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
                                 int i5 = i2;
                                 if (i5 < c.getFoodLastFed().size()) {
                                     com.bionicpanda.aquapets.game.FishFoodItem foodItem = (com.bionicpanda.aquapets.game.FishFoodItem) hashMap.get(c.getFoodLastFed().get(i5));
-                                    if (foodItem.c > i3) {
-                                        i3 = foodItem.c;
+                                    if (foodItem.coinCost > i3) {
+                                        i3 = foodItem.coinCost;
                                         i4 = i5;
                                     }
                                     i2 = i5 + 1;
                                 } else {
                                     if (i4 > -1) {
-                                        if (b.nextFloat() < ((com.bionicpanda.aquapets.game.FishFoodItem) hashMap.get(c.getFoodLastFed().get(i4))).n) {
+                                        if (b.nextFloat() < ((com.bionicpanda.aquapets.game.FishFoodItem) hashMap.get(c.getFoodLastFed().get(i4))).dailyPearlChance) {
                                             c.dailyPearlClaim = true;
                                         } else {
                                             c.dailyPearlClaim = false;
@@ -252,5 +252,36 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
     @Override // com.bionicpanda.aquapets.utilities.TankEventListener
     public Map<String, Integer> c_() {
         return c.getGlowingFish();
+    }
+
+    private class LiveWallpaperGlEngine extends org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService.a {
+
+        LiveWallpaperGlEngine() {
+            super();
+        }
+
+        @Override // android.service.wallpaper.WallpaperService.Engine
+        public void onOffsetsChanged(float f, float f2, float f3, float f4, int i, int i2) {
+            super.onOffsetsChanged(f, f2, f3, f4, i, i2);
+            LiveWallpaperActivity.this.a(f, f2, f3, f4, i, i2);
+        }
+
+        @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService.a, net.rbgrn.opengl.GLWallpaperService.i
+        public void b() {
+            super.b();
+            com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER RESUME", new Object[0]);
+        }
+
+        @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService.a, net.rbgrn.opengl.GLWallpaperService.i
+        public void a() {
+            super.a();
+            com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER PAUSE", new Object[0]);
+        }
+
+        @Override // org.anddev.andengine.extension.ui.livewallpaper.BaseLiveWallpaperService.a, net.rbgrn.opengl.GLWallpaperService.i, android.service.wallpaper.WallpaperService.Engine
+        public void onDestroy() {
+            super.onDestroy();
+            com.bionicpanda.aquapets.utilities.LogUtil.a("LIVE WALLPAPER DESTROY", new Object[0]);
+        }
     }
 }

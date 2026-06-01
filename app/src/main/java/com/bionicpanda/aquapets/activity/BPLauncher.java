@@ -49,7 +49,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     private static boolean h;
     private static boolean i;
     private static boolean j;
-    private static boolean k;
+    static boolean k;
     private ImageView b;
     private ImageView c;
     private TextView d;
@@ -58,7 +58,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     private AnimationSet l;
     private PlayerData m;
     private BPLauncherInitTask n;
-    private HashMap<String, HashMap<String, SaleItem>> o;
+    HashMap<String, HashMap<String, SaleItem>> o;
 
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {

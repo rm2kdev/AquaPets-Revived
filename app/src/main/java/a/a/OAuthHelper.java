@@ -56,12 +56,16 @@ public class OAuthHelper {
     }
 
     public static a.a.c.a a(InputStream inputStream) {
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-        StringBuilder sb = new StringBuilder();
-        for (String readLine = bufferedReader.readLine(); readLine != null; readLine = bufferedReader.readLine()) {
-            sb.append(readLine);
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+            StringBuilder sb = new StringBuilder();
+            for (String readLine = bufferedReader.readLine(); readLine != null; readLine = bufferedReader.readLine()) {
+                sb.append(readLine);
+            }
+            return c(sb.toString());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
         }
-        return c(sb.toString());
     }
 
     public static boolean d(String str) {

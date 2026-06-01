@@ -12,7 +12,7 @@ public class a {
     private boolean h;
     private final d e = new d();
     private final c f = new c();
-    private e i = e.SCREEN_BRIGHT;
+    private org.anddev.andengine.c.c_.e i = org.anddev.andengine.c.c_.e.SCREEN_BRIGHT;
     private int j = 0;
 
     public a(boolean z, b bVar, org.anddev.andengine.c.c_.a_.b bVar2, org.anddev.andengine.c.a_.a aVar) {

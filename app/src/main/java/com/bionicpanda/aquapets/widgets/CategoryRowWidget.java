@@ -22,17 +22,17 @@ public class CategoryRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
     public CategoryAchievementDefinition categoryAchievement;
-    private ImageView b;
-    private ImageView c;
-    private ImageView d;
-    private ImageView e;
-    private ImageView f;
-    private ImageView g;
-    private ProgressBar h;
-    private RelativeLayout i;
-    private TextView j;
-    private TextView k;
-    private TextView l;
+    ImageView b;
+    ImageView c;
+    ImageView d;
+    ImageView e;
+    ImageView f;
+    ImageView g;
+    ProgressBar h;
+    RelativeLayout i;
+    TextView j;
+    TextView k;
+    TextView l;
 
     public CategoryRowWidget(Activity activity, CategoryAchievementDefinition sVar, PlayerData playerData) {
         super(activity);

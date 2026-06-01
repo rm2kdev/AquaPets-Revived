@@ -18,32 +18,32 @@ import com.bionicpanda.aquapets.game.PlayerData;
 public class AquaPetsDialog extends Dialog implements View.OnClickListener {
 
     /* renamed from: a, reason: collision with root package name */
-    private View f366a;
-    private TextView b;
-    private TextView c;
-    private TextView d;
-    private ImageView e;
-    private ImageView f;
-    private Button g;
-    private Button h;
-    private AquaPetsDialog i;
-    private DialogInterface.OnClickListener j;
-    private DialogInterface.OnClickListener k;
-    private ImageView l;
-    private ImageView m;
-    private ImageView n;
-    private DialogInterface.OnClickListener o;
-    private DialogInterface.OnClickListener p;
-    private RelativeLayout q;
-    private RelativeLayout r;
-    private RelativeLayout s;
-    private RelativeLayout t;
-    private DialogInterface.OnClickListener u;
-    private DialogInterface.OnClickListener v;
-    private DialogInterface.OnClickListener w;
-    private DialogInterface.OnClickListener x;
-    private EditText y;
-    private DialogInterface.OnClickListener z;
+    View f366a;
+    TextView b;
+    TextView c;
+    TextView d;
+    ImageView e;
+    ImageView f;
+    Button g;
+    Button h;
+    AquaPetsDialog i;
+    DialogInterface.OnClickListener j;
+    DialogInterface.OnClickListener k;
+    ImageView l;
+    ImageView m;
+    ImageView n;
+    DialogInterface.OnClickListener o;
+    DialogInterface.OnClickListener p;
+    RelativeLayout q;
+    RelativeLayout r;
+    RelativeLayout s;
+    RelativeLayout t;
+    DialogInterface.OnClickListener u;
+    DialogInterface.OnClickListener v;
+    DialogInterface.OnClickListener w;
+    DialogInterface.OnClickListener x;
+    EditText y;
+    DialogInterface.OnClickListener z;
 
     public AquaPetsDialog(Context context, int i) {
         super(context, i);
