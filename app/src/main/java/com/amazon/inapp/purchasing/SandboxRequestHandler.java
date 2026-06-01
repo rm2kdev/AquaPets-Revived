@@ -28,14 +28,14 @@ final class SandboxRequestHandler implements RequestHandler {
     private static volatile Handler mainLooperHandler;
 
     static {
-        $assertionsDisabled = !SandboxRequestHandler.class.desiredAssertionStatus() ? true : $assertionsDisabled;
+        $assertionsDisabled = !SandboxRequestHandler.class.desiredAssertionStatus();
         JSON_FILE_LOCATION = Environment.getExternalStorageDirectory() + "/InAppSDK-SandboxData.json";
     }
 
     SandboxRequestHandler() {
     }
 
-    private List<ContentDownloadResponse> getContentDownloadResponsesFromJson(String str, String str2) {
+    private List<ContentDownloadResponse> getContentDownloadResponsesFromJson(String str, String str2) throws JSONException {
         JSONObject jSONObject = getJsonData().getJSONObject(CONTENT_DOWNLOAD_RESPONSES);
         if (!$assertionsDisabled && jSONObject == null) {
             throw new AssertionError();

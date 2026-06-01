@@ -22,10 +22,13 @@ class c extends Thread {
         while (true) {
             try {
                 this.f596a.m();
-            } catch (InterruptedException e) {
-                org.anddev.andengine.g.c.a("UpdateThread interrupted. Don't worry - this Exception is most likely expected!", e);
-                interrupt();
-                return;
+            } catch (Exception e) {
+                if (e instanceof InterruptedException) {
+                    org.anddev.andengine.g.c.a("UpdateThread interrupted. Don't worry - this Exception is most likely expected!", e);
+                    interrupt();
+                    return;
+                }
+                throw new RuntimeException(e);
             }
         }
     }

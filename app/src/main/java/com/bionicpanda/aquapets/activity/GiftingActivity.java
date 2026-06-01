@@ -94,6 +94,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         super.onCreate(bundle);
         n();
         setContentView(R.layout.gifting);
+        com.bionicpanda.aquapets.stubs.SocialUnavailableHelper.showSocialUnavailable(this);
         Intent intent = getIntent();
         isTabletGiftUi = false;
         if (intent.hasExtra("receiver")) {

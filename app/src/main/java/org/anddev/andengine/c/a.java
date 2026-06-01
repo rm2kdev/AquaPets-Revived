@@ -283,7 +283,11 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
             n();
         } else {
             n();
-            Thread.sleep(16L);
+            try {
+                Thread.sleep(16L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 

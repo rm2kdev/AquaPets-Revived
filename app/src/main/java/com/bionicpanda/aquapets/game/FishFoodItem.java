@@ -29,6 +29,8 @@ public class FishFoodItem implements Comparable<FishFoodItem> {
     public String l;
     public float n;
     public String p;
+    public String d;
+    public boolean q;
 
     public void syncLegacyFieldAliases() {
         this.b = this.name;
@@ -37,6 +39,8 @@ public class FishFoodItem implements Comparable<FishFoodItem> {
         this.l = this.iconName;
         this.n = this.dailyPearlChance;
         this.p = this.description;
+        this.d = String.valueOf(this.coinCost);
+        this.q = this.onSale;
     }
 
     @Override // java.lang.Comparable

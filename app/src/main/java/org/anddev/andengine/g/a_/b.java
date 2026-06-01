@@ -31,7 +31,7 @@ public abstract class b<T> extends c<T> {
             return 0.0f;
         }
         if (this.c == 0.0f) {
-            a((b<T>) t);
+            a(t);
             b(t);
         }
         if (this.c + f >= this.f647a) {

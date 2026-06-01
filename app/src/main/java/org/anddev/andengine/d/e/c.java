@@ -34,7 +34,7 @@ public abstract class c extends org.anddev.andengine.d.b_.a {
     }
 
     @Override // org.anddev.andengine.d.d.c
-    protected void finalize() {
+    protected void finalize() throws Throwable {
         super.finalize();
         org.anddev.andengine.f.c.d_.a_.a g = this.Z.g();
         if (g.a()) {

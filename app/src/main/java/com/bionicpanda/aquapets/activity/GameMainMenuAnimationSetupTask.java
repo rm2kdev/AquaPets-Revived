@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
 import com.bionicpanda.aquapets.R;
 import java.lang.ref.WeakReference;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 
 /* loaded from: classes.dex */
 class GameMainMenuAnimationSetupTask extends AsyncTask<Object, Integer, Object> {

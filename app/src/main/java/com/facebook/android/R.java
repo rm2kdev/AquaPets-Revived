@@ -157,7 +157,7 @@ public final class R {
         public static final int com_facebook_loginview_silver_style = 0x7f0b0001;
     }
 
-    public final class styleable {
+    public static class styleable {
         public static final int com_facebook_friend_picker_fragment_multi_select = 0x00000000;
         public static final int com_facebook_login_view_confirm_logout = 0x00000000;
         public static final int com_facebook_login_view_fetch_user_info = 0x00000001;

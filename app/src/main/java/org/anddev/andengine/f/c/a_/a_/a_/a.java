@@ -5,8 +5,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import java.io.IOException;
 import java.io.InputStream;
-import org.anddev.andengine.g.c;
-import org.anddev.andengine.g.i;
 
 /* loaded from: classes.dex */
 public class a extends org.anddev.andengine.f.c.e_.a implements b {
@@ -31,9 +29,9 @@ public class a extends org.anddev.andengine.f.c.e_.a implements b {
             inputStream = context.getAssets().open(str);
             BitmapFactory.decodeStream(inputStream, null, options);
         } catch (IOException e) {
-            c.c("Failed loading Bitmap in AssetBitmapTextureAtlasSource. AssetPath: " + str, e);
+            org.anddev.andengine.g.c.c("Failed loading Bitmap in AssetBitmapTextureAtlasSource. AssetPath: " + str, e);
         } finally {
-            i.a(inputStream);
+            org.anddev.andengine.g.i.a(inputStream);
         }
         this.c = options.outWidth;
         this.d = options.outHeight;
@@ -51,39 +49,19 @@ public class a extends org.anddev.andengine.f.c.e_.a implements b {
 
     @Override // org.anddev.andengine.f.c.a_.a_.a_.b
     public Bitmap a(Bitmap.Config config) {
-        InputStream inputStream;
-        Throwable th;
-        BitmapFactory.Options options;
+        InputStream inputStream = null;
         Bitmap bitmap = null;
         try {
-            try {
-                options = new BitmapFactory.Options();
-                options.inPreferredConfig = config;
-                inputStream = this.f.getAssets().open(this.e);
-            } catch (IOException e) {
-                e = e;
-                inputStream = null;
-            } catch (Throwable th2) {
-                inputStream = null;
-                th = th2;
-                i.a(inputStream);
-                throw th;
-            }
-            try {
-                bitmap = BitmapFactory.decodeStream(inputStream, null, options);
-                i.a(inputStream);
-            } catch (IOException e2) {
-                e = e2;
-                c.c("Failed loading Bitmap in " + getClass().getSimpleName() + ". AssetPath: " + this.e, e);
-                i.a(inputStream);
-                return bitmap;
-            }
-            return bitmap;
-        } catch (Throwable th3) {
-            th = th3;
-            i.a(inputStream);
-            throw th;
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inPreferredConfig = config;
+            inputStream = this.f.getAssets().open(this.e);
+            bitmap = BitmapFactory.decodeStream(inputStream, null, options);
+        } catch (IOException e) {
+            org.anddev.andengine.g.c.c("Failed loading Bitmap in " + getClass().getSimpleName() + ". AssetPath: " + this.e, e);
+        } finally {
+            org.anddev.andengine.g.i.a(inputStream);
         }
+        return bitmap;
     }
 
     @Override // org.anddev.andengine.f.c.e_.a

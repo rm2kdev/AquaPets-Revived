@@ -164,7 +164,7 @@ public class TankWallActivity extends ListActivity implements DialogInterface.On
                 break;
             case R.id.postButton /* 2131231141 */:
                 if (this.f.getText().length() > 0) {
-                    String a2 = at.a(this.f.getText().toString(), true);
+                    String a2 = com.bionicpanda.aquapets.utilities.StringUtil.a(this.f.getText().toString(), true);
                     this.n = new com.bionicpanda.aquapets.game.TankWallComment(Long.valueOf(System.currentTimeMillis()), a2, com.bionicpanda.aquapets.servercommunication.SessionState.d(), com.bionicpanda.aquapets.servercommunication.SessionState.e());
                     com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, j, a2);
                     this.k.setVisibility(0);

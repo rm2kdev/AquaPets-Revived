@@ -6,7 +6,7 @@ import java.util.Arrays;
 public class a {
 
     /* renamed from: a, reason: collision with root package name */
-    protected final float[] f659a;
+    protected final float[] f659a = new float[3];
     protected int b;
     protected int c;
 

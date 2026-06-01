@@ -32,6 +32,8 @@ class h {
         if (gVar2 != gVar) {
             gVar3 = this.f583a.d;
             z = gVar3 == null;
+        } else {
+            z = true;
         }
         this.f583a.d = gVar;
         notifyAll();

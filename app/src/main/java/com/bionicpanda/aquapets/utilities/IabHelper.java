@@ -90,7 +90,7 @@ public class IabHelper {
                         if (ahVar != null) {
                             ahVar.a(new IabResult(0, "Setup successful."));
                         }
-                    } catch (RemoteException e) {
+                    } catch (Exception e) {
                         if (ahVar != null) {
                             ahVar.a(new IabResult(-1001, "RemoteException while setting up in-app billing."));
                         }
@@ -169,7 +169,7 @@ public class IabHelper {
             if (agVar != null) {
                 agVar.a(ajVar3, null);
             }
-        } catch (RemoteException e2) {
+        } catch (Exception e2) {
             d("RemoteException while launching purchase flow for sku " + str);
             e2.printStackTrace();
             a();
@@ -228,7 +228,7 @@ public class IabHelper {
                 if (this.n != null) {
                     this.n.a(new IabResult(0, "Success"), anVar);
                 }
-            } catch (JSONException e) {
+            } catch (Exception e) {
                 d("Failed to parse purchase data.");
                 e.printStackTrace();
                 IabResult ajVar4 = new IabResult(-1002, "Failed to parse purchase data.");
@@ -258,29 +258,25 @@ public class IabHelper {
         return true;
     }
 
-    void a(IabPurchaseInfo anVar) {
+    void a(IabPurchaseInfo anVar) throws IabException {
         b();
         a("consume");
         if (!anVar.f351a.equals("inapp")) {
             throw new IabException(-1010, "Items of type '" + anVar.f351a + "' can't be consumed.");
         }
-        try {
-            String c = anVar.c();
-            String a2 = anVar.a();
-            if (c == null || c.equals(PlayerData.csf)) {
-                d("Can't consume " + a2 + ". No token.");
-                throw new IabException(-1007, "PurchaseInfo is missing token for sku: " + a2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + anVar);
-            }
-            c("Consuming sku: " + a2 + ", token: " + c);
-            int b = this.i.b(3, this.h.getPackageName(), c);
-            if (b == 0) {
-                c("Successfully consumed sku: " + a2);
-            } else {
-                c("Error consuming consuming sku " + a2 + ". " + a(b));
-                throw new IabException(b, "Error consuming sku " + a2);
-            }
-        } catch (RemoteException e) {
-            throw new IabException(-1001, "Remote exception while consuming. PurchaseInfo: " + anVar, e);
+        String c = anVar.c();
+        String a2 = anVar.a();
+        if (c == null || c.equals(PlayerData.csf)) {
+            d("Can't consume " + a2 + ". No token.");
+            throw new IabException(-1007, "PurchaseInfo is missing token for sku: " + a2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + anVar);
+        }
+        c("Consuming sku: " + a2 + ", token: " + c);
+        int b = this.i.b(3, this.h.getPackageName(), c);
+        if (b == 0) {
+            c("Successfully consumed sku: " + a2);
+        } else {
+            c("Error consuming consuming sku " + a2 + ". " + a(b));
+            throw new IabException(b, "Error consuming sku " + a2);
         }
     }
 

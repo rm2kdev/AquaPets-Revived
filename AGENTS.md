@@ -169,6 +169,18 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 - **Batch 9 (2026-06-01):** **Gson bundled → Maven** (`com.google.code.gson:gson:2.2.4`, exclude `com/google/b/**`); `AquaPetsDialog` package-visible fields; `ApiClient`/`ApiRequestTask` SessionState/HttpMethod/`StringUtil`/`Sha1HashUtil` FQN repair (use `(?<![a-zA-Z])g\.` regex — naive `g.` replace corrupts `org.`); `FriendList` `adVar` fix; Facebook `ImageRequest.Builder`/`LoginButtonProperties` static; `TwitterAPIMonitor` compile stub; TankShop achievement-if + food catalog getters. **assembleDebug javac: ~190 errors** (bionicpanda **27**, Facebook 38, AndEngine 36, tinidream 37, twitter4j ~38).
 - **Scripts added:** `chunk17_fix_ninepatch.py`, `chunk17_fix_compile_batch6.py`, `batch6b.py`, `batch7.py`, `batch8.py`–`batch8e.py`, `batch9.py`, `batch9f.py` (plus prior batch2–5).
 
+### Chunk 18 — social/analytics stub layer — **complete (2026-06-01)**
+
+- **Branch:** `chunk17-assets-compile`
+- **Goal:** Offline revived build — no dead Facebook/Twitter/Tinidream/Tapjoy/Flurry network calls; UI shells remain with user-facing unavailable messaging.
+- **Prune:** `tools/chunk18_social_stubs.py` deletes ~292 bundled SDK sources (`com/facebook/**` except minimal stubs, `com/tapjoy/**` except `TapjoyConstants` + stub `TapjoyConnect`, `com/tinidream/**` except `nGage`/`nGageListener` stubs, `twitter4j/**` → in-tree stubs, `com/b/a/a/**` Flurry analytics impl).
+- **Stubs:** Minimal compile-only types in original packages (`Session`, `Request`, `Twitter`, `FlurryAgent`, `StatsTracker`, …) plus `com.bionicpanda.aquapets.stubs.SocialUnavailableHelper` (`CLOUD_API_ENABLED=false`, `SOCIAL_SDK_ENABLED=false`).
+- **Aquapets no-ops:** `FlurryAnalytics`, `TinidreamStatsHelper`, `FacebookLoginHelper` (+ `GameMainMenuFacebookHelper`), `TwitterOAuthVerifierTask`, `PrepareTwitterOAuthActivity` (finish + toast). `ApiRequestTask.doInBackground` short-circuits all Heroku calls with cloud-unavailable toast.
+- **UI messaging:** `strings.xml` — `social_unavailable_message`, `cloud_save_unavailable_message`; toasts on `SocialActivity`, `RegistrationActivity`, `GiftingActivity`, `TankShareActivity` open; helper-boundary toasts for FB/Twitter actions.
+- **Gradle:** Removed Maven `twitter4j-*` (in-tree stubs). Deleted bundled `com/bionicpanda/aquapets/R.java` (duplicate dex with AGP-generated R). `gradle.properties`: `android.nonFinalResIds=false` for legacy `switch` on `R.id`.
+- **assembleDebug:** **BUILD SUCCESSFUL** (`clean assembleDebug --no-daemon`).
+- **Still live:** Signpost OAuth (`a.a.*`), Amazon IAP stubs, local `PlayerData`, tank/fishing/AndEngine.
+
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
 Fixed chunk9 field-rename corruption in `GameMainMenuActivity`: `achievementButtonContainer(n)` → `f(n)`, `sideIconsContainer(3)` → `h(3)`, `notificationContainer(100)` → `g(100)`, `baitButtonImg()` → `j()`. Script: `tools/chunk14_gmm_showdialog_fix.py`. Dialog bodies restored in chunk 16 from APK.
@@ -246,3 +258,4 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `chunk17_fix_compile_batch8.py` / `batch8b`–`batch8e.py` — TSC/AndEngine/Gifting/Social/wallpaper inner-class merge
 - `chunk17_fix_compile_batch9.py` / `batch9f.py` — Gson Maven migration, ApiClient SessionState, dialog/Facebook static inners
 - `chunk17_fix_stale_utility_imports.py` — fix missed chunk7 IAB utility import names
+- `chunk18_social_stubs.py` — prune dead SDK trees, write minimal facebook/twitter4j/tapjoy/tinidream/flurry stubs, `SocialUnavailableHelper`

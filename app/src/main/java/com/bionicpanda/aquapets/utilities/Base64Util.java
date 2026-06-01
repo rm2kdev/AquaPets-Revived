@@ -125,16 +125,16 @@ public class Base64Util {
         return 3;
     }
 
-    public static byte[] a(String str) {
+    public static byte[] a(String str) throws Base64Exception {
         byte[] bytes = str.getBytes();
         return a(bytes, 0, bytes.length);
     }
 
-    public static byte[] a(byte[] bArr, int i, int i2) {
+    public static byte[] a(byte[] bArr, int i, int i2) throws Base64Exception {
         return a(bArr, i, i2, d);
     }
 
-    public static byte[] a(byte[] bArr, int i, int i2, byte[] bArr2) {
+    public static byte[] a(byte[] bArr, int i, int i2, byte[] bArr2) throws Base64Exception {
         byte[] bArr3 = new byte[(i2 * 3) / 4];
         byte[] bArr4 = new byte[4];
         int i3 = 0;

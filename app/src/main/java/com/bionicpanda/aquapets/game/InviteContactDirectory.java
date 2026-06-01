@@ -29,22 +29,20 @@ public class InviteContactDirectory {
     public static ArrayList<String> a(JSONArray jSONArray, boolean z) {
         ArrayList<String> arrayList = new ArrayList<>();
         if (!b) {
-            int i = 0;
-            while (true) {
-                int i2 = i;
-                if (i2 >= jSONArray.length()) {
-                    break;
+            try {
+                for (int i2 = 0; i2 < jSONArray.length(); i2++) {
+                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
+                    String string = jSONObject.getString("id");
+                    d.add(new InviteContact(string, jSONObject.getString(TapjoyConstants.TJC_EVENT_IAP_NAME), null, null, true));
+                    if (jSONObject.has("installed")) {
+                        arrayList.add(string);
+                    }
                 }
-                JSONObject jSONObject = jSONArray.getJSONObject(i2);
-                String string = jSONObject.getString("id");
-                d.add(new InviteContact(string, jSONObject.getString(TapjoyConstants.TJC_EVENT_IAP_NAME), null, null, true));
-                if (jSONObject.has("installed")) {
-                    arrayList.add(string);
+                if (!z) {
+                    b = true;
                 }
-                i = i2 + 1;
-            }
-            if (!z) {
-                b = true;
+            } catch (org.json.JSONException e) {
+                throw new RuntimeException(e);
             }
         }
         return arrayList;

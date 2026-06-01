@@ -360,13 +360,13 @@ public final class PlayerData {
             com.bionicpanda.aquapets.utilities.LogUtil.b("DONE GETTING SAVE GAME");
             postProcessSave();
         } catch (IOException e) {
-            throw e;
+            throw new RuntimeException(e);
         } catch (ParserConfigurationException e2) {
-            throw e2;
+            throw new RuntimeException(e2);
         } catch (SAXException e3) {
-            throw e3;
+            throw new RuntimeException(e3);
         } catch (Exception e4) {
-            throw e4;
+            throw new RuntimeException(e4);
         }
     }
 

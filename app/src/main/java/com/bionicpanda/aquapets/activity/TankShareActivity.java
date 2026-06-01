@@ -133,6 +133,7 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.tankshare);
+        com.bionicpanda.aquapets.stubs.SocialUnavailableHelper.showSocialUnavailable(this);
         com.bionicpanda.aquapets.utilities.LogUtil.a("OPENING TANK SHARING ACTIVITY", new Object[0]);
         this.q = (RelativeLayout) findViewById(R.id.tankshareContent);
         this.t = (TextView) findViewById(R.id.cointext);

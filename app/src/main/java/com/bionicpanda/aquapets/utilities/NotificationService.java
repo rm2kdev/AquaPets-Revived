@@ -201,7 +201,7 @@ public class NotificationService extends Service {
 
     public static void a(Context context, int i2, String str, String str2) {
         LogUtil.b("ATTEMPTINGZ TO SEND MAIN", new Object[0]);
-        if (PlayerAchievementCatalog != null) {
+        if (b != null) {
             LogUtil.b("SEND TO MAIN", new Object[0]);
             try {
                 Bundle bundle = new Bundle();
@@ -217,11 +217,15 @@ public class NotificationService extends Service {
             }
         }
         LogUtil.b("SEND NOTIFICATION TO STATUS BAR", new Object[0]);
-        i = new Notification(R.drawable.status_bar_icon, "Aqua Pets Activity!", System.currentTimeMillis());
         PendingIntent activity = PendingIntent.getActivity(context, 0, new Intent(context, (Class<?>) BPLauncher.class), 0);
         LogUtil.b("APPENDING NOTIFICATION " + str, new Object[0]);
-        i.setLatestEventInfo(context, l, str, activity);
-        i.flags = 16;
+        Notification.Builder builder = new Notification.Builder(context)
+                .setSmallIcon(R.drawable.status_bar_icon)
+                .setContentTitle(l)
+                .setContentText(str)
+                .setContentIntent(activity)
+                .setWhen(System.currentTimeMillis());
+        i = builder.build();
         g = (NotificationManager) context.getSystemService("notification");
         g.notify(str2, R.string.service_notification, i);
         c.showNotificationsAtStartup = true;
@@ -233,7 +237,7 @@ public class NotificationService extends Service {
 
     public static void b(Context context) {
         LogUtil.b("ATTEMPTINGZ TO SEND ACCUMULATED " + k + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + m.size(), new Object[0]);
-        if (ComponentSizeEglConfigChooser <= 0 && m.size() > 0) {
+        if (k <= 0 && m.size() > 0) {
             a(context, 3, "You have " + a(m), "AP general check");
             if (c.showNotificationsAtStartup) {
                 n = null;

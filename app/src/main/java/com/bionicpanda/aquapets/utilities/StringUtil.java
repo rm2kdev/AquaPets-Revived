@@ -66,7 +66,7 @@ public class StringUtil {
         }
     }
 
-    public static String a(InputStream inputStream) {
+    public static String a(InputStream inputStream) throws java.io.IOException {
         StringBuilder sb = new StringBuilder();
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream), PlacePickerFragment.DEFAULT_RADIUS_IN_METERS);
         for (String readLine = bufferedReader.readLine(); readLine != null; readLine = bufferedReader.readLine()) {
@@ -76,7 +76,7 @@ public class StringUtil {
         return sb.toString();
     }
 
-    public static Map<String, List<String>> b(String str) {
+    public static Map<String, List<String>> b(String str) throws java.io.UnsupportedEncodingException {
         String str2;
         HashMap hashMap = new HashMap();
         for (String str3 : str.split("&")) {

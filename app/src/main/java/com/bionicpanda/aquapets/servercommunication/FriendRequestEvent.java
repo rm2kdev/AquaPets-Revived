@@ -5,7 +5,7 @@ import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.FriendProfile;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import org.json.JSONObject;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 
 /* loaded from: classes.dex */
 public class FriendRequestEvent extends ServerEvent {

@@ -139,6 +139,7 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
         at = getApplicationContext().getResources();
         super.onCreate(bundle);
         setContentView(R.layout.social);
+        com.bionicpanda.aquapets.stubs.SocialUnavailableHelper.showSocialUnavailable(this);
         this.f = BPApplication.b();
         this.y = (TextView) findViewById(R.id.cointext);
         this.y.setTypeface(BPApplication.a());
@@ -402,7 +403,6 @@ public class SocialActivity extends ListActivity implements DialogInterface.OnCa
                     new SocialFacebookFriendsTask(this).execute(new Object[0]);
                     break;
                 }
-                break;
             case 5:
                 this.V.setImageResource(R.drawable.button_submenu_yellow);
                 this.U.setImageResource(R.drawable.button_submenu_blue);

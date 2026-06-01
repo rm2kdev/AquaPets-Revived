@@ -22,7 +22,7 @@ class GlRenderThreadGuard {
 
     public synchronized boolean b(GlRenderThread wVar) {
         GlRenderThread wVar2;
-        boolean z;
+        boolean z = false;
         GlRenderThread wVar3;
         wVar2 = this.f364a.e;
         if (wVar2 != wVar) {

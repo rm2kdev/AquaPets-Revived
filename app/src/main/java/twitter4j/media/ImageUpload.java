@@ -2,14 +2,11 @@ package twitter4j.media;
 
 import java.io.File;
 import java.io.InputStream;
+import twitter4j.Status;
+import twitter4j.TwitterException;
 
-/* loaded from: classes.dex */
 public interface ImageUpload {
-    String upload(File file);
+    Status upload(File image, String message) throws TwitterException;
 
-    String upload(File file, String str);
-
-    String upload(String str, InputStream inputStream);
-
-    String upload(String str, InputStream inputStream, String str2);
+    Status upload(String fileName, InputStream image, String message) throws TwitterException;
 }

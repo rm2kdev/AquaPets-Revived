@@ -3,7 +3,7 @@ package com.bionicpanda.aquapets.servercommunication;
 import android.content.Context;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 
 /* loaded from: classes.dex */
 public class ServerErrorEvent extends ServerEvent {

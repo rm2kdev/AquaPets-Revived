@@ -1013,60 +1013,44 @@ public class TankSceneController {
         float nextFloat;
         this.au = new ArrayList<>();
         if (this.i != null && this.i.size() > 0) {
-            int i = 0;
-            while (true) {
-                int i2 = i;
-                if (i2 >= 5) {
-                    break;
-                }
-                int i3 = 0;
-                while (true) {
-                    int i4 = i3;
-                    if (i4 < this.fishSlotsByLayer[i2].size()) {
-                        TankFishSlot slot = this.fishSlotsByLayer[i2].get(i4);
-                        float f2 = slot.fishDefinition.tankZonePreferred;
-                        boolean z = slot.fishDefinition.prefersUpperTankZone;
-                        if (f2 >= 0.85f && !z) {
-                            f = 0.0f;
+            for (int i2 = 0; i2 < 5; i2++) {
+                for (int i4 = 0; i4 < this.fishSlotsByLayer[i2].size(); i4++) {
+                    TankFishSlot slot = this.fishSlotsByLayer[i2].get(i4);
+                    float f2 = slot.fishDefinition.tankZonePreferred;
+                    boolean z = slot.fishDefinition.prefersUpperTankZone;
+                    if (f2 >= 0.85f && !z) {
+                        f = 0.0f;
+                    } else {
+                        f = (slot.fishDefinition.parallaxLayer * 0.4f) + 1.0f;
+                    }
+                    int i5 = slot.count;
+                    float b2 = this.fishTextureRegions.get(slot.textureRegionIndex).b();
+                    float c = this.fishTextureRegions.get(slot.textureRegionIndex).c();
+                    for (int i7 = 0; i7 < i5; i7++) {
+                        float nextFloat2 = ((b.nextFloat() * (this.screenWidth - (b2 / 10.0f))) + (this.virtualWorldWidth / 2.0f)) - (this.screenWidth / 2);
+                        if (z) {
+                            nextFloat = b.nextFloat() * ((this.screenHeight * f2) - c);
                         } else {
-                            f = (slot.fishDefinition.parallaxLayer * 0.4f) + 1.0f;
+                            nextFloat = (b.nextFloat() * ((this.screenHeight * (1.0f - f2)) - c)) + (this.screenHeight * f2);
                         }
-                        int i5 = slot.count;
-                        float b2 = this.fishTextureRegions.get(slot.textureRegionIndex).b();
-                        float c = this.fishTextureRegions.get(slot.textureRegionIndex).c();
-                        int i6 = 0;
-                        while (true) {
-                            int i7 = i6;
-                            if (i7 < i5) {
-                                float nextFloat2 = ((b.nextFloat() * (this.screenWidth - (b2 / 10.0f))) + (this.virtualWorldWidth / 2.0f)) - (this.screenWidth / 2);
-                                if (z) {
-                                    nextFloat = b.nextFloat() * ((this.screenHeight * f2) - c);
-                                } else {
-                                    nextFloat = (b.nextFloat() * ((this.screenHeight * (1.0f - f2)) - c)) + (this.screenHeight * f2);
-                                }
-                                boolean z2 = false;
-                                if (this.aS.containsKey(slot.fishDefinition.id)) {
-                                    z2 = i7 < this.aS.get(slot.fishDefinition.id).intValue();
-                                }
-                                float f3 = this.virtualWorldWidth;
-                                if (this.wasLandscapeAtStart && !this.isPortraitLayout) {
-                                    f3 = this.screenWidth;
-                                }
-                                this.fishSprites.add(new FishSprite(nextFloat2 / this.touchScaleX, nextFloat / this.touchScaleY, this.fishTextureRegions.get(slot.textureRegionIndex).r(), f, slot.fishDefinition.maxSpeed * this.D, f2, z, this.screenWidth, this.screenHeight, f3, this.touchScaleX, this.touchScaleY, this.isPortraitLayout, slot.fishDefinition.displaySize, slot.fishDefinition.id, z2, slot.fishDefinition.acceptedFoodIds));
-                                if (z2) {
-                                    com.bionicpanda.aquapets.utilities.LogUtil.a("SPAM SET GLOW!", new Object[0]);
-                                    this.fishSprites.get(this.fishSprites.size() - 1).startGlowing();
-                                }
-                                if (this.aT && z2) {
-                                    this.au.add(Integer.valueOf(this.fishSprites.size() - 1));
-                                }
-                                i6 = i7 + 1;
-                            }
+                        boolean z2 = false;
+                        if (this.aS.containsKey(slot.fishDefinition.id)) {
+                            z2 = i7 < this.aS.get(slot.fishDefinition.id).intValue();
                         }
-                        i3 = i4 + 1;
+                        float f3 = this.virtualWorldWidth;
+                        if (this.wasLandscapeAtStart && !this.isPortraitLayout) {
+                            f3 = this.screenWidth;
+                        }
+                        this.fishSprites.add(new FishSprite(nextFloat2 / this.touchScaleX, nextFloat / this.touchScaleY, this.fishTextureRegions.get(slot.textureRegionIndex).r(), f, slot.fishDefinition.maxSpeed * this.D, f2, z, this.screenWidth, this.screenHeight, f3, this.touchScaleX, this.touchScaleY, this.isPortraitLayout, slot.fishDefinition.displaySize, slot.fishDefinition.id, z2, slot.fishDefinition.acceptedFoodIds));
+                        if (z2) {
+                            com.bionicpanda.aquapets.utilities.LogUtil.a("SPAM SET GLOW!", new Object[0]);
+                            this.fishSprites.get(this.fishSprites.size() - 1).startGlowing();
+                        }
+                        if (this.aT && z2) {
+                            this.au.add(Integer.valueOf(this.fishSprites.size() - 1));
+                        }
                     }
                 }
-                i = i2 + 1;
             }
             if (this.au.size() > 0) {
                 this.dailyPearlFishIndex = this.au.get(b.nextInt(this.au.size())).intValue();

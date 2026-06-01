@@ -31,7 +31,7 @@ public class a implements ServiceConnection {
     private List<ResolveInfo> b;
     private final SharedPreferences d;
     private final Random e = new Random();
-    private Map<String, Integer> c = new HashMap();
+    Map<String, Integer> c = new HashMap();
 
     private a(Context context) {
         this.d = context.getSharedPreferences("openudid_prefs", 0);

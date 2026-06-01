@@ -74,6 +74,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        com.bionicpanda.aquapets.stubs.SocialUnavailableHelper.showCloudSaveUnavailable(this);
         switch (com.bionicpanda.aquapets.servercommunication.SessionState.h()) {
             case 0:
                 b();

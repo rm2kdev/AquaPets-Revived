@@ -35,7 +35,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
             this.l = intent.getStringExtra("friendName");
         }
         if (intent.hasExtra("tankData")) {
-            this.m = (TankData) new ar().a(1.0319d).a().a(intent.getStringExtra("tankData"), TankData.class);
+            this.m = new com.google.gson.GsonBuilder().setVersion(1.0319).create().fromJson(intent.getStringExtra("tankData"), TankData.class);
         }
         this.o = false;
         this.p = false;

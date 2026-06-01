@@ -42,7 +42,7 @@ public class ComponentSizeEglConfigChooser extends EglConfigChooserBase {
                 int a5 = a(egl10, eGLDisplay, eGLConfig2, 12323, 0);
                 int a6 = a(egl10, eGLDisplay, eGLConfig2, 12322, 0);
                 i = Math.abs(a(egl10, eGLDisplay, eGLConfig2, 12321, 0) - this.e) + Math.abs(a4 - this.b) + Math.abs(a5 - this.c) + Math.abs(a6 - this.d);
-                if (Base64Exception < i2) {
+                if (i < i2) {
                     i3++;
                     i2 = i;
                     eGLConfig = eGLConfig2;

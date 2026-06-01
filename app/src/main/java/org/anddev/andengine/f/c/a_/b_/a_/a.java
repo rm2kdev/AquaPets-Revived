@@ -24,18 +24,18 @@ public class a<T extends org.anddev.andengine.f.c.e_.b, A extends org.anddev.and
     }
 
     @Override // org.anddev.andengine.f.c.a_.b_.a_.d
-    public void a(A a2, ArrayList<org.anddev.andengine.f.c.a_.b_.b<T>> arrayList) {
+    public void a(A a2, ArrayList<org.anddev.andengine.f.c.a_.b_.b<T>> arrayList) throws e {
         c cVar;
         int i;
         c cVar2;
         int i2;
         Collections.sort(arrayList, f625a);
-        b bVar = new b(new c(0, 0, a2.a(), a2.b()));
+        org.anddev.andengine.f.c.a_.b_.a_.b bVar = new org.anddev.andengine.f.c.a_.b_.a_.b(new c(0, 0, a2.a(), a2.b()));
         int size = arrayList.size();
         for (int i3 = 0; i3 < size; i3++) {
             org.anddev.andengine.f.c.a_.b_.b<T> bVar2 = arrayList.get(i3);
             T b = bVar2.b();
-            b a3 = bVar.a(b, a2.a(), a2.b(), this.b);
+            org.anddev.andengine.f.c.a_.b_.a_.b a3 = bVar.a(b, a2.a(), a2.b(), this.b);
             if (a3 == null) {
                 throw new e("Could not pack: " + b.toString());
             }

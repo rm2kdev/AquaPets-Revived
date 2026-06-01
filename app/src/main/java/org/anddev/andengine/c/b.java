@@ -26,13 +26,23 @@ class b {
 
     public synchronized void c() {
         while (!this.f594a) {
-            wait();
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
         }
     }
 
     public synchronized void d() {
         while (this.f594a) {
-            wait();
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
         }
     }
 }

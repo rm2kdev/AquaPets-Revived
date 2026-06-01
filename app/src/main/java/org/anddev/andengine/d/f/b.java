@@ -91,7 +91,7 @@ public class b extends org.anddev.andengine.d.d.b {
     }
 
     @Override // org.anddev.andengine.d.d.c
-    protected void finalize() {
+    protected void finalize() throws Throwable {
         super.finalize();
         if (this.c.a()) {
             this.c.f();

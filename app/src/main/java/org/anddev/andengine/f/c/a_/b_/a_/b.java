@@ -6,7 +6,7 @@ public class b {
     /* renamed from: a, reason: collision with root package name */
     private b f626a;
     private b b;
-    private final c c;
+    final c c;
     private org.anddev.andengine.f.c.e_.b d;
 
     public b(int i, int i2, int i3, int i4) {

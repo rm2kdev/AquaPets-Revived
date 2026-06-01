@@ -2,7 +2,6 @@ package org.anddev.andengine.f.d;
 
 import android.graphics.Bitmap;
 import android.os.Build;
-import com.facebook.android.R;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -49,37 +48,37 @@ public class b {
     static /* synthetic */ int[] a() {
         int[] iArr = C;
         if (iArr == null) {
-            iArr = new int[d.valuesCustom().length];
+            iArr = new int[org.anddev.andengine.f.c.d.valuesCustom().length];
             try {
-                iArr[d.AI_88.ordinal()] = 8;
+                iArr[org.anddev.andengine.f.c.d.AI_88.ordinal()] = 8;
             } catch (NoSuchFieldError e2) {
             }
             try {
-                iArr[d.A_8.ordinal()] = 6;
+                iArr[org.anddev.andengine.f.c.d.A_8.ordinal()] = 6;
             } catch (NoSuchFieldError e3) {
             }
             try {
-                iArr[d.I_8.ordinal()] = 7;
+                iArr[org.anddev.andengine.f.c.d.I_8.ordinal()] = 7;
             } catch (NoSuchFieldError e4) {
             }
             try {
-                iArr[d.RGBA_4444.ordinal()] = 2;
+                iArr[org.anddev.andengine.f.c.d.RGBA_4444.ordinal()] = 2;
             } catch (NoSuchFieldError e5) {
             }
             try {
-                iArr[d.RGBA_5551.ordinal()] = 3;
+                iArr[org.anddev.andengine.f.c.d.RGBA_5551.ordinal()] = 3;
             } catch (NoSuchFieldError e6) {
             }
             try {
-                iArr[d.RGBA_8888.ordinal()] = 4;
+                iArr[org.anddev.andengine.f.c.d.RGBA_8888.ordinal()] = 4;
             } catch (NoSuchFieldError e7) {
             }
             try {
-                iArr[d.RGB_565.ordinal()] = 5;
+                iArr[org.anddev.andengine.f.c.d.RGB_565.ordinal()] = 5;
             } catch (NoSuchFieldError e8) {
             }
             try {
-                iArr[d.UNDEFINED.ordinal()] = 1;
+                iArr[org.anddev.andengine.f.c.d.UNDEFINED.ordinal()] = 1;
             } catch (NoSuchFieldError e9) {
             }
             C = iArr;
@@ -419,7 +418,7 @@ public class b {
                 return IntBuffer.wrap(a(a2));
             case 5:
                 return ByteBuffer.wrap(b(a2));
-            case R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
+            case 6:
                 return ByteBuffer.wrap(d(a2));
         }
     }

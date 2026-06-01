@@ -22,7 +22,7 @@ public abstract class EglConfigChooserBase implements GLSurfaceView.EGLConfigCho
         int[] iArr = new int[1];
         egl10.eglChooseConfig(eGLDisplay, this.f361a, null, 0, iArr);
         int i = iArr[0];
-        if (Base64Exception <= 0) {
+        if (i <= 0) {
             throw new IllegalArgumentException("No configs match configSpec");
         }
         EGLConfig[] eGLConfigArr = new EGLConfig[i];

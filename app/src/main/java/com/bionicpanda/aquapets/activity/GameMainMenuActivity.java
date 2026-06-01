@@ -71,7 +71,7 @@ import twitter4j.TwitterFactory;
 import twitter4j.auth.AccessToken;
 import twitter4j.conf.Configuration;
 import twitter4j.conf.ConfigurationBuilder;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 import twitter4j.media.ImageUpload;
 import twitter4j.media.ImageUploadFactory;
 import twitter4j.media.MediaProvider;
@@ -1347,7 +1347,6 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     this.ar.postDelayed(this.bm, 1000L);
                 }
                 playerData.removeBaitFromInventory(BPApplication.b.f289a, 1);
-                PlayerData playerData = playerData;
                 playerData.energy--;
                 this.energyBar.setProgress(playerData.energy);
                 this.energyCounter.setText(playerData.energy + "/" + playerData.maxEnergy());
@@ -1562,7 +1561,6 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             break;
                         }
                     }
-                    break;
                 case 1:
                     com.bionicpanda.aquapets.utilities.LogUtil.a("CASTING NOW", new Object[0]);
                     float a2 = this.C.a();
@@ -1601,7 +1599,6 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     }
                     if (playerData.luckyCastsLeft > 0 && (bl > 0 || !aw)) {
                         W += BPApplication.b.n;
-                        PlayerData playerData = playerData;
                         playerData.luckyCastsLeft--;
                         this.luckAmount.setText(playerData.luckyCastsLeft + "/1");
                         if (playerData.luckyCastsLeft <= 0) {
@@ -2261,7 +2258,6 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         a2 = a4;
                         break;
                     }
-                    break;
                 case 3:
                     cVar.b(this.am.getString(R.string.achievement_goal_title)).a(String.format(this.am.getString(R.string.achievement_goal_text), BPApplication.pendingPlayerAchievement.c, Integer.valueOf(BPApplication.pendingPlayerAchievement.e), BPApplication.pendingPlayerAchievement.f)).a(this.am.getDrawable(this.am.getIdentifier(BPApplication.pendingPlayerAchievement.b, "drawable", getPackageName())));
                     a2 = cVar.a();
@@ -2630,18 +2626,20 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         }
                         a3 = giftCatalog.a(hVar2.g);
                         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Gift[%s]: %s", hVar2.g, a3));
-                        if (a3 == null) {
-                            cVar.b(4).b(String.format(this.am.getString(R.string.gift_title), hVar2.g)).a(String.format(this.am.getString(R.string.gift_msg), hVar2.e)).a(this.am.getDrawable(a3.e())).c(String.format(this.am.getString(R.string.thankyou_note_default), hVar2.e), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.39
+                        if (a3 != null) {
+                            final com.bionicpanda.aquapets.servercommunication.GiftEvent giftEvent = hVar2;
+                            final FishingCatchState giftIcon = a3;
+                            cVar.b(4).b(String.format(this.am.getString(R.string.gift_title), giftEvent.g)).a(String.format(this.am.getString(R.string.gift_msg), giftEvent.e)).a(this.am.getDrawable(giftIcon.e())).c(String.format(this.am.getString(R.string.thankyou_note_default), giftEvent.e), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.39
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public void onClick(DialogInterface dialogInterface, int i3) {
                                 }
                             }).a(this.am.getString(R.string.thankyou_note_button), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.38
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public void onClick(DialogInterface dialogInterface, int i3) {
-                                    FishingCatchState a7 = GameMainMenuActivity.this.aK.v().a(hVar2.g);
-                                    GameMainMenuActivity.this.a(a7, a7.f() * hVar2.h);
+                                    FishingCatchState a7 = GameMainMenuActivity.this.aK.v().a(giftEvent.g);
+                                    GameMainMenuActivity.this.a(a7, a7.f() * giftEvent.h);
                                     ((BPApplication) GameMainMenuActivity.this.getApplication()).b(GameMainMenuActivity.playerData);
-                                    GameMainMenuActivity.this.b(hVar2);
+                                    GameMainMenuActivity.this.b(giftEvent);
                                     dialogInterface.dismiss();
                                     GameMainMenuActivity.this.aX.remove(0);
                                     GameMainMenuActivity.this.bc = GameMainMenuActivity.this.aX.size() > 0;
@@ -2650,10 +2648,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                             }).b(this.am.getString(R.string.accept_gift_button), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.37
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public void onClick(DialogInterface dialogInterface, int i3) {
-                                    FishingCatchState a7 = GameMainMenuActivity.this.aK.v().a(hVar2.g);
-                                    GameMainMenuActivity.this.a(a7, a7.f() * hVar2.h);
+                                    FishingCatchState a7 = GameMainMenuActivity.this.aK.v().a(giftEvent.g);
+                                    GameMainMenuActivity.this.a(a7, a7.f() * giftEvent.h);
                                     ((BPApplication) GameMainMenuActivity.this.getApplication()).b(GameMainMenuActivity.playerData);
-                                    GameMainMenuActivity.this.b(hVar2);
+                                    GameMainMenuActivity.this.b(giftEvent);
                                     dialogInterface.dismiss();
                                     GameMainMenuActivity.this.aX.remove(0);
                                     GameMainMenuActivity.this.bc = GameMainMenuActivity.this.aX.size() > 0;
@@ -3178,11 +3176,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     }
                     a2 = giftCatalog.a(hVar2.g);
                     com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("Gift[%s]: %s", hVar2.g, a2));
-                    if (a2 == null) {
+                    if (a2 != null) {
+                        final com.bionicpanda.aquapets.servercommunication.GiftEvent giftEvent = hVar2;
+                        final FishingCatchState giftIcon = a2;
                         bVar4.setTitle(this.am.getString(R.string.gift_title));
-                        bVar4.c(String.format(this.am.getString(R.string.gift_msg), hVar2.e));
-                        bVar4.a(this.am.getDrawable(a2.e()));
-                        bVar4.c(String.format(this.am.getString(R.string.thankyou_note_default), hVar2.e), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.62
+                        bVar4.c(String.format(this.am.getString(R.string.gift_msg), giftEvent.e));
+                        bVar4.a(this.am.getDrawable(giftIcon.e()));
+                        bVar4.c(String.format(this.am.getString(R.string.thankyou_note_default), giftEvent.e), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.62
                             @Override // android.content.DialogInterface.OnClickListener
                             public void onClick(DialogInterface dialogInterface, int i4) {
                             }
@@ -3190,13 +3190,13 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         bVar4.b(this.am.getString(R.string.thankyou_note_button), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.63
                             @Override // android.content.DialogInterface.OnClickListener
                             public void onClick(DialogInterface dialogInterface, int i4) {
-                                FishingCatchState a5 = GameMainMenuActivity.this.aK.v().a(hVar2.g);
-                                GameMainMenuActivity.this.a(a5, a5.f() * hVar2.h);
+                                FishingCatchState a5 = GameMainMenuActivity.this.aK.v().a(giftEvent.g);
+                                GameMainMenuActivity.this.a(a5, a5.f() * giftEvent.h);
                                 ((BPApplication) GameMainMenuActivity.this.getApplication()).b(GameMainMenuActivity.playerData);
-                                GameMainMenuActivity.this.b(hVar2);
+                                GameMainMenuActivity.this.b(giftEvent);
                                 dialogInterface.dismiss();
                                 GameMainMenuActivity.this.aX.remove(0);
-                                com.bionicpanda.aquapets.servercommunication.ApiClient.a(GameMainMenuActivity.this.aK, GameMainMenuActivity.this, hVar2.e, bVar4.a());
+                                com.bionicpanda.aquapets.servercommunication.ApiClient.a(GameMainMenuActivity.this.aK, GameMainMenuActivity.this, giftEvent.e, bVar4.a());
                                 GameMainMenuActivity.this.bc = GameMainMenuActivity.this.aX.size() > 0;
                                 GameMainMenuActivity.this.ay();
                             }
@@ -3204,10 +3204,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                         bVar4.a(this.am.getString(R.string.accept_gift_button), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GameMainMenuActivity.64
                             @Override // android.content.DialogInterface.OnClickListener
                             public void onClick(DialogInterface dialogInterface, int i4) {
-                                FishingCatchState a5 = GameMainMenuActivity.this.aK.v().a(hVar2.g);
-                                GameMainMenuActivity.this.a(a5, a5.f() * hVar2.h);
+                                FishingCatchState a5 = GameMainMenuActivity.this.aK.v().a(giftEvent.g);
+                                GameMainMenuActivity.this.a(a5, a5.f() * giftEvent.h);
                                 ((BPApplication) GameMainMenuActivity.this.getApplication()).b(GameMainMenuActivity.playerData);
-                                GameMainMenuActivity.this.b(hVar2);
+                                GameMainMenuActivity.this.b(giftEvent);
                                 dialogInterface.dismiss();
                                 GameMainMenuActivity.this.aX.remove(0);
                                 GameMainMenuActivity.this.bc = GameMainMenuActivity.this.aX.size() > 0;

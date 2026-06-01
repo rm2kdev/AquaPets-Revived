@@ -156,8 +156,8 @@ public class CategoryRowWidget extends RelativeLayout {
                 }
             }
             this.d.setVisibility(8);
-            HashMap<String, CategoryFishRequirement> hashMap = sVar.n;
-            Iterator<Map.Entry<String, u>> it = hashMap.entrySet().iterator();
+            HashMap<String, CategoryFishRequirement> hashMap = sVar.fishRequirements;
+            Iterator<Map.Entry<String, CategoryFishRequirement>> it = hashMap.entrySet().iterator();
             int i = 0;
             while (it.hasNext()) {
                 CategoryFishRequirement value = it.next().getValue();
@@ -195,8 +195,8 @@ public class CategoryRowWidget extends RelativeLayout {
             }
         } else {
             this.d.setVisibility(8);
-            HashMap<String, CategoryFishRequirement> hashMap = sVar.n;
-            Iterator<Map.Entry<String, u>> it = hashMap.entrySet().iterator();
+            HashMap<String, CategoryFishRequirement> hashMap = sVar.fishRequirements;
+            Iterator<Map.Entry<String, CategoryFishRequirement>> it = hashMap.entrySet().iterator();
             int i = 0;
             while (it.hasNext()) {
                 CategoryFishRequirement value = it.next().getValue();

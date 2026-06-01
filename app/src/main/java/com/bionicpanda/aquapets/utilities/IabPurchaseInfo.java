@@ -17,7 +17,7 @@ public class IabPurchaseInfo {
     String i;
     String j;
 
-    public IabPurchaseInfo(String str, String str2, String str3) {
+    public IabPurchaseInfo(String str, String str2, String str3) throws org.json.JSONException {
         this.f351a = str;
         this.i = str2;
         JSONObject jSONObject = new JSONObject(this.i);

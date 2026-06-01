@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public class b extends org.anddev.andengine.sensor.a {
-    private final float[] d;
-    private final float[] e;
-    private final float[] f;
+    private final float[] d = new float[3];
+    private final float[] e = new float[3];
+    private final float[] f = new float[9];
     private int g;
 
     @Override // org.anddev.andengine.sensor.a

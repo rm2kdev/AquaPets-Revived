@@ -26,7 +26,7 @@ public class FishCatalog {
     }
 
     public void loadFromResources(Resources resources) {
-        FishDefinition vVar;
+        FishDefinition vVar = null;
         this.fishById = new HashMap<>();
         XmlResourceParser xml = resources.getXml(R.xml.fishopedia);
         try {
@@ -112,15 +112,11 @@ public class FishCatalog {
                         vVar = vVar2;
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN FISH TABLE: " + xml.getName(), new Object[0]);
+                        vVar = vVar2;
                     }
-                    FishDefinition vVar4 = vVar;
-                    eventType = xml.next();
-                    vVar2 = vVar4;
+                    vVar2 = vVar;
                 }
-                vVar = vVar2;
-                FishDefinition vVar42 = vVar;
                 eventType = xml.next();
-                vVar2 = vVar42;
             }
             if (vVar2 != null) {
                 this.fishById.put(vVar2.id, vVar2);

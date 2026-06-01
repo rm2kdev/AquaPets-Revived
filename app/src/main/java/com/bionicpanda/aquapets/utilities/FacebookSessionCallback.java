@@ -1,22 +1,18 @@
 package com.bionicpanda.aquapets.utilities;
 
 import android.os.Bundle;
-import com.facebook.Session;
-import com.facebook.SessionState;
 
-/* loaded from: classes.dex */
-public class FacebookSessionCallback implements Session.StatusCallback {
+/** No-op; Facebook session callbacks disabled in this build. */
+public class FacebookSessionCallback {
 
-    /* renamed from: a, reason: collision with root package name */
-    final /* synthetic */ FacebookLoginHelper f359a;
+    final FacebookLoginHelper f359a;
 
-    public FacebookSessionCallback(FacebookLoginHelper dVar) {
-        this.f359a = dVar;
+    public FacebookSessionCallback(FacebookLoginHelper helper) {
+        this.f359a = helper;
     }
 
-    @Override // com.facebook.Session.StatusCallback
-    public void call(Session session, SessionState sessionState, Exception exc) {
-        if (sessionState == SessionState.OPENED) {
+    public void call(Object session, Object sessionState, Exception exc) {
+        if (this.f359a != null) {
             this.f359a.a((Bundle) null);
         }
     }

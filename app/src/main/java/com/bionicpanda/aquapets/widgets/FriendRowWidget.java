@@ -141,7 +141,7 @@ public class FriendRowWidget extends RelativeLayout {
             this.k.setTextSize(resources.getDimension(R.dimen.friend_widget_font_size));
             this.k.setTextColor(-1);
             if (adVar.a().equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.d())) {
-                g = String.valueOf(ae.b());
+                g = String.valueOf(com.bionicpanda.aquapets.game.FriendList.b());
             } else {
                 g = adVar.g();
             }
@@ -171,7 +171,7 @@ public class FriendRowWidget extends RelativeLayout {
         Resources resources = context.getResources();
         this.j.setText(String.format(resources.getString(R.string.friend_widget_level), adVar.b()));
         if (adVar.a().equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.d())) {
-            g = String.valueOf(ae.b());
+            g = String.valueOf(com.bionicpanda.aquapets.game.FriendList.b());
         } else {
             g = adVar.g();
         }

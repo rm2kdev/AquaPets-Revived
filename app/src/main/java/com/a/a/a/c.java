@@ -3,6 +3,7 @@ package com.a.a.a;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 /* loaded from: classes.dex */
 class c implements a {
@@ -28,7 +29,11 @@ class c implements a {
             obtain.writeInt(i);
             obtain.writeString(str);
             obtain.writeString(str2);
-            this.f46a.transact(1, obtain, obtain2, 0);
+            try {
+                this.f46a.transact(1, obtain, obtain2, 0);
+            } catch (RemoteException ex) {
+                throw new RuntimeException(ex);
+            }
             obtain2.readException();
             return obtain2.readInt();
         } finally {
@@ -53,7 +58,11 @@ class c implements a {
             } else {
                 obtain.writeInt(0);
             }
-            this.f46a.transact(2, obtain, obtain2, 0);
+            try {
+                this.f46a.transact(2, obtain, obtain2, 0);
+            } catch (RemoteException ex) {
+                throw new RuntimeException(ex);
+            }
             obtain2.readException();
             if (obtain2.readInt() != 0) {
                 bundle2 = (Bundle) Bundle.CREATOR.createFromParcel(obtain2);
@@ -79,7 +88,11 @@ class c implements a {
             obtain.writeString(str2);
             obtain.writeString(str3);
             obtain.writeString(str4);
-            this.f46a.transact(3, obtain, obtain2, 0);
+            try {
+                this.f46a.transact(3, obtain, obtain2, 0);
+            } catch (RemoteException ex) {
+                throw new RuntimeException(ex);
+            }
             obtain2.readException();
             if (obtain2.readInt() != 0) {
                 bundle = (Bundle) Bundle.CREATOR.createFromParcel(obtain2);
@@ -104,7 +117,11 @@ class c implements a {
             obtain.writeString(str);
             obtain.writeString(str2);
             obtain.writeString(str3);
-            this.f46a.transact(4, obtain, obtain2, 0);
+            try {
+                this.f46a.transact(4, obtain, obtain2, 0);
+            } catch (RemoteException ex) {
+                throw new RuntimeException(ex);
+            }
             obtain2.readException();
             if (obtain2.readInt() != 0) {
                 bundle = (Bundle) Bundle.CREATOR.createFromParcel(obtain2);
@@ -127,7 +144,11 @@ class c implements a {
             obtain.writeInt(i);
             obtain.writeString(str);
             obtain.writeString(str2);
-            this.f46a.transact(5, obtain, obtain2, 0);
+            try {
+                this.f46a.transact(5, obtain, obtain2, 0);
+            } catch (RemoteException ex) {
+                throw new RuntimeException(ex);
+            }
             obtain2.readException();
             return obtain2.readInt();
         } finally {

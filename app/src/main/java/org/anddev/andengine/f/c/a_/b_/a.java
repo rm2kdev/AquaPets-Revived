@@ -87,7 +87,11 @@ public class a<T extends org.anddev.andengine.f.c.e_.b, A extends org.anddev.and
     }
 
     public void a(org.anddev.andengine.f.c.a_.b_.a_.d<T, A> dVar) {
-        dVar.a(this.f624a, this.b);
+        try {
+            dVar.a(this.f624a, this.b);
+        } catch (org.anddev.andengine.f.c.a_.b_.a_.e e) {
+            throw new RuntimeException(e);
+        }
         this.b.clear();
         this.f624a.b(true);
     }

@@ -72,7 +72,7 @@ public class e {
                 if (aVar.d()) {
                     try {
                         aVar.e(gl10);
-                    } catch (IOException e) {
+                    } catch (Exception e) {
                         org.anddev.andengine.g.c.a(e);
                     }
                 }
@@ -85,7 +85,7 @@ public class e {
                 if (!remove.c()) {
                     try {
                         remove.c(gl10);
-                    } catch (IOException e2) {
+                    } catch (Exception e2) {
                         org.anddev.andengine.g.c.a(e2);
                     }
                 }

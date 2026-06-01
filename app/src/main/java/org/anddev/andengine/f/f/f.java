@@ -36,9 +36,9 @@ class f extends Thread {
                 semaphore2.acquire();
                 try {
                     f();
-                } catch (InterruptedException e) {
+                } catch (Exception e) {
                 }
-            } catch (InterruptedException e2) {
+            } catch (Exception e2) {
             }
         } finally {
             semaphore = org.anddev.andengine.f.f.d.f641a;

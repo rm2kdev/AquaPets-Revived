@@ -76,7 +76,7 @@ abstract class KiwiBaseCommandTask extends AbstractCommandTask {
         return this._commandVersion;
     }
 
-    protected Date getDateFromString(String str) {
+    protected Date getDateFromString(String str) throws JSONException {
         try {
             Date parse = new SimpleDateFormat(DATE_FORMAT).parse(str);
             if (0 == parse.getTime()) {
@@ -88,7 +88,7 @@ abstract class KiwiBaseCommandTask extends AbstractCommandTask {
         }
     }
 
-    protected Receipt getReceiptFromReceiptJson(JSONObject jSONObject) {
+    protected Receipt getReceiptFromReceiptJson(JSONObject jSONObject) throws JSONException {
         String string = jSONObject.getString(KEY_SKU);
         Item.ItemType valueOf = Item.ItemType.valueOf(jSONObject.getString(KEY_ITEM_TYPE));
         return new Receipt(string, valueOf, false, Item.ItemType.SUBSCRIPTION == valueOf ? getSubscriptionPeriodFromReceiptJson(jSONObject) : null, jSONObject.getString(KEY_TOKEN));
@@ -98,7 +98,7 @@ abstract class KiwiBaseCommandTask extends AbstractCommandTask {
         return this._requestId;
     }
 
-    protected SubscriptionPeriod getSubscriptionPeriodFromReceiptJson(JSONObject jSONObject) {
+    protected SubscriptionPeriod getSubscriptionPeriodFromReceiptJson(JSONObject jSONObject) throws JSONException {
         if (!jSONObject.has(KEY_PERIOD_DATE_START)) {
             return null;
         }

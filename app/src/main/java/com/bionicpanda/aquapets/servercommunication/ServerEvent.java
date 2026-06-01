@@ -2,7 +2,7 @@ package com.bionicpanda.aquapets.servercommunication;
 
 import android.content.Context;
 import com.facebook.widget.PlacePickerFragment;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 
 /* loaded from: classes.dex */
 public abstract class ServerEvent implements Comparable<ServerEvent> {
@@ -38,26 +38,26 @@ public abstract class ServerEvent implements Comparable<ServerEvent> {
         int parseInt = Integer.parseInt(split[0]);
         switch (parseInt) {
             case 100:
-                TapjoyPearlEvent kVar; new TapjoyPearlEvent(false);
+                TapjoyPearlEvent kVar = new TapjoyPearlEvent(false);
                 kVar.a(split);
                 return kVar;
             case HttpResponseCode.BAD_REQUEST /* 400 */:
             case HttpResponseCode.UNAUTHORIZED /* 401 */:
-                FriendRequestEvent cVar; new FriendRequestEvent();
+                FriendRequestEvent cVar = new FriendRequestEvent();
                 cVar.a(split);
                 return cVar;
             case HttpResponseCode.INTERNAL_SERVER_ERROR /* 500 */:
                 return new ServerErrorEvent();
             case 600:
-                MessageEvent dVar; new MessageEvent();
+                MessageEvent dVar = new MessageEvent();
                 dVar.a(split);
                 return dVar;
             case 700:
-                NewsEvent eVar; new NewsEvent();
+                NewsEvent eVar = new NewsEvent();
                 eVar.a(split);
                 return eVar;
             case PlacePickerFragment.DEFAULT_RADIUS_IN_METERS /* 1000 */:
-                GiftEvent hVar; new GiftEvent();
+                GiftEvent hVar = new GiftEvent();
                 hVar.a(split);
                 return hVar;
             default:

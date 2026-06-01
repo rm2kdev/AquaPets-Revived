@@ -22,6 +22,6 @@ public class e implements f {
     }
 
     public static float a(float f) {
-        return FloatMath.sin(1.5707964f * f);
+        return (float) Math.sin(1.5707964f * f);
     }
 }

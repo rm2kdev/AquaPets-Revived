@@ -52,7 +52,7 @@ public class PlayerDataSaveHelper {
             } catch (IllegalStateException e4) {
                 LogUtil.b("ERROR SAVING PLAYER DATA, ILLEGAL STATE");
             }
-        } catch (FileNotFoundException e5) {
+        } catch (Exception e5) {
             LogUtil.b("ERROR SAVING PLAYER DATA, FILE NOT FOUND");
         }
         if (a(context, "bptPd.dat") == null) {

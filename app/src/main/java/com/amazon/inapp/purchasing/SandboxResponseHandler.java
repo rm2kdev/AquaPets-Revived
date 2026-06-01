@@ -8,7 +8,6 @@ import com.amazon.inapp.purchasing.Item;
 import com.amazon.inapp.purchasing.ItemDataResponse;
 import com.amazon.inapp.purchasing.PurchaseResponse;
 import com.amazon.inapp.purchasing.PurchaseUpdatesResponse;
-import com.bionicpanda.aquapets.servercommunication.i;
 import com.tapjoy.TapjoyConstants;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -35,14 +34,14 @@ final class SandboxResponseHandler implements ResponseHandler {
         HashSet hashSet;
         ItemDataResponse.ItemDataRequestStatus itemDataRequestStatus;
         String str;
-        HashSet hashSet2;
+        HashSet hashSet2 = new HashSet();
         HashMap hashMap = null;
         ItemDataResponse.ItemDataRequestStatus itemDataRequestStatus2 = ItemDataResponse.ItemDataRequestStatus.FAILED;
         try {
             JSONObject jSONObject = new JSONObject(intent.getStringExtra("itemDataOutput"));
             String optString = jSONObject.optString("requestId");
             try {
-                itemDataRequestStatus2 = ItemDataResponse.ItemDataRequestStatus.valueOf(jSONObject.optString(i.JSON_SUCCESS_TAG));
+                itemDataRequestStatus2 = ItemDataResponse.ItemDataRequestStatus.valueOf(jSONObject.optString("status"));
                 if (itemDataRequestStatus2 != ItemDataResponse.ItemDataRequestStatus.FAILED) {
                     hashSet = new HashSet();
                     try {
@@ -104,7 +103,7 @@ final class SandboxResponseHandler implements ResponseHandler {
         String str2;
         PurchaseResponse.PurchaseRequestStatus purchaseRequestStatus;
         Exception e;
-        JSONObject jSONObject;
+        JSONObject jSONObject = new JSONObject();
         Receipt receipt = null;
         PurchaseResponse.PurchaseRequestStatus purchaseRequestStatus2 = PurchaseResponse.PurchaseRequestStatus.FAILED;
         try {
@@ -149,8 +148,8 @@ final class SandboxResponseHandler implements ResponseHandler {
         boolean z;
         String str;
         String str2;
-        String str3;
-        HashSet hashSet3;
+        String str3 = "";
+        HashSet hashSet3 = new HashSet();
         String str4 = null;
         HashSet hashSet4 = null;
         PurchaseUpdatesResponse.PurchaseUpdatesRequestStatus purchaseUpdatesRequestStatus = PurchaseUpdatesResponse.PurchaseUpdatesRequestStatus.FAILED;
@@ -158,7 +157,7 @@ final class SandboxResponseHandler implements ResponseHandler {
             JSONObject jSONObject = new JSONObject(intent.getStringExtra("purchaseUpdatesOutput"));
             String optString = jSONObject.optString("requestId");
             try {
-                purchaseUpdatesRequestStatus = PurchaseUpdatesResponse.PurchaseUpdatesRequestStatus.valueOf(jSONObject.optString(i.JSON_SUCCESS_TAG));
+                purchaseUpdatesRequestStatus = PurchaseUpdatesResponse.PurchaseUpdatesRequestStatus.valueOf(jSONObject.optString("status"));
                 String optString2 = jSONObject.optString("offset");
                 try {
                     z = jSONObject.optBoolean("isMore");
@@ -255,7 +254,7 @@ final class SandboxResponseHandler implements ResponseHandler {
         return new PurchaseUpdatesResponse(str4, str, purchaseUpdatesRequestStatus, hashSet2, hashSet, Offset.fromString(str3), z);
     }
 
-    private Receipt getReceipt(JSONObject jSONObject) {
+    private Receipt getReceipt(JSONObject jSONObject) throws java.text.ParseException {
         SubscriptionPeriod subscriptionPeriod;
         Date date = null;
         String optString = jSONObject.optString("sku");
@@ -281,13 +280,13 @@ final class SandboxResponseHandler implements ResponseHandler {
         GetUserIdResponse.GetUserIdRequestStatus getUserIdRequestStatus;
         String str2;
         GetUserIdResponse.GetUserIdRequestStatus getUserIdRequestStatus2;
-        JSONObject jSONObject;
+        JSONObject jSONObject = new JSONObject();
         GetUserIdResponse.GetUserIdRequestStatus getUserIdRequestStatus3 = GetUserIdResponse.GetUserIdRequestStatus.FAILED;
         try {
             jSONObject = new JSONObject(intent.getStringExtra("userOutput"));
             str = jSONObject.optString("requestId");
             try {
-                getUserIdRequestStatus = GetUserIdResponse.GetUserIdRequestStatus.valueOf(jSONObject.optString(i.JSON_SUCCESS_TAG));
+                getUserIdRequestStatus = GetUserIdResponse.GetUserIdRequestStatus.valueOf(jSONObject.optString("status"));
             } catch (Exception e2) {
                 getUserIdRequestStatus = getUserIdRequestStatus3;
                 e = e2;

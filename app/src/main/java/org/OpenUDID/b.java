@@ -9,7 +9,7 @@ class b implements Comparator {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ a f587a;
 
-    private b(a aVar) {
+    b(a aVar) {
         this.f587a = aVar;
     }
 

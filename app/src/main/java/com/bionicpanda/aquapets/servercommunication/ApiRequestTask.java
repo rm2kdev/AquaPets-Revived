@@ -32,7 +32,10 @@ import org.apache.http.message.BasicNameValuePair;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import twitter4j.internal.http.HttpResponseCode;
+import com.bionicpanda.aquapets.utilities.HttpResponseCode;
+import com.bionicpanda.aquapets.stubs.SocialUnavailableHelper;
+import android.os.Handler;
+import android.os.Looper;
 
 /* loaded from: classes.dex */
 public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
@@ -88,6 +91,18 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
 
     @Override // android.os.AsyncTask
     protected Object doInBackground(Object... objArr) {
+        if (!SocialUnavailableHelper.CLOUD_API_ENABLED) {
+            final BPApplication app = this.b != null ? this.b.get() : null;
+            if (app != null) {
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
+                    public void run() {
+                        SocialUnavailableHelper.showCloudSaveUnavailable(app);
+                    }
+                });
+            }
+            return null;
+        }
         String str;
         String a2;
         try {

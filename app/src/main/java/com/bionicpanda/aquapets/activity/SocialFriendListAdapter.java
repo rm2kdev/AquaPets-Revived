@@ -76,7 +76,7 @@ class SocialFriendListAdapter extends BaseAdapter implements View.OnClickListene
             BPApplication bPApplication = (BPApplication) socialActivity.getApplication();
             adVar3 = SocialActivity.aw;
             com.bionicpanda.aquapets.servercommunication.ApiClient.b(bPApplication, socialActivity, adVar3.a(), !f);
-            ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view.getParent()).a(socialActivity.getApplicationContext(), ScreenshotHelper ? false : true);
+            ((com.bionicpanda.aquapets.widgets.FriendRowWidget) view.getParent()).a(socialActivity.getApplicationContext(), !f);
             return;
         }
         if (view.getId() == 8000) {

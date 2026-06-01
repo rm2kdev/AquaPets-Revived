@@ -53,7 +53,7 @@ public abstract class c extends org.anddev.andengine.d.a implements a {
         }
     }
 
-    protected void finalize() {
+    protected void finalize() throws Throwable {
         super.finalize();
         org.anddev.andengine.f.e.c u = u();
         if (u.a()) {

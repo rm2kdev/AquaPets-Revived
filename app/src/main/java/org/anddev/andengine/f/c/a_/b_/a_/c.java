@@ -4,8 +4,8 @@ package org.anddev.andengine.f.c.a_.b_.a_;
 public class c {
 
     /* renamed from: a, reason: collision with root package name */
-    private final int f627a;
-    private final int b;
+    final int f627a;
+    final int b;
     private final int c;
     private final int d;
 

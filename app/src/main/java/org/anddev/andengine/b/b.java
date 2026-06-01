@@ -10,7 +10,7 @@ public class b extends c {
 
     public static boolean a(org.anddev.andengine.d.d.b bVar, float f, float f2) {
         a(bVar, f591a);
-        return c.a(f591a, 8, f, f2);
+        return org.anddev.andengine.b.c.a(f591a, 8, f, f2);
     }
 
     public static void a(org.anddev.andengine.d.d.b bVar, float[] fArr) {

@@ -14,7 +14,7 @@ class NotificationApiCallback implements ApiResponseCallback {
     /* renamed from: a, reason: collision with root package name */
     private WeakReference<Context> f349a;
 
-    private NotificationApiCallback() {
+    NotificationApiCallback() {
     }
 
     public void a(Context context) {

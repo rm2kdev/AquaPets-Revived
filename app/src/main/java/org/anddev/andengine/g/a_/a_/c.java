@@ -22,6 +22,6 @@ public class c implements f {
     }
 
     public static float a(float f) {
-        return (-FloatMath.cos(1.5707964f * f)) + 1.0f;
+        return (-(float) Math.cos(1.5707964f * f)) + 1.0f;
     }
 }

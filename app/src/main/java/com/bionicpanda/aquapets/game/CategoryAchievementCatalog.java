@@ -26,8 +26,8 @@ public class CategoryAchievementCatalog {
     }
 
     public void loadFromResources(Resources resources) {
-        String str;
-        CategoryAchievementDefinition category;
+        String str = PlayerData.csf;
+        CategoryAchievementDefinition category = null;
         this.categoriesById = new HashMap<>();
         XmlResourceParser xml = resources.getXml(R.xml.fishcategorylist);
         try {
@@ -98,18 +98,13 @@ public class CategoryAchievementCatalog {
                         category = currentCategory;
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
+                        str = str2;
+                        category = currentCategory;
                     }
-                    String str3 = str;
-                    eventType = xml.next();
                     currentCategory = category;
-                    str2 = str3;
+                    str2 = str;
                 }
-                str = str2;
-                category = currentCategory;
-                String str32 = str;
                 eventType = xml.next();
-                currentCategory = category;
-                str2 = str32;
             }
             if (currentCategory != null) {
                 this.categoriesById.put(currentCategory.id, currentCategory);

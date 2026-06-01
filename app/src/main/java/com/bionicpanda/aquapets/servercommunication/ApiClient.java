@@ -9,6 +9,7 @@ import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.view.Display;
 import android.view.WindowManager;
+import com.bionicpanda.aquapets.game.FriendList;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.FriendList;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -325,12 +326,12 @@ public class ApiClient {
                 PlayerData b2 = BPApplication.b();
                 String str2 = b2.getClaimableEventRegistry().get(str);
                 if (!StringUtil.a(str2)) {
-                    FriendRequestEvent cVar; new FriendRequestEvent();
+                    FriendRequestEvent cVar = new FriendRequestEvent();
                     cVar.a(str2.split("\\|"));
-                    ae.a(cVar.e);
+                    FriendList.a(cVar.e);
                     b2.removeClaimableFromRegistry(str);
                     ((BPApplication) bPApplication.getApplicationContext()).b(b2);
-                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Friends", ae.b());
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Friends", FriendList.b());
                 }
             }
 
@@ -339,7 +340,7 @@ public class ApiClient {
                 PlayerData b2 = BPApplication.b();
                 String str2 = b2.getClaimableEventRegistry().get(str);
                 if (!StringUtil.a(str2)) {
-                    FriendRequestEvent cVar; new FriendRequestEvent();
+                    FriendRequestEvent cVar = new FriendRequestEvent();
                     cVar.a(str2.split("\\|"));
                     cVar.f = false;
                     b2.addClaimableToRegistry(cVar);
@@ -406,7 +407,7 @@ public class ApiClient {
 
     public static void a(Context context, String str, String str2, String str3, String str4) {
         String str5;
-        final String str6;
+        String str6;
         final ArrayList arrayList = new ArrayList();
         ContentResolver contentResolver = context.getContentResolver();
         TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");

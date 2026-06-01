@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Aqua Pets</string>
+    <string name="social_unavailable_message">Social / cloud save unavailable in this build.</string>
+    <string name="cloud_save_unavailable_message">Cloud save and account linking are unavailable in this build. Progress is stored locally on your device.</string>
     <string name="com_facebook_dialogloginactivity_ok_button">OK</string>
     <string name="com_facebook_loginview_log_out_button">Log Out</string>
     <string name="com_facebook_loginview_log_in_button">Log In</string>

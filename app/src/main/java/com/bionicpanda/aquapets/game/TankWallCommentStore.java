@@ -25,42 +25,30 @@ public class TankWallCommentStore {
     }
 
     public static boolean a(String str) {
-        boolean z;
-        Exception e;
-        JSONObject jSONObject;
-        boolean z2;
+        boolean z = false;
         if (f283a == null || f283a.size() == 0) {
             f283a = new ArrayList<>();
         }
         try {
             JSONArray jSONArray = new JSONArray(str);
-            int i = 0;
-            z = false;
-            while (i < jSONArray.length()) {
+            for (int i = 0; i < jSONArray.length(); i++) {
                 try {
-                    jSONObject = jSONArray.getJSONObject(i);
+                    JSONObject jSONObject = jSONArray.getJSONObject(i);
                     String string = jSONObject.getString(PropertyConfiguration.USER);
-                    z2 = (string == null || !string.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.d())) ? z : true;
-                } catch (Exception e2) {
-                    e = e2;
-                }
-                try {
+                    boolean z2 = (string == null || !string.equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.SessionState.d())) ? z : true;
                     TankWallComment comment = new TankWallComment(jSONObject.getString("uuid"), Long.valueOf(jSONObject.getLong(TapjoyConstants.TJC_TIMESTAMP) * 1000), jSONObject.getString(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_BODY_TAG), jSONObject.getString("commenter"), jSONObject.getString("icon"));
                     if (!f283a.contains(comment)) {
                         f283a.add(comment);
                     }
-                    i++;
                     z = z2;
-                } catch (Exception e3) {
-                    e = e3;
-                    z = z2;
-                    e.printStackTrace();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
                     return z;
                 }
             }
         } catch (Exception e4) {
-            z = false;
-            e = e4;
+            e4.printStackTrace();
+            return false;
         }
         return z;
     }

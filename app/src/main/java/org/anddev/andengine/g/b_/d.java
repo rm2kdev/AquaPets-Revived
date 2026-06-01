@@ -31,7 +31,7 @@ public abstract class d<T extends c> implements org.anddev.andengine.c.b_.a {
                 for (int i = 0; i < size; i++) {
                     T t = arrayList.get(i);
                     a(t);
-                    bVar.c((b<T>) t);
+                    bVar.c(t);
                 }
                 arrayList.clear();
             }

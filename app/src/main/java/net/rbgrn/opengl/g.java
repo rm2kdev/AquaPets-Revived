@@ -43,7 +43,7 @@ class g extends Thread {
         setName("GLThread " + getId());
         try {
             e();
-        } catch (InterruptedException e) {
+        } catch (Exception e) {
         } finally {
             this.c.a(this);
         }

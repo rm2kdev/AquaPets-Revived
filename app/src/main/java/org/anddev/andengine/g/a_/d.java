@@ -19,7 +19,7 @@ public abstract class d<T> extends b<T> {
 
     @Override // org.anddev.andengine.g.a_.b
     protected void a(T t) {
-        a((d<T>) t, this.e);
+        a(t, this.e);
     }
 
     @Override // org.anddev.andengine.g.a_.b

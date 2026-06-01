@@ -4,12 +4,6 @@ import org.anddev.andengine.g.b_.c;
 
 /* loaded from: classes.dex */
 public abstract class b<T extends c> extends a<T> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.anddev.andengine.g.b_.a
-    public synchronized /* bridge */ /* synthetic */ void c(Object obj) {
-        c((b<T>) obj);
-    }
-
     /* JADX INFO: Access modifiers changed from: protected */
     /* JADX WARN: Multi-variable type inference failed */
     @Override // org.anddev.andengine.g.b_.a
@@ -46,7 +40,7 @@ public abstract class b<T extends c> extends a<T> {
         if (t.b()) {
             throw new IllegalArgumentException("PoolItem already recycled!");
         }
-        super.c((b<T>) t);
+        super.c(t);
     }
 
     public synchronized boolean d(T t) {

@@ -45,8 +45,12 @@ public class j implements g {
     public void a(GL10 gl10) {
         try {
             this.f645a.a(gl10);
-        } catch (InterruptedException e) {
-            org.anddev.andengine.g.c.c("GLThread interrupted!", e);
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                org.anddev.andengine.g.c.c("GLThread interrupted!", e);
+            } else {
+                throw new RuntimeException(e);
+            }
         }
     }
 }

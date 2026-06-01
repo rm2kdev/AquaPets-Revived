@@ -157,12 +157,12 @@ class SocialInviteContactAdapter extends BaseAdapter implements View.OnClickList
             if (oVar5.d() != null) {
                 oVar6 = SocialActivity.az;
                 String d = oVar6.d();
-                arrayList = SocialActivity.ah;
+                arrayList = SocialActivity.aC;
                 if (arrayList.contains(d)) {
-                    arrayList3 = SocialActivity.ah;
+                    arrayList3 = SocialActivity.aC;
                     arrayList3.remove(d);
                 } else {
-                    arrayList2 = SocialActivity.ah;
+                    arrayList2 = SocialActivity.aC;
                     arrayList2.add(d);
                 }
             }
