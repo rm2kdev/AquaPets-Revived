@@ -36,7 +36,7 @@ public class FishSprite extends TiledAnimatedSprite {
     public ArrayList<String> acceptedFoodIds;
 
     public FishSprite(float f, float f2, org.anddev.andengine.f.c.d_.c cVar, float f3, float f4, float f5, boolean z, float f6, float f7, float f8, float f9, float f10, boolean z2, int i, String str, boolean z3, ArrayList<String> arrayList) {
-        super(f, f2, cVar, f3, f8 / 2.0f, z2);
+        super(f, f2, fishingMinigameVar, f3, f8 / 2.0f, z2);
         this.swimSpeed = (1.0f + ((f3 - 1.0f) * 0.25f)) * f4;
         this.verticalZonePreference = f5;
         this.prefersUpperZone = z;

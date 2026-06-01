@@ -41,8 +41,9 @@ public class TextProgressBar extends ProgressBar {
     @Override // android.widget.ProgressBar, android.view.View
     protected synchronized void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        this.textPaint.getTextBounds(this.text, 0, this.text.length(), new Rect());
-        canvas.drawText(this.text, (getWidth() / 2) - r0.centerX(), (getHeight() / 2) - r0.centerY(), this.textPaint);
+        Rect textBounds = new Rect();
+        this.textPaint.getTextBounds(this.text, 0, this.text.length(), textBounds);
+        canvas.drawText(this.text, (getWidth() / 2) - textBounds.centerX(), (getHeight() / 2) - textBounds.centerY(), this.textPaint);
     }
 
     public synchronized void setText(String str) {

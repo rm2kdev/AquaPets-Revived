@@ -41,6 +41,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     }
 
     private static final Random l = new Random();
+    private boolean pendingTankReload;
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.activity.BaseGameActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
@@ -52,14 +53,14 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     public void a() {
         com.bionicpanda.aquapets.game.FishFoodItem foodItem;
         super.a();
-        TankBackgroundDefinition a2 = this.d.s().a(c.getCurrentTankBackground());
+        TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(c.getCurrentTankBackground());
         if (a2 == null) {
-            TankBackgroundCatalog s = this.d.s();
+            TankBackgroundCatalog s = this.application.getTankBackgroundCatalog();
             PlayerData playerData = c;
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
         }
         if (c.getCurrentFood() != null) {
-            foodItem = this.d.u().a(c.getCurrentFood());
+            foodItem = this.application.u().getFood(c.getCurrentFood());
         } else {
             foodItem = null;
         }
@@ -88,18 +89,18 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         long now = System.currentTimeMillis();
         Date today = new Date(now);
         Date previous = new Date(c.lastLocalFeedCheckTime);
-        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous + ",lastServerCheckTime = " + new Date(this.d.q));
-        if (this.d != null && now - this.d.q > 3600000L && isFeedCheckDue(today, previous)) {
+        com.bionicpanda.aquapets.utilities.LogUtil.c("CHECKING LOCAL, today = " + today + ", previous = " + previous + ",lastServerCheckTime = " + new Date(this.application.lastServerCheckTimeMs));
+        if (this.application != null && now - this.application.lastServerCheckTimeMs > 3600000L && isFeedCheckDue(today, previous)) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("GETTING HERE");
             d("bpapi_success_get_time_check");
         }
-        if (this.e && c.tankChanged) {
+        if (this.pendingTankReload && c.tankChanged) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("RELOAD TANK ABCDFEGH", new Object[0]);
             System.gc();
             a();
             this.i.b(b());
             c();
-            this.e = true;
+            this.pendingTankReload = false;
         }
     }
 
@@ -124,7 +125,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("GameCanvasActivity: onNetworkSuccess: %s", str));
         switch (i) {
             case 20000:
-                this.d.q = System.currentTimeMillis();
+                this.application.lastServerCheckTimeMs = System.currentTimeMillis();
                 if (str.equals("bpapi_success_get_time_check")) {
                     try {
                         a(((long) jSONObject.getDouble(TapjoyConstants.TJC_TIMESTAMP)) * 1000);
@@ -170,7 +171,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             if (currentTimeMillis - j > 1800000) {
                 com.bionicpanda.aquapets.utilities.LogUtil.c("CAUGHT CHEATING, UPDATING LOCAL TIME SO WE DON'T CHECK SERVERS");
                 c.lastLocalFeedCheckTime = currentTimeMillis;
-                c(this.d.getResources().getString(R.string.time_inconsistency_detected));
+                c(getResources().getString(R.string.time_inconsistency_detected));
                 return;
             } else {
                 if (c.lastLocalFeedCheckTime == 0) {
@@ -188,7 +189,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             c.markGlowingFish();
             int i2 = -1;
             String str = null;
-            HashMap<String, com.bionicpanda.aquapets.game.FishFoodItem> a2 = this.d.u().a();
+            HashMap<String, com.bionicpanda.aquapets.game.FishFoodItem> a2 = this.application.u().getFood();
             for (String str2 : c.getFoodLastFed()) {
                 com.bionicpanda.aquapets.game.FishFoodItem foodItem = a2.get(str2);
                 if (foodItem.c > i2) {
@@ -208,7 +209,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
                 }
             }
             c.tankChanged = true;
-            this.e = true;
+            this.pendingTankReload = true;
             c.wallpaperChanged = true;
             onResume();
         }
@@ -226,7 +227,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
 
     @Override // com.bionicpanda.aquapets.utilities.GameCanvasListener
     public void f() {
-        c(this.d.getResources().getString(R.string.set_wallpaper_message));
+        c(getResources().getString(R.string.set_wallpaper_message));
         Intent intent = new Intent();
         intent.setAction("android.service.wallpaper.LIVE_WALLPAPER_CHOOSER");
         startActivityForResult(intent.addFlags(65536), 1);

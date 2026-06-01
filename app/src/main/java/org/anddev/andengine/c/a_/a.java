@@ -181,7 +181,7 @@ public class a implements org.anddev.andengine.c.b_.a {
         if (f != 0.0f) {
             f593a[0] = aVar.b();
             f593a[1] = aVar.c();
-            f.a(f593a, f, h(), i());
+            org.anddev.andengine.g.f.a(f593a, f, h(), i());
             aVar.a(f593a[0], f593a[1]);
         }
     }
@@ -191,7 +191,7 @@ public class a implements org.anddev.andengine.c.b_.a {
         if (f != 0.0f) {
             f593a[0] = aVar.b();
             f593a[1] = aVar.c();
-            f.b(f593a, f, h(), i());
+            org.anddev.andengine.g.f.b(f593a, f, h(), i());
             aVar.a(f593a[0], f593a[1]);
         }
     }
@@ -201,7 +201,7 @@ public class a implements org.anddev.andengine.c.b_.a {
         if (f != 0.0f) {
             f593a[0] = aVar.b();
             f593a[1] = aVar.c();
-            f.a(f593a, f, (this.i - this.h) * 0.5f, (this.k - this.j) * 0.5f);
+            org.anddev.andengine.g.f.a(f593a, f, (this.i - this.h) * 0.5f, (this.k - this.j) * 0.5f);
             aVar.a(f593a[0], f593a[1]);
         }
     }
@@ -211,7 +211,7 @@ public class a implements org.anddev.andengine.c.b_.a {
         if (f != 0.0f) {
             f593a[0] = aVar.b();
             f593a[1] = aVar.c();
-            f.b(f593a, f, (this.i - this.h) * 0.5f, (this.k - this.j) * 0.5f);
+            org.anddev.andengine.g.f.b(f593a, f, (this.i - this.h) * 0.5f, (this.k - this.j) * 0.5f);
             aVar.a(f593a[0], f593a[1]);
         }
     }
@@ -229,7 +229,7 @@ public class a implements org.anddev.andengine.c.b_.a {
         } else {
             f593a[0] = aVar.b();
             f593a[1] = aVar.c();
-            f.a(f593a, f3, i / 2, i2 / 2);
+            org.anddev.andengine.g.f.a(f593a, f3, i / 2, i2 / 2);
             f = f593a[0] / i;
             f2 = f593a[1] / i2;
         }

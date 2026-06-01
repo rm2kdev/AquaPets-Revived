@@ -27,15 +27,15 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
     }
 
     @Override // org.anddev.andengine.d.c.a_.b, org.anddev.andengine.f.a
-    public void a(GL10 gl10, org.anddev.andengine.c.a_.a engine) {
-        super.a(gl10, aVar);
+    public void a(GL10 gl10, org.anddev.andengine.c.a_.a camera) {
+        super.a(gl10, camera);
         float f = this.f275a;
         ArrayList<ParallaxLayer> arrayList = this.b;
         int i = 0;
         while (true) {
             int i2 = i;
             if (i2 < this.c) {
-                arrayList.get(i2).a(gl10, f, aVar, this.d, this.e, this.f);
+                arrayList.get(i2).a(gl10, f, camera, this.d, this.e, this.f);
                 i = i2 + 1;
             } else {
                 return;
@@ -44,7 +44,7 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
     }
 
     public void a(ParallaxLayer parallaxLayerVar) {
-        this.b.add(auVar);
+        this.b.add(parallaxLayerVar);
         this.c++;
     }
 }

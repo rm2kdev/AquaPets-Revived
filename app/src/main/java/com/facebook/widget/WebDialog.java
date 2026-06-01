@@ -278,7 +278,7 @@ public class WebDialog extends Dialog {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public class BuilderBase<CONCRETE extends BuilderBase<?>> {
+    public static class BuilderBase<CONCRETE extends BuilderBase<?>> {
         private String action;
         private String applicationId;
         private Context context;
@@ -305,13 +305,13 @@ public class WebDialog extends Dialog {
         /* JADX WARN: Multi-variable type inference failed */
         public CONCRETE setTheme(int i) {
             this.theme = i;
-            return this;
+            return (CONCRETE) this;
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         public CONCRETE setOnCompleteListener(OnCompleteListener onCompleteListener) {
             this.listener = onCompleteListener;
-            return this;
+            return (CONCRETE) this;
         }
 
         public WebDialog build() {
@@ -358,7 +358,7 @@ public class WebDialog extends Dialog {
         }
     }
 
-    public class Builder extends BuilderBase<Builder> {
+    public static class Builder extends BuilderBase<Builder> {
         @Override // com.facebook.widget.WebDialog.BuilderBase
         public /* bridge */ /* synthetic */ WebDialog build() {
             return super.build();
@@ -373,7 +373,7 @@ public class WebDialog extends Dialog {
         }
     }
 
-    public class FeedDialogBuilder extends BuilderBase<FeedDialogBuilder> {
+    public static class FeedDialogBuilder extends BuilderBase<FeedDialogBuilder> {
         private static final String CAPTION_PARAM = "caption";
         private static final String DESCRIPTION_PARAM = "description";
         private static final String FEED_DIALOG = "feed";

@@ -63,9 +63,9 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         this.n = false;
         super.a();
         this.n = this.tankSceneController.loadFishIntoTank(this.m.getFishInTank());
-        com.bionicpanda.aquapets.game.TankBackgroundDefinition a2 = this.d.s().a(this.m.getBackground());
+        com.bionicpanda.aquapets.game.TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(this.m.getBackground());
         if (a2 == null) {
-            TankBackgroundCatalog s = this.d.s();
+            TankBackgroundCatalog s = this.application.getTankBackgroundCatalog();
             PlayerData playerData = c;
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
             this.n = true;
@@ -114,7 +114,6 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                     cVar.b(getResources().getString(R.string.unknown_items_detected_title)).a(getResources().getString(R.string.unknown_items_detected_body)).a(getResources().getDrawable(R.drawable.icon)).a(getResources().getString(R.string.unknown_items_positive_button), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.FriendTankActivity.2
                         @Override // android.content.DialogInterface.OnClickListener
                         public void onClick(DialogInterface dialogInterface, int i2) {
-                            FriendTankActivity.b.a(5);
                             com.bionicpanda.aquapets.utilities.LogUtil.c("GOING TO MARKET");
                             FriendTankActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://market.android.com/details?id=com.bionicpanda.aquapets")));
                             dialogInterface.dismiss();
@@ -197,7 +196,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
                     } else {
                         getIntent();
                         finish();
-                        Intent intent = new Intent(this.d, (Class<?>) FriendTankActivity.class);
+                        Intent intent = new Intent(this, (Class<?>) FriendTankActivity.class);
                         intent.putExtra("friendName", str2);
                         intent.putExtra("tankData", str3);
                         intent.putExtra("isRandom", true);
@@ -228,14 +227,14 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
 
     @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void e() {
-        com.bionicpanda.aquapets.servercommunication.ApiClient.e(this.d, this);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.e(this.application, this);
     }
 
     @Override // com.bionicpanda.aquapets.utilities.FriendTankSceneListener
     public void f() {
         ArrayList arrayList = new ArrayList();
         arrayList.add(this.l);
-        com.bionicpanda.aquapets.servercommunication.ApiClient.a(this.d, this, "username", (ArrayList<String>) arrayList);
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a(this.application, this, "username", (ArrayList<String>) arrayList);
         getIntent().putExtra("invited", true);
         this.tankSceneController.hideOffscreenHudButtons();
     }

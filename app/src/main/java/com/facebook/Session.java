@@ -491,14 +491,9 @@ public class Session implements Serializable {
         if (!tryLoginActivity) {
             synchronized (this.lock) {
                 SessionState sessionState = this.state;
-                switch (AnonymousClass4.$SwitchMap$com$facebook$SessionState[this.state.ordinal()]) {
-                    case R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
-                    case 7:
-                        break;
-                    default:
-                        this.state = SessionState.CLOSED_LOGIN_FAILED;
-                        postStateChange(sessionState, this.state, new FacebookException("Log in attempt failed."));
-                        break;
+                if (this.state != SessionState.CLOSED_LOGIN_FAILED && this.state != SessionState.CLOSED) {
+                    this.state = SessionState.CLOSED_LOGIN_FAILED;
+                    postStateChange(sessionState, this.state, new FacebookException("Log in attempt failed."));
                 }
             }
         }
@@ -904,7 +899,7 @@ public class Session implements Serializable {
         return obj.equals(obj2);
     }
 
-    public final class Builder {
+    public static final class Builder {
         private String applicationId;
         private final Context context;
         private TokenCachingStrategy tokenCachingStrategy;
@@ -972,7 +967,7 @@ public class Session implements Serializable {
         }
     }
 
-    public class AuthorizationRequest implements Serializable {
+    public static class AuthorizationRequest implements Serializable {
         private static final long serialVersionUID = 1;
         private String applicationId;
         private SessionDefaultAudience defaultAudience;
@@ -1133,12 +1128,12 @@ public class Session implements Serializable {
             return new AuthorizationClient.AuthorizationRequest(this.loginBehavior, this.requestCode, this.isLegacy, this.permissions, this.defaultAudience, this.applicationId, this.validateSameFbidAsToken, new AuthorizationClient.StartActivityDelegate() { // from class: com.facebook.Session.AuthorizationRequest.4
                 @Override // com.facebook.AuthorizationClient.StartActivityDelegate
                 public void startActivityForResult(Intent intent, int i) {
-                    AuthorizationRequest.this.startActivityDelegate.startActivityForResult(intent, i);
+                    Session.AuthorizationRequest.this.startActivityDelegate.startActivityForResult(intent, i);
                 }
 
                 @Override // com.facebook.AuthorizationClient.StartActivityDelegate
                 public Activity getActivityContext() {
-                    return AuthorizationRequest.this.startActivityDelegate.getActivityContext();
+                    return Session.AuthorizationRequest.this.startActivityDelegate.getActivityContext();
                 }
             });
         }

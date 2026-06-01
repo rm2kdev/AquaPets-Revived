@@ -13,34 +13,34 @@ public class FoodPelletProjectile extends TiledAnimatedSprite {
     private float e;
 
     public FoodPelletProjectile(float f, float f2, float f3, org.anddev.andengine.f.c.d_.c fishingMinigameVar, float f4, float f5, boolean z) {
-        super(f, f2, cVar, f4, f5, z);
+        super(f, f2, fishingMinigameVar, f4, f5, z);
         this.f328a = new org.anddev.andengine.d.a_.e() { // from class: com.bionicpanda.aquapets.game.FoodPelletProjectile.1
             @Override // org.anddev.andengine.g.a_.f
-            public void a(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b playerAchievementCatalogVar) {
                 FoodPelletProjectile.this.a_(-100.0f, -100.0f);
                 FoodPelletProjectile.this.setActive(false);
             }
 
             @Override // org.anddev.andengine.g.a_.f
-            public void b(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b playerAchievementCatalogVar) {
             }
         };
         this.b = new org.anddev.andengine.d.a_.e() { // from class: com.bionicpanda.aquapets.game.FoodPelletProjectile.2
             @Override // org.anddev.andengine.g.a_.f
-            public void a(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void a(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b playerAchievementCatalogVar) {
                 FoodPelletProjectile.this.a(new org.anddev.andengine.d.a_.f(FoodPelletProjectile.this.e, FoodPelletProjectile.this.i(), FoodPelletProjectile.this.i(), FoodPelletProjectile.this.j(), FoodPelletProjectile.this.j(), FoodPelletProjectile.this.f328a, org.anddev.andengine.g.a_.a_.a.a()));
             }
 
             @Override // org.anddev.andengine.g.a_.f
-            public void b(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.PlayerAchievementCatalog playerAchievementCatalogVar) {
+            public void b(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b playerAchievementCatalogVar) {
             }
         };
         this.d = f3;
     }
 
     public void setPosition(float f, float f2) {
-        this.J = f;
-        this.K = f2;
+        this.parallaxOffsetX = f;
+        a_(f, f2);
     }
 
     public boolean isActive() {
@@ -54,7 +54,7 @@ public class FoodPelletProjectile extends TiledAnimatedSprite {
     public void drop(float f) {
         setActive(true);
         float j = ((this.d - j()) - v()) / 10.0f;
-        if (BaitDefinition < f) {
+        if (f < f) {
             this.e = f - j;
             k();
             Random random = new Random();

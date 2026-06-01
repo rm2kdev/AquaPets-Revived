@@ -23,7 +23,8 @@ ASSETS_OUT = ROOT / "app/src/main/assets"
 
 def extract_drawables(zf: zipfile.ZipFile, dry_run: bool) -> dict[str, int]:
     counts: dict[str, int] = {}
-    for name in zf.namelist():
+    apk_names = set(zf.namelist())
+    for name in sorted(apk_names):
         if not name.startswith("res/drawable") or not name.endswith(".png"):
             continue
         # res/drawable-hdpi/foo.png -> drawable-hdpi-v4/foo.png when -v4 folder exists
@@ -33,6 +34,12 @@ def extract_drawables(zf: zipfile.ZipFile, dry_run: bool) -> dict[str, int]:
             v4_folder = parts[0] + "-v4"
             if (RES_OUT / v4_folder).is_dir():
                 rel = v4_folder + "/" + parts[1]
+        # foo.png and foo.9.png share one resource name; prefer the nine-patch entry.
+        if rel.endswith(".png") and not rel.endswith(".9.png"):
+            nine_rel = rel[:-4] + ".9.png"
+            apk_nine = "res/" + nine_rel
+            if apk_nine in apk_names:
+                continue
         dest = RES_OUT / rel
         counts[dest.parent.name] = counts.get(dest.parent.name, 0) + 1
         if dry_run:

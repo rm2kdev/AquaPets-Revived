@@ -13,8 +13,8 @@ import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
-import com.bionicpanda.aquapets.game.AchievementGiftAdapter;
-import com.bionicpanda.aquapets.game.FishAchievementFishAdapter;
+import com.bionicpanda.aquapets.activity.AchievementGiftAdapter;
+import com.bionicpanda.aquapets.activity.FishAchievementFishAdapter;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -169,7 +169,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private void i() {
         this.v = BPApplication.b();
         com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE FISHOPEDIA", new Object[0]);
-        HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().getFish();
+        HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().getAllFish();
         b = a2;
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishDefinition>> it = a2.entrySet().iterator();
         J = new ArrayList<>();
@@ -310,7 +310,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             while (it.hasNext()) {
                 E.add(it.next().getValue());
             }
-            b = ((BPApplication) getApplication()).m().getFish();
+            b = ((BPApplication) getApplication()).m().getAllFish();
             Collections.sort(E);
             this.G = new CategoryFishAchievementAdapter(getApplicationContext());
             this.s.setVisibility(8);
@@ -468,7 +468,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     @Override // android.widget.AdapterView.OnItemLongClickListener
     public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (y) {
-            com.bionicpanda.aquapets.utilities.LogUtil.a("LONG CLICKED " + view + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a.b, new Object[0]);
+            com.bionicpanda.aquapets.utilities.LogUtil.a("LONG CLICKED " + view + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a.name, new Object[0]);
             BPApplication.f = ((com.bionicpanda.aquapets.widgets.FishopediaRowWidget) view).f383a;
             if (this.v.isFishUnlocked(BPApplication.f.id)) {
                 a(2);
@@ -488,7 +488,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             return;
         }
         if (z) {
-            f69a = ((com.bionicpanda.aquapets.widgets.CategoryRowWidget) view).f382a;
+            f69a = ((com.bionicpanda.aquapets.widgets.CategoryRowWidget) view).categoryAchievement;
             b();
         } else if (A) {
             BPApplication.f = ((com.bionicpanda.aquapets.widgets.CategoryFishRowWidget) view).f381a;
@@ -505,13 +505,13 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     protected void c() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().getFish(getResources());
+            ((BPApplication) getApplication()).m().loadFromResources(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
             ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).u().a(getResources());
+            ((BPApplication) getApplication()).u().loadFromResources(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }

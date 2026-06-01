@@ -164,8 +164,8 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 - **Third-party strategy:** **hybrid Option B + stubs** — bundled `android.support.v4` kept (Facebook imports obfuscated `android.support.v4.a.*`; Maven jar resolves to AndroidX). Prune Flurry/Jackson/`com/google/ads`; stub OAuth/Amazon/IAB as needed.
 - **AndEngine:** MUST compile — `_` subpackage clash fix + ongoing JADX corruption in `BaseGameActivity`, `g/k.java`, `c/a_/a.java` (float/boolean dereference).
 - **Gradle:** AGP 8.7.2, HttpClient deps, `packaging { excludes META-INF/DEPENDENCIES }`.
-- **assembleDebug (2026-06-01):** **BUILD FAILED** — javac cap **100 errors** (~81 bionicpanda+AndEngine, ~14 Facebook/third-party). Prior GMM/Facebook/support-v4 cap errors cleared; new surface: `TankSceneController`/`BaseGameCanvas` field corruption, `FishAchievementActivity` residual, AndEngine `BaseGameActivity`, Facebook `Session.AuthorizationRequest` nesting.
-- **Scripts added:** `chunk17_fix_stale_refs.py`, `chunk17_fix_game_corruption.py`, `chunk17_fix_andengine_clashes.py`, `chunk17_fix_gson_packages.py`, `chunk17_prune_third_party.py`, `chunk17_fix_flurry_corruption_refs.py`, `chunk17_fix_support_v4.py`, `chunk17_fix_support_v4_corruption.py`, `chunk17_fix_compile_blockers.py`, `chunk17_fix_compile_batch2.py`–`batch5.py`.
+- **assembleDebug (2026-06-01 batch 6–7):** **resource merge passes** (nine-patch demotion + duplicate PNG dedupe); javac cap **100 errors** (~83 bionicpanda, ~16 AndEngine, 0 Facebook in cap). Fixed: TSC `R` field shadow, HUD labels, touch-feed food fields, `GameCanvasActivity`/`GiftingActivity` `R`/`d` shadows, sprite `cVar`/`PlayerAchievementCatalog`, `ParallaxScroller`/`FloatMath`, Facebook `FeedDialogBuilder` static + `WebDialog.setTheme` cast, OAuth `IOException` stub.
+- **Scripts added:** `chunk17_fix_ninepatch.py`, `chunk17_fix_compile_batch6.py`, `batch6b.py`, `batch7.py` (plus prior batch2–5).
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 

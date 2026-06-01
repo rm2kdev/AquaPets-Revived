@@ -113,7 +113,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     private com.bionicpanda.aquapets.utilities.GameMainMenuFacebookHelper aM;
     private com.bionicpanda.aquapets.game.FishDefinition aO;
     private String aP;
-    private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> aR;
+    ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> aR;
     private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> aS;
     private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> aT;
     private ArrayList<com.bionicpanda.aquapets.servercommunication.ServerEvent> aU;

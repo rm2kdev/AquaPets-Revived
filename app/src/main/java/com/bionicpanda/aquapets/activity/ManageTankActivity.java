@@ -600,7 +600,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
             ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).u().a(getResources());
+            ((BPApplication) getApplication()).u().loadFromResources(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }

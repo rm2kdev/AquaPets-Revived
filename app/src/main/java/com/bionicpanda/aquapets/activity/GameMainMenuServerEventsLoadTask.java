@@ -51,7 +51,7 @@ class GameMainMenuServerEventsLoadTask extends AsyncTask<Object, Integer, Object
         com.bionicpanda.aquapets.utilities.LogUtil.a("*******************", new Object[0]);
         this.b.get().aC();
         BPApplication bPApplication = (BPApplication) this.b.get().getApplication();
-        playerData = GameMainMenuActivity.playerData;
+        playerData = BPApplication.b();
         bPApplication.b(playerData);
         return null;
     }

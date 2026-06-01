@@ -57,7 +57,7 @@ public class DebugActivity extends Activity implements View.OnClickListener {
         if (view == e) {
             try {
                 if (f68a.getText().toString().length() > 0) {
-                    g.level = Integer.parseInt(r0) - 1;
+                    g.level = Integer.parseInt(f68a.getText().toString()) - 1;
                 }
             } catch (NumberFormatException e2) {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("invalid level number", new Object[0]);

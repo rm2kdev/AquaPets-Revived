@@ -42,8 +42,8 @@ import org.json.JSONObject;
 
 /* loaded from: classes.dex */
 public class GiftingActivity extends BPListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener {
-    private static int M = 0;
-    private static boolean R;
+    static int M = 0;
+    private static boolean isTabletGiftUi;
     private com.bionicpanda.aquapets.utilities.GiftingFacebookHelper B;
     private String[] C;
     private HashMap<String, FishingCatchState> D;
@@ -95,11 +95,11 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
         n();
         setContentView(R.layout.gifting);
         Intent intent = getIntent();
-        R = false;
+        isTabletGiftUi = false;
         if (intent.hasExtra("receiver")) {
             this.N = intent.getStringExtra("receiver");
             if (!this.N.equalsIgnoreCase("unknown")) {
-                R = true;
+                isTabletGiftUi = true;
             } else {
                 this.N = null;
             }
@@ -109,12 +109,12 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             com.bionicpanda.aquapets.utilities.LogUtil.a("currTime = " + new Date(this.S), new Object[0]);
         }
         this.u = (RelativeLayout) findViewById(R.id.userSelectionLayout);
-        if (R) {
+        if (isTabletGiftUi) {
             this.u.setVisibility(8);
         }
         this.s = (Button) findViewById(R.id.buttonSendKnown);
         this.s.setOnClickListener(this);
-        if (R) {
+        if (isTabletGiftUi) {
             this.s.setVisibility(0);
             setListAdapter(null);
         }
@@ -837,7 +837,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 break;
             case 2:
                 cVar.b(this.k.getString(R.string.gifting_success_title)).a(this.k.getString(R.string.gifting_success_text)).a(this.k.getDrawable(R.drawable.icon_level_star));
-                if (R) {
+                if (isTabletGiftUi) {
                     cVar.a(this.k.getString(R.string.button_ok), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GiftingActivity.2
                         @Override // android.content.DialogInterface.OnClickListener
                         public void onClick(DialogInterface dialogInterface, int i2) {
@@ -872,7 +872,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
                 break;
             case 7:
                 cVar.b(this.k.getString(R.string.gifting_userlocked_title)).a(this.k.getString(R.string.gifting_userlocked_text)).a(this.k.getDrawable(R.drawable.icon_sendgift));
-                if (R) {
+                if (isTabletGiftUi) {
                     cVar.a(this.k.getString(R.string.button_ok), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.GiftingActivity.5
                         @Override // android.content.DialogInterface.OnClickListener
                         public void onClick(DialogInterface dialogInterface, int i2) {
@@ -1063,7 +1063,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
             ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).u().a(getResources());
+            ((BPApplication) getApplication()).getFoodCatalog().loadFromResources(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }

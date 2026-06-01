@@ -46,8 +46,8 @@ public class a {
         this.k.setColor(0);
         this.k.setStyle(Paint.Style.FILL);
         this.b = this.f618a.getFontMetrics();
-        this.l = ((int) FloatMath.ceil(Math.abs(this.b.ascent) + Math.abs(this.b.descent))) + 2;
-        this.m = (int) FloatMath.ceil(this.b.leading);
+        this.l = ((int) (float) Math.ceil(Math.abs(this.b.ascent) + Math.abs(this.b.descent))) + 2;
+        this.m = (int) (float) Math.ceil(this.b.leading);
     }
 
     public int a() {
@@ -72,7 +72,7 @@ public class a {
 
     private int b(char c) {
         this.f618a.getTextWidths(String.valueOf(c), this.r);
-        return (int) FloatMath.ceil(this.r[0]);
+        return (int) (float) Math.ceil(this.r[0]);
     }
 
     private Bitmap c(char c) {

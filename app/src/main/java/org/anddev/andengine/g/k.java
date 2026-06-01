@@ -50,9 +50,9 @@ public class k {
     }
 
     public void a(float f) {
-        float a2 = f.a(f);
-        float sin = FloatMath.sin(a2);
-        float cos = FloatMath.cos(a2);
+        float a2 = org.anddev.andengine.g.f.a(f);
+        float sin = (float) Math.sin(a2);
+        float cos = (float) Math.cos(a2);
         float f2 = this.f658a;
         float f3 = this.b;
         float f4 = this.c;

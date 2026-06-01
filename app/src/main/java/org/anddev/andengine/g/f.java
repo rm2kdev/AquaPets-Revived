@@ -28,8 +28,8 @@ public class f {
     public static float[] a(float[] fArr, float f, float f2, float f3) {
         if (f != 0.0f) {
             float a2 = a(f);
-            float sin = FloatMath.sin(a2);
-            float cos = FloatMath.cos(a2);
+            float sin = (float) Math.sin(a2);
+            float cos = (float) Math.cos(a2);
             for (int length = fArr.length - 2; length >= 0; length -= 2) {
                 float f4 = fArr[length];
                 float f5 = fArr[length + 1];

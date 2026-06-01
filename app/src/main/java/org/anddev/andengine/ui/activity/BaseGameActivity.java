@@ -24,13 +24,13 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
     static /* synthetic */ int[] p() {
         int[] iArr = d;
         if (iArr == null) {
-            iArr = new int[b.valuesCustom().length];
+            iArr = new int[org.anddev.andengine.c.c_.b.valuesCustom().length];
             try {
-                iArr[b.LANDSCAPE.ordinal()] = 1;
+                iArr[org.anddev.andengine.c.c_.b.LANDSCAPE.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                iArr[b.PORTRAIT.ordinal()] = 2;
+                iArr[org.anddev.andengine.c.c_.b.PORTRAIT.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
             d = iArr;
@@ -142,14 +142,14 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
 
     private void a(e eVar) {
         if (eVar == e.SCREEN_ON) {
-            org.anddev.andengine.g.a_.b(this);
+            org.anddev.andengine.g.a.b(this);
             return;
         }
         this.f663a = ((PowerManager) getSystemService("power")).newWakeLock(eVar.a() | 536870912, "AndEngine");
         try {
             this.f663a.acquire();
         } catch (SecurityException e) {
-            c.c("You have to add\n\t<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>\nto your AndroidManifest.xml !", e);
+            org.anddev.andengine.g.org.anddev.andengine.g.c.c("You have to add\n\t<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>\nto your AndroidManifest.xml !", e);
         }
     }
 
@@ -161,7 +161,7 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
 
     private void a(org.anddev.andengine.c.c_.a aVar) {
         if (aVar.c()) {
-            org.anddev.andengine.g.a_.a(this);
+            org.anddev.andengine.g.a.a(this);
         }
         if (aVar.i() || aVar.h()) {
             setVolumeControlStream(3);

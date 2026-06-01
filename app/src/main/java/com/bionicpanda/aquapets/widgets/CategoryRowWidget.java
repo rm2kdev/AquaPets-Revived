@@ -36,7 +36,7 @@ public class CategoryRowWidget extends RelativeLayout {
 
     public CategoryRowWidget(Activity activity, CategoryAchievementDefinition sVar, PlayerData playerData) {
         super(activity);
-        this.f382a = sVar;
+        this.categoryAchievement = sVar;
         try {
             Resources resources = activity.getResources();
             new RelativeLayout.LayoutParams(-2, -2);
@@ -85,7 +85,7 @@ public class CategoryRowWidget extends RelativeLayout {
             layoutParams6.addRule(1, this.i.getId());
             layoutParams6.setMargins(0, 0, 0, resources.getDimensionPixelOffset(R.dimen.store_text_margin_bottom));
             this.g = new ImageView(activity);
-            if (this.f382a.f.equalsIgnoreCase("pearls")) {
+            if (this.categoryAchievement.f.equalsIgnoreCase("pearls")) {
                 this.g.setImageResource(R.drawable.icon_pearl_small);
             } else {
                 this.g.setImageResource(R.drawable.icon_coin);
@@ -99,7 +99,7 @@ public class CategoryRowWidget extends RelativeLayout {
             this.l.setTypeface(BPApplication.a());
             this.l.setTextSize(resources.getDimension(R.dimen.widget_currency_amount_font_size));
             this.l.setTextColor(-16777216);
-            this.l.setText(PlayerData.csf + this.f382a.g);
+            this.l.setText(PlayerData.csf + this.categoryAchievement.g);
             addView(this.l, layoutParams7);
             RelativeLayout.LayoutParams layoutParams8 = new RelativeLayout.LayoutParams(-2, -2);
             layoutParams8.addRule(11);
@@ -181,7 +181,7 @@ public class CategoryRowWidget extends RelativeLayout {
     }
 
     public void a(CategoryAchievementDefinition sVar, Activity activity) {
-        this.f382a = sVar;
+        this.categoryAchievement = sVar;
         Resources resources = activity.getResources();
         PlayerData b = BPApplication.b();
         if (b.isCategoryUnlocked(sVar.id)) {
@@ -214,12 +214,12 @@ public class CategoryRowWidget extends RelativeLayout {
             }
             this.k.setText(((i * 100) / hashMap.size()) + "%");
         }
-        if (this.f382a.f.equalsIgnoreCase("pearls")) {
+        if (this.categoryAchievement.f.equalsIgnoreCase("pearls")) {
             this.g.setImageResource(R.drawable.icon_pearl_small);
         } else {
             this.g.setImageResource(R.drawable.icon_coin);
         }
-        this.l.setText(PlayerData.csf + this.f382a.g);
+        this.l.setText(PlayerData.csf + this.categoryAchievement.g);
         this.b.setColorFilter((ColorFilter) null);
         this.c.setImageResource(resources.getIdentifier(sVar.b, "drawable", activity.getPackageName()));
         this.c.setColorFilter((ColorFilter) null);

@@ -609,7 +609,7 @@ class AuthorizationClient implements Serializable {
         }
     }
 
-    class AuthDialogBuilder extends WebDialog.Builder {
+    static class AuthDialogBuilder extends WebDialog.Builder {
         private static final String OAUTH_DIALOG = "oauth";
         static final String REDIRECT_URI = "fbconnect://success";
 
@@ -626,7 +626,7 @@ class AuthorizationClient implements Serializable {
         }
     }
 
-    class AuthorizationRequest implements Serializable {
+    public static class AuthorizationRequest implements Serializable {
         private static final long serialVersionUID = 1;
         private String applicationId;
         private SessionDefaultAudience defaultAudience;

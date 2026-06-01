@@ -21,7 +21,7 @@ public class BragPostFacebookCallback implements Request.Callback {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 com.bionicpanda.aquapets.utilities.LogUtil.a(" FB SUCCESS! ", new Object[0]);
                 com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
-                this.f244a.ar.post(this.f244a.ag);
+                this.f244a.ar.post(this.f244a.ad);
             } else {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 com.bionicpanda.aquapets.utilities.LogUtil.a(" FB ERROR ", new Object[0]);

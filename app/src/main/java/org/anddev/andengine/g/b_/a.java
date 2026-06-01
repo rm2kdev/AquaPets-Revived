@@ -70,7 +70,7 @@ public abstract class a<T> {
         if (t == null) {
             throw new IllegalArgumentException("Cannot recycle null item!");
         }
-        a((a<T>) t);
+        a(t);
         this.f651a.push(t);
         this.b--;
         if (this.b < 0) {
