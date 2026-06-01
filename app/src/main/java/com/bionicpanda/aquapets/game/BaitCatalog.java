@@ -35,46 +35,46 @@ public class BaitCatalog {
             for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
-                        if (jVar != null) {
-                            this.f290a.put(jVar.f289a, jVar);
+                        if (baitDefinitionVar != null) {
+                            this.f290a.put(baitDefinitionVar.f289a, baitDefinitionVar);
                         }
-                        jVar = new BaitDefinition();
+                        baitDefinitionVar = new BaitDefinition();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        jVar.f289a = xml.nextText();
+                        baitDefinitionVar.f289a = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        jVar.c = xml.nextText();
+                        baitDefinitionVar.c = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        jVar.d = xml.nextText();
+                        baitDefinitionVar.d = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        jVar.b = xml.nextText();
-                        jVar.b = jVar.b.substring(0, jVar.b.indexOf("."));
+                        baitDefinitionVar.b = xml.nextText();
+                        baitDefinitionVar.b = baitDefinitionVar.b.substring(0, baitDefinitionVar.b.indexOf("."));
                     } else if (xml.getName().equalsIgnoreCase("purchaseCurrency")) {
-                        jVar.i = xml.nextText();
+                        baitDefinitionVar.i = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
-                        jVar.f = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.f = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateCommon")) {
-                        jVar.j = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.j = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateUncommon")) {
-                        jVar.k = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.k = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateRare")) {
-                        jVar.l = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.l = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateLegendary")) {
-                        jVar.m = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.m = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("purchaseQuantity")) {
-                        jVar.h = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.h = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("requiredLevel")) {
-                        jVar.e = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.e = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("luckBonus")) {
-                        jVar.n = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.n = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        jVar.p = Boolean.parseBoolean(xml.nextText());
+                        baitDefinitionVar.p = Boolean.parseBoolean(xml.nextText());
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN BAIT TABLE: " + xml.getName(), new Object[0]);
                     }
                 }
             }
-            if (jVar != null) {
-                this.f290a.put(jVar.f289a, jVar);
+            if (baitDefinitionVar != null) {
+                this.f290a.put(baitDefinitionVar.f289a, baitDefinitionVar);
             }
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD BAIT TABLE:", new Object[0]);

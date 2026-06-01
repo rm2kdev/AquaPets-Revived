@@ -216,7 +216,7 @@ public final class FileLruCache {
         }
     }
 
-    class BufferFile {
+    static class BufferFile {
         private static final String FILE_NAME_PREFIX = "buffer";
         private static final FilenameFilter filterExcludeBufferFiles = new FilenameFilter() { // from class: com.facebook.internal.FileLruCache.BufferFile.1
             @Override // java.io.FilenameFilter
@@ -253,7 +253,7 @@ public final class FileLruCache {
         }
     }
 
-    final class StreamHeader {
+    static class StreamHeader {
         private static final int HEADER_VERSION = 0;
 
         private StreamHeader() {
@@ -423,7 +423,7 @@ public final class FileLruCache {
         }
     }
 
-    public final class Limits {
+    public static class Limits {
         private int fileCount = 1024;
         private int byteCount = 1048576;
 

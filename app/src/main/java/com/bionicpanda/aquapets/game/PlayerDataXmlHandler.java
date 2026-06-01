@@ -16,7 +16,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
     String e;
     final /* synthetic */ PlayerData f;
 
-    private PlayerDataXmlHandler(PlayerData playerData) {
+    PlayerDataXmlHandler(PlayerData playerData) {
         this.f = playerData;
         this.f270a = null;
     }

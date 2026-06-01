@@ -302,14 +302,14 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
         if (view == this.r) {
-            this.ak.a(6);
+            this.ar.a(6);
             this.R = null;
             finish();
             System.gc();
             return;
         }
         if (view == this.s) {
-            this.ak.a(5);
+            this.ar.a(5);
             TutorialTipState.a(11);
             f(99);
             return;
@@ -527,14 +527,14 @@ public class TankShareActivity extends BPActivity implements DialogInterface.OnC
             case 0:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_facebook_success_title));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_facebook_success_text));
-                this.ak.a(4);
+                this.ar.a(4);
                 break;
             case 1:
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.tankshare_facebook_fail_title));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(this.am.getString(R.string.tankshare_facebook_fail_text));
                 break;
             case 2:
-                this.ak.a(4);
+                this.ar.a(4);
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.achievement_goal_title));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), V.c, Integer.valueOf(V.e), V.f));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(V.b, "drawable", getPackageName())));

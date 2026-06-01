@@ -29,7 +29,7 @@ import java.util.Comparator;
 public class ViewPager extends ViewGroup {
 
     /* renamed from: a, reason: collision with root package name */
-    private static final int[] f38a = {R.attr.layout_gravity};
+    private static final int[] f38a = {android.R.attr.layout_gravity};
     private static final Comparator<ac> b = new Comparator<ac>() { // from class: android.support.v4.view.ViewPager.1
         @Override // java.util.Comparator
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
@@ -89,6 +89,28 @@ public class ViewPager extends ViewGroup {
     private int x;
     private boolean y;
     private boolean z;
+
+    public ViewPager(Context context) {
+        this(context, null);
+    }
+
+    public ViewPager(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.d = new ArrayList<>();
+        this.e = new ac();
+        this.f = new Rect();
+        this.l = new Scroller(context, c);
+        this.x = 1;
+        this.N = new android.support.v4.d.a();
+        this.O = new android.support.v4.d.a();
+        this.K = (int) (context.getResources().getDisplayMetrics().density * 16.0f);
+        this.I = 400;
+        this.J = 25;
+        this.L = android.view.ViewConfiguration.get(context).getScaledPagingTouchSlop();
+        setFocusable(true);
+        setWillNotDraw(false);
+        setDescendantFocusability(262144);
+    }
 
     private void d(int i) {
         if (this.V != i) {
@@ -199,7 +221,7 @@ public class ViewPager extends ViewGroup {
             abs = (int) (((Math.abs(i4) / ((width * this.g.a(this.h)) + this.m)) + 1.0f) * 100.0f);
         }
         this.l.startScroll(scrollX, scrollY, i4, i5, Math.min(abs, 600));
-        q.b(this);
+        android.support.v4.view.q.b(this);
     }
 
     ac a(int i, int i2) {
@@ -327,7 +349,7 @@ public class ViewPager extends ViewGroup {
         this.Q = false;
     }
 
-    public class SavedState extends View.BaseSavedState {
+    public static class SavedState extends View.BaseSavedState {
         public static final Parcelable.Creator<SavedState> CREATOR = android.support.v4.b.a.a(new android.support.v4.b.c<SavedState>() { // from class: android.support.v4.view.ViewPager.SavedState.1
             @Override // android.support.v4.b.c
             /* renamed from: b, reason: merged with bridge method [inline-methods] */
@@ -640,7 +662,7 @@ public class ViewPager extends ViewGroup {
                     scrollTo(0, currY);
                 }
             }
-            q.b(this);
+            android.support.v4.view.q.b(this);
             return;
         }
         e();
@@ -796,7 +818,7 @@ public class ViewPager extends ViewGroup {
                 this.D = x;
                 this.E = x;
                 this.F = motionEvent.getY();
-                this.G = f.b(motionEvent, 0);
+                this.G = android.support.v4.view.f.b(motionEvent, 0);
                 this.z = false;
                 this.l.computeScrollOffset();
                 if (this.V == 2 && Math.abs(this.l.getFinalX() - this.l.getCurrX()) > this.L) {
@@ -814,11 +836,11 @@ public class ViewPager extends ViewGroup {
             case 2:
                 int i = this.G;
                 if (i != -1) {
-                    int a2 = f.a(motionEvent, i);
-                    float c2 = f.c(motionEvent, a2);
+                    int a2 = android.support.v4.view.f.a(motionEvent, i);
+                    float c2 = android.support.v4.view.f.c(motionEvent, a2);
                     float f = c2 - this.E;
                     float abs = Math.abs(f);
-                    float d = f.d(motionEvent, a2);
+                    float d = android.support.v4.view.f.d(motionEvent, a2);
                     float abs2 = Math.abs(d - this.F);
                     if (f != 0.0f && !a(this.E, f) && a(this, false, (int) f, (int) c2, (int) d)) {
                         this.E = c2;
@@ -836,7 +858,7 @@ public class ViewPager extends ViewGroup {
                         this.z = true;
                     }
                     if (this.y && b(c2)) {
-                        q.b(this);
+                        android.support.v4.view.q.b(this);
                         break;
                     }
                 }
@@ -878,18 +900,18 @@ public class ViewPager extends ViewGroup {
                 float x = motionEvent.getX();
                 this.D = x;
                 this.E = x;
-                this.G = f.b(motionEvent, 0);
+                this.G = android.support.v4.view.f.b(motionEvent, 0);
                 break;
             case 1:
                 if (this.y) {
                     VelocityTracker velocityTracker = this.H;
                     velocityTracker.computeCurrentVelocity(PlacePickerFragment.DEFAULT_RADIUS_IN_METERS, this.J);
-                    int a2 = (int) l.a(velocityTracker, this.G);
+                    int a2 = (int) android.support.v4.view.l.a(velocityTracker, this.G);
                     this.w = true;
                     int width = getWidth();
                     int scrollX = getScrollX();
                     ac f = f();
-                    a(a(f.b, ((scrollX / width) - f.e) / f.d, a2, (int) (f.c(motionEvent, f.a(motionEvent, this.G)) - this.D)), true, true, a2);
+                    a(a(f.b, ((scrollX / width) - f.e) / f.d, a2, (int) (android.support.v4.view.f.c(motionEvent, android.support.v4.view.f.a(motionEvent, this.G)) - this.D)), true, true, a2);
                     this.G = -1;
                     g();
                     z = this.O.c() | this.N.c();
@@ -898,10 +920,10 @@ public class ViewPager extends ViewGroup {
                 break;
             case 2:
                 if (!this.y) {
-                    int a3 = f.a(motionEvent, this.G);
-                    float c2 = f.c(motionEvent, a3);
+                    int a3 = android.support.v4.view.f.a(motionEvent, this.G);
+                    float c2 = android.support.v4.view.f.c(motionEvent, a3);
                     float abs = Math.abs(c2 - this.E);
-                    float abs2 = Math.abs(f.d(motionEvent, a3) - this.F);
+                    float abs2 = Math.abs(android.support.v4.view.f.d(motionEvent, a3) - this.F);
                     if (abs > this.C && abs > abs2) {
                         this.y = true;
                         this.E = c2 - this.D > 0.0f ? this.D + this.C : this.D - this.C;
@@ -910,7 +932,7 @@ public class ViewPager extends ViewGroup {
                     }
                 }
                 if (this.y) {
-                    z = false | b(f.c(motionEvent, f.a(motionEvent, this.G)));
+                    z = false | b(android.support.v4.view.f.c(motionEvent, android.support.v4.view.f.a(motionEvent, this.G)));
                     break;
                 }
                 break;
@@ -924,22 +946,23 @@ public class ViewPager extends ViewGroup {
                 }
                 break;
             case 5:
-                int a4 = f.a(motionEvent);
-                this.E = f.c(motionEvent, a4);
-                this.G = f.b(motionEvent, a4);
+                int a4 = android.support.v4.view.f.a(motionEvent);
+                this.E = android.support.v4.view.f.c(motionEvent, a4);
+                this.G = android.support.v4.view.f.b(motionEvent, a4);
                 break;
             case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
                 a(motionEvent);
-                this.E = f.c(motionEvent, f.a(motionEvent, this.G));
+                this.E = android.support.v4.view.f.c(motionEvent, android.support.v4.view.f.a(motionEvent, this.G));
                 break;
         }
         if (z) {
-            q.b(this);
+            android.support.v4.view.q.b(this);
         }
         return true;
     }
 
     private boolean b(float f) {
+        boolean r2 = false;
         boolean z;
         float f2;
         boolean z2 = true;
@@ -1040,7 +1063,7 @@ public class ViewPager extends ViewGroup {
     public void draw(Canvas canvas) {
         super.draw(canvas);
         boolean z = false;
-        int a2 = q.a(this);
+        int a2 = android.support.v4.view.q.a(this);
         if (a2 == 0 || (a2 == 1 && this.g != null && this.g.a() > 1)) {
             if (!this.N.a()) {
                 int save = canvas.save();
@@ -1067,7 +1090,7 @@ public class ViewPager extends ViewGroup {
             this.O.b();
         }
         if (z) {
-            q.b(this);
+            android.support.v4.view.q.b(this);
         }
     }
 
@@ -1110,11 +1133,11 @@ public class ViewPager extends ViewGroup {
     }
 
     private void a(MotionEvent motionEvent) {
-        int a2 = f.a(motionEvent);
-        if (f.b(motionEvent, a2) == this.G) {
+        int a2 = android.support.v4.view.f.a(motionEvent);
+        if (android.support.v4.view.f.b(motionEvent, a2) == this.G) {
             int i = a2 == 0 ? 1 : 0;
-            this.E = f.c(motionEvent, i);
-            this.G = f.b(motionEvent, i);
+            this.E = android.support.v4.view.f.c(motionEvent, i);
+            this.G = android.support.v4.view.f.b(motionEvent, i);
             if (this.H != null) {
                 this.H.clear();
             }
@@ -1148,7 +1171,7 @@ public class ViewPager extends ViewGroup {
                 }
             }
         }
-        return z && q.a(view, -i);
+        return z && android.support.v4.view.q.a(view, -i);
     }
 
     @Override // android.view.ViewGroup, android.view.View

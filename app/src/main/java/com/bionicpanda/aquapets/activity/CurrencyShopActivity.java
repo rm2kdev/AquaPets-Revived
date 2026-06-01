@@ -20,6 +20,7 @@ import com.amazon.inapp.purchasing.ItemDataResponse;
 import com.amazon.inapp.purchasing.PurchaseResponse;
 import com.amazon.inapp.purchasing.PurchaseUpdatesResponse;
 import com.amazon.inapp.purchasing.PurchasingManager;
+import com.bionicpanda.aquapets.activity.AmazonPurchasingObserver;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
@@ -169,15 +170,15 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         this.o = (TextView) findViewById(R.id.leveltext);
         this.o.setTextColor(-1);
         this.o.setTypeface(BPApplication.a());
-        this.o.setText(PlayerData.csf + (al.level + 1));
+        this.o.setText(PlayerData.csf + (playerData.level + 1));
         this.n = (TextView) findViewById(R.id.choosequantity);
         this.n.setTypeface(BPApplication.a());
         this.p = (TextView) findViewById(R.id.cointext);
         this.p.setTypeface(BPApplication.a());
-        this.p.setText(PlayerData.csf + al.coins);
+        this.p.setText(PlayerData.csf + playerData.coins);
         this.q = (TextView) findViewById(R.id.pearltext);
         this.q.setTypeface(BPApplication.a());
-        this.q.setText(PlayerData.csf + al.pearls);
+        this.q.setText(PlayerData.csf + playerData.pearls);
         this.r = (TextView) findViewById(R.id.currencyshoptitle);
         this.r.setTypeface(BPApplication.a());
         this.r.setTextColor(-1);
@@ -273,7 +274,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     public void onStart() {
         super.onStart();
         if (getResources().getBoolean(R.bool.is_device_kindle)) {
-            PurchasingManager.registerObserver(new c(this, this));
+            PurchasingManager.registerObserver(new AmazonPurchasingObserver(this, this));
         }
     }
 
@@ -283,7 +284,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         com.bionicpanda.aquapets.utilities.LogUtil.a("Pearls Bigger: " + this.f61a[0], new Object[0]);
         if (view == this.m) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("EXIT CURRENCY SHOP", new Object[0]);
-            this.ak.a(6);
+            this.ar.a(6);
             finish();
         }
         if (!D) {
@@ -350,7 +351,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     private void r() {
         if (!C) {
             C = true;
-            this.ak.a(5);
+            this.ar.a(5);
             switch (x) {
                 case 0:
                 case 1:
@@ -361,7 +362,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
                 case com.facebook.android.R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
                     com.bionicpanda.aquapets.utilities.LogUtil.a("***** Tried a credit card payment for goods ****", new Object[0]);
                     try {
-                        this.F.a(this, this.E, 10001, this.i, al.getDeviceInfo());
+                        this.F.a(this, this.E, 10001, this.i, playerData.getDeviceInfo());
                         break;
                     } catch (NullPointerException e) {
                         C = false;
@@ -396,12 +397,12 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         nGage.getInstance().getPendingRewards();
         com.bionicpanda.aquapets.utilities.LogUtil.d("initiateGetUserIdRequest");
         com.bionicpanda.aquapets.utilities.LogUtil.a("CURRENCY SHOP ON RESUME", new Object[0]);
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
     }
@@ -521,13 +522,13 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         if (animation.equals(this.f)) {
             this.p.clearAnimation();
             this.b.reset();
-            this.p.setText(PlayerData.csf + al.coins);
+            this.p.setText(PlayerData.csf + playerData.coins);
             this.p.startAnimation(this.b);
         }
         if (animation.equals(this.g)) {
             this.q.clearAnimation();
             this.d.reset();
-            this.q.setText(PlayerData.csf + al.pearls);
+            this.q.setText(PlayerData.csf + playerData.pearls);
             this.q.startAnimation(this.d);
         }
     }
@@ -540,6 +541,54 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         this.p.startAnimation(this.c);
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
+    void c(String str) {
+        boolean z;
+        if (str.equalsIgnoreCase(A[2][0])) {
+            playerData.pearls += Integer.parseInt(A[1][0]);
+            c(Integer.parseInt(A[1][0]));
+            x = 0;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][1])) {
+            playerData.pearls += Integer.parseInt(A[1][1]);
+            c(Integer.parseInt(A[1][1]));
+            x = 1;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][2])) {
+            playerData.pearls += Integer.parseInt(A[1][2]);
+            c(Integer.parseInt(A[1][2]));
+            x = 2;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][3])) {
+            playerData.pearls += Integer.parseInt(A[1][3]);
+            c(Integer.parseInt(A[1][3]));
+            x = 3;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][4])) {
+            playerData.coins += Integer.parseInt(A[1][4]);
+            b(Integer.parseInt(A[1][4]));
+            x = 4;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][5])) {
+            playerData.coins += Integer.parseInt(A[1][5]);
+            b(Integer.parseInt(A[1][5]));
+            x = 5;
+            z = true;
+        } else if (str.equalsIgnoreCase(A[2][6])) {
+            playerData.coins += Integer.parseInt(A[1][6]);
+            b(Integer.parseInt(A[1][6]));
+            x = 6;
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            f(0);
+            playerData.purchased = true;
+            ((BPApplication) getApplication()).b(playerData);
+        }
+    }
+
     /* JADX INFO: Access modifiers changed from: private */
     public void c(int i) {
         this.J = i;
@@ -549,11 +598,11 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     }
 
     boolean a(IabPurchaseInfo anVar) {
-        return anVar.b().equals(al.getDeviceInfo());
+        return anVar.b().equals(playerData.getDeviceInfo());
     }
 
     /* renamed from: com.bionicpanda.aquapets.activity.CurrencyShopActivity$6, reason: invalid class name */
-    /* synthetic */ class AnonymousClass6 {
+    static /* synthetic */ class AnonymousClass6 {
 
         /* renamed from: a, reason: collision with root package name */
         static final /* synthetic */ int[] f67a;
@@ -625,14 +674,14 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     }
 
     public void b() {
-        this.q.setText(PlayerData.csf + al.pearls);
-        this.p.setText(PlayerData.csf + al.coins);
+        this.q.setText(PlayerData.csf + playerData.pearls);
+        this.p.setText(PlayerData.csf + playerData.coins);
     }
 
     @Override // com.tinidream.ngage.nGageListener
     public void nGageReward(int i) {
         if (i > 0) {
-            al.pearls += i;
+            playerData.pearls += i;
             this.t = PlayerData.csf + i;
             ((BPApplication) getApplication()).b(playerData);
             runOnUiThread(new Runnable() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.5

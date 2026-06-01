@@ -191,12 +191,12 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
         if (view == this.k) {
-            this.ak.a(6);
+            this.ar.a(6);
             finish();
             return;
         }
         if (view == this.l) {
-            this.ak.a(5);
+            this.ar.a(5);
             TutorialTipState.a(4);
             f(99);
             return;
@@ -210,11 +210,11 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                 com.bionicpanda.aquapets.utilities.LogUtil.a("FLAGGING " + this.s.c.f271a, new Object[0]);
                 this.s.setSelected(true);
                 playerData.currentRod = this.r.f271a;
-                this.ak.a(5);
+                this.ar.a(5);
                 return;
             }
             f(2);
-            this.ak.a(6);
+            this.ar.a(6);
             return;
         }
         if (view.getId() == 4000) {
@@ -226,24 +226,24 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
             }
             if (this.r.n.equalsIgnoreCase("pearls")) {
                 if (this.r.k <= playerData.pearls) {
-                    this.ak.a(5);
+                    this.ar.a(5);
                     f(1);
                     return;
                 } else {
-                    this.ak.a(6);
+                    this.ar.a(6);
                     f(0);
-                    this.ak.a(7);
+                    this.ar.a(7);
                     return;
                 }
             }
             if (this.r.k <= playerData.coins) {
-                this.ak.a(5);
+                this.ar.a(5);
                 f(1);
                 return;
             } else {
-                this.ak.a(6);
+                this.ar.a(6);
                 f(0);
-                this.ak.a(7);
+                this.ar.a(7);
                 return;
             }
         }
@@ -299,8 +299,8 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         boolean z;
-                        RodShopActivity.this.ak.a(5);
-                        RodShopActivity.this.ak.a(10);
+                        RodShopActivity.this.ar.a(5);
+                        RodShopActivity.this.ar.a(10);
                         if (!RodShopActivity.this.r.n.equalsIgnoreCase("pearls") || RodShopActivity.this.H) {
                             if (!RodShopActivity.this.H) {
                                 RodShopActivity.this.H = true;
@@ -356,7 +356,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        RodShopActivity.this.ak.a(6);
+                        RodShopActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();
@@ -381,7 +381,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                         TutorialTipState.d();
                         boolean unused = RodShopActivity.u = true;
                         dialogInterface.dismiss();
-                        RodShopActivity.this.ak.a(5);
+                        RodShopActivity.this.ar.a(5);
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.RodShopActivity.1
@@ -392,7 +392,7 @@ public class RodShopActivity extends BPActivity implements DialogInterface.OnCan
                         boolean unused = RodShopActivity.u = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        RodShopActivity.this.ak.a(6);
+                        RodShopActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();

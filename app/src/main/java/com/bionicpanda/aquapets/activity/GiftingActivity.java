@@ -1057,7 +1057,7 @@ public class GiftingActivity extends BPListActivity implements DialogInterface.O
     private void n() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().a(getResources());
+            ((BPApplication) getApplication()).m().getFish(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());

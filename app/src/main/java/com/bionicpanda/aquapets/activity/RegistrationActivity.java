@@ -154,12 +154,12 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
     }
@@ -191,7 +191,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                 this.g.setVisibility(4);
                 this.h.setVisibility(4);
                 this.n.setVisibility(0);
-                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, this.w, al.toJson(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson(), y);
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, this.w, playerData.toJson(), playerData.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), playerData.getDefaultTankJson(), y);
                 return;
             }
             Toast.makeText(getApplicationContext(), this.am.getString(R.string.register_select_email), 0).show();
@@ -641,7 +641,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     break;
                 } else if (str.equalsIgnoreCase("bpapi_success_save_game") || str.equalsIgnoreCase("bpapi_success_load_game")) {
                     x = false;
-                    al = BPApplication.b();
+                    playerData = BPApplication.b();
                     if (com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0 && H.length() > 0) {
                         com.bionicpanda.aquapets.servercommunication.SessionState.a(!StringUtil.a(H) ? H : I);
                     }
@@ -649,7 +649,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     com.bionicpanda.aquapets.servercommunication.ApiClient.c((BPApplication) getApplication(), this);
                     SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("aqua_pets_PREFS", 0);
                     Calendar calendar = Calendar.getInstance();
-                    calendar.setTimeInMillis(al.firstSessionEverRecorded);
+                    calendar.setTimeInMillis(playerData.firstSessionEverRecorded);
                     String str4 = null;
                     try {
                         Context applicationContext = getApplicationContext();
@@ -663,7 +663,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
                     }
                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Install Source-Medium", str5);
                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Name", com.bionicpanda.aquapets.servercommunication.SessionState.c());
-                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", al.level);
+                    com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Player Level", playerData.level);
                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("APK Version", str4);
                     break;
                 }
@@ -739,7 +739,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         this.l.setVisibility(4);
         this.m.setVisibility(4);
         this.n.setVisibility(0);
-        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, al.toJson(), !StringUtil.a(H) ? H : I, al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
+        com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, playerData.toJson(), !StringUtil.a(H) ? H : I, playerData.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), playerData.getDefaultTankJson());
     }
 
     /* JADX INFO: Access modifiers changed from: private */

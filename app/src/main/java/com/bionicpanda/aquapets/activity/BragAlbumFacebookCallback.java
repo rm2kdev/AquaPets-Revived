@@ -29,10 +29,10 @@ public class BragAlbumFacebookCallback implements Request.Callback {
                 com.bionicpanda.aquapets.utilities.LogUtil.a(" FB SUCCESS! ", new Object[0]);
                 com.bionicpanda.aquapets.utilities.LogUtil.a("****************", new Object[0]);
                 com.bionicpanda.aquapets.utilities.LogUtil.a("Saving album id: " + innerJSONObject.getString("id"), new Object[0]);
-                playerData = GameMainMenuActivity.playerData;
+                playerData = BPApplication.b();
                 playerData.bragAlbumID = innerJSONObject.getString("id");
                 BPApplication bPApplication = (BPApplication) this.f241a.getApplication();
-                playerData2 = GameMainMenuActivity.playerData;
+                playerData2 = BPApplication.b();
                 bPApplication.b(playerData2);
                 this.f241a.aK();
             } else {

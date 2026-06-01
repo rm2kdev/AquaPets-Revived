@@ -22,7 +22,7 @@ public class FishCatalog {
     }
 
     public FishCatalog(Resources resources) {
-        a(resources);
+        loadFromResources(resources);
     }
 
     public void loadFromResources(Resources resources) {

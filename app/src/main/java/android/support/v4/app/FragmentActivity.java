@@ -122,19 +122,18 @@ public class FragmentActivity extends Activity {
 
     @Override // android.app.Activity, android.view.LayoutInflater.Factory
     public View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        byte b = 0;
         if (!"fragment".equals(str)) {
             return super.onCreateView(str, context, attributeSet);
         }
         String attributeValue = attributeSet.getAttributeValue(null, "class");
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e.f26a);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, android.support.v4.app.e.f26a);
         if (attributeValue == null) {
             attributeValue = obtainStyledAttributes.getString(0);
         }
         int resourceId = obtainStyledAttributes.getResourceId(1, -1);
         String string = obtainStyledAttributes.getString(2);
         obtainStyledAttributes.recycle();
-        int id = 0 != 0 ? (b == true ? 1 : 0).getId() : 0;
+        int id = 0;
         if (id == -1 && resourceId == -1 && string == null) {
             throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
         }

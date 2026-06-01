@@ -129,14 +129,14 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     public String a(BPApplication bPApplication) {
         Resources resources = bPApplication.getResources();
         if (FishingRodState.BAIT.equals(this.c)) {
-            BaitDefinition a2 = bPApplication.getBaitCatalog().a(this.f262a);
+            BaitDefinition a2 = bPApplication.q().a(this.f262a);
             if (a2 == null) {
                 return this.f262a;
             }
             return a2.c;
         }
         if (FishingRodState.FISH.equals(this.c)) {
-            FishDefinition a3 = bPApplication.getFishCatalog().getFish(this.f262a);
+            FishDefinition a3 = bPApplication.m().getFish(this.f262a);
             if (a3 == null) {
                 return this.f262a;
             }

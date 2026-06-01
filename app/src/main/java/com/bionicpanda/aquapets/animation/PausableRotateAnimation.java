@@ -65,6 +65,6 @@ public class PausableRotateAnimation extends RotateAnimation {
 
     public void c() {
         this.c = true;
-        c.a("DEGREES OF ANIMATION AT STOP: " + this.d, new Object[0]);
+        LogUtil.a("DEGREES OF ANIMATION AT STOP: " + this.d, new Object[0]);
     }
 }

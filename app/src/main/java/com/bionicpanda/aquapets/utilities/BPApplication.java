@@ -61,7 +61,6 @@ public class BPApplication extends Application {
 
     @Override // android.app.Application
     public void onCreate() {
-        AnonymousClass1 anonymousClass1 = null;
         o = null;
         if (F == null) {
             try {

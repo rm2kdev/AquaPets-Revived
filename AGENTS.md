@@ -154,17 +154,18 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 
 **Status:** GMM dialog stubs gone; stale obfuscated refs in dialog blocks fixed. `com.bionicpanda.aquapets.*` reaches 0 errors in compile output (build still fails on third-party SDK 100-error cap).
 
-### Chunk 17 — asset extraction + compile-unblock — **partial (2026-05-31)**
+### Chunk 17 — asset extraction + compile-unblock — **partial (2026-06-01)**
 
 - **Branch:** `chunk17-assets-compile`
-- **Commit 1:** `3b5c6be` — APK assets, OAuth/Amazon stubs, HttpClient deps, chunk17 scripts.
+- **Commits:** `3b5c6be` (assets/deps), `8051cc9` (stale refs/prune/AndEngine), batch 3–5 (compile blockers, support-v4, GMM/catalog/Facebook stubs).
 - **Asset extraction:** `tools/chunk17_extract_assets.py` — unzips `aqua-pets1-3-22.apk` (repo root, gitignored) via Python `zipfile`; copies drawables into existing `drawable-*-v4` folders and `assets/**` → `app/src/main/assets/`. Idempotent re-run safe.
-- **Aquapets stale-ref batch:** `tools/chunk17_fix_stale_refs.py` — GMM imports/animation, BaitShopRowWidget, BPLauncher, FishAchievementActivity, Amazon synthetic ctors, IabHelper billing type. **~0** `com.bionicpanda.*` javac errors after second pass (was ~37).
-- **Third-party strategy:** **hybrid Option B + stubs** — prune unused SDK trees (Flurry → 6 compile stubs, delete `com/google/ads/**`), Gradle `sourceSets` excludes (`com/google/a/**`, twitter4j JMX), AndEngine subpackage `_` renames (`chunk17_fix_andengine_clashes.py`), Gson `a_`/`b_` package fix, Signpost moved to `a.a.oauth` package (avoids `a.a.a` FQN clash), OAuthHelper uses `URLEncoder` (drops broken `com.google.a.a.a.a.a` escaper), bundled `android.support.v4` shadowing fix (`chunk17_fix_support_v4.py`).
-- **AndEngine:** MUST compile — subpackage `_` suffix clash fix + audio `Sound`/`Music` stubs; manual import clash fixes under `f/c/a_/b_/`.
+- **Compile blockers cleared (prior pass):** `CurrencyShopActivity` Amazon grant + AnonymousClass6 static; `PlayerData` JADX artifacts; `android.support.v4` bundled-source corruption (`chunk17_fix_support_v4_corruption.py` — Fragment/FragmentActivity/ViewPager/q.java); Amazon `PurchasingManager` observer capture; `IabHelper` billing symbols; OAuth `URISyntaxException`.
+- **Batch 4–5 (2026-06-01):** GMM ServerEvent/Gift dialog/`maxLevelText`/catalog getters; `FishCatalog.getFish()`; Facebook SDK static inner classes (`FileLruCache`, `GraphObject.Factory`, `RequestAsyncTask` static init, `FacebookRequestError.Range`); `FishAchievementActivity` adapter type restore; `FishFoodCatalog`, `BPLauncher`, `BragAlbumFacebookCallback` access fixes.
+- **Third-party strategy:** **hybrid Option B + stubs** — bundled `android.support.v4` kept (Facebook imports obfuscated `android.support.v4.a.*`; Maven jar resolves to AndroidX). Prune Flurry/Jackson/`com/google/ads`; stub OAuth/Amazon/IAB as needed.
+- **AndEngine:** MUST compile — `_` subpackage clash fix + ongoing JADX corruption in `BaseGameActivity`, `g/k.java`, `c/a_/a.java` (float/boolean dereference).
 - **Gradle:** AGP 8.7.2, HttpClient deps, `packaging { excludes META-INF/DEPENDENCIES }`.
-- **assembleDebug (latest):** **BUILD FAILED** — javac cap **100 errors** (~28 bionicpanda, ~72 third-party). Milestone: single-task `compileDebugJavaWithJavac` reached **0 errors** before packaging/support regressions; current blockers: `CurrencyShopActivity` anonymous-class static fields, remaining `android.support.v4` JADX corruption (`Fragment.java` SavedState), Amazon `PurchasingManager` stub, `PlayerData` decompilation artifacts (`r0`, `wVar`).
-- **Scripts added:** `chunk17_fix_stale_refs.py`, `chunk17_fix_game_corruption.py`, `chunk17_fix_andengine_clashes.py`, `chunk17_fix_gson_packages.py`, `chunk17_prune_third_party.py`, `chunk17_fix_flurry_corruption_refs.py`, `chunk17_fix_support_v4.py`.
+- **assembleDebug (2026-06-01):** **BUILD FAILED** — javac cap **100 errors** (~81 bionicpanda+AndEngine, ~14 Facebook/third-party). Prior GMM/Facebook/support-v4 cap errors cleared; new surface: `TankSceneController`/`BaseGameCanvas` field corruption, `FishAchievementActivity` residual, AndEngine `BaseGameActivity`, Facebook `Session.AuthorizationRequest` nesting.
+- **Scripts added:** `chunk17_fix_stale_refs.py`, `chunk17_fix_game_corruption.py`, `chunk17_fix_andengine_clashes.py`, `chunk17_fix_gson_packages.py`, `chunk17_prune_third_party.py`, `chunk17_fix_flurry_corruption_refs.py`, `chunk17_fix_support_v4.py`, `chunk17_fix_support_v4_corruption.py`, `chunk17_fix_compile_blockers.py`, `chunk17_fix_compile_batch2.py`–`batch5.py`.
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
@@ -234,4 +235,10 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `chunk17_extract_assets.py` — unzip APK drawables/assets into `app/src/main/res` and `assets/`
 - `chunk17_fix_oauth_clash.py` — rename Signpost OAuth parent types to fix package/class clashes
 - `chunk17_fix_oauth_imports.py` — add imports for ambiguous `a.a.*` FQN references
+- `chunk17_fix_support_v4_corruption.py` — Fragment/FragmentActivity/ViewPager/q.java JADX repair (bundled support-v4)
+- `chunk17_fix_compile_blockers.py` — CurrencyShop, PlayerData, IabHelper, PurchasingManager
+- `chunk17_fix_compile_batch2.py` — ApiClient callbacks, catalogs, Sha1HashUtil stubs
+- `chunk17_fix_compile_batch3.py` — Rod/Bait/GMM/FishingIconResolver
+- `chunk17_fix_compile_batch4.py` — BPApplication getter aliases, GMM animation fields
+- `chunk17_fix_compile_batch5.py` — GMM deep fixes, Facebook SDK static inners, FishAchievement adapters
 - `chunk17_fix_stale_utility_imports.py` — fix missed chunk7 IAB utility import names

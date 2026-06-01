@@ -77,13 +77,13 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     }
 
     public TiledAnimatedSprite a(long j, int i, AnimationFinishedListener listener) {
-        long[] jArr = new long[(y().getFishCatalog() * 2) - 2];
+        long[] jArr = new long[(y().m() * 2) - 2];
         Arrays.fill(jArr, j);
         return a(jArr, i, listener);
     }
 
     public TiledAnimatedSprite a(long[] jArr, int i, AnimationFinishedListener listener) {
-        return a(jArr, 0, y().getFishCatalog() - 1, i, listener);
+        return a(jArr, 0, y().m() - 1, i, listener);
     }
 
     public TiledAnimatedSprite a(long[] jArr, int i, int i2, int i3, AnimationFinishedListener listener) {

@@ -41,7 +41,7 @@ class AmazonPurchaseTask extends AsyncTask<PurchaseResponse, Void, Boolean> {
                 b.putBoolean(this.f235a.a(receipt.getSku()), true);
                 b.commit();
                 this.f235a.a(receipt);
-                currencyShopActivity.grantAmazonPurchase(receipt.getSku());
+                currencyShopActivity.c(receipt.getSku());
                 return true;
             case FAILED:
             case INVALID_SKU:

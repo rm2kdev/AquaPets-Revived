@@ -25,11 +25,11 @@ public class FishFoodItem implements Comparable<FishFoodItem> {
     @Override // java.lang.Comparable
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public int compareTo(FishFoodItem other) {
-        if (this.coinCosturrencyType.equalsIgnoreCase("pearls") && other.coinCosturrencyType.equalsIgnoreCase("coins")) {
+        if (this.currencyType.equalsIgnoreCase("pearls") && other.currencyType.equalsIgnoreCase("coins")) {
             return 1;
         }
-        if ((!this.coinCosturrencyType.equalsIgnoreCase("coins") || !other.coinCosturrencyType.equalsIgnoreCase("pearls")) && this.coinCostoinCost >= other.coinCostoinCost) {
-            return this.coinCostoinCost <= other.coinCostoinCost ? 0 : 1;
+        if ((!this.currencyType.equalsIgnoreCase("coins") || !other.currencyType.equalsIgnoreCase("pearls")) && this.coinCost >= other.coinCost) {
+            return this.coinCost <= other.coinCost ? 0 : 1;
         }
         return -1;
     }

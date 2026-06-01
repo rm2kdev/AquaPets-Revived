@@ -25,7 +25,7 @@ public class RequestAsyncTask extends AsyncTask<Void, Void, List<Response>> {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length == 2 && parameterTypes[0] == Executor.class && parameterTypes[1].isArray()) {
                     executeOnExecutorMethod = method;
-                    return;
+                    break;
                 }
             }
         }
@@ -79,7 +79,7 @@ public class RequestAsyncTask extends AsyncTask<Void, Void, List<Response>> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.os.AsyncTask
     public void onPostExecute(List<Response> list) {
-        super.onPostExecute((RequestAsyncTask) list);
+        super.onPostExecute(list);
         if (this.exception != null) {
             Log.d(TAG, String.format("onPostExecute: exception encountered during request: %s", this.exception.getMessage()));
         }

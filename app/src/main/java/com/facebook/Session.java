@@ -1177,7 +1177,7 @@ public class Session implements Serializable {
         }
     }
 
-    public final class OpenRequest extends AuthorizationRequest {
+    public static final class OpenRequest extends AuthorizationRequest {
         private static final long serialVersionUID = 1;
 
         public OpenRequest(Activity activity) {

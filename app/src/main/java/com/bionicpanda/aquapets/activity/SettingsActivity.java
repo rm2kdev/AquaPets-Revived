@@ -186,14 +186,14 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         d();
         a();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
         if (com.bionicpanda.aquapets.servercommunication.SessionState.h() != 0) {
@@ -213,58 +213,58 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
     }
 
     public void a() {
-        this.i.setText(PlayerData.csf + al.pearls);
-        this.h.setText(PlayerData.csf + al.coins);
-        this.l.setText(PlayerData.csf + (al.level + 1));
+        this.i.setText(PlayerData.csf + playerData.pearls);
+        this.h.setText(PlayerData.csf + playerData.coins);
+        this.l.setText(PlayerData.csf + (playerData.level + 1));
         String string = this.am.getString(R.string.button_on);
         String string2 = this.am.getString(R.string.button_off);
-        if (al.musicOn) {
+        if (playerData.musicOn) {
             this.z.setText(string);
         } else {
             this.z.setText(string2);
         }
-        if (al.soundOn) {
+        if (playerData.soundOn) {
             this.A.setText(string);
         } else {
             this.A.setText(string2);
         }
-        if (al.vibrationOn) {
+        if (playerData.vibrationOn) {
             this.B.setText(string);
         } else {
             this.B.setText(string2);
         }
-        if (al.notifyHappyFish) {
+        if (playerData.notifyHappyFish) {
             this.y.setText(string);
         } else {
             this.y.setText(string2);
         }
-        if (al.notifyScheduleTimeMinutes == 30) {
+        if (playerData.notifyScheduleTimeMinutes == 30) {
             this.x.setText(this.am.getString(R.string.settings_checktime_halfhour));
-        } else if (al.notifyScheduleTimeMinutes == 15) {
+        } else if (playerData.notifyScheduleTimeMinutes == 15) {
             this.x.setText(this.am.getString(R.string.settings_checktime_quarterhour));
-        } else if (al.notifyScheduleTimeMinutes == 12) {
+        } else if (playerData.notifyScheduleTimeMinutes == 12) {
             this.x.setText(this.am.getString(R.string.settings_checktime_halfday));
-        } else if (al.notifyScheduleTimeMinutes == 24) {
+        } else if (playerData.notifyScheduleTimeMinutes == 24) {
             this.x.setText(this.am.getString(R.string.settings_checktime_fullday));
         } else {
             this.x.setText(this.am.getString(R.string.settings_checktime_onehour));
         }
-        if (al.notifyFriendRequests) {
+        if (playerData.notifyFriendRequests) {
             this.E.setText(string);
         } else {
             this.E.setText(string2);
         }
-        if (al.notifyRequestsAccepted) {
+        if (playerData.notifyRequestsAccepted) {
             this.F.setText(string);
         } else {
             this.F.setText(string2);
         }
-        if (al.notifyGiftsReceived) {
+        if (playerData.notifyGiftsReceived) {
             this.G.setText(string);
         } else {
             this.G.setText(string2);
         }
-        if (al.notifyMessageReceived) {
+        if (playerData.notifyMessageReceived) {
             this.H.setText(string);
         } else {
             this.H.setText(string2);
@@ -317,12 +317,12 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         String string = this.am.getString(R.string.button_on);
         String string2 = this.am.getString(R.string.button_off);
         if (view == this.f) {
-            this.ak.a(6);
+            this.ar.a(6);
             finish();
             return;
         }
         if (view == this.g) {
-            this.ak.a(5);
+            this.ar.a(5);
             TutorialTipState.a(0);
             f(99);
             return;
@@ -332,57 +332,57 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
             return;
         }
         if (view == this.x) {
-            this.ak.a(5);
-            if (al.notifyScheduleTimeMinutes == 30) {
+            this.ar.a(5);
+            if (playerData.notifyScheduleTimeMinutes == 30) {
                 this.x.setText(this.am.getString(R.string.settings_checktime_onehour));
-                al.notifyScheduleTimeMinutes = 60;
-            } else if (al.notifyScheduleTimeMinutes == 15) {
+                playerData.notifyScheduleTimeMinutes = 60;
+            } else if (playerData.notifyScheduleTimeMinutes == 15) {
                 this.x.setText(this.am.getString(R.string.settings_checktime_halfhour));
-                al.notifyScheduleTimeMinutes = 30;
-            } else if (al.notifyScheduleTimeMinutes == 60) {
+                playerData.notifyScheduleTimeMinutes = 30;
+            } else if (playerData.notifyScheduleTimeMinutes == 60) {
                 this.x.setText(this.am.getString(R.string.settings_checktime_halfday));
-                al.notifyScheduleTimeMinutes = 12;
-            } else if (al.notifyScheduleTimeMinutes == 12) {
+                playerData.notifyScheduleTimeMinutes = 12;
+            } else if (playerData.notifyScheduleTimeMinutes == 12) {
                 this.x.setText(this.am.getString(R.string.settings_checktime_fullday));
-                al.notifyScheduleTimeMinutes = 24;
+                playerData.notifyScheduleTimeMinutes = 24;
             } else {
                 this.x.setText(this.am.getString(R.string.settings_checktime_quarterhour));
-                al.notifyScheduleTimeMinutes = 15;
+                playerData.notifyScheduleTimeMinutes = 15;
             }
             a(5);
             return;
         }
         if (view == this.y) {
-            al.notifyHappyFish = !al.notifyHappyFish;
-            if (al.notifyHappyFish) {
-                this.ak.a(5);
+            playerData.notifyHappyFish = !playerData.notifyHappyFish;
+            if (playerData.notifyHappyFish) {
+                this.ar.a(5);
                 this.y.setText(string);
                 return;
             } else {
-                this.ak.a(6);
+                this.ar.a(6);
                 this.y.setText(string2);
                 return;
             }
         }
         if (view == this.z) {
-            al.musicOn = al.musicOn ? false : true;
-            if (al.musicOn) {
-                this.ak.a(5);
+            playerData.musicOn = playerData.musicOn ? false : true;
+            if (playerData.musicOn) {
+                this.ar.a(5);
                 this.z.setText(string);
                 this.aj.a();
                 return;
             } else {
-                this.ak.a(6);
+                this.ar.a(6);
                 this.z.setText(string2);
                 this.aj.c();
                 return;
             }
         }
         if (view == this.A) {
-            al.soundOn = al.soundOn ? false : true;
-            this.ak.a(al.soundOn);
-            if (al.soundOn) {
-                this.ak.a(5);
+            playerData.soundOn = playerData.soundOn ? false : true;
+            this.ar.a(playerData.soundOn);
+            if (playerData.soundOn) {
+                this.ar.a(5);
                 this.A.setText(string);
                 return;
             } else {
@@ -391,44 +391,44 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
             }
         }
         if (view == this.B) {
-            al.vibrationOn = al.vibrationOn ? false : true;
-            if (al.vibrationOn) {
-                this.ak.a(5);
+            playerData.vibrationOn = playerData.vibrationOn ? false : true;
+            if (playerData.vibrationOn) {
+                this.ar.a(5);
                 this.B.setText(string);
                 return;
             } else {
-                this.ak.a(6);
+                this.ar.a(6);
                 this.B.setText(string2);
                 return;
             }
         }
         if (view == this.E) {
-            al.notifyFriendRequests = al.notifyFriendRequests ? false : true;
-            this.E.setText(al.notifyFriendRequests ? string : string2);
+            playerData.notifyFriendRequests = playerData.notifyFriendRequests ? false : true;
+            this.E.setText(playerData.notifyFriendRequests ? string : string2);
             return;
         }
         if (view == this.F) {
-            al.notifyRequestsAccepted = al.notifyRequestsAccepted ? false : true;
+            playerData.notifyRequestsAccepted = playerData.notifyRequestsAccepted ? false : true;
             Button button = this.F;
-            if (!al.notifyRequestsAccepted) {
+            if (!playerData.notifyRequestsAccepted) {
                 string = string2;
             }
             button.setText(string);
             return;
         }
         if (view == this.G) {
-            al.notifyGiftsReceived = al.notifyGiftsReceived ? false : true;
+            playerData.notifyGiftsReceived = playerData.notifyGiftsReceived ? false : true;
             Button button2 = this.G;
-            if (!al.notifyGiftsReceived) {
+            if (!playerData.notifyGiftsReceived) {
                 string = string2;
             }
             button2.setText(string);
             return;
         }
         if (view == this.H) {
-            al.notifyMessageReceived = al.notifyMessageReceived ? false : true;
+            playerData.notifyMessageReceived = playerData.notifyMessageReceived ? false : true;
             Button button3 = this.H;
-            if (!al.notifyMessageReceived) {
+            if (!playerData.notifyMessageReceived) {
                 string = string2;
             }
             button3.setText(string);
@@ -441,9 +441,9 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
             intent.putExtra("android.intent.extra.EMAIL", new String[]{"support@bionicpandagames.com"});
             intent.putExtra("android.intent.extra.SUBJECT", this.am.getString(R.string.settings_feedback_subject));
             if (com.bionicpanda.aquapets.servercommunication.SessionState.c().isEmpty()) {
-                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content), Build.MANUFACTURER, Build.MODEL, al.getUUID(), ((BPApplication) getApplication()).d()));
+                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content), Build.MANUFACTURER, Build.MODEL, playerData.getUUID(), ((BPApplication) getApplication()).d()));
             } else {
-                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content_with_username), com.bionicpanda.aquapets.servercommunication.SessionState.c(), Build.MANUFACTURER, Build.MODEL, al.getUUID(), ((BPApplication) getApplication()).d()));
+                intent.putExtra("android.intent.extra.TEXT", String.format(this.am.getString(R.string.settings_feedback_content_with_username), com.bionicpanda.aquapets.servercommunication.SessionState.c(), Build.MANUFACTURER, Build.MODEL, playerData.getUUID(), ((BPApplication) getApplication()).d()));
             }
             startActivity(Intent.createChooser(intent, this.am.getString(R.string.settings_feedback_thanks)).setFlags(65536));
             return;
@@ -454,9 +454,9 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                 com.bionicpanda.aquapets.utilities.LogUtil.c("CLICKING SAVE BUTTON!");
                 this.I.setVisibility(0);
                 this.D.setVisibility(4);
-                String json = al.toJson();
+                String json = playerData.toJson();
                 com.bionicpanda.aquapets.utilities.LogUtil.c("pdString = " + json);
-                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
+                com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), playerData.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), playerData.getDefaultTankJson());
                 return;
             }
             if (h == 2) {
@@ -541,7 +541,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
-                        SettingsActivity.this.ak.a(5);
+                        SettingsActivity.this.ar.a(5);
                     }
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.SettingsActivity.2
                     @Override // android.content.DialogInterface.OnClickListener
@@ -551,7 +551,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
                         boolean unused = SettingsActivity.K = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        SettingsActivity.this.ak.a(6);
+                        SettingsActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();
@@ -638,13 +638,13 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         switch (i) {
             case 20000:
                 if (str.equalsIgnoreCase("bpapi_success_save_game")) {
-                    this.ak.a(4);
+                    this.ar.a(4);
                     f(1);
                 }
                 if (str.equalsIgnoreCase("bpapi_success_get_token")) {
-                    String json = al.toJson();
+                    String json = playerData.toJson();
                     com.bionicpanda.aquapets.utilities.LogUtil.c("pdString = " + json);
-                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), al.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), al.getDefaultTankJson());
+                    com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, json, com.bionicpanda.aquapets.servercommunication.SessionState.a(), playerData.level, com.bionicpanda.aquapets.servercommunication.SessionState.e(), playerData.getDefaultTankJson());
                     break;
                 }
                 break;

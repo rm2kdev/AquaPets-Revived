@@ -23,7 +23,7 @@ public class FishFoodCatalog {
     }
 
     public FishFoodCatalog(Resources resources) {
-        a(resources);
+        loadFromResources(resources);
     }
 
     public void loadFromResources(Resources resources) {
@@ -41,34 +41,34 @@ public class FishFoodCatalog {
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
                         foodItem.id = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("Name")) {
-                        foodItem.b = xml.nextText();
+                        foodItem.name = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("Cost")) {
-                        foodItem.c = Integer.parseInt(xml.nextText());
+                        foodItem.coinCost = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("CostCurrency")) {
-                        foodItem.e = xml.nextText();
+                        foodItem.currencyType = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("MinNormalReturn")) {
-                        foodItem.f = Integer.parseInt(xml.nextText());
+                        foodItem.minNormalReturn = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("MaxNormalReturn")) {
-                        foodItem.g = Integer.parseInt(xml.nextText());
+                        foodItem.maxNormalReturn = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("NormalReturnCurrency")) {
-                        foodItem.h = xml.nextText();
+                        foodItem.normalReturnCurrency = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("MinSpecialReturn")) {
-                        foodItem.i = Integer.parseInt(xml.nextText());
+                        foodItem.minSpecialReturn = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("MaxSpecialReturn")) {
-                        foodItem.j = Integer.parseInt(xml.nextText());
+                        foodItem.maxSpecialReturn = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("SpecialReturnCurrency")) {
-                        foodItem.k = xml.nextText();
+                        foodItem.specialReturnCurrency = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("Graphic")) {
-                        foodItem.m = xml.nextText();
+                        foodItem.graphicPath = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("Icon")) {
-                        foodItem.l = xml.nextText();
-                        foodItem.l = foodItem.l.substring(0, foodItem.l.indexOf("."));
+                        foodItem.iconName = xml.nextText();
+                        foodItem.iconName = foodItem.iconName.substring(0, foodItem.iconName.indexOf("."));
                     } else if (xml.getName().equalsIgnoreCase("DailyPearlChance")) {
-                        foodItem.n = Float.parseFloat(xml.nextText());
+                        foodItem.dailyPearlChance = Float.parseFloat(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("DailyPearlAmount")) {
-                        foodItem.o = Integer.parseInt(xml.nextText());
+                        foodItem.dailyPearlAmount = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("Description")) {
-                        foodItem.p = xml.nextText();
+                        foodItem.description = xml.nextText();
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN FOOD TABLE: " + xml.getName(), new Object[0]);
                     }

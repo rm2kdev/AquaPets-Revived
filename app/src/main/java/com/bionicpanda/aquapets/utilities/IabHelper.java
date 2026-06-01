@@ -181,7 +181,7 @@ public class IabHelper {
     }
 
     public boolean a(int i, int i2, Intent intent) {
-        if (Base64Exception != this.k) {
+        if (i != this.k) {
             return false;
         }
         b();
@@ -273,7 +273,7 @@ public class IabHelper {
             }
             c("Consuming sku: " + a2 + ", token: " + c);
             int b = this.i.b(3, this.h.getPackageName(), c);
-            if (PlayerAchievementCatalog == 0) {
+            if (b == 0) {
                 c("Successfully consumed sku: " + a2);
             } else {
                 c("Error consuming consuming sku " + a2 + ". " + a(b));
@@ -295,11 +295,11 @@ public class IabHelper {
     public static String a(int i) {
         String[] split = "0:OK/1:User Canceled/2:Unknown/3:Billing Unavailable/4:Item unavailable/5:Developer Error/6:Error/7:Item Already Owned/8:Item not owned".split("/");
         String[] split2 = "0:OK/-1001:Remote exception during initialization/-1002:Bad response received/-1003:Purchase signature verification failed/-1004:Send intent failed/-1005:User cancelled/-1006:Unknown purchase response/-1007:Missing token/-1008:Unknown error/-1009:Subscriptions not available/-1010:Invalid consumption attempt".split("/");
-        if (Base64Exception <= -1000) {
+        if (i <= -1000) {
             int i2 = (-1000) - i;
             return (i2 < 0 || i2 >= split2.length) ? String.valueOf(i) + ":Unknown IAB Helper Error" : split2[i2];
         }
-        if (Base64Exception < 0 || i >= split.length) {
+        if (i < 0 || i >= split.length) {
             return String.valueOf(i) + ":Unknown";
         }
         return split[i];

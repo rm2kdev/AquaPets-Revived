@@ -10,18 +10,14 @@ public class q {
     static final w f45a;
 
     static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 16 || Build.VERSION.CODENAME.equals("JellyBean")) {
+        int sdk = Build.VERSION.SDK_INT;
+        if (sdk >= 16 || Build.VERSION.CODENAME.equals("JellyBean")) {
             f45a = new v();
-            return;
-        }
-        if (i >= 14) {
+        } else if (sdk >= 14) {
             f45a = new u();
-            return;
-        }
-        if (i >= 11) {
+        } else if (sdk >= 11) {
             f45a = new t();
-        } else if (i >= 9) {
+        } else if (sdk >= 9) {
             f45a = new s();
         } else {
             f45a = new r();

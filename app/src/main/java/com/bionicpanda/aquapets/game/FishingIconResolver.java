@@ -36,42 +36,42 @@ public class FishingIconResolver {
                 if (eventType == 2) {
                     String name = xml.getName();
                     if ("record".equals(name)) {
-                        if (afVar != null) {
-                            a(afVar, bPApplication, resources);
-                            com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Adding Gift: %s", afVar), new Object[0]);
-                            this.f264a.put(afVar.f262a, afVar);
+                        if (fishingCatchStateVar != null) {
+                            a(fishingCatchStateVar, bPApplication, resources);
+                            com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Adding Gift: %s", fishingCatchStateVar), new Object[0]);
+                            this.f264a.put(fishingCatchStateVar.f262a, fishingCatchStateVar);
                         }
-                        afVar = new FishingCatchState();
+                        fishingCatchStateVar = new FishingCatchState();
                     } else if ("id".equals(name)) {
-                        afVar.a(xml.nextText());
+                        fishingCatchStateVar.a(xml.nextText());
                     } else if ("entry".equals(name)) {
-                        afVar.b(xml.nextText());
+                        fishingCatchStateVar.b(xml.nextText());
                     } else if (ServerProtocol.DIALOG_PARAM_TYPE.equals(name)) {
                         String nextText = xml.nextText();
                         if (FishingRodState.BAIT.toString().equalsIgnoreCase(nextText)) {
-                            afVar.a(FishingRodState.BAIT);
+                            fishingCatchStateVar.a(FishingRodState.BAIT);
                         } else if (FishingRodState.FISH.toString().equalsIgnoreCase(nextText)) {
-                            afVar.a(FishingRodState.FISH);
+                            fishingCatchStateVar.a(FishingRodState.FISH);
                         } else if (FishingRodState.COIN.toString().equalsIgnoreCase(nextText)) {
-                            afVar.a(FishingRodState.COIN);
+                            fishingCatchStateVar.a(FishingRodState.COIN);
                         } else if (FishingRodState.PEARL.toString().equalsIgnoreCase(nextText)) {
-                            afVar.a(FishingRodState.PEARL);
+                            fishingCatchStateVar.a(FishingRodState.PEARL);
                         } else {
                             com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Encountered invalid gift type: %s", nextText), new Object[0]);
                         }
                     } else if ("level".equals(name)) {
-                        afVar.a(Integer.parseInt(xml.nextText()));
+                        fishingCatchStateVar.a(Integer.parseInt(xml.nextText()));
                     } else if (TapjoyConstants.TJC_EVENT_IAP_QUANTITY.equals(name)) {
-                        afVar.c(Integer.parseInt(xml.nextText()));
+                        fishingCatchStateVar.c(Integer.parseInt(xml.nextText()));
                     } else if ("refund_only".equals(name)) {
-                        afVar.a(Boolean.parseBoolean(xml.nextText()));
+                        fishingCatchStateVar.a(Boolean.parseBoolean(xml.nextText()));
                     } else if ("is_visible".equals(name)) {
-                        afVar.b(Boolean.parseBoolean(xml.nextText()));
+                        fishingCatchStateVar.b(Boolean.parseBoolean(xml.nextText()));
                     } else if ("currency_type".equals(name)) {
-                        afVar.c(xml.nextText());
-                        b(afVar, bPApplication, resources);
+                        fishingCatchStateVar.c(xml.nextText());
+                        b(fishingCatchStateVar, bPApplication, resources);
                     } else if ("currency_amount".equals(name)) {
-                        afVar.d(Integer.parseInt(xml.nextText()));
+                        fishingCatchStateVar.d(Integer.parseInt(xml.nextText()));
                     }
                 }
             }
@@ -79,52 +79,45 @@ public class FishingIconResolver {
             com.bionicpanda.aquapets.utilities.LogUtil.a("ERROR: Error parsing Gift data...", new Object[0]);
             com.bionicpanda.aquapets.utilities.LogUtil.b(e);
         }
-        if (afVar != null) {
-            a(afVar, bPApplication, resources);
-            com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Adding Gift: %s", afVar), new Object[0]);
-            this.f264a.put(afVar.a(), afVar);
+        if (fishingCatchStateVar != null) {
+            a(fishingCatchStateVar, bPApplication, resources);
+            com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Adding Gift: %s", fishingCatchStateVar), new Object[0]);
+            this.f264a.put(fishingCatchStateVar.a(), fishingCatchStateVar);
         }
     }
 
     protected void a(FishingCatchState fishingCatchStateVar, BPApplication bPApplication, Resources resources) {
         String str = "icon_fish_unknown";
-        switch (afVar.c) {
-            case BAIT:
-                BaitDefinition a2 = bPApplication.getBaitCatalog().a(afVar.b());
-                if (a2 != null) {
-                    str = a2.b;
-                    break;
-                } else {
-                    com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a BAIT which does not exist in the dictionary! (%s)", afVar.b()), new Object[0]);
-                    break;
-                }
-            case FISH:
-                v a3 = bPApplication.getFishCatalog().a(afVar.b());
-                if (a3 != null) {
-                    str = a3.e;
-                    break;
-                } else {
-                    com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a FISH which does not exist in the dictionary! (%s)", afVar.b()), new Object[0]);
-                    break;
-                }
-            case COIN:
-                str = "icon_coin_big";
-                break;
-            case PEARL:
-                str = "icon_pearl_big";
-                break;
-            default:
-                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a Gift with AnimationFinishedListener invalid type: %s", afVar.c.toString()), new Object[0]);
-                break;
+        FishingRodState type = fishingCatchStateVar.c();
+        if (FishingRodState.BAIT.equals(type)) {
+            BaitDefinition a2 = bPApplication.q().a(fishingCatchStateVar.b());
+            if (a2 != null) {
+                str = a2.b;
+            } else {
+                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a BAIT which does not exist in the dictionary! (%s)", fishingCatchStateVar.b()), new Object[0]);
+            }
+        } else if (FishingRodState.FISH.equals(type)) {
+            FishDefinition a3 = bPApplication.m().getFish(fishingCatchStateVar.b());
+            if (a3 != null) {
+                str = a3.iconName;
+            } else {
+                com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a FISH which does not exist in the dictionary! (%s)", fishingCatchStateVar.b()), new Object[0]);
+            }
+        } else if (FishingRodState.COIN.equals(type)) {
+            str = "icon_coin_big";
+        } else if (FishingRodState.PEARL.equals(type)) {
+            str = "icon_pearl_big";
+        } else {
+            com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Attempting to set AnimationFinishedListener icon for a Gift with AnimationFinishedListener invalid type: %s", fishingCatchStateVar.c.toString()), new Object[0]);
         }
-        afVar.b(resources.getIdentifier(str, "drawable", bPApplication.getPackageName()));
+        fishingCatchStateVar.b(resources.getIdentifier(str, "drawable", bPApplication.getPackageName()));
     }
 
     protected void b(FishingCatchState fishingCatchStateVar, BPApplication bPApplication, Resources resources) {
-        if (afVar.i.equalsIgnoreCase("coins")) {
-            afVar.e(resources.getIdentifier("icon_coin_xs", "drawable", bPApplication.getPackageName()));
-        } else if (afVar.i.equalsIgnoreCase("pearls")) {
-            afVar.e(resources.getIdentifier("icon_pearl_xs", "drawable", bPApplication.getPackageName()));
+        if (fishingCatchStateVar.i.equalsIgnoreCase("coins")) {
+            fishingCatchStateVar.e(resources.getIdentifier("icon_coin_xs", "drawable", bPApplication.getPackageName()));
+        } else if (fishingCatchStateVar.i.equalsIgnoreCase("pearls")) {
+            fishingCatchStateVar.e(resources.getIdentifier("icon_pearl_xs", "drawable", bPApplication.getPackageName()));
         }
     }
 
@@ -152,8 +145,8 @@ public class FishingIconResolver {
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {
             FishingCatchState fishingCatchStateVar = (FishingCatchState) it.next();
-            if (afVar.getFishCatalog() && afVar.h()) {
-                arrayList2.add(afVar.a());
+            if (fishingCatchStateVar.m() && fishingCatchStateVar.h()) {
+                arrayList2.add(fishingCatchStateVar.a());
             }
         }
         return (String[]) arrayList2.toArray(new String[0]);

@@ -14,7 +14,7 @@ class BPLauncherInitTask extends AsyncTask<Object, Integer, Object> {
     WeakReference<BPApplication> f224a;
     WeakReference<BPLauncher> b;
 
-    private BPLauncherInitTask() {
+    BPLauncherInitTask() {
     }
 
     public void a(BPApplication bPApplication, BPLauncher bPLauncher) {
@@ -26,23 +26,23 @@ class BPLauncherInitTask extends AsyncTask<Object, Integer, Object> {
     protected Object doInBackground(Object... objArr) {
         this.f224a.get().getResources();
         publishProgress(0);
-        com.bionicpanda.aquapets.utilities.LogUtil.a("FISH DICTIONARY NULL AT THIS POINT:" + (this.f224a.get().getFishCatalog() == null), new Object[0]);
-        this.f224a.get().getFishCatalog();
-        com.bionicpanda.aquapets.utilities.LogUtil.a("FISH DICTIONARY NULL AT THIS POINT(LATER):" + (this.f224a.get().getFishCatalog() == null), new Object[0]);
+        com.bionicpanda.aquapets.utilities.LogUtil.a("FISH DICTIONARY NULL AT THIS POINT:" + (this.f224a.get().m() == null), new Object[0]);
+        this.f224a.get().m();
+        com.bionicpanda.aquapets.utilities.LogUtil.a("FISH DICTIONARY NULL AT THIS POINT(LATER):" + (this.f224a.get().m() == null), new Object[0]);
         publishProgress(1);
         this.f224a.get().getRodCatalog();
         publishProgress(2);
-        this.f224a.get().getBaitCatalog();
+        this.f224a.get().q();
         publishProgress(3);
         this.f224a.get().getAchievementCatalog();
         publishProgress(4);
         this.f224a.get().getRodLootTableRegistry();
         this.f224a.get().getTankBackgroundCatalog();
-        this.f224a.get().getTipCatalog();
+        this.f224a.get().getDailyTipCatalog();
         publishProgress(5);
-        this.f224a.get().getFoodCatalog();
+        this.f224a.get().u();
         this.f224a.get();
-        BPApplication.b().initializeFishMetaData(this.f224a.get().getFishCatalog());
+        BPApplication.b().initializeFishMetaData(this.f224a.get().m());
         publishProgress(6);
         this.f224a.get().v();
         this.f224a.get().r = true;
@@ -52,7 +52,7 @@ class BPLauncherInitTask extends AsyncTask<Object, Integer, Object> {
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         for (String str : tank.keySet()) {
-            com.bionicpanda.aquapets.game.FishDefinition a2 = this.f224a.get().getFishCatalog().a(str);
+            com.bionicpanda.aquapets.game.FishDefinition a2 = this.f224a.get().m().getFish(str);
             int intValue = tank.get(str).intValue();
             for (int i2 = 0; i2 < intValue; i2++) {
                 int i3 = i + a2.displaySize;

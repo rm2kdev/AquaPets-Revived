@@ -10,7 +10,7 @@ class SalesDataLoadTask extends AsyncTask<String, Void, Void> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ BPLauncher f230a;
 
-    private SalesDataLoadTask(BPLauncher bPLauncher) {
+    SalesDataLoadTask(BPLauncher bPLauncher) {
         this.f230a = bPLauncher;
     }
 

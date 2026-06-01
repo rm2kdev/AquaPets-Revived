@@ -146,11 +146,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
             com.bionicpanda.aquapets.utilities.LogUtil.c("Error when attempting to track event: %s", "Play Session");
             com.bionicpanda.aquapets.utilities.LogUtil.c(e3);
         }
-        if (!at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
+        if (!StringUtil.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
             com.bionicpanda.aquapets.utilities.LogUtil.c("ATTEMPTING TOKEN RETRIEVAL!!");
             com.bionicpanda.aquapets.servercommunication.ApiClient.a((BPApplication) getApplication(), this, this.m);
         }
-        if (at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a()) && !at.a(b.giftId)) {
+        if (StringUtil.a(com.bionicpanda.aquapets.servercommunication.SessionState.a()) && !StringUtil.a(b.giftId)) {
             b.addClaimableToRegistry(new com.bionicpanda.aquapets.servercommunication.ServerErrorEvent());
         }
         TutorialTipState.a(getApplicationContext().getResources().getBoolean(R.bool.is_device_kindle));
@@ -244,9 +244,9 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     /* JADX INFO: Access modifiers changed from: private */
     public void f() {
-        com.bionicpanda.aquapets.utilities.LogUtil.c(BaitDefinition + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.SessionState.a().length());
-        if (BaitDefinition && f55a && k) {
-            if (RenderHelper || com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0) {
+        com.bionicpanda.aquapets.utilities.LogUtil.c("sales=" + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + f55a + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + g + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + com.bionicpanda.aquapets.servercommunication.SessionState.a().length());
+        if (g && f55a && k) {
+            if (j || com.bionicpanda.aquapets.servercommunication.SessionState.a().length() <= 0) {
                 i = true;
                 this.f.setVisibility(4);
                 this.d.setVisibility(4);
@@ -307,12 +307,11 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     @Override // com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i2, String str, JSONObject jSONObject) {
-        AnonymousClass1 anonymousClass1 = null;
         com.bionicpanda.aquapets.utilities.LogUtil.c(i2 + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + str);
         com.bionicpanda.aquapets.utilities.LogUtil.c("NO ERROR, needToStartRegistration = " + h);
         if (20000 == i2 && str.equalsIgnoreCase("bpapi_sales_success")) {
             if (jSONObject != null) {
-                new PlayerAchievementCatalog(this).execute(jSONObject.toString());
+                new SalesDataLoadTask(this).execute(jSONObject.toString());
             }
         } else {
             if (!"bpapi_success_get_friend_list".equalsIgnoreCase(str)) {
@@ -331,7 +330,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         switch (i2) {
             case 60004:
             case 60006:
-                if (!at.a(com.bionicpanda.aquapets.servercommunication.SessionState.b()) && !at.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
+                if (!StringUtil.a(com.bionicpanda.aquapets.servercommunication.SessionState.b()) && !StringUtil.a(com.bionicpanda.aquapets.servercommunication.SessionState.a())) {
                     h = true;
                     com.bionicpanda.aquapets.servercommunication.SessionState.a(true);
                     break;
@@ -359,7 +358,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(BPApplication bPApplication) {
-        if (BaitDefinition && k) {
+        if (g && k) {
             Iterator<Map.Entry<String, RodDefinition>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap = this.o.get(SalesDataModel.ROD_MAP);
             while (it.hasNext()) {
@@ -382,21 +381,21 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
                     value2.o = true;
                 }
             }
-            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it3 = ((BPApplication) getApplication()).u().a().entrySet().iterator();
+            Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishFoodItem>> it3 = ((BPApplication) getApplication()).u().getAllFood().entrySet().iterator();
             HashMap<String, SaleItem> hashMap3 = this.o.get(SalesDataModel.FOOD_MAP);
             while (it3.hasNext()) {
                 com.bionicpanda.aquapets.game.FishFoodItem value3 = it3.next().getValue();
                 SaleItem saleItem3 = hashMap3.get(value3.id);
-                value3.d = value3.c;
+                value3.originalCoinCost = value3.coinCost;
                 if (saleItem3 != null) {
-                    value3.c = saleItem3.purchaseCost;
-                    value3.q = true;
+                    value3.coinCost = saleItem3.purchaseCost;
+                    value3.onSale = true;
                 }
             }
-            Iterator<Map.Entry<String, ar>> it4 = ((BPApplication) getApplication()).s().a().entrySet().iterator();
+            Iterator<Map.Entry<String, TankBackgroundDefinition>> it4 = ((BPApplication) getApplication()).getTankBackgroundCatalog().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap4 = this.o.get(SalesDataModel.TANK_MAP);
             while (it4.hasNext()) {
-                ar value4 = it4.next().getValue();
+                TankBackgroundDefinition value4 = it4.next().getValue();
                 SaleItem saleItem4 = hashMap4.get(value4.d);
                 value4.i = value4.h;
                 if (saleItem4 != null) {

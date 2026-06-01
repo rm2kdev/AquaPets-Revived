@@ -109,7 +109,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
         if (!registerListener) {
             this.f.unregisterListener(this, this.f.getDefaultSensor(2));
         }
-        if (((BPApplication) getApplication()).getFoodCatalog() == null) {
+        if (((BPApplication) getApplication()).u() == null) {
             ((BPApplication) getApplication()).a(new FishFoodCatalog(getResources()));
         }
     }

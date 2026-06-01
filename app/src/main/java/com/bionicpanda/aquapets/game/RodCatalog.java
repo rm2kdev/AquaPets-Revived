@@ -39,39 +39,39 @@ public class RodCatalog {
             for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
-                        if (apVar != null) {
-                            this.f272a.put(apVar.f271a, apVar);
+                        if (rodDefinitionVar != null) {
+                            this.f272a.put(rodDefinitionVar.f271a, rodDefinitionVar);
                         }
-                        apVar = new RodDefinition();
+                        rodDefinitionVar = new RodDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        apVar.b = xml.nextText();
+                        rodDefinitionVar.b = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        apVar.p = Boolean.parseBoolean(xml.nextText());
+                        rodDefinitionVar.p = Boolean.parseBoolean(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        apVar.o = xml.nextText();
+                        rodDefinitionVar.o = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        if (akVar == null) {
-                            apVar.f271a = xml.nextText();
+                        if (rodLootEntryVar == null) {
+                            rodDefinitionVar.f271a = xml.nextText();
                         } else {
-                            akVar.f267a = xml.nextText();
+                            rodLootEntryVar.f267a = xml.nextText();
                         }
                     } else if (xml.getName().equalsIgnoreCase("weight")) {
-                        akVar.b = Integer.parseInt(xml.nextText());
+                        rodLootEntryVar.b = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        apVar.c = xml.nextText();
-                        apVar.c = apVar.c.substring(0, apVar.c.indexOf("."));
+                        rodDefinitionVar.c = xml.nextText();
+                        rodDefinitionVar.c = rodDefinitionVar.c.substring(0, rodDefinitionVar.c.indexOf("."));
                     } else if (xml.getName().equalsIgnoreCase("purchaseCurrency")) {
-                        apVar.n = xml.nextText();
+                        rodDefinitionVar.n = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
-                        apVar.k = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.k = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("maxBonus")) {
-                        apVar.m = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.m = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("meterSpeed")) {
-                        apVar.h = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.h = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("meterVariance")) {
-                        apVar.i = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.i = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("requiredLevel")) {
-                        apVar.j = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.j = Integer.parseInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("lootTablesMorning")) {
                         c = 0;
                     } else if (xml.getName().equalsIgnoreCase("lootTablesDay")) {
@@ -81,7 +81,7 @@ public class RodCatalog {
                     } else if (xml.getName().equalsIgnoreCase("lootTablesNight")) {
                         c = 3;
                     } else if (xml.getName().equalsIgnoreCase("lootTable")) {
-                        akVar = new RodLootEntry();
+                        rodLootEntryVar = new RodLootEntry();
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ROD TABLE: " + xml.getName(), new Object[0]);
                     }
@@ -89,20 +89,20 @@ public class RodCatalog {
                     if (xml.getName().equalsIgnoreCase("lootTable")) {
                         switch (c) {
                             case 0:
-                                apVar.d.add(akVar);
-                                akVar = null;
+                                rodDefinitionVar.d.add(rodLootEntryVar);
+                                rodLootEntryVar = null;
                                 break;
                             case 1:
-                                apVar.e.add(akVar);
-                                akVar = null;
+                                rodDefinitionVar.e.add(rodLootEntryVar);
+                                rodLootEntryVar = null;
                                 break;
                             case 2:
-                                apVar.f.add(akVar);
-                                akVar = null;
+                                rodDefinitionVar.f.add(rodLootEntryVar);
+                                rodLootEntryVar = null;
                                 break;
                             case 3:
-                                apVar.g.add(akVar);
-                                akVar = null;
+                                rodDefinitionVar.g.add(rodLootEntryVar);
+                                rodLootEntryVar = null;
                                 break;
                             default:
                                 com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTED TO ADD LOOT TABLE WHILE TYPE WASNT SET", new Object[0]);
@@ -119,8 +119,8 @@ public class RodCatalog {
                     }
                 }
             }
-            if (apVar != null) {
-                this.f272a.put(apVar.f271a, apVar);
+            if (rodDefinitionVar != null) {
+                this.f272a.put(rodDefinitionVar.f271a, rodDefinitionVar);
             }
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);

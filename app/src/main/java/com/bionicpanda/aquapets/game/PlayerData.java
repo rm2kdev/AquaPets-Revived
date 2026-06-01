@@ -645,7 +645,7 @@ public final class PlayerData {
 
     public CategoryAchievementDefinition checkForCategoryAchievements(CategoryAchievementCatalog categoryCatalog, FishCatalog fishCatalog, String str) {
         HashMap<String, CategoryAchievementDefinition> categories = categoryCatalog.getAllCategories();
-        String str2 = fishCatalog.getFish(str).c;
+        String str2 = fishCatalog.getFish(str).category;
         if (isCategoryUnlocked(str2)) {
             return null;
         }
@@ -1122,7 +1122,7 @@ public final class PlayerData {
     public void removeFishFromTank(String str, int i) {
         if (getTank().get(str) != null) {
             com.bionicpanda.aquapets.utilities.LogUtil.b("FISH IN TANK RIGHT NOW " + getTank().get(str));
-            Integer valueOf = Integer.valueOf(r0.intValue() - 1);
+            Integer valueOf = Integer.valueOf(getTank().get(str).intValue() - 1);
             getTank().remove(str);
             modifyTankContentsSize(-i);
             com.bionicpanda.aquapets.utilities.LogUtil.b("REMOVING FISH FROM TANK, FISH LEFT " + valueOf);
@@ -1282,7 +1282,7 @@ public final class PlayerData {
         this.fishOfType = new HashMap();
         this.distinctFishOfType = new HashMap();
         for (String str : this.fishUnlocked.keySet()) {
-            ArrayList<String> arrayList = wVar.a(str).u;
+            ArrayList<String> arrayList = fishCatalogVar.getFish(str).schoolMateIds;
             if (arrayList != null) {
                 Iterator<String> it = arrayList.iterator();
                 while (it.hasNext()) {

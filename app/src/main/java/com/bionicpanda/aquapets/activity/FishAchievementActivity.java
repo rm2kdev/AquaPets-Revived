@@ -13,12 +13,8 @@ import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
-import com.bionicpanda.aquapets.game.BaitDefinition;
-import com.bionicpanda.aquapets.game.GlScreenshotCapture;
-import com.bionicpanda.aquapets.game.BaitDefinition;
-import com.bionicpanda.aquapets.game.GlScreenshotCapture;
-import com.bionicpanda.aquapets.game.BaitDefinition;
-import com.bionicpanda.aquapets.game.GlScreenshotCapture;
+import com.bionicpanda.aquapets.game.AchievementGiftAdapter;
+import com.bionicpanda.aquapets.game.FishAchievementFishAdapter;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -35,9 +31,9 @@ import java.util.Map;
 public class FishAchievementActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener {
     private static boolean A;
     static ArrayList<com.bionicpanda.aquapets.game.CategoryAchievementDefinition> D;
-    private static ArrayList<com.bionicpanda.aquapets.game.CategoryFishRequirement> E;
-    private static ArrayList<com.bionicpanda.aquapets.game.PlayerAchievementDefinition> H;
-    private static ArrayList<com.bionicpanda.aquapets.game.FishDefinition> J;
+    static ArrayList<com.bionicpanda.aquapets.game.CategoryFishRequirement> E;
+    static ArrayList<com.bionicpanda.aquapets.game.PlayerAchievementDefinition> H;
+    static ArrayList<com.bionicpanda.aquapets.game.FishDefinition> J;
     private static com.bionicpanda.aquapets.game.FishDefinition L;
 
     /* renamed from: a, reason: collision with root package name */
@@ -46,9 +42,9 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private static boolean y;
     private static boolean z;
     private BPApplication C;
-    private BaitDefinition F;
+    private AchievementGiftAdapter F;
     private CategoryFishAchievementAdapter G;
-    private GlScreenshotCapture I;
+    private FishAchievementFishAdapter I;
     private FishopediaFishListAdapter K;
     private RelativeLayout c;
     private ImageView d;
@@ -124,7 +120,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         k();
         setListAdapter(this.I);
         h();
-        BPApplication.f = this.C.m().a("anthias01").clone();
+        BPApplication.f = this.C.m().getFish("anthias01").clone();
         y = false;
         z = false;
         A = false;
@@ -136,7 +132,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
         super.onResume();
         this.v = BPApplication.b();
         a();
-        BPApplication.f = this.C.m().a("anthias01").clone();
+        BPApplication.f = this.C.m().getFish("anthias01").clone();
         this.f = ((BPApplication) getApplicationContext()).k;
         this.f.a(this, R.raw.aquapets_shopping_v1);
         this.f.a(0.2f, 0.2f);
@@ -173,7 +169,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     private void i() {
         this.v = BPApplication.b();
         com.bionicpanda.aquapets.utilities.LogUtil.a("ATTEMPTING TO CREATE FISHOPEDIA", new Object[0]);
-        HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().a();
+        HashMap<String, com.bionicpanda.aquapets.game.FishDefinition> a2 = ((BPApplication) getApplication()).m().getFish();
         b = a2;
         Iterator<Map.Entry<String, com.bionicpanda.aquapets.game.FishDefinition>> it = a2.entrySet().iterator();
         J = new ArrayList<>();
@@ -314,7 +310,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
             while (it.hasNext()) {
                 E.add(it.next().getValue());
             }
-            b = ((BPApplication) getApplication()).m().a();
+            b = ((BPApplication) getApplication()).m().getFish();
             Collections.sort(E);
             this.G = new CategoryFishAchievementAdapter(getApplicationContext());
             this.s.setVisibility(8);
@@ -509,7 +505,7 @@ public class FishAchievementActivity extends ListActivity implements DialogInter
     protected void c() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().a(getResources());
+            ((BPApplication) getApplication()).m().getFish(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());

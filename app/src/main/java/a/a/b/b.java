@@ -1,7 +1,7 @@
 package a.a.b;
 
 /* loaded from: classes.dex */
-public abstract class b extends Exception {
+public abstract class b extends RuntimeException {
     public b(String str) {
         super(str);
     }

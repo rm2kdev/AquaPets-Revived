@@ -148,7 +148,7 @@ public abstract class AbstractOAuthProvider implements e {
         throw new a.a.b.c("Consumer key or secret not set");
     }
 
-    protected void a(int i, a.a.c.c cVar) {
+    protected void a(int i, a.a.c.c cVar) throws java.io.IOException {
         if (cVar == null) {
             return;
         }

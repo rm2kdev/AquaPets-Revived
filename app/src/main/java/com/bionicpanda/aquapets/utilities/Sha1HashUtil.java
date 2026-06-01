@@ -8,6 +8,12 @@ import java.security.NoSuchAlgorithmException;
 
 /* loaded from: classes.dex */
 public class Sha1HashUtil {
+    public static void a(BPApplication bPApplication, String str) {
+    }
+
+    public static void a(BPApplication bPApplication) {
+    }
+
     public static String a(Object[] objArr, String str) {
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");

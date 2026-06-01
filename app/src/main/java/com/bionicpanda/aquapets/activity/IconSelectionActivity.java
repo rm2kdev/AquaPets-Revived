@@ -35,7 +35,7 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.icon_selection);
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         d = (RelativeLayout) findViewById(R.id.iconStoreScrollContents);
         g = (TextView) findViewById(R.id.cointext);
         g.setTypeface(BPApplication.a());
@@ -69,11 +69,11 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
         if (view == e) {
-            this.ak.a(6);
+            this.ar.a(6);
             finish();
         } else {
             if (view == f) {
-                this.ak.a(5);
+                this.ar.a(5);
                 return;
             }
             if (view.getId() == 2000) {
@@ -93,13 +93,13 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     @Override // com.bionicpanda.aquapets.utilities.BPActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        al = BPApplication.b();
+        playerData = BPApplication.b();
         a();
         this.aj = ((BPApplication) getApplicationContext()).k;
         this.aj.a(this, R.raw.aquapets_shopping_v1);
         this.aj.a(0.2f, 0.2f);
         this.aj.a(true);
-        if (al.musicOn && hasWindowFocus()) {
+        if (playerData.musicOn && hasWindowFocus()) {
             this.aj.a();
         }
     }
@@ -107,10 +107,10 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     private void b() {
         int i2 = 0;
         d.removeViews(0, d.getChildCount());
-        Iterator<Map.Entry<String, Integer>> it = al.getUnlockedFish().entrySet().iterator();
+        Iterator<Map.Entry<String, Integer>> it = playerData.getUnlockedFish().entrySet().iterator();
         this.f154a = new ArrayList<>();
         while (it.hasNext()) {
-            this.f154a.add(((BPApplication) getApplication()).m().a(it.next().getKey()));
+            this.f154a.add(((BPApplication) getApplication()).m().getFish(it.next().getKey()));
         }
         Collections.sort(this.f154a);
         for (int i3 = 0; i3 < this.f154a.size(); i3++) {
@@ -128,8 +128,8 @@ public class IconSelectionActivity extends BPActivity implements DialogInterface
     }
 
     public void a() {
-        h.setText(PlayerData.csf + al.pearls);
-        g.setText(PlayerData.csf + al.coins);
-        i.setText(PlayerData.csf + (al.level + 1));
+        h.setText(PlayerData.csf + playerData.pearls);
+        g.setText(PlayerData.csf + playerData.coins);
+        i.setText(PlayerData.csf + (playerData.level + 1));
     }
 }

@@ -68,7 +68,7 @@ public abstract class ServerEvent implements Comparable<ServerEvent> {
 
     @Override // java.lang.Comparable
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compareTo(ServerEvent Var) {
+    public int compareTo(ServerEvent aVar) {
         if (this.d < aVar.d) {
             return -1;
         }

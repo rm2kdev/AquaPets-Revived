@@ -1,6 +1,5 @@
 package com.facebook;
 
-import com.bionicpanda.aquapets.servercommunication.i;
 import com.facebook.android.R;
 import com.facebook.internal.Utility;
 import java.net.HttpURLConnection;
@@ -64,7 +63,7 @@ public final class FacebookRequestError {
         CLIENT
     }
 
-    class Range {
+    static class Range {
         private final int end;
         private final int start;
 
@@ -227,8 +226,8 @@ public final class FacebookRequestError {
         int i;
         int i2 = -1;
         try {
-            if (jSONObject.has(i.JSON_CODE_TAG)) {
-                int i3 = jSONObject.getInt(i.JSON_CODE_TAG);
+            if (jSONObject.has(CODE_KEY)) {
+                int i3 = jSONObject.getInt(CODE_KEY);
                 Object stringPropertyAsJSON = Utility.getStringPropertyAsJSON(jSONObject, "body", Response.NON_JSON_RESPONSE_PROPERTY);
                 if (stringPropertyAsJSON != null && (stringPropertyAsJSON instanceof JSONObject)) {
                     JSONObject jSONObject2 = (JSONObject) stringPropertyAsJSON;
@@ -237,7 +236,7 @@ public final class FacebookRequestError {
                         JSONObject jSONObject3 = (JSONObject) Utility.getStringPropertyAsJSON(jSONObject2, ERROR_KEY, null);
                         String optString3 = jSONObject3.optString("type", null);
                         optString2 = jSONObject3.optString("message", null);
-                        int optInt = jSONObject3.optInt(i.JSON_CODE_TAG, -1);
+                        int optInt = jSONObject3.optInt(CODE_KEY, -1);
                         i2 = jSONObject3.optInt(ERROR_SUB_CODE_KEY, -1);
                         z = true;
                         i = optInt;

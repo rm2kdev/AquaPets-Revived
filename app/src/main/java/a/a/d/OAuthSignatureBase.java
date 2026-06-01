@@ -30,7 +30,12 @@ public class OAuthSignatureBase {
 
     public String b() {
         int lastIndexOf;
-        URI uri = new URI(this.f13a.b());
+        URI uri;
+        try {
+            uri = new URI(this.f13a.b());
+        } catch (java.net.URISyntaxException e) {
+            throw new d(e);
+        }
         String lowerCase = uri.getScheme().toLowerCase();
         String lowerCase2 = uri.getAuthority().toLowerCase();
         if (((lowerCase.equals("http") && uri.getPort() == 80) || (lowerCase.equals("https") && uri.getPort() == 443)) && (lastIndexOf = lowerCase2.lastIndexOf(":")) >= 0) {

@@ -5,12 +5,12 @@ import com.facebook.Session;
 import com.facebook.SessionState;
 
 /* loaded from: classes.dex */
-class FacebookSessionCallback implements Session.StatusCallback {
+public class FacebookSessionCallback implements Session.StatusCallback {
 
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ FacebookLoginHelper f359a;
 
-    private FacebookSessionCallback(FacebookLoginHelper dVar) {
+    public FacebookSessionCallback(FacebookLoginHelper dVar) {
         this.f359a = dVar;
     }
 

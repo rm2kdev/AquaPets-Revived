@@ -60,7 +60,7 @@ class m extends k {
             Log.v("LoaderManager", "initLoader in " + this + ": args=" + bundle);
         }
         if (a2 == null) {
-            a2 = c(i, bundle, lVar);
+            a2 = c(i, bundle, (l) lVar);
             if (f31a) {
                 Log.v("LoaderManager", "  Created new loader " + a2);
             }
@@ -68,7 +68,7 @@ class m extends k {
             if (f31a) {
                 Log.v("LoaderManager", "  Re-using existing loader " + a2);
             }
-            a2.c = lVar;
+            a2.c = (l) lVar;
         }
         if (a2.e && this.e) {
             a2.b(a2.d, a2.g);

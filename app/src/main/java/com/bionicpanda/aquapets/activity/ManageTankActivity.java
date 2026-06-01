@@ -240,7 +240,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
         Iterator it = ((HashMap) this.x.getFishInventory()).entrySet().iterator();
         this.H = new ArrayList<>();
         while (it.hasNext()) {
-            this.H.add(((BPApplication) getApplication()).m().a((String) ((Map.Entry) it.next()).getKey()));
+            this.H.add(((BPApplication) getApplication()).m().getFish((String) ((Map.Entry) it.next()).getKey()));
         }
         switch (this.G) {
             case 0:
@@ -594,7 +594,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
     protected void d() {
         if (!((BPApplication) getApplication()).r) {
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().a(getResources());
+            ((BPApplication) getApplication()).m().getFish(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());

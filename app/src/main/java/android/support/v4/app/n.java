@@ -40,7 +40,7 @@ final class n implements android.support.v4.a.b<Object> {
         }
         if (!this.h) {
             this.h = true;
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Starting: " + this);
             }
             if (this.d == null && this.c != null) {
@@ -60,7 +60,7 @@ final class n implements android.support.v4.a.b<Object> {
     }
 
     void b() {
-        if (m.f31a) {
+        if (android.support.v4.app.m.f31a) {
             Log.v("LoaderManager", "  Retaining: " + this);
         }
         this.i = true;
@@ -71,7 +71,7 @@ final class n implements android.support.v4.a.b<Object> {
 
     void c() {
         if (this.i) {
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Finished Retaining: " + this);
             }
             this.i = false;
@@ -94,7 +94,7 @@ final class n implements android.support.v4.a.b<Object> {
     }
 
     void e() {
-        if (m.f31a) {
+        if (android.support.v4.app.m.f31a) {
             Log.v("LoaderManager", "  Stopping: " + this);
         }
         this.h = false;
@@ -107,14 +107,14 @@ final class n implements android.support.v4.a.b<Object> {
 
     void f() {
         String str;
-        if (m.f31a) {
+        if (android.support.v4.app.m.f31a) {
             Log.v("LoaderManager", "  Destroying: " + this);
         }
         this.l = true;
         boolean z = this.f;
         this.f = false;
         if (this.c != null && this.d != null && this.e && z) {
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Reseting: " + this);
             }
             if (this.o.d != null) {
@@ -149,18 +149,18 @@ final class n implements android.support.v4.a.b<Object> {
 
     @Override // android.support.v4.a.b
     public void a(android.support.v4.a.a<Object> aVar, Object obj) {
-        if (m.f31a) {
+        if (android.support.v4.app.m.f31a) {
             Log.v("LoaderManager", "onLoadComplete: " + this);
         }
         if (this.l) {
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Ignoring load complete -- destroyed");
                 return;
             }
             return;
         }
         if (this.o.b.a(this.f32a) != this) {
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Ignoring load complete -- not active");
                 return;
             }
@@ -168,7 +168,7 @@ final class n implements android.support.v4.a.b<Object> {
         }
         n nVar = this.n;
         if (nVar != null) {
-            if (m.f31a) {
+            if (android.support.v4.app.m.f31a) {
                 Log.v("LoaderManager", "  Switching to pending loader: " + nVar);
             }
             this.n = null;
@@ -206,7 +206,7 @@ final class n implements android.support.v4.a.b<Object> {
                 str = str2;
             }
             try {
-                if (m.f31a) {
+                if (android.support.v4.app.m.f31a) {
                     Log.v("LoaderManager", "  onLoadFinished in " + aVar + ": " + aVar.dataToString(obj));
                 }
                 this.c.onLoadFinished(aVar, obj);

@@ -660,10 +660,10 @@ public class TankSceneController {
                                     i11 = i;
                                 }
                                 if (i12 > -1) {
-                                    FishFoodItem a2 = this.applicationRef.get().getFoodCatalog().getFood(list.get(i12));
+                                    FishFoodItem a2 = this.applicationRef.get().u().getFood(list.get(i12));
                                     nextInt = b.nextInt((a2.tankZonePreferred - a2.isStationary) + 1) + a2.isStationary;
                                 } else {
-                                    FishFoodItem a3 = this.applicationRef.get().getFoodCatalog().getFood(list.get(i6));
+                                    FishFoodItem a3 = this.applicationRef.get().u().getFood(list.get(i6));
                                     nextInt = b.nextInt((a3.acceleration - a3.maxSpeed) + 1) + a3.maxSpeed;
                                 }
                                 int i13 = nextInt * this.fishSprites.get(i5).coinRewardMultiplier;

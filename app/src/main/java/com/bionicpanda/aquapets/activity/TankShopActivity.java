@@ -252,13 +252,13 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
         if (view == this.l) {
-            this.ak.a(6);
+            this.ar.a(6);
             finish();
             System.gc();
             return;
         }
         if (view == this.m) {
-            this.ak.a(5);
+            this.ar.a(5);
             TutorialTipState.a(11);
             f(99);
             return;
@@ -270,7 +270,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 this.C = (com.bionicpanda.aquapets.widgets.TankBackgroundShopRowWidget) view.getParent().getParent();
                 this.C.setSelected(true);
                 playerData.setCurrentTankBackground(this.B.d);
-                this.ak.a(5);
+                this.ar.a(5);
                 try {
                     JSONObject jSONObject = new JSONObject();
                     jSONObject.put("ID", this.B.d);
@@ -282,7 +282,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     return;
                 }
             }
-            this.ak.a(6);
+            this.ar.a(6);
             return;
         }
         if (view.getId() == 4000) {
@@ -294,21 +294,21 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             }
             if (this.B.j.equalsIgnoreCase("pearls")) {
                 if (this.B.h <= playerData.pearls) {
-                    this.ak.a(5);
+                    this.ar.a(5);
                     f(1);
                     return;
                 } else {
-                    this.ak.a(7);
+                    this.ar.a(7);
                     f(0);
                     return;
                 }
             }
             if (this.B.h <= playerData.coins) {
-                this.ak.a(5);
+                this.ar.a(5);
                 f(1);
                 return;
             } else {
-                this.ak.a(7);
+                this.ar.a(7);
                 f(0);
                 return;
             }
@@ -322,11 +322,11 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 this.z = (com.bionicpanda.aquapets.widgets.FishFoodShopRowWidget) view.getParent().getParent();
                 this.z.setSelected(true);
                 playerData.setCurrentFood(this.y.id);
-                this.ak.a(5);
+                this.ar.a(5);
                 return;
             }
             f(10);
-            this.ak.a(6);
+            this.ar.a(6);
             return;
         }
         if (view.getId() == 7000) {
@@ -334,21 +334,21 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
             this.y = this.A.f384a;
             if (this.y.e.equalsIgnoreCase("pearls")) {
                 if (this.y.c <= playerData.pearls) {
-                    this.ak.a(5);
+                    this.ar.a(5);
                     f(4);
                     return;
                 } else {
-                    this.ak.a(7);
+                    this.ar.a(7);
                     f(5);
                     return;
                 }
             }
             if (this.y.c <= playerData.coins) {
-                this.ak.a(5);
+                this.ar.a(5);
                 f(4);
                 return;
             } else {
-                this.ak.a(7);
+                this.ar.a(7);
                 f(5);
                 return;
             }
@@ -475,8 +475,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         boolean z;
-                        TankShopActivity.this.ak.a(5);
-                        TankShopActivity.this.ak.a(10);
+                        TankShopActivity.this.ar.a(5);
+                        TankShopActivity.this.ar.a(10);
                         if (!TankShopActivity.this.B.j.equalsIgnoreCase("pearls") || TankShopActivity.this.H) {
                             if (!TankShopActivity.this.H) {
                                 TankShopActivity.this.H = true;
@@ -540,7 +540,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        TankShopActivity.this.ak.a(6);
+                        TankShopActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();
@@ -563,8 +563,8 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         boolean z;
-                        TankShopActivity.this.ak.a(5);
-                        TankShopActivity.this.ak.a(10);
+                        TankShopActivity.this.ar.a(5);
+                        TankShopActivity.this.ar.a(10);
                         if (!TankShopActivity.this.y.e.equalsIgnoreCase("pearls") || TankShopActivity.this.H) {
                             if (!TankShopActivity.this.H) {
                                 TankShopActivity.this.H = true;
@@ -622,7 +622,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                     public void onClick(DialogInterface dialogInterface, int i2) {
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        TankShopActivity.this.ak.a(6);
+                        TankShopActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();
@@ -647,7 +647,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                         TutorialTipState.d();
                         TankShopActivity.this.F = true;
                         dialogInterface.dismiss();
-                        TankShopActivity.this.ak.a(5);
+                        TankShopActivity.this.ar.a(5);
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" YES CLICKED ", new Object[0]);
                     }
                 }).b(this.am.getString(R.string.button_previous), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.TankShopActivity.1
@@ -657,7 +657,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                         TankShopActivity.this.F = true;
                         dialogInterface.dismiss();
                         com.bionicpanda.aquapets.utilities.LogUtil.a(" NO CLICKED ", new Object[0]);
-                        TankShopActivity.this.ak.a(6);
+                        TankShopActivity.this.ar.a(6);
                     }
                 });
                 a2 = cVar.a();
@@ -695,7 +695,7 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(this.B.f, "drawable", getPackageName())));
                 break;
             case 3:
-                this.ak.a(4);
+                this.ar.a(4);
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).b(this.am.getString(R.string.achievement_goal_title));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).c(String.format(this.am.getString(R.string.achievement_goal_text), this.E.c, Integer.valueOf(this.E.e), this.E.f));
                 ((com.bionicpanda.aquapets.widgets.AquaPetsDialog) dialog).a(this.am.getDrawable(this.am.getIdentifier(this.E.b, "drawable", getPackageName())));

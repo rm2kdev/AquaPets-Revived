@@ -159,8 +159,8 @@ public class Request {
         return new Request(session, ME, null, null, new Callback() { // from class: com.facebook.Request.1
             @Override // com.facebook.Request.Callback
             public void onCompleted(Response response) {
-                if (GraphUserCallback.this != null) {
-                    GraphUserCallback.this.onCompleted((GraphUser) response.getGraphObjectAs(GraphUser.class), response);
+                if (graphUserCallback != null) {
+                    graphUserCallback.onCompleted((GraphUser) response.getGraphObjectAs(GraphUser.class), response);
                 }
             }
         });
@@ -170,8 +170,8 @@ public class Request {
         return new Request(session, MY_FRIENDS, null, null, new Callback() { // from class: com.facebook.Request.2
             @Override // com.facebook.Request.Callback
             public void onCompleted(Response response) {
-                if (GraphUserListCallback.this != null) {
-                    GraphUserListCallback.this.onCompleted(Request.typedListFromResponse(response, GraphUser.class), response);
+                if (graphUserListCallback != null) {
+                    graphUserListCallback.onCompleted(Request.typedListFromResponse(response, GraphUser.class), response);
                 }
             }
         });
@@ -218,8 +218,8 @@ public class Request {
         return new Request(session, SEARCH, bundle, HttpMethod.GET, new Callback() { // from class: com.facebook.Request.3
             @Override // com.facebook.Request.Callback
             public void onCompleted(Response response) {
-                if (GraphPlaceListCallback.this != null) {
-                    GraphPlaceListCallback.this.onCompleted(Request.typedListFromResponse(response, GraphPlace.class), response);
+                if (graphPlaceListCallback != null) {
+                    graphPlaceListCallback.onCompleted(Request.typedListFromResponse(response, GraphPlace.class), response);
                 }
             }
         });
@@ -841,7 +841,7 @@ public class Request {
         throw new IllegalArgumentException("Unsupported parameter type.");
     }
 
-    class Serializer implements KeyValueSerializer {
+    static class Serializer implements KeyValueSerializer {
         private boolean firstWrite = true;
         private final Logger logger;
         private final BufferedOutputStream outputStream;
@@ -895,53 +895,33 @@ public class Request {
             this.logger.appendKeyValue("    " + str, String.format("<Data: %d>", Integer.valueOf(bArr.length)));
         }
 
-        public void writeFile(String str, ParcelFileDescriptor parcelFileDescriptor) {
-            BufferedInputStream bufferedInputStream;
+        public void writeFile(String str, ParcelFileDescriptor parcelFileDescriptor) throws IOException {
+            BufferedInputStream bufferedInputStream = null;
             ParcelFileDescriptor.AutoCloseInputStream autoCloseInputStream = null;
             writeContentDisposition(str, str, "content/unknown");
             try {
-                ParcelFileDescriptor.AutoCloseInputStream autoCloseInputStream2 = new ParcelFileDescriptor.AutoCloseInputStream(parcelFileDescriptor);
-                try {
-                    bufferedInputStream = new BufferedInputStream(autoCloseInputStream2);
-                } catch (Throwable th) {
-                    th = th;
-                    bufferedInputStream = null;
-                    autoCloseInputStream = autoCloseInputStream2;
+                autoCloseInputStream = new ParcelFileDescriptor.AutoCloseInputStream(parcelFileDescriptor);
+                bufferedInputStream = new BufferedInputStream(autoCloseInputStream);
+                byte[] bArr = new byte[8192];
+                int i = 0;
+                while (true) {
+                    int read = bufferedInputStream.read(bArr);
+                    if (read == -1) {
+                        break;
+                    }
+                    this.outputStream.write(bArr, 0, read);
+                    i += read;
                 }
-                try {
-                    byte[] bArr = new byte[8192];
-                    int i = 0;
-                    while (true) {
-                        int read = bufferedInputStream.read(bArr);
-                        if (read == -1) {
-                            break;
-                        }
-                        this.outputStream.write(bArr, 0, read);
-                        i += read;
-                    }
-                    if (bufferedInputStream != null) {
-                        bufferedInputStream.close();
-                    }
-                    if (autoCloseInputStream2 != null) {
-                        autoCloseInputStream2.close();
-                    }
-                    writeLine(PlayerData.csf, new Object[0]);
-                    writeRecordBoundary();
-                    this.logger.appendKeyValue("    " + str, String.format("<Data: %d>", Integer.valueOf(i)));
-                } catch (Throwable th2) {
-                    th = th2;
-                    autoCloseInputStream = autoCloseInputStream2;
-                    if (bufferedInputStream != null) {
-                        bufferedInputStream.close();
-                    }
-                    if (autoCloseInputStream != null) {
-                        autoCloseInputStream.close();
-                    }
-                    throw th;
+                writeLine(PlayerData.csf, new Object[0]);
+                writeRecordBoundary();
+                this.logger.appendKeyValue("    " + str, String.format("<Data: %d>", Integer.valueOf(i)));
+            } finally {
+                if (bufferedInputStream != null) {
+                    bufferedInputStream.close();
                 }
-            } catch (Throwable th3) {
-                th = th3;
-                bufferedInputStream = null;
+                if (autoCloseInputStream != null) {
+                    autoCloseInputStream.close();
+                }
             }
         }
 

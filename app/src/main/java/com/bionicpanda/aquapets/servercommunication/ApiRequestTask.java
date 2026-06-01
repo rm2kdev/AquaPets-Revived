@@ -59,7 +59,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     ApiRequestTask() {
     }
 
-    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, List<NameValuePair> list, AsyncTask<Object, Integer, Object> asyncTask) {
+    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.utilities.ApiResponseCallback fVar, String str, List<NameValuePair> list, AsyncTask<Object, Integer, Object> asyncTask) {
         this.f333a = new WeakReference<>(fVar);
         this.c = str;
         this.k = asyncTask;
@@ -68,7 +68,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
         this.f = jVar;
     }
 
-    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, List<NameValuePair> list) {
+    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.utilities.ApiResponseCallback fVar, String str, List<NameValuePair> list) {
         this.f333a = new WeakReference<>(fVar);
         this.c = str;
         this.l = list;

@@ -9,7 +9,7 @@ class SoundLoaderTask extends AsyncTask<Object, Integer, Object> {
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ BPApplication f354a;
 
-    private SoundLoaderTask(BPApplication bPApplication) {
+    SoundLoaderTask(BPApplication bPApplication) {
         this.f354a = bPApplication;
     }
 

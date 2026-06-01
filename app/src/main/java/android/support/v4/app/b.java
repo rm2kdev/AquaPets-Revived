@@ -142,13 +142,13 @@ final class b extends j implements Runnable {
 
     void a(int delta) {
         if (this.k) {
-            if (android.support.v4.app.android.support.v4.app.i.f28a) {
+            if (android.support.v4.app.i.f28a) {
                 Log.v("BackStackEntry", "Bump nesting in " + this + " by " + delta);
             }
             for (c cVar = this.b; cVar != null; cVar = cVar.f25a) {
                 if (cVar.d != null) {
                     cVar.d.mBackStackNesting += delta;
-                    if (android.support.v4.app.android.support.v4.app.i.f28a) {
+                    if (android.support.v4.app.i.f28a) {
                         Log.v("BackStackEntry", "Bump nesting of " + cVar.d + " to " + cVar.d.mBackStackNesting);
                     }
                 }
@@ -156,7 +156,7 @@ final class b extends j implements Runnable {
                     for (int size = cVar.i.size() - 1; size >= 0; size--) {
                         Fragment fragment = cVar.i.get(size);
                         fragment.mBackStackNesting += delta;
-                        if (android.support.v4.app.android.support.v4.app.i.f28a) {
+                        if (android.support.v4.app.i.f28a) {
                             Log.v("BackStackEntry", "Bump nesting of " + fragment + " to " + fragment.mBackStackNesting);
                         }
                     }
@@ -168,7 +168,7 @@ final class b extends j implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         Fragment fragment;
-        if (android.support.v4.app.android.support.v4.app.i.f28a) {
+        if (android.support.v4.app.i.f28a) {
             Log.v("BackStackEntry", "Run: " + this);
         }
         if (this.k && this.o < 0) {
@@ -188,7 +188,7 @@ final class b extends j implements Runnable {
                         fragment = fragment3;
                         for (int idx = 0; idx < this.f24a.g.size(); idx++) {
                             Fragment fragment4 = this.f24a.g.get(idx);
-                            if (android.support.v4.app.android.support.v4.app.i.f28a) {
+                            if (android.support.v4.app.i.f28a) {
                                 Log.v("BackStackEntry", "OP_REPLACE: adding=" + fragment + " old=" + fragment4);
                             }
                             if (fragment == null || fragment4.mContainerId == fragment.mContainerId) {
@@ -203,7 +203,7 @@ final class b extends j implements Runnable {
                                     fragment4.mNextAnim = cVar.f;
                                     if (this.k) {
                                         fragment4.mBackStackNesting++;
-                                        if (android.support.v4.app.android.support.v4.app.i.f28a) {
+                                        if (android.support.v4.app.i.f28a) {
                                             Log.v("BackStackEntry", "Bump nesting of " + fragment4 + " to " + fragment4.mBackStackNesting);
                                         }
                                     }
@@ -257,7 +257,7 @@ final class b extends j implements Runnable {
     }
 
     public void a(boolean z) {
-        if (android.support.v4.app.android.support.v4.app.i.f28a) {
+        if (android.support.v4.app.i.f28a) {
             Log.v("BackStackEntry", "popFromBackStack: " + this);
         }
         a(-1);
@@ -266,13 +266,13 @@ final class b extends j implements Runnable {
                 case 1:
                     Fragment fragment = cVar.d;
                     fragment.mNextAnim = cVar.h;
-                    this.f24a.a(fragment, i.c(this.i), this.j);
+                    this.f24a.a(fragment, android.support.v4.app.i.c(this.i), this.j);
                     break;
                 case 2:
                     Fragment fragment2 = cVar.d;
                     if (fragment2 != null) {
                         fragment2.mNextAnim = cVar.h;
-                        this.f24a.a(fragment2, i.c(this.i), this.j);
+                        this.f24a.a(fragment2, android.support.v4.app.i.c(this.i), this.j);
                     }
                     if (cVar.i != null) {
                         for (int i = 0; i < cVar.i.size(); i++) {
@@ -292,29 +292,29 @@ final class b extends j implements Runnable {
                 case 4:
                     Fragment fragment5 = cVar.d;
                     fragment5.mNextAnim = cVar.g;
-                    this.f24a.c(fragment5, i.c(this.i), this.j);
+                    this.f24a.c(fragment5, android.support.v4.app.i.c(this.i), this.j);
                     break;
                 case 5:
                     Fragment fragment6 = cVar.d;
                     fragment6.mNextAnim = cVar.h;
-                    this.f24a.b(fragment6, i.c(this.i), this.j);
+                    this.f24a.b(fragment6, android.support.v4.app.i.c(this.i), this.j);
                     break;
                 case R.styleable.com_facebook_picker_fragment_done_button_background /* 6 */:
                     Fragment fragment7 = cVar.d;
                     fragment7.mNextAnim = cVar.g;
-                    this.f24a.e(fragment7, i.c(this.i), this.j);
+                    this.f24a.e(fragment7, android.support.v4.app.i.c(this.i), this.j);
                     break;
                 case 7:
                     Fragment fragment8 = cVar.d;
                     fragment8.mNextAnim = cVar.g;
-                    this.f24a.d(fragment8, i.c(this.i), this.j);
+                    this.f24a.d(fragment8, android.support.v4.app.i.c(this.i), this.j);
                     break;
                 default:
                     throw new IllegalArgumentException("Unknown cmd: " + cVar.c);
             }
         }
         if (z) {
-            this.f24a.a(this.f24a.n, i.c(this.i), this.j, true);
+            this.f24a.a(this.f24a.n, android.support.v4.app.i.c(this.i), this.j, true);
         }
         if (this.o >= 0) {
             this.f24a.b(this.o);

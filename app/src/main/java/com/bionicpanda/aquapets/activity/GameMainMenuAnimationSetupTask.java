@@ -15,7 +15,7 @@ class GameMainMenuAnimationSetupTask extends AsyncTask<Object, Integer, Object> 
     WeakReference<Context> f243a;
     WeakReference<GameMainMenuActivity> b;
 
-    private GameMainMenuAnimationSetupTask() {
+    GameMainMenuAnimationSetupTask() {
     }
 
     public void a(Context context, GameMainMenuActivity gameMainMenuActivity) {

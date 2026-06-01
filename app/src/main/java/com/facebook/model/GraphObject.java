@@ -35,7 +35,7 @@ public interface GraphObject {
 
     void setProperty(String str, Object obj);
 
-    public final class Factory {
+    public static final class Factory {
         private static final HashSet<Class<?>> verifiedGraphObjectClasses = new HashSet<>();
         private static final SimpleDateFormat[] dateFormats = {new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US), new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US), new SimpleDateFormat("yyyy-MM-dd", Locale.US)};
 
@@ -145,17 +145,17 @@ public interface GraphObject {
 
         static <U> U coerceValueToExpectedType(Object obj, Class<U> cls, ParameterizedType parameterizedType) {
             U u;
-            if (obj == 0) {
+            if (obj == null) {
                 return null;
             }
             Class<?> cls2 = obj.getClass();
             if (!cls.isAssignableFrom(cls2) && !cls.isPrimitive()) {
                 if (GraphObject.class.isAssignableFrom(cls)) {
                     if (JSONObject.class.isAssignableFrom(cls2)) {
-                        return (U) createGraphObjectProxy(cls, (JSONObject) obj);
+                        return cls.cast(createGraphObjectProxy((Class) cls, (JSONObject) obj));
                     }
                     if (GraphObject.class.isAssignableFrom(cls2)) {
-                        return (U) ((GraphObject) obj).cast(cls);
+                        return cls.cast(((GraphObject) obj).cast((Class) cls));
                     }
                     throw new FacebookGraphObjectException("Can't create GraphObject from " + cls2.getName());
                 }
@@ -193,7 +193,7 @@ public interface GraphObject {
                 }
                 throw new FacebookGraphObjectException("Can't convert type" + cls2.getName() + " to " + cls.getName());
             }
-            return obj;
+            return (U) obj;
         }
 
         static String convertCamelCaseToLowercaseWithUnderscores(String str) {
@@ -245,7 +245,7 @@ public interface GraphObject {
             }
         }
 
-        final class GraphObjectProxy extends ProxyBase<JSONObject> {
+        static final class GraphObjectProxy extends ProxyBase<JSONObject> {
             private static final String CASTTOMAP_METHOD = "asMap";
             private static final String CAST_METHOD = "cast";
             private static final String CLEAR_METHOD = "clear";
@@ -375,7 +375,6 @@ public interface GraphObject {
 
             /* JADX WARN: Multi-variable type inference failed */
             private final Object proxyGraphObjectGettersAndSetters(Method method, Object[] objArr) {
-                JSONArray jSONArray;
                 String name = method.getName();
                 int length = method.getParameterTypes().length;
                 PropertyName propertyName = (PropertyName) method.getAnnotation(PropertyName.class);
@@ -388,23 +387,25 @@ public interface GraphObject {
                 }
                 if (length == 1) {
                     Object obj = objArr[0];
+                    Object putValue;
                     if (GraphObject.class.isAssignableFrom(obj.getClass())) {
-                        jSONArray = ((GraphObject) obj).getInnerJSONObject();
+                        putValue = ((GraphObject) obj).getInnerJSONObject();
                     } else if (GraphObjectList.class.isAssignableFrom(obj.getClass())) {
-                        jSONArray = ((GraphObjectList) obj).getInnerJSONArray();
+                        putValue = ((GraphObjectList) obj).getInnerJSONArray();
                     } else if (Iterable.class.isAssignableFrom(obj.getClass())) {
-                        jSONArray = new JSONArray();
+                        JSONArray arr = new JSONArray();
                         for (Object obj2 : (Iterable) obj) {
                             if (GraphObject.class.isAssignableFrom(obj2.getClass())) {
-                                jSONArray.put(((GraphObject) obj2).getInnerJSONObject());
+                                arr.put(((GraphObject) obj2).getInnerJSONObject());
                             } else {
-                                jSONArray.put(obj2);
+                                arr.put(obj2);
                             }
                         }
+                        putValue = arr;
                     } else {
-                        jSONArray = obj;
+                        putValue = obj;
                     }
-                    ((JSONObject) this.state).putOpt(value, jSONArray);
+                    ((JSONObject) this.state).putOpt(value, putValue);
                     return null;
                 }
                 return throwUnexpectedMethodSignature(method);
@@ -421,7 +422,7 @@ public interface GraphObject {
             }
         }
 
-        final class GraphObjectListImpl<T> extends AbstractList<T> implements GraphObjectList<T> {
+        static final class GraphObjectListImpl<T> extends AbstractList<T> implements GraphObjectList<T> {
             private final Class<?> itemType;
             private final JSONArray state;
 
@@ -486,7 +487,7 @@ public interface GraphObject {
             @Override // com.facebook.model.GraphObjectList
             public final <U extends GraphObject> GraphObjectList<U> castToListOf(Class<U> cls) {
                 if (GraphObject.class.isAssignableFrom(this.itemType)) {
-                    return cls.isAssignableFrom(this.itemType) ? this : Factory.createList(this.state, cls);
+                    return (GraphObjectList<U>) (cls.isAssignableFrom(this.itemType) ? this : Factory.createList(this.state, cls));
                 }
                 throw new FacebookGraphObjectException("Can't cast GraphObjectCollection of non-GraphObject type " + this.itemType);
             }

@@ -75,6 +75,7 @@ public final class PurchasingManager {
     }
 
     public static void registerObserver(final PurchasingObserver purchasingObserver) {
+        final PurchasingObserver observer = purchasingObserver;
         if (Logger.isTraceOn()) {
             Logger.trace(TAG, "PurchasingObserver registered: " + purchasingObserver);
         }
@@ -88,7 +89,7 @@ public final class PurchasingManager {
                 new Handler(PurchasingManager.getObserverContext().getMainLooper()).post(new Runnable() { // from class: com.amazon.inapp.purchasing.PurchasingManager.2.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        PurchasingObserver.this.onSdkAvailable(ImplementationFactory.isSandboxMode());
+                        observer.onSdkAvailable(ImplementationFactory.isSandboxMode());
                     }
                 });
             }
