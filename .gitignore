@@ -1,1 +1,21 @@
+# Aqua Pets Revived — local-only and generated files
+
+# APK (local only — do not publish)
 aqua-pets1-3-22.apk
+
+# Build / IDE
+/build/
+/app/build/
+/.gradle/
+/.idea/
+local.properties
+
+# Tooling output
+/tools/jadx/
+/tools/jadx_*/
+/tools/apk_extract/
+/tools/__pycache__/
+
+# Debug logs
+build_errors*.txt
+build_result*.txt
