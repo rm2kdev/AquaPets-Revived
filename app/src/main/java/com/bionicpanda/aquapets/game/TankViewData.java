@@ -7,10 +7,10 @@ import java.util.List;
 /* loaded from: classes.dex */
 public class TankViewData {
 
-    @com.google.b.a.c(a = 1.0204d)
+    @com.google.b.a_.c(a = 1.0204d)
     private List<String> friendsTanksTreasureCollected = new ArrayList();
 
-    @com.google.b.a.c(a = 1.0204d)
+    @com.google.b.a_.c(a = 1.0204d)
     private long lastVisitedFriendsTanks = 0;
 
     public void collectTreasureFromFriend(String str) {

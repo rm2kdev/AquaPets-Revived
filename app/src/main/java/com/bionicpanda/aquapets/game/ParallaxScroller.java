@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
-public class ParallaxScroller extends org.anddev.andengine.d.c.a.b {
+public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
 
     /* renamed from: a, reason: collision with root package name */
     protected float f275a;
@@ -26,8 +26,8 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a.b {
         this.f275a = f;
     }
 
-    @Override // org.anddev.andengine.d.c.a.b, org.anddev.andengine.f.a
-    public void a(GL10 gl10, org.anddev.andengine.c.a.a engine) {
+    @Override // org.anddev.andengine.d.c.a_.b, org.anddev.andengine.f.a
+    public void a(GL10 gl10, org.anddev.andengine.c.a_.a engine) {
         super.a(gl10, aVar);
         float f = this.f275a;
         ArrayList<ParallaxLayer> arrayList = this.b;

@@ -23,7 +23,7 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     protected float parallaxOffsetX;
     protected boolean mirrorHorizontally;
 
-    public TiledAnimatedSprite(float f, float f2, org.anddev.andengine.f.c.d.FishingMinigame fishingMinigameVar, float f3, float f4, boolean z) {
+    public TiledAnimatedSprite(float f, float f2, org.anddev.andengine.f.c.d_.c fishingMinigameVar, float f3, float f4, boolean z) {
         super(f, f2, cVar);
         this.parallaxDepth = f3;
         this.parallaxOffsetX = f4;
@@ -113,7 +113,7 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     }
 
     @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.a
-    public void a_(GL10 gl10, org.anddev.andengine.c.a.a engine) {
+    public void a_(GL10 gl10, org.anddev.andengine.c.a_.a engine) {
         gl10.glPushMatrix();
         if (this.mirrorHorizontally) {
             float h = aVar.h();

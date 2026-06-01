@@ -9,13 +9,13 @@ import java.util.Map;
 
 /* loaded from: classes.dex */
 final class ck {
-    static bc a(com.google.b.b.a aVar) {
+    static bc a(com.google.b.b_.a aVar) {
         boolean z = true;
         try {
             aVar.g();
             z = false;
             return b(aVar);
-        } catch (com.google.b.b.e e) {
+        } catch (com.google.b.b_.e e) {
             throw new bo(e);
         } catch (EOFException e2) {
             if (z) {
@@ -33,53 +33,53 @@ final class ck {
     /* synthetic */ class AnonymousClass1 {
 
         /* renamed from: a, reason: collision with root package name */
-        static final /* synthetic */ int[] f540a = new int[com.google.b.b.c.values().length];
+        static final /* synthetic */ int[] f540a = new int[com.google.b.b_.c.values().length];
 
         static {
             try {
-                f540a[com.google.b.b.c.STRING.ordinal()] = 1;
+                f540a[com.google.b.b_.c.STRING.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                f540a[com.google.b.b.c.NUMBER.ordinal()] = 2;
+                f540a[com.google.b.b_.c.NUMBER.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
             try {
-                f540a[com.google.b.b.c.BOOLEAN.ordinal()] = 3;
+                f540a[com.google.b.b_.c.BOOLEAN.ordinal()] = 3;
             } catch (NoSuchFieldError e3) {
             }
             try {
-                f540a[com.google.b.b.c.NULL.ordinal()] = 4;
+                f540a[com.google.b.b_.c.NULL.ordinal()] = 4;
             } catch (NoSuchFieldError e4) {
             }
             try {
-                f540a[com.google.b.b.c.BEGIN_ARRAY.ordinal()] = 5;
+                f540a[com.google.b.b_.c.BEGIN_ARRAY.ordinal()] = 5;
             } catch (NoSuchFieldError e5) {
             }
             try {
-                f540a[com.google.b.b.c.BEGIN_OBJECT.ordinal()] = 6;
+                f540a[com.google.b.b_.c.BEGIN_OBJECT.ordinal()] = 6;
             } catch (NoSuchFieldError e6) {
             }
             try {
-                f540a[com.google.b.b.c.END_DOCUMENT.ordinal()] = 7;
+                f540a[com.google.b.b_.c.END_DOCUMENT.ordinal()] = 7;
             } catch (NoSuchFieldError e7) {
             }
             try {
-                f540a[com.google.b.b.c.NAME.ordinal()] = 8;
+                f540a[com.google.b.b_.c.NAME.ordinal()] = 8;
             } catch (NoSuchFieldError e8) {
             }
             try {
-                f540a[com.google.b.b.c.END_OBJECT.ordinal()] = 9;
+                f540a[com.google.b.b_.c.END_OBJECT.ordinal()] = 9;
             } catch (NoSuchFieldError e9) {
             }
             try {
-                f540a[com.google.b.b.c.END_ARRAY.ordinal()] = 10;
+                f540a[com.google.b.b_.c.END_ARRAY.ordinal()] = 10;
             } catch (NoSuchFieldError e10) {
             }
         }
     }
 
-    private static bc b(com.google.b.b.a aVar) {
+    private static bc b(com.google.b.b_.a aVar) {
         switch (AnonymousClass1.f540a[aVar.g().ordinal()]) {
             case 1:
                 return new bj(aVar.i());
@@ -111,7 +111,7 @@ final class ck {
         }
     }
 
-    static void a(bc bcVar, boolean z, com.google.b.b.d dVar) {
+    static void a(bc bcVar, boolean z, com.google.b.b_.d dVar) {
         if (bcVar == null || bcVar.r()) {
             if (z) {
                 dVar.g();

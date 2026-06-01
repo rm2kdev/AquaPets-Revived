@@ -39,20 +39,20 @@ public class TankSceneController {
     private ArrayList<Integer> fishToWanderIndices;
     private EntityLayer fishEntityLayer;
     private RenderHelper renderHelper;
-    private org.anddev.andengine.c.a.a.a hudSceneLayer;
-    private org.anddev.andengine.f.c.d.b Q;
-    private org.anddev.andengine.f.c.d.b R;
-    private org.anddev.andengine.f.c.d.b S;
+    private org.anddev.andengine.c.a_.a_.a hudSceneLayer;
+    private org.anddev.andengine.f.c.d_.b Q;
+    private org.anddev.andengine.f.c.d_.b R;
+    private org.anddev.andengine.f.c.d_.b S;
     private org.anddev.andengine.d.f.a T;
     private org.anddev.andengine.d.f.a U;
     private org.anddev.andengine.d.f.a V;
-    private org.anddev.andengine.f.c.d.b W;
-    private org.anddev.andengine.f.c.d.b X;
-    private org.anddev.andengine.f.c.d.b Y;
-    private org.anddev.andengine.f.c.d.b Z;
+    private org.anddev.andengine.f.c.d_.b W;
+    private org.anddev.andengine.f.c.d_.b X;
+    private org.anddev.andengine.f.c.d_.b Y;
+    private org.anddev.andengine.f.c.d_.b Z;
 
     /* renamed from: a, reason: collision with root package name */
-    public org.anddev.andengine.c.a.a camera;
+    public org.anddev.andengine.c.a_.a camera;
     private float[] pelletTargetY;
     private float[] pelletDuration;
     private ArrayList<org.anddev.andengine.d.f.a> aC;
@@ -79,8 +79,8 @@ public class TankSceneController {
     private FishFoodSprite fishFoodSprite;
     private boolean aY;
     private boolean aZ;
-    private org.anddev.andengine.f.c.d.b aa;
-    private org.anddev.andengine.f.c.d.b ab;
+    private org.anddev.andengine.f.c.d_.b aa;
+    private org.anddev.andengine.f.c.d_.b ab;
     private org.anddev.andengine.d.f.a ac;
     private org.anddev.andengine.d.f.a ad;
     private org.anddev.andengine.d.f.a ae;
@@ -96,7 +96,7 @@ public class TankSceneController {
     private org.anddev.andengine.f.b.a gameFont;
     private ParallaxScroller parallaxScroller;
     private FoodPelletProjectile[] foodPelletProjectiles;
-    private org.anddev.andengine.f.c.d.c ar;
+    private org.anddev.andengine.f.c.d_.c ar;
     private FishFoodItem currentFoodItem;
     private int dailyPearlFishIndex;
     private ArrayList<Integer> au;
@@ -115,12 +115,12 @@ public class TankSceneController {
     private int screenHeight;
     private float virtualWorldWidth;
     private ArrayList<TankFishSlot>[] fishSlotsByLayer;
-    private ArrayList<org.anddev.andengine.f.c.d.c> g;
+    private ArrayList<org.anddev.andengine.f.c.d_.c> g;
     private ArrayList<FishSprite> fishSprites;
     private HashMap<String, Integer> i;
-    private org.anddev.andengine.f.c.d.b j;
-    private org.anddev.andengine.f.c.d.b k;
-    private org.anddev.andengine.f.c.d.b l;
+    private org.anddev.andengine.f.c.d_.b j;
+    private org.anddev.andengine.f.c.d_.b k;
+    private org.anddev.andengine.f.c.d_.b l;
     private float m;
     private float n;
     private float o;
@@ -199,7 +199,7 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.c.a createEngine(DisplayMetrics displayMetrics) {
-        org.anddev.andengine.c.c.a engineOptions;
+        org.anddev.andengine.c.c_.a engineOptions;
         int i = displayMetrics.widthPixels;
         int i2 = displayMetrics.heightPixels;
         this.I = displayMetrics.densityDpi > 320;
@@ -210,13 +210,13 @@ public class TankSceneController {
             this.virtualWorldWidth *= this.screenHeight;
             this.virtualWorldWidth /= this.screenWidth;
         }
-        this.camera = new org.anddev.andengine.c.a.a((this.virtualWorldWidth / 2.0f) - (this.screenWidth / 2), 0.0f, this.screenWidth, this.screenHeight);
+        this.camera = new org.anddev.andengine.c.a_.a((this.virtualWorldWidth / 2.0f) - (this.screenWidth / 2), 0.0f, this.screenWidth, this.screenHeight);
         if (this.screenHeight > this.screenWidth) {
-            engineOptions = new org.anddev.andengine.c.c.a(true, org.anddev.andengine.c.c.b.PORTRAIT, new org.anddev.andengine.c.c.a.c(this.screenWidth, this.screenHeight), this.camera);
+            engineOptions = new org.anddev.andengine.c.c_.a(true, org.anddev.andengine.c.c_.b.PORTRAIT, new org.anddev.andengine.c.c_.a_.c(this.screenWidth, this.screenHeight), this.camera);
             this.isPortraitLayout = true;
             this.wasLandscapeAtStart = true;
         } else {
-            engineOptions = new org.anddev.andengine.c.c.a(true, org.anddev.andengine.c.c.b.LANDSCAPE, new org.anddev.andengine.c.c.a.c(this.screenWidth, this.screenHeight), this.camera);
+            engineOptions = new org.anddev.andengine.c.c_.a(true, org.anddev.andengine.c.c_.b.LANDSCAPE, new org.anddev.andengine.c.c_.a_.c(this.screenWidth, this.screenHeight), this.camera);
             this.isPortraitLayout = false;
             this.wasLandscapeAtStart = false;
         }
@@ -228,7 +228,7 @@ public class TankSceneController {
         this.isScreenshotMode = z;
     }
 
-    public void loadFishTexturesFromEngine(org.anddev.andengine.f.c.TextureAtlas textureAtlasVar) {
+    public void loadFishTexturesFromEngine(com.bionicpanda.aquapets.game.TextureAtlas textureAtlasVar) {
         b(eVar);
         k();
     }
@@ -352,23 +352,23 @@ public class TankSceneController {
         return z2;
     }
 
-    public void a(org.anddev.andengine.f.c.TextureAtlas textureAtlasVar, org.anddev.andengine.f.b.FishingMinigame fishingMinigameVar) {
+    public void a(com.bionicpanda.aquapets.game.TextureAtlas textureAtlasVar, com.bionicpanda.aquapets.game.FishingMinigame fishingMinigameVar) {
         try {
             if (this.backgroundTexture != null) {
-                this.backgroundTexture.a(new org.anddev.andengine.f.c.a.b.a.a(1));
+                this.backgroundTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 eVar.a(this.backgroundTexture);
             }
             if (this.hudTexture != null) {
-                this.hudTexture.a(new org.anddev.andengine.f.c.a.b.a.a(1));
+                this.hudTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 eVar.a(this.hudTexture);
             }
             if (this.fontTexture != null) {
-                this.fontTexture.a(new org.anddev.andengine.f.c.a.b.a.a(1));
+                this.fontTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 eVar.a(this.fontTexture);
                 cVar.a(this.gameFont);
             }
             if (this.i.size() > 0 && this.fishSheetTexture != null) {
-                this.fishSheetTexture.a(new org.anddev.andengine.f.c.a.b.a.a(1));
+                this.fishSheetTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 eVar.a(this.fishSheetTexture);
             }
         } catch (Exception e) {
@@ -418,7 +418,7 @@ public class TankSceneController {
         com.bionicpanda.aquapets.utilities.LogUtil.a("Attempting to load on a phone with width less than 320!", new Object[0]);
     }
 
-    private void b(org.anddev.andengine.f.c.TextureAtlas textureAtlasVar) {
+    private void b(com.bionicpanda.aquapets.game.TextureAtlas textureAtlasVar) {
         if (this.backgroundTexture != null) {
             this.backgroundTexture.g();
             eVar.b(this.backgroundTexture);
@@ -743,21 +743,21 @@ public class TankSceneController {
         }
         org.anddev.andengine.d.f.a aVar = new org.anddev.andengine.d.f.a(f, f2, this.gameFont, format, org.anddev.andengine.g.e.CENTER, format.length());
         aVar.b(z ? 1.0f : 0.853f, z ? 0.843f : 0.853f, z ? 0.0f : 0.853f);
-        org.anddev.andengine.d.a.TextureLoader[] dVarArr = new org.anddev.andengine.d.a.d[3];
-        dVarArr[0] = new org.anddev.andengine.d.a.k(3.0f, z ? 0.8f : 1.0f, z ? 1.0f : 1.2f);
-        dVarArr[1] = new org.anddev.andengine.d.a.a(3.0f, 1.0f, 0.0f);
-        dVarArr[2] = new org.anddev.andengine.d.a.h(3.0f, f2, f2 - 8.0f);
-        org.anddev.andengine.d.a.i iVar = new org.anddev.andengine.d.a.i(dVarArr);
-        iVar.a(new org.anddev.andengine.g.a.f<org.anddev.andengine.d.b>() { // from class: com.bionicpanda.aquapets.game.TankSceneController.1
-            @Override // org.anddev.andengine.g.a.f
-            public void a(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+        org.anddev.andengine.d.a_.TextureLoader[] dVarArr = new org.anddev.andengine.d.a_.d[3];
+        dVarArr[0] = new org.anddev.andengine.d.a_.k(3.0f, z ? 0.8f : 1.0f, z ? 1.0f : 1.2f);
+        dVarArr[1] = new org.anddev.andengine.d.a_.a(3.0f, 1.0f, 0.0f);
+        dVarArr[2] = new org.anddev.andengine.d.a_.h(3.0f, f2, f2 - 8.0f);
+        org.anddev.andengine.d.a_.i iVar = new org.anddev.andengine.d.a_.i(dVarArr);
+        iVar.a(new org.anddev.andengine.g.a_.f<org.anddev.andengine.d.b>() { // from class: com.bionicpanda.aquapets.game.TankSceneController.1
+            @Override // org.anddev.andengine.g.a_.f
+            public void a(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
                 synchronized (TankSceneController.this.aE) {
                     TankSceneController.this.aE.add(bVar);
                 }
             }
 
-            @Override // org.anddev.andengine.g.a.f
-            public void b(org.anddev.andengine.g.a.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
+            @Override // org.anddev.andengine.g.a_.f
+            public void b(org.anddev.andengine.g.a_.e<org.anddev.andengine.d.b> eVar, org.anddev.andengine.d.b bVar) {
             }
         });
         aVar.a(770, 771);
@@ -780,8 +780,8 @@ public class TankSceneController {
         final org.anddev.andengine.d.c.b scene = new org.anddev.andengine.d.c.b();
         scene.e(this.touchScaleX);
         scene.f(this.touchScaleY);
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.9
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.9
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 if (TankSceneController.this.isSceneActive) {
                     synchronized (TankSceneController.this.aE) {
@@ -794,8 +794,8 @@ public class TankSceneController {
                 }
             }
         });
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.10
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.10
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 if (TankSceneController.this.isSceneActive && TankSceneController.this.aF) {
                     scene.c(TankSceneController.this.renderHelper);
@@ -803,8 +803,8 @@ public class TankSceneController {
                 }
             }
         });
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.11
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.11
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 if (TankSceneController.this.isSceneActive) {
                     synchronized (TankSceneController.this.aC) {
@@ -817,8 +817,8 @@ public class TankSceneController {
                 }
             }
         });
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.12
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.12
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 if (TankSceneController.this.isSceneActive) {
                     int i5 = 0;
@@ -851,8 +851,8 @@ public class TankSceneController {
                 }
             }
         });
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.13
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.13
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 if (TankSceneController.this.isSceneActive) {
                     synchronized (TankSceneController.this.fishToStartleIndices) {
@@ -867,8 +867,8 @@ public class TankSceneController {
                 }
             }
         });
-        scene.a(new org.anddev.andengine.c.b.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.14
-            @Override // org.anddev.andengine.c.b.a
+        scene.a(new org.anddev.andengine.c.b_.a() { // from class: com.bionicpanda.aquapets.game.TankSceneController.14
+            @Override // org.anddev.andengine.c.b_.a
             public void a_(float f) {
                 synchronized (TankSceneController.this.fishToWanderIndices) {
                     Iterator it = TankSceneController.this.fishToWanderIndices.iterator();
@@ -885,7 +885,7 @@ public class TankSceneController {
         setupParallaxLayers();
         spawnFishFromSlots();
         scene.a(this.finishListenerRef.get());
-        scene.a((org.anddev.andengine.d.c.a.c) this.parallaxScroller);
+        scene.a((org.anddev.andengine.d.c.a_.c) this.parallaxScroller);
         b(i, str);
         if (this.i.size() > 0) {
             int i5 = 0;
@@ -1051,7 +1051,7 @@ public class TankSceneController {
 
     private void b(int i, String str) {
         if (i != 0) {
-            this.hudSceneLayer = new org.anddev.andengine.c.a.a.a();
+            this.hudSceneLayer = new org.anddev.andengine.c.a_.a_.a();
             p();
             switch (i) {
                 case 1:

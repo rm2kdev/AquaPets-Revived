@@ -1,7 +1,6 @@
 package twitter4j.internal.json;
 
 import com.facebook.internal.ServerProtocol;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import com.tapjoy.TapjoyConstants;
 import java.io.Serializable;
 import java.lang.reflect.Array;
@@ -67,7 +66,7 @@ final class PlaceJSONImpl extends TwitterResponseImpl implements Serializable, P
             } else {
                 this.placeType = z_T4JInternalParseUtil.getRawString(ServerProtocol.DIALOG_PARAM_TYPE, jSONObject);
             }
-            this.url = z_T4JInternalParseUtil.getRawString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, jSONObject);
+            this.url = z_T4JInternalParseUtil.getRawString("url", jSONObject);
             this.fullName = z_T4JInternalParseUtil.getRawString("full_name", jSONObject);
             if (!jSONObject.isNull("bounding_box")) {
                 JSONObject jSONObject2 = jSONObject.getJSONObject("bounding_box");

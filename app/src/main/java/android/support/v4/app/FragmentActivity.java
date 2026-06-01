@@ -145,7 +145,7 @@ public class FragmentActivity extends Activity {
         if (a2 == null && id != -1) {
             a2 = this.b.a(id);
         }
-        if (i.f28a) {
+        if (android.support.v4.app.i.f28a) {
             Log.v("FragmentActivity", "onCreateView: id=0x" + Integer.toHexString(resourceId) + " fname=" + attributeValue + " existing=" + a2);
         }
         if (a2 == null) {

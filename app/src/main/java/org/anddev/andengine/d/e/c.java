@@ -3,16 +3,16 @@ package org.anddev.andengine.d.e;
 import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
-public abstract class c extends org.anddev.andengine.d.b.a {
-    protected final org.anddev.andengine.f.c.d.a Z;
+public abstract class c extends org.anddev.andengine.d.b_.a {
+    protected final org.anddev.andengine.f.c.d_.a Z;
 
-    public c(float f, float f2, float f3, float f4, org.anddev.andengine.f.c.d.a aVar) {
+    public c(float f, float f2, float f3, float f4, org.anddev.andengine.f.c.d_.a aVar) {
         super(f, f2, f3, f4);
         this.Z = aVar;
         a();
     }
 
-    public org.anddev.andengine.f.c.d.a y() {
+    public org.anddev.andengine.f.c.d_.a y() {
         return this.Z;
     }
 
@@ -28,7 +28,7 @@ public abstract class c extends org.anddev.andengine.d.b.a {
     }
 
     @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.a
-    protected void c(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void c(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         this.Z.a(gl10);
         super.c(gl10, aVar);
     }
@@ -36,7 +36,7 @@ public abstract class c extends org.anddev.andengine.d.b.a {
     @Override // org.anddev.andengine.d.d.c
     protected void finalize() {
         super.finalize();
-        org.anddev.andengine.f.c.d.a.a g = this.Z.g();
+        org.anddev.andengine.f.c.d_.a_.a g = this.Z.g();
         if (g.a()) {
             g.f();
         }

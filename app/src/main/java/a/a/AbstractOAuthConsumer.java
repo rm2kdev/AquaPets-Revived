@@ -64,7 +64,7 @@ public abstract class AbstractOAuthConsumer implements OAuthConsumer {
             OAuthHelper.b("Auth header", bVar.a("Authorization"));
             OAuthHelper.b("Request URL", bVar.b());
             return bVar;
-        } catch (IOException e) {
+        } catch (RuntimeException e) {
             throw new a.a.b.a(e);
         }
     }

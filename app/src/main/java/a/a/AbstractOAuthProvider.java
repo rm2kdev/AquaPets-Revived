@@ -14,7 +14,7 @@ public abstract class AbstractOAuthProvider implements e {
     private String b;
     private String c;
     private a.a.c.a d = new a.a.c.a();
-    private Map<String, String> e = new HashMap();
+    private Map<String, String> additionalParameters = new HashMap();
     private boolean f;
     private transient f g;
 
@@ -108,53 +108,41 @@ public abstract class AbstractOAuthProvider implements e {
                             } catch (a.a.b.c e3) {
                                 throw e3;
                             } catch (a.a.b.e e4) {
-                                e = e4;
-                                cVar2 = bVar;
                                 try {
-                                    throw e;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    bVar = cVar2;
-                                    cVar2 = cVar;
-                                    try {
-                                        a(bVar, cVar2);
-                                        throw th;
-                                    } catch (Exception e5) {
-                                        throw new a.a.b.a(e5);
-                                    }
+                                    a(bVar, cVar);
+                                } catch (Exception cleanupEx) {
+                                    throw new a.a.b.a(cleanupEx);
                                 }
+                                throw e4;
                             } catch (Exception e6) {
-                                e = e6;
-                                throw new a.a.b.a(e);
+                                throw new a.a.b.a(e6);
                             } catch (Throwable th2) {
-                                th = th2;
-                                cVar2 = cVar;
-                                a(bVar, cVar2);
-                                throw th;
+                                try {
+                                    a(bVar, cVar);
+                                } catch (Exception cleanupEx2) {
+                                    throw new a.a.b.a(cleanupEx2);
+                                }
+                                throw th2;
                             }
                         } catch (a.a.b.c e7) {
                             throw e7;
                         } catch (a.a.b.e e8) {
-                            e = e8;
-                            cVar = null;
-                            cVar2 = bVar;
+                            throw e8;
                         } catch (Exception e9) {
-                            e = e9;
+                            throw new a.a.b.a(e9);
                         }
                     } catch (a.a.b.c e10) {
                         throw e10;
                     } catch (a.a.b.e e11) {
-                        e = e11;
-                        cVar = null;
+                        throw e11;
                     } catch (Exception e12) {
-                        e = e12;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        bVar = null;
+                        throw new a.a.b.a(e12);
                     }
                 }
-            } catch (Throwable th4) {
-                th = th4;
+            } catch (a.a.b.c ex) {
+                throw ex;
+            } catch (Exception ex2) {
+                throw new a.a.b.a(ex2);
             }
         }
         throw new a.a.b.c("Consumer key or secret not set");
@@ -185,6 +173,6 @@ public abstract class AbstractOAuthProvider implements e {
     }
 
     public Map<String, String> a() {
-        return this.e;
+        return this.additionalParameters;
     }
 }

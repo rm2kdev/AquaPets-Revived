@@ -1,7 +1,7 @@
 package com.bionicpanda.aquapets.servercommunication;
 
 import android.content.pm.PackageManager;
-import android.net.http.AndroidHttpClient;
+import org.apache.http.impl.client.DefaultHttpClient;
 import android.os.AsyncTask;
 import android.os.Build;
 import com.bionicpanda.aquapets.game.PlayerData;
@@ -59,7 +59,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     ApiRequestTask() {
     }
 
-    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, List<NameValuePair> list, AsyncTask<Object, Integer, Object> asyncTask) {
+    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, List<NameValuePair> list, AsyncTask<Object, Integer, Object> asyncTask) {
         this.f333a = new WeakReference<>(fVar);
         this.c = str;
         this.k = asyncTask;
@@ -68,7 +68,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
         this.f = jVar;
     }
 
-    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, List<NameValuePair> list) {
+    public void setup(BPApplication bPApplication, HttpMethod jVar, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, List<NameValuePair> list) {
         this.f333a = new WeakReference<>(fVar);
         this.c = str;
         this.l = list;
@@ -95,7 +95,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
             e.printStackTrace();
             str = "well... crap";
         }
-        AndroidHttpClient newInstance = AndroidHttpClient.newInstance("Aqua Pets Client " + Build.VERSION.CODENAME + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.VERSION.SDK + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.MODEL + "APK:" + str);
+        DefaultHttpClient newInstance = DefaultHttpClient.newInstance("Aqua Pets Client " + Build.VERSION.CODENAME + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.VERSION.SDK + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.MODEL + "APK:" + str);
         try {
             switch (this.f) {
                 case POST:

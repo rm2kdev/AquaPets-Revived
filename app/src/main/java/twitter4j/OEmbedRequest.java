@@ -1,6 +1,5 @@
 package twitter4j;
 
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -99,7 +98,7 @@ public final class OEmbedRequest implements Serializable {
     HttpParameter[] asHttpParameterArray() {
         ArrayList arrayList = new ArrayList(12);
         appendParameter("id", this.statusId, arrayList);
-        appendParameter(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, this.url, arrayList);
+        appendParameter("url", this.url, arrayList);
         appendParameter("maxwidth", this.maxWidth, arrayList);
         arrayList.add(new HttpParameter("hide_media", this.hideMedia));
         arrayList.add(new HttpParameter("hide_thread", this.hideThread));

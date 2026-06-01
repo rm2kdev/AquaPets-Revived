@@ -102,13 +102,13 @@ public class BPActivity extends Activity implements MediaPlayer.OnErrorListener,
             LogUtil.a("*************************************", new Object[0]);
             LogUtil.a("*************************************", new Object[0]);
             ((BPApplication) getApplication()).getAchievementCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).m().a(getResources());
+            ((BPApplication) getApplication()).m().loadFromResources(getResources());
             ((BPApplication) getApplication()).p().a(getResources());
             ((BPApplication) getApplication()).q().a(getResources());
             ((BPApplication) getApplication()).getRodLootTableRegistry().loadRodTableIds(getResources());
             ((BPApplication) getApplication()).s().a(getResources());
             ((BPApplication) getApplication()).getDailyTipCatalog().loadFromResources(getResources());
-            ((BPApplication) getApplication()).u().a(getResources());
+            ((BPApplication) getApplication()).u().loadFromResources(getResources());
             ((BPApplication) getApplication()).v().a((BPApplication) getApplication(), getResources());
             ((BPApplication) getApplication()).r = true;
         }

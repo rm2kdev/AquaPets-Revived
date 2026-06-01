@@ -17,7 +17,7 @@ class AmazonItemDataTask extends AsyncTask<ItemDataResponse, Void, Void> {
         this.f234a = cVar;
     }
 
-    /* synthetic */ AmazonItemDataTask(AmazonPurchasingObserver cVar, CurrencyShopActivity.AnonymousClass1 anonymousClass1) {
+    /* synthetic */ AmazonItemDataTask(AmazonPurchasingObserver cVar, Object unused) {
         this(cVar);
     }
 

@@ -1,8 +1,6 @@
 package com.b.a.a;
 
-/* loaded from: classes.dex */
+/** Compile-only stub for Mixpanel/Flurry bridge flag. */
 public class a {
-
-    /* renamed from: a, reason: collision with root package name */
     public static boolean f47a = false;
 }

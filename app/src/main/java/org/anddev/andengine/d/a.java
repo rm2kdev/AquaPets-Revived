@@ -1,8 +1,8 @@
 package org.anddev.andengine.d;
 
 import javax.microedition.khronos.opengles.GL10;
-import org.anddev.andengine.d.a.c;
-import org.anddev.andengine.d.a.d;
+import org.anddev.andengine.d.a_.c;
+import org.anddev.andengine.d.a_.d;
 import org.anddev.andengine.g.g;
 import org.anddev.andengine.g.h;
 import org.anddev.andengine.g.k;
@@ -13,7 +13,7 @@ public class a implements b {
     /* renamed from: a, reason: collision with root package name */
     private static final float[] f603a = new float[2];
     private static final float[] b = new float[2];
-    private static final g<b> c = new g<b>() { // from class: org.anddev.andengine.d.a.1
+    private static final g<b> c = new g<b>() { // from class: org.anddev.andengine.d.a_.1
         @Override // org.anddev.andengine.g.g
         public void a(b bVar) {
             bVar.a(null);
@@ -40,7 +40,7 @@ public class a implements b {
     protected float R;
     private b d;
     private c e;
-    private org.anddev.andengine.c.b.b f;
+    private org.anddev.andengine.c.b_.b f;
     private final float g;
     private final float h;
     private boolean i;
@@ -169,7 +169,7 @@ public class a implements b {
         return this.E.a(bVar, c);
     }
 
-    public void a(org.anddev.andengine.c.b.a aVar) {
+    public void a(org.anddev.andengine.c.b_.a aVar) {
         if (this.f == null) {
             c();
         }
@@ -301,20 +301,20 @@ public class a implements b {
     }
 
     @Override // org.anddev.andengine.f.a
-    public final void a(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    public final void a(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         if (this.z) {
             a_(gl10, aVar);
         }
     }
 
-    @Override // org.anddev.andengine.c.b.a
+    @Override // org.anddev.andengine.c.b_.a
     public final void a_(float f) {
         if (!this.A) {
             a(f);
         }
     }
 
-    protected void c(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void c(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
     }
 
     private void a() {
@@ -326,7 +326,7 @@ public class a implements b {
     }
 
     private void c() {
-        this.f = new org.anddev.andengine.c.b.b(4);
+        this.f = new org.anddev.andengine.c.b_.b(4);
     }
 
     protected void b(GL10 gl10) {
@@ -362,7 +362,7 @@ public class a implements b {
         }
     }
 
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         gl10.glPushMatrix();
         b(gl10);
         c(gl10, aVar);
@@ -370,13 +370,13 @@ public class a implements b {
         gl10.glPopMatrix();
     }
 
-    protected void d(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void d(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         if (this.E != null && this.B) {
             e(gl10, aVar);
         }
     }
 
-    public void e(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    public void e(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         h<b> hVar = this.E;
         int size = hVar.size();
         for (int i = 0; i < size; i++) {

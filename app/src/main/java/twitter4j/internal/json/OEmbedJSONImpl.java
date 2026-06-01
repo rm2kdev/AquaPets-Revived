@@ -1,7 +1,5 @@
 package twitter4j.internal.json;
 
-import com.flurry.android.AdCreative;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import java.io.Serializable;
 import twitter4j.OEmbed;
 import twitter4j.RateLimitStatus;
@@ -50,11 +48,11 @@ public class OEmbedJSONImpl extends TwitterResponseImpl implements Serializable,
         try {
             this.html = jSONObject.getString("html");
             this.authorName = jSONObject.getString("author_name");
-            this.url = jSONObject.getString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL);
+            this.url = jSONObject.getString("url");
             this.version = jSONObject.getString("version");
             this.cacheAge = jSONObject.getLong("cache_age");
             this.authorURL = jSONObject.getString("author_url");
-            this.width = jSONObject.getInt(AdCreative.kFixWidth);
+            this.width = jSONObject.getInt("width");
         } catch (JSONException e) {
             throw new TwitterException(e);
         }

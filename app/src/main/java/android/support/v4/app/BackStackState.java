@@ -103,7 +103,7 @@ final class BackStackState implements Parcelable {
             c cVar = new c();
             int i2 = i + 1;
             cVar.c = this.f18a[i];
-            if (i.f28a) {
+            if (android.support.v4.app.i.f28a) {
                 Log.v("FragmentManager", "BSE " + bVar + " set base fragment #" + this.f18a[i2]);
             }
             int i3 = i2 + 1;
@@ -127,7 +127,7 @@ final class BackStackState implements Parcelable {
                 cVar.i = new ArrayList<>(i9);
                 int i10 = 0;
                 while (i10 < i9) {
-                    if (i.f28a) {
+                    if (android.support.v4.app.i.f28a) {
                         Log.v("FragmentManager", "BSE " + bVar + " set remove fragment #" + this.f18a[i]);
                     }
                     cVar.i.add(iVar.f.get(this.f18a[i]));

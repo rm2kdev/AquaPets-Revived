@@ -1,7 +1,6 @@
 package twitter4j.internal.json;
 
 import com.bionicpanda.aquapets.servercommunication.i;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import com.tapjoy.TapjoyConstants;
 import twitter4j.Location;
 import twitter4j.ResponseList;
@@ -37,7 +36,7 @@ final class LocationJSONImpl implements Location {
                 this.placeCode = -1;
             }
             this.name = z_T4JInternalParseUtil.getUnescapedString(TapjoyConstants.TJC_EVENT_IAP_NAME, jSONObject);
-            this.url = z_T4JInternalParseUtil.getUnescapedString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, jSONObject);
+            this.url = z_T4JInternalParseUtil.getUnescapedString("url", jSONObject);
         } catch (JSONException e) {
             throw new TwitterException(e);
         }

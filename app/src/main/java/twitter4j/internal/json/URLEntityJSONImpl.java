@@ -1,6 +1,5 @@
 package twitter4j.internal.json;
 
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import twitter4j.TwitterException;
 import twitter4j.URLEntity;
 import twitter4j.internal.org.json.JSONArray;
@@ -34,7 +33,7 @@ final class URLEntityJSONImpl extends EntityIndex implements URLEntity {
             JSONArray jSONArray = jSONObject.getJSONArray("indices");
             setStart(jSONArray.getInt(0));
             setEnd(jSONArray.getInt(1));
-            this.url = jSONObject.getString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL);
+            this.url = jSONObject.getString("url");
             if (!jSONObject.isNull("expanded_url")) {
                 this.expandedURL = jSONObject.getString("expanded_url");
             } else {

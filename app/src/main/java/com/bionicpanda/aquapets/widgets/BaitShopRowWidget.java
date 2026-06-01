@@ -17,7 +17,7 @@ public class BaitShopRowWidget extends RelativeLayout {
 
     /* renamed from: a, reason: collision with root package name */
     RelativeLayout f379a;
-    public com.bionicpanda.aquapets.game.FriendRowWidget b;
+    public com.bionicpanda.aquapets.game.BaitDefinition b;
     private ImageView c;
     private ImageView d;
     private ImageView e;
@@ -57,7 +57,7 @@ public class BaitShopRowWidget extends RelativeLayout {
         this.o.setText(PlayerData.csf + i);
     }
 
-    public BaitShopRowWidget(Context context, com.bionicpanda.aquapets.game.FriendRowWidget jVar, PlayerData playerData, int i) {
+    public BaitShopRowWidget(Context context, com.bionicpanda.aquapets.game.BaitDefinition jVar, PlayerData playerData, int i) {
         super(context);
         this.b = jVar;
         try {

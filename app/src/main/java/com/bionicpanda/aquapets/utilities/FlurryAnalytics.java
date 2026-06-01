@@ -12,7 +12,7 @@ import org.json.JSONObject;
 public class FlurryAnalytics {
 
     /* renamed from: a, reason: collision with root package name */
-    private static com.b.a.a.FacebookLoginHelper f340a;
+    private static com.b.a.a.d f340a;
     private static JSONObject b;
     private static Map<String, String> c;
 

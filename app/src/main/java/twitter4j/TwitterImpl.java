@@ -2,8 +2,6 @@ package twitter4j;
 
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.servercommunication.i;
-import com.flurry.android.AdCreative;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import com.tapjoy.TapjoyConnectFlag;
 import com.tapjoy.TapjoyConstants;
 import java.io.File;
@@ -367,7 +365,7 @@ class TwitterImpl extends TwitterBaseImpl implements Twitter {
     public User updateProfile(String str, String str2, String str3, String str4) {
         ArrayList arrayList = new ArrayList(4);
         addParameterToList(arrayList, TapjoyConstants.TJC_EVENT_IAP_NAME, str);
-        addParameterToList(arrayList, FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, str2);
+        addParameterToList(arrayList, "url", str2);
         addParameterToList(arrayList, "location", str3);
         addParameterToList(arrayList, "description", str4);
         return this.factory.createUser(post(this.conf.getRestBaseURL() + "account/update_profile.json", (HttpParameter[]) arrayList.toArray(new HttpParameter[arrayList.size()])));
@@ -514,12 +512,12 @@ class TwitterImpl extends TwitterBaseImpl implements Twitter {
     @Override // twitter4j.api.UsersResources
     public void updateProfileBanner(File file) {
         checkFileValidity(file);
-        post(this.conf.getRestBaseURL() + "account/update_profile_banner.json", new HttpParameter[]{new HttpParameter(AdCreative.kFormatBanner, file)});
+        post(this.conf.getRestBaseURL() + "account/update_profile_banner.json", new HttpParameter[]{new HttpParameter("banner", file)});
     }
 
     @Override // twitter4j.api.UsersResources
     public void updateProfileBanner(InputStream inputStream) {
-        post(this.conf.getRestBaseURL() + "account/update_profile_banner.json", new HttpParameter[]{new HttpParameter(AdCreative.kFormatBanner, AdCreative.kFormatBanner, inputStream)});
+        post(this.conf.getRestBaseURL() + "account/update_profile_banner.json", new HttpParameter[]{new HttpParameter("banner", "banner", inputStream)});
     }
 
     @Override // twitter4j.api.SuggestedUsersResources

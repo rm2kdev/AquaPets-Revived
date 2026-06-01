@@ -15,7 +15,7 @@ public class RenderHelper extends org.anddev.andengine.d.a implements Screenshot
     }
 
     @Override // org.anddev.andengine.d.a
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a engine) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a_.a engine) {
         this.screenshotCapture.a_(gl10, engine);
     }
 

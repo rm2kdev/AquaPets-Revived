@@ -2,7 +2,7 @@ package com.bionicpanda.aquapets.servercommunication;
 
 import android.content.ContentResolver;
 import android.content.Context;
-import android.net.http.AndroidHttpClient;
+import org.apache.http.impl.client.DefaultHttpClient;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
@@ -62,7 +62,7 @@ public class ApiClient {
     private static ApiRequestTask y;
     private static ApiRequestTask z;
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, PlayerData playerData) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, PlayerData playerData) {
         f336a = new ApiRequestTask();
         com.bionicpanda.aquapets.utilities.LogUtil.c("TOKEN URL = https://bpgapiv2.heroku.com/client/sessions.json");
         ArrayList arrayList = new ArrayList();
@@ -73,7 +73,7 @@ public class ApiClient {
         f336a.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         f = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         com.bionicpanda.aquapets.utilities.LogUtil.a("EMAIL = " + str, new Object[0]);
@@ -83,7 +83,7 @@ public class ApiClient {
         f.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4) {
         long currentTimeMillis = System.currentTimeMillis();
         String a2 = t.a(new Object[]{str, Long.valueOf(currentTimeMillis)}, "!^J`|n8;&A&7bK3 n.q.Vg''b!Rx0UX|!l`=E,;zxy>ky#<?`%s0RVM`(B=($?_%?EU2]B55u6@y2Obu-2*v(>|]WduN8j}5LchRj|%:EH>h])bM&4ZlD)$#'1^[wbt#");
         ArrayList arrayList = new ArrayList();
@@ -111,7 +111,7 @@ public class ApiClient {
         }
     }
 
-    public static void a(ApiRequestTask iVar, BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void a(ApiRequestTask iVar, BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", str));
         arrayList.add(new BasicNameValuePair("user[password]", g.b()));
@@ -121,7 +121,7 @@ public class ApiClient {
         f336a.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("news[timestamp]", String.valueOf(BPApplication.b().lastNotificationCheckTime / 1000)));
         i = new ApiRequestTask();
@@ -130,7 +130,7 @@ public class ApiClient {
         i.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4, boolean z2) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4, boolean z2) {
         if (!z2) {
             b(bPApplication, fVar, str, str2, i2, str3, str4, z2);
             return;
@@ -204,7 +204,7 @@ public class ApiClient {
         d.execute(new Object[0]);
     }
 
-    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4, boolean z2) {
+    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, int i2, String str3, String str4, boolean z2) {
         e = new ApiRequestTask();
         String a2 = at.a(32);
         g.b(a2);
@@ -225,7 +225,7 @@ public class ApiClient {
         e.execute(new Object[0]);
     }
 
-    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", str));
         c = new ApiRequestTask();
@@ -239,7 +239,7 @@ public class ApiClient {
         }
     }
 
-    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         new ArrayList();
         l = new ApiRequestTask();
         l.setup(bPApplication, j.GET, fVar, "https://bpgapiv2.heroku.com/system/version.json?product=aqua_pets", null);
@@ -247,7 +247,7 @@ public class ApiClient {
         l.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, String str3) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, String str3) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("recovery[pin]", str3));
         arrayList.add(new BasicNameValuePair("user[name]", str.split("@")[0]));
@@ -267,7 +267,7 @@ public class ApiClient {
         g.execute(new Object[0]);
     }
 
-    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, String str3) {
+    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, String str3) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("recovery[pin]", str3));
         arrayList.add(new BasicNameValuePair("user[name]", str.split("@")[0]));
@@ -286,14 +286,14 @@ public class ApiClient {
         D.execute(new Object[0]);
     }
 
-    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         h = new ApiRequestTask();
         h.setup(bPApplication, j.GET, fVar, "https://bpgapiv2.heroku.com/time/now.json", null);
         h.setMessage(str);
         h.execute(new Object[0]);
     }
 
-    public static void d(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void d(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         m = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[username]", str));
@@ -304,7 +304,7 @@ public class ApiClient {
         m.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, ArrayList<String> arrayList) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, ArrayList<String> arrayList) {
         n = new ApiRequestTask();
         ArrayList arrayList2 = new ArrayList();
         arrayList2.add(new BasicNameValuePair("user[email]", g.a()));
@@ -316,7 +316,7 @@ public class ApiClient {
         n.execute(new Object[0]);
     }
 
-    public static void e(final BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, final String str) {
+    public static void e(final BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, final String str) {
         o = new ApiRequestTask() { // from class: com.bionicpanda.aquapets.servercommunication.ApiClient.2
             @Override // com.bionicpanda.aquapets.servercommunication.ApiRequestTask
             protected void a() {
@@ -354,7 +354,7 @@ public class ApiClient {
         o.execute(new Object[0]);
     }
 
-    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         p = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", g.a()));
@@ -364,7 +364,7 @@ public class ApiClient {
         p.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, ArrayList<String> arrayList) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, ArrayList<String> arrayList) {
         q = new ApiRequestTask();
         ArrayList arrayList2 = new ArrayList();
         arrayList2.add(new BasicNameValuePair("user[email]", g.a()));
@@ -374,7 +374,7 @@ public class ApiClient {
         q.execute(new Object[0]);
     }
 
-    public static void f(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void f(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         r = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("username", str));
@@ -385,7 +385,7 @@ public class ApiClient {
         r.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, Map<String, String> map) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, Map<String, String> map) {
         ArrayList arrayList = new ArrayList();
         for (String str : map.keySet()) {
             if ("fbid".equalsIgnoreCase(str)) {
@@ -475,7 +475,7 @@ public class ApiClient {
         new Thread(new Runnable() { // from class: com.bionicpanda.aquapets.servercommunication.ApiClient.3
             @Override // java.lang.Runnable
             public void run() {
-                AndroidHttpClient newInstance = AndroidHttpClient.newInstance("Aqua Pets Client " + Build.VERSION.CODENAME + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.VERSION.SDK + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.MODEL + "APK:" + str6);
+                DefaultHttpClient newInstance = DefaultHttpClient.newInstance("Aqua Pets Client " + Build.VERSION.CODENAME + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.VERSION.SDK + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + Build.MODEL + "APK:" + str6);
                 try {
                     com.bionicpanda.aquapets.utilities.LogUtil.c(String.format("URLConnections - Running INSTALL REFER: %s", a2));
                     HttpPost httpPost = new HttpPost("https://bionicpandagamesapi.heroku.com/api/v1/track/install/aquapets.json");
@@ -491,7 +491,7 @@ public class ApiClient {
         }).start();
     }
 
-    public static void d(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void d(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", g.a()));
         arrayList.add(new BasicNameValuePair("user[token]", g.f()));
@@ -501,7 +501,7 @@ public class ApiClient {
         t.execute(new Object[0]);
     }
 
-    public static void e(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void e(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         u = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         com.bionicpanda.aquapets.utilities.LogUtil.c("get friend URL = https://bpgapiv2.heroku.com/aquapets/random.json");
@@ -511,7 +511,7 @@ public class ApiClient {
         u.execute(new Object[0]);
     }
 
-    public static void g(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void g(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         k = new ApiRequestTask();
         k.setup(bPApplication, j.GET, fVar, "https://bionicpandagamesapi.heroku.com/client/tapjoy/retrieve?identity=" + str, null);
         k.setMessage("bpapi_success_get_notifications");
@@ -521,11 +521,11 @@ public class ApiClient {
         com.bionicpanda.aquapets.utilities.LogUtil.b("GETTING TAPJOY PEARLS", new Object[0]);
     }
 
-    public static void h(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void h(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         c(bPApplication, fVar, str, null, null);
     }
 
-    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2, String str3) {
+    public static void c(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2, String str3) {
         v = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", g.a()));
@@ -541,7 +541,7 @@ public class ApiClient {
         v.execute(new Object[0]);
     }
 
-    public static void i(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void i(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         w = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", g.a()));
@@ -552,7 +552,7 @@ public class ApiClient {
         w.execute(new Object[0]);
     }
 
-    public static void f(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void f(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         x = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("user[email]", g.a()));
@@ -562,7 +562,7 @@ public class ApiClient {
         x.execute(new Object[0]);
     }
 
-    public static void j(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void j(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         y = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("longUrl", str));
@@ -572,7 +572,7 @@ public class ApiClient {
         y.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, boolean z2) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, boolean z2) {
         z = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("uuid", str));
@@ -586,7 +586,7 @@ public class ApiClient {
         z.execute(new Object[0]);
     }
 
-    public static void k(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str) {
+    public static void k(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str) {
         B = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         if (str != null && !at.a(str)) {
@@ -599,7 +599,7 @@ public class ApiClient {
         B.execute(new Object[0]);
     }
 
-    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, String str2) {
+    public static void a(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, String str2) {
         C = new ApiRequestTask();
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("username", str));
@@ -611,7 +611,7 @@ public class ApiClient {
         C.execute(new Object[0]);
     }
 
-    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar, String str, boolean z2) {
+    public static void b(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar, String str, boolean z2) {
         A = new ApiRequestTask();
         String str2 = z2 ? "https://bpgapiv2.heroku.com/client/mute.json" : "https://bpgapiv2.heroku.com/client/unmute.json";
         ArrayList arrayList = new ArrayList();
@@ -623,7 +623,7 @@ public class ApiClient {
         A.execute(new Object[0]);
     }
 
-    public static void g(BPApplication bPApplication, com.bionicpanda.aquapets.utilities.ServerErrorEvent fVar) {
+    public static void g(BPApplication bPApplication, com.bionicpanda.aquapets.servercommunication.ServerErrorEvent fVar) {
         E = new ApiRequestTask();
         E.setup(bPApplication, j.GET, fVar, "https://bpgapiv2.heroku.com/sales.json", null);
         E.setMessage("bpapi_sales_success");

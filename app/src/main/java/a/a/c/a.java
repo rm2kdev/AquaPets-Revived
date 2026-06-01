@@ -1,5 +1,6 @@
 package a.a.c;
 
+import a.a.OAuthHelper;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Iterator;
@@ -43,13 +44,13 @@ public class a implements Serializable, Map<String, SortedSet<String>> {
             sortedSet = new TreeSet<>();
             TreeMap<String, SortedSet<String>> treeMap = this.f11a;
             if (z) {
-                str = a.a.c.a(str);
+                str = OAuthHelper.a(str);
             }
             treeMap.put(str, sortedSet);
         }
         if (str2 != null) {
             if (z) {
-                str2 = a.a.c.a(str2);
+                str2 = OAuthHelper.a(str2);
             }
             sortedSet.add(str2);
         }
@@ -93,12 +94,12 @@ public class a implements Serializable, Map<String, SortedSet<String>> {
             return null;
         }
         String first = sortedSet.first();
-        return z ? a.a.c.b(first) : first;
+        return z ? OAuthHelper.b(first) : first;
     }
 
     public String c(Object obj) {
         StringBuilder sb = new StringBuilder();
-        String a2 = a.a.c.a((String) obj);
+        String a2 = OAuthHelper.a((String) obj);
         SortedSet<String> sortedSet = this.f11a.get(a2);
         if (sortedSet == null) {
             return ((Object) a2) + "=";

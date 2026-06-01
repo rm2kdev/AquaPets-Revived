@@ -3,7 +3,7 @@ package org.anddev.andengine.d;
 import org.anddev.andengine.g.k;
 
 /* loaded from: classes.dex */
-public interface b extends org.anddev.andengine.c.b.a, org.anddev.andengine.f.a {
+public interface b extends org.anddev.andengine.c.b_.a, org.anddev.andengine.f.a {
     void a(b bVar);
 
     void a_(float f, float f2);

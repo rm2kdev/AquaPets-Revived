@@ -35,6 +35,22 @@ android {
     buildFeatures {
         buildConfig = false
     }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt']
+        }
+    }
+
+    sourceSets {
+        main {
+            java {
+                exclude 'com/google/a/**'
+                exclude 'twitter4j/management/**'
+                exclude 'twitter4j/TwitterAPIMonitor.java'
+            }
+        }
+    }
 }
 
 dependencies {

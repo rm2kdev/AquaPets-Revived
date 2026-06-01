@@ -157,7 +157,7 @@ public class c {
                                         str = "action";
                                         break;
                                     case -2:
-                                        str = i.JSON_DATA_TAG;
+                                        str = "data";
                                         break;
                                     case -1:
                                         str = ServerProtocol.DIALOG_PARAM_TYPE;

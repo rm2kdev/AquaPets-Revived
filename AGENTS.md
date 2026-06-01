@@ -157,17 +157,14 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 ### Chunk 17 — asset extraction + compile-unblock — **partial (2026-05-31)**
 
 - **Branch:** `chunk17-assets-compile`
-- **Asset extraction:** `tools/chunk17_extract_assets.py` — unzips `aqua-pets1-3-22.apk` (repo root, gitignored) via Python `zipfile`; copies `res/drawable-*/*.png` → `app/src/main/res/drawable-*/` and `assets/**` → `app/src/main/assets/`. No apktool required. Idempotent re-run safe.
-- **Extracted counts (APK):** 1012 PNGs (5 drawable density folders), 637 asset files including `fonts/wonkers.ttf` and `gfx/**` game sprites.
-- **On-disk after extraction:** ~2010 PNGs (legacy `drawable-*-v4` folders from decompile plus APK `drawable-*` folders — both kept; Gradle merges them).
-- **Compile-unblock fixes:**
-  - OAuth Signpost (`a.a.*`): `tools/chunk17_fix_oauth_clash.py` renames parent types clashing with subpackages (`AbstractOAuthProvider`, `AbstractOAuthConsumer`, `OAuthHelper`, `OAuthConsumer`); `tools/chunk17_fix_oauth_imports.py` adds imports; renamed `HttpOAuthProvider`, `HmacSha1Signer`, `OAuthAuthorizationHeaderFormatter`.
-  - Apache HttpClient: `httpclient:4.5.14` + `httpcore:4.4.16` + `commons-codec` in `app/build.gradle`.
-  - Amazon IAP: minimal compile stubs under `com.amazon.android.framework.*`, `com.amazon.venezia.command.*` (15 classes).
-  - Facebook/Flurry: static inner classes for nested enums (`AuthorizationClient.Result`, `GraphObjectAdapter.SectionAndItem`, Avro/Jackson inner enums).
-  - Stale IAB imports: `CurrencyShopActivity`, `RegistrationActivity` (`IabHelper`, `StringUtil`, etc.).
-- **Compile result (`compileDebugJavaWithJavac`):** **100 errors** (javac cap) — **0 OAuth**, **0 Amazon**; ~37 `com.bionicpanda.*`, ~62 third-party/other, ~1 Facebook. `assembleDebug` still fails.
-- **Remaining blockers:** chunk-8/9 corruption in activities (`GameMainMenuActivity` missing `View` import, `animation.b`/`utilities.o` stale refs, `BaitShopRowWidget`→`FriendRowWidget`, Amazon task synthetic ctor refs), plus bundled SDK (`com.b.a.a`, Flurry/Jackson, `com.a.a.a` billing).
+- **Commit 1:** `3b5c6be` — APK assets, OAuth/Amazon stubs, HttpClient deps, chunk17 scripts.
+- **Asset extraction:** `tools/chunk17_extract_assets.py` — unzips `aqua-pets1-3-22.apk` (repo root, gitignored) via Python `zipfile`; copies drawables into existing `drawable-*-v4` folders and `assets/**` → `app/src/main/assets/`. Idempotent re-run safe.
+- **Aquapets stale-ref batch:** `tools/chunk17_fix_stale_refs.py` — GMM imports/animation, BaitShopRowWidget, BPLauncher, FishAchievementActivity, Amazon synthetic ctors, IabHelper billing type. **~0** `com.bionicpanda.*` javac errors after second pass (was ~37).
+- **Third-party strategy:** **hybrid Option B + stubs** — prune unused SDK trees (Flurry → 6 compile stubs, delete `com/google/ads/**`), Gradle `sourceSets` excludes (`com/google/a/**`, twitter4j JMX), AndEngine subpackage `_` renames (`chunk17_fix_andengine_clashes.py`), Gson `a_`/`b_` package fix, Signpost moved to `a.a.oauth` package (avoids `a.a.a` FQN clash), OAuthHelper uses `URLEncoder` (drops broken `com.google.a.a.a.a.a` escaper), bundled `android.support.v4` shadowing fix (`chunk17_fix_support_v4.py`).
+- **AndEngine:** MUST compile — subpackage `_` suffix clash fix + audio `Sound`/`Music` stubs; manual import clash fixes under `f/c/a_/b_/`.
+- **Gradle:** AGP 8.7.2, HttpClient deps, `packaging { excludes META-INF/DEPENDENCIES }`.
+- **assembleDebug (latest):** **BUILD FAILED** — javac cap **100 errors** (~28 bionicpanda, ~72 third-party). Milestone: single-task `compileDebugJavaWithJavac` reached **0 errors** before packaging/support regressions; current blockers: `CurrencyShopActivity` anonymous-class static fields, remaining `android.support.v4` JADX corruption (`Fragment.java` SavedState), Amazon `PurchasingManager` stub, `PlayerData` decompilation artifacts (`r0`, `wVar`).
+- **Scripts added:** `chunk17_fix_stale_refs.py`, `chunk17_fix_game_corruption.py`, `chunk17_fix_andengine_clashes.py`, `chunk17_fix_gson_packages.py`, `chunk17_prune_third_party.py`, `chunk17_fix_flurry_corruption_refs.py`, `chunk17_fix_support_v4.py`.
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 

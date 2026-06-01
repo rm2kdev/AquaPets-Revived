@@ -24,6 +24,9 @@ import android.os.RemoteException;
 import android.os.Vibrator;
 import android.text.format.Time;
 import android.view.WindowManager;
+import android.view.View;
+import android.view.View;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
@@ -84,7 +87,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     private static int bf;
     View mainMenuRoot;
     ImageView throwMeterIndicator;
-    com.bionicpanda.aquapets.animation.b C;
+    com.bionicpanda.aquapets.animation.PausableRotateAnimation C;
     TextView maxLevelText;
     ProgressBar energyBar;
     ProgressBar luckBar;
@@ -94,7 +97,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     TextView luckTimer;
     ImageView luckIcon;
     ImageView pullMeterIndicator;
-    com.bionicpanda.aquapets.animation.b M;
+    com.bionicpanda.aquapets.animation.PausableRotateAnimation M;
     Messenger O;
     boolean P;
     byte[] T;
@@ -106,7 +109,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     /* renamed from: a, reason: collision with root package name */
     RelativeLayout mainMenuLayout;
     private BPApplication aK;
-    private com.bionicpanda.aquapets.utilities.o aM;
+    private com.bionicpanda.aquapets.utilities.GameMainMenuFacebookHelper aM;
     private com.bionicpanda.aquapets.game.FishDefinition aO;
     private String aP;
     private ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> aR;
@@ -122,12 +125,12 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     AlphaAnimation ab;
     AlphaAnimation ac;
     private ImageView fishermanImg;
-    private com.bionicpanda.aquapets.animation.a[] aq;
+    private com.bionicpanda.aquapets.animation.LoopingAnimationDrawable[] aq;
     private Handler ar;
     private Vibrator at;
     RelativeLayout currencyBar;
-    private n bh;
-    private p bi;
+    private GameMainMenuAnimationSetupTask animationSetupTask;
+    private GameMainMenuServerEventsLoadTask serverEventsLoadTask;
     private int br;
     private int bu;
     private int bv;
@@ -393,7 +396,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(ConcurrentHashMap<String, com.bionicpanda.aquapets.servercommunication.ServerEvent> concurrentHashMap) {
-        this.serverEventsLoadTask = new p();
+        this.serverEventsLoadTask = new GameMainMenuServerEventsLoadTask();
         this.serverEventsLoadTask.a(getApplicationContext(), this, concurrentHashMap);
         this.serverEventsLoadTask.execute(new Object[0]);
     }
@@ -1013,7 +1016,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.mainTankQuantity.setTypeface(BPApplication.a());
         this.mainTankQuantity.setText(playerData.getTankContentsSize() + "/" + playerData.maxTank);
         this.throwMeterIndicator = (ImageView) findViewById(R.id.throw_meter_indicator);
-        this.throwMeterAnimation = new com.bionicpanda.aquapets.animation.b(0.0f, 180.0f, 1, 1.0f, 1, 0.5f);
+        this.throwMeterAnimation = new com.bionicpanda.aquapets.animation.PausableRotateAnimation(0.0f, 180.0f, 1, 1.0f, 1, 0.5f);
         com.bionicpanda.aquapets.utilities.LogUtil.a("A1 " + BPApplication.currentRod.h + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + as, new Object[0]);
         long j = BPApplication.currentRod.h >> 1;
         if (BPApplication.currentRod.i > 0) {
@@ -1025,7 +1028,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.throwMeterAnimation.setAnimationListener(this);
         this.pullMeter = findViewById(R.id.PullMeter);
         this.pullMeterIndicator = (ImageView) findViewById(R.id.pull_meter_indicator);
-        this.pullMeterAnimation = new com.bionicpanda.aquapets.animation.b(0.0f, -180.0f, 1, 0.0f, 1, 0.5f);
+        this.pullMeterAnimation = new com.bionicpanda.aquapets.animation.PausableRotateAnimation(0.0f, -180.0f, 1, 0.0f, 1, 0.5f);
         this.pullMeterAnimation.setRepeatMode(2);
         this.pullMeterAnimation.setRepeatCount(-1);
         this.pullMeterAnimation.setAnimationListener(this);
@@ -1053,9 +1056,9 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.gameBar.setOnClickListener(this);
         this.fishermanImg = (ImageView) findViewById(R.id.fishermanImg);
         this.fishermanImg.bringToFront();
-        this.aq = new com.bionicpanda.aquapets.animation.a[6];
+        this.aq = new com.bionicpanda.aquapets.animation.LoopingAnimationDrawable[6];
         for (int i = 0; i < this.aq.length; i++) {
-            this.aq[i] = new com.bionicpanda.aquapets.animation.a();
+            this.aq[i] = new com.bionicpanda.aquapets.animation.LoopingAnimationDrawable();
         }
         this.fishermanImg.setOnClickListener(this);
         this.at = (Vibrator) getSystemService("vibrator");
@@ -1092,7 +1095,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.ac.setAnimationListener(this);
         BPApplication.f338a = this.aK.m().a("anthias01").clone();
         BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
-        this.animationSetupTask = new n();
+        this.animationSetupTask = new GameMainMenuAnimationSetupTask();
         this.animationSetupTask.a(getApplicationContext(), this);
         this.animationSetupTask.execute(new Object[0]);
         if (playerData.needRunOneTimeTutorial(1)) {
@@ -1118,7 +1121,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (playerData.level >= 2 && playerData.askForFBLike == 0) {
             playerData.askForFBLike = 1;
         }
-        this.aM = new com.bionicpanda.aquapets.utilities.o(this);
+        this.aM = new com.bionicpanda.aquapets.utilities.GameMainMenuFacebookHelper(this);
         aN = false;
         Q = false;
         R = false;
@@ -2042,7 +2045,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         aI();
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("RUNNING NETWORK SUCCESS IN MAIN");
         if (str.equalsIgnoreCase("bpapi_success_get_notifications")) {
@@ -2128,7 +2131,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
         if (str2.equalsIgnoreCase("bpapi_success_get_notifications")) {
             ay();

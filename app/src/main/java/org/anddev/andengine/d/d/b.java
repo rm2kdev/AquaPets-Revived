@@ -38,14 +38,14 @@ public abstract class b extends c {
     }
 
     @Override // org.anddev.andengine.d.d.c
-    protected boolean a(org.anddev.andengine.c.a.a aVar) {
+    protected boolean a(org.anddev.andengine.c.a_.a aVar) {
         float f = this.J;
         float f2 = this.K;
         return f > aVar.b() || f2 > aVar.d() || f + d_() < aVar.a() || v() + f2 < aVar.c();
     }
 
     @Override // org.anddev.andengine.d.d.c
-    protected void b(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void b(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         gl10.glDrawArrays(5, 0, 4);
     }
 

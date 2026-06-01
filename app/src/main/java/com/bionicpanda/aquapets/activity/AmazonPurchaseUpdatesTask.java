@@ -18,7 +18,7 @@ class AmazonPurchaseUpdatesTask extends AsyncTask<PurchaseUpdatesResponse, Void,
         this.f236a = cVar;
     }
 
-    /* synthetic */ AmazonPurchaseUpdatesTask(AmazonPurchasingObserver cVar, CurrencyShopActivity.AnonymousClass1 anonymousClass1) {
+    /* synthetic */ AmazonPurchaseUpdatesTask(AmazonPurchasingObserver cVar, Object unused) {
         this(cVar);
     }
 

@@ -6,16 +6,21 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import java.net.URLEncoder;
 import twitter4j.conf.PropertyConfiguration;
 
 /* loaded from: classes.dex */
 public class OAuthHelper {
 
-    /* renamed from: a, reason: collision with root package name */
-    private static final com.google.a.a.a.a.a f10a = new com.google.a.a.a.a.a("-._~", false);
-
     public static String a(String str) {
-        return str == null ? PlayerData.csf : f10a.a(str);
+        if (str == null) {
+            return PlayerData.csf;
+        }
+        try {
+            return URLEncoder.encode(str, "UTF-8").replace("+", "%20").replace("*", "%2A").replace("%7E", "~");
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
     }
 
     public static String b(String str) {

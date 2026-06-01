@@ -14,7 +14,7 @@ public class ParallaxLayer {
         this.b = cVar;
     }
 
-    public void a(GL10 gl10, float f, org.anddev.andengine.c.a.a aVar, float f2, float f3, boolean z) {
+    public void a(GL10 gl10, float f, org.anddev.andengine.c.a_.a aVar, float f2, float f3, boolean z) {
         float f4;
         float f5;
         float f6;

@@ -11,9 +11,9 @@ public abstract class c extends org.anddev.andengine.d.a implements a {
     /* renamed from: a, reason: collision with root package name */
     private boolean f608a;
 
-    protected abstract boolean a(org.anddev.andengine.c.a.a aVar);
+    protected abstract boolean a(org.anddev.andengine.c.a_.a aVar);
 
-    protected abstract void b(GL10 gl10, org.anddev.andengine.c.a.a aVar);
+    protected abstract void b(GL10 gl10, org.anddev.andengine.c.a_.a aVar);
 
     protected abstract void t();
 
@@ -36,7 +36,7 @@ public abstract class c extends org.anddev.andengine.d.a implements a {
     }
 
     @Override // org.anddev.andengine.d.a
-    protected void c(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void c(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         e(gl10);
         f(gl10);
         b(gl10, aVar);
@@ -47,7 +47,7 @@ public abstract class c extends org.anddev.andengine.d.a implements a {
     }
 
     @Override // org.anddev.andengine.d.a
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         if (!this.f608a || !a(aVar)) {
             super.a_(gl10, aVar);
         }

@@ -6,17 +6,17 @@ import javax.microedition.khronos.opengles.GL10;
 public class a extends b {
 
     /* renamed from: a, reason: collision with root package name */
-    protected org.anddev.andengine.c.a.a f604a;
+    protected org.anddev.andengine.c.a_.a f604a;
 
     public a() {
         this(null);
     }
 
-    public a(org.anddev.andengine.c.a.a aVar) {
+    public a(org.anddev.andengine.c.a_.a aVar) {
         this.f604a = aVar;
     }
 
-    public void a(org.anddev.andengine.c.a.a aVar) {
+    public void a(org.anddev.andengine.c.a_.a aVar) {
         this.f604a = aVar;
     }
 
@@ -45,7 +45,7 @@ public class a extends b {
     }
 
     @Override // org.anddev.andengine.d.c.b, org.anddev.andengine.d.a
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         if (this.f604a != null) {
             gl10.glMatrixMode(5889);
             this.f604a.d(gl10);

@@ -16,7 +16,7 @@ class c extends Thread {
 
     @Override // java.lang.Thread, java.lang.Runnable
     public void run() {
-        org.anddev.andengine.c.c.a aVar;
+        org.anddev.andengine.c.c_.a aVar;
         aVar = this.f596a.l;
         Process.setThreadPriority(aVar.g());
         while (true) {

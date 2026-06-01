@@ -15,7 +15,7 @@ class AmazonPurchaseTask extends AsyncTask<PurchaseResponse, Void, Boolean> {
         this.f235a = cVar;
     }
 
-    /* synthetic */ AmazonPurchaseTask(AmazonPurchasingObserver cVar, CurrencyShopActivity.AnonymousClass1 anonymousClass1) {
+    /* synthetic */ AmazonPurchaseTask(AmazonPurchasingObserver cVar, Object unused) {
         this(cVar);
     }
 

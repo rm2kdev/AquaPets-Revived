@@ -1,6 +1,5 @@
 package twitter4j.internal.json;
 
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import com.tapjoy.TapjoyConstants;
 import java.io.Serializable;
 import twitter4j.Trend;
@@ -17,7 +16,7 @@ final class TrendJSONImpl implements Serializable, Trend {
         this.url = null;
         this.query = null;
         this.name = z_T4JInternalParseUtil.getRawString(TapjoyConstants.TJC_EVENT_IAP_NAME, jSONObject);
-        this.url = z_T4JInternalParseUtil.getRawString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, jSONObject);
+        this.url = z_T4JInternalParseUtil.getRawString("url", jSONObject);
         this.query = z_T4JInternalParseUtil.getRawString("query", jSONObject);
         if (z) {
             DataObjectFactoryUtil.registerJSONObject(this, jSONObject);

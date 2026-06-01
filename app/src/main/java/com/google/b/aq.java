@@ -77,7 +77,7 @@ public final class aq {
             if (this.n) {
                 appendable.append(")]}'\n");
             }
-            com.google.b.b.d dVar = new com.google.b.b.d(ck.a(appendable));
+            com.google.b.b_.d dVar = new com.google.b.b_.d(ck.a(appendable));
             if (this.o) {
                 dVar.a("  ");
             }
@@ -87,7 +87,7 @@ public final class aq {
         }
     }
 
-    public void a(bc bcVar, com.google.b.b.d dVar) {
+    public void a(bc bcVar, com.google.b.b_.d dVar) {
         boolean a2 = dVar.a();
         dVar.a(true);
         boolean b2 = dVar.b();
@@ -116,19 +116,19 @@ public final class aq {
     }
 
     public <T> T a(Reader reader, Type type) {
-        com.google.b.b.a aVar = new com.google.b.b.a(reader);
+        com.google.b.b_.a aVar = new com.google.b.b_.a(reader);
         T t = (T) a(aVar, type);
         a(t, aVar);
         return t;
     }
 
-    private static void a(Object obj, com.google.b.b.a aVar) {
+    private static void a(Object obj, com.google.b.b_.a aVar) {
         if (obj != null) {
             try {
-                if (aVar.g() != com.google.b.b.c.END_DOCUMENT) {
+                if (aVar.g() != com.google.b.b_.c.END_DOCUMENT) {
                     throw new be("JSON document was not fully consumed.");
                 }
-            } catch (com.google.b.b.e e2) {
+            } catch (com.google.b.b_.e e2) {
                 throw new bo(e2);
             } catch (IOException e3) {
                 throw new be(e3);
@@ -136,7 +136,7 @@ public final class aq {
         }
     }
 
-    public <T> T a(com.google.b.b.a aVar, Type type) {
+    public <T> T a(com.google.b.b_.a aVar, Type type) {
         boolean a2 = aVar.a();
         aVar.a(true);
         try {

@@ -9,7 +9,7 @@ import java.nio.ByteOrder;
 import java.nio.IntBuffer;
 import javax.microedition.khronos.opengles.GL10;
 import javax.microedition.khronos.opengles.GL11;
-import org.anddev.andengine.c.c.c;
+import org.anddev.andengine.c.c_.c;
 import org.anddev.andengine.f.c.d;
 
 /* loaded from: classes.dex */

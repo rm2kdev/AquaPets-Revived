@@ -10,53 +10,53 @@ import android.view.MotionEvent;
 import android.view.View;
 import javax.microedition.khronos.opengles.GL10;
 import javax.microedition.khronos.opengles.GL11;
-import org.anddev.andengine.e.a.a.d;
+import org.anddev.andengine.e.a.a_.d;
 import org.anddev.andengine.f.c.e;
 
 /* loaded from: classes.dex */
 public class a implements SensorEventListener, LocationListener, View.OnTouchListener, d {
-    private static final org.anddev.andengine.sensor.b e = org.anddev.andengine.sensor.b.GAME;
+    private static final org.anddev.andengine.sensor.b e = org.anddev.andengine.sensor.b_.GAME;
 
     /* renamed from: a, reason: collision with root package name */
-    protected final org.anddev.andengine.c.a.a f592a;
+    protected final org.anddev.andengine.c.a_.a f592a;
     protected org.anddev.andengine.d.c.b b;
-    private final org.anddev.andengine.c.c.a l;
-    private org.anddev.andengine.e.a.a.c m;
-    private org.anddev.andengine.a.b.b n;
-    private org.anddev.andengine.a.a.b o;
+    private final org.anddev.andengine.c.c_.a l;
+    private org.anddev.andengine.e.a.a_.c m;
+    private org.anddev.andengine.a.b_.b n;
+    private org.anddev.andengine.a.a_.b o;
     private org.anddev.andengine.sensor.location.a s;
     private Location t;
-    private org.anddev.andengine.sensor.a.c u;
-    private org.anddev.andengine.sensor.a.a v;
-    private org.anddev.andengine.sensor.b.a w;
-    private org.anddev.andengine.sensor.b.b x;
+    private org.anddev.andengine.sensor.a_.c u;
+    private org.anddev.andengine.sensor.a_.a v;
+    private org.anddev.andengine.sensor.b_.a w;
+    private org.anddev.andengine.sensor.b_.b x;
     private boolean f = false;
     private long g = -1;
     private float h = 0.0f;
     private final b i = new b(null);
     private final c j = new c(this);
-    private final org.anddev.andengine.c.b.a.a k = new org.anddev.andengine.c.b.a.a();
+    private final org.anddev.andengine.c.b_.a_.a k = new org.anddev.andengine.c.b_.a_.a();
     private final e p = new e();
-    private final org.anddev.andengine.f.a.b q = new org.anddev.andengine.f.a.b();
+    private final org.anddev.andengine.f.a_.b q = new org.anddev.andengine.f.a_.b();
     private final org.anddev.andengine.f.b.c r = new org.anddev.andengine.f.b.c();
-    private final org.anddev.andengine.c.b.b y = new org.anddev.andengine.c.b.b(32);
+    private final org.anddev.andengine.c.b_.b y = new org.anddev.andengine.c.b_.b(32);
     protected int c = 1;
     protected int d = 1;
 
-    public a(org.anddev.andengine.c.c.a aVar) {
-        org.anddev.andengine.f.c.a.a.a.a();
-        org.anddev.andengine.a.b.a.a();
-        org.anddev.andengine.a.a.a.a();
+    public a(org.anddev.andengine.c.c_.a aVar) {
+        org.anddev.andengine.f.c.a_.a_.a_.a();
+        org.anddev.andengine.a.b_.a.a();
+        org.anddev.andengine.a.a_.a.a();
         org.anddev.andengine.f.b.b.a();
-        org.anddev.andengine.f.a.b.a(this.q);
+        org.anddev.andengine.f.a_.b.a(this.q);
         this.l = aVar;
-        a(new org.anddev.andengine.e.a.a.e());
+        a(new org.anddev.andengine.e.a.a_.e());
         this.f592a = aVar.f();
         if (this.l.h()) {
-            this.n = new org.anddev.andengine.a.b.b();
+            this.n = new org.anddev.andengine.a.b_.b();
         }
         if (this.l.i()) {
-            this.o = new org.anddev.andengine.a.a.b();
+            this.o = new org.anddev.andengine.a.a_.b();
         }
         this.j.start();
     }
@@ -78,11 +78,11 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         this.b = bVar;
     }
 
-    public org.anddev.andengine.c.c.a c() {
+    public org.anddev.andengine.c.c_.a c() {
         return this.l;
     }
 
-    public org.anddev.andengine.c.a.a d() {
+    public org.anddev.andengine.c.a_.a d() {
         return this.f592a;
     }
 
@@ -96,20 +96,20 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         this.f592a.a(0, 0, this.c, this.d);
     }
 
-    public void a(org.anddev.andengine.e.a.a.c cVar) {
+    public void a(org.anddev.andengine.e.a.a_.c cVar) {
         this.m = cVar;
         this.m.a(this.l.a());
         this.m.a(this);
     }
 
-    public org.anddev.andengine.a.b.b f() {
+    public org.anddev.andengine.a.b_.b f() {
         if (this.n != null) {
             return this.n;
         }
         throw new IllegalStateException("To enable the SoundManager, check the EngineOptions!");
     }
 
-    public org.anddev.andengine.a.a.b g() {
+    public org.anddev.andengine.a.a_.b g() {
         if (this.o != null) {
             return this.o;
         }
@@ -222,10 +222,10 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         return false;
     }
 
-    @Override // org.anddev.andengine.e.a.a.d
+    @Override // org.anddev.andengine.e.a.a_.d
     public boolean a(org.anddev.andengine.e.a.a aVar) {
         org.anddev.andengine.d.c.b c = c(aVar);
-        org.anddev.andengine.c.a.a b = b(aVar);
+        org.anddev.andengine.c.a_.a b = b(aVar);
         b(b, aVar);
         if (a(b, aVar)) {
             return true;
@@ -233,7 +233,7 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         return a(c, aVar);
     }
 
-    protected boolean a(org.anddev.andengine.c.a.a aVar, org.anddev.andengine.e.a.a aVar2) {
+    protected boolean a(org.anddev.andengine.c.a_.a aVar, org.anddev.andengine.e.a.a aVar2) {
         if (aVar.k()) {
             return aVar.j().a(aVar2);
         }
@@ -254,14 +254,14 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
     public void k() {
         this.p.a();
         this.r.a();
-        org.anddev.andengine.f.a.b.a(this.q);
+        org.anddev.andengine.f.a_.b.a(this.q);
         this.q.b();
     }
 
     public void l() {
     }
 
-    protected org.anddev.andengine.c.a.a b(org.anddev.andengine.e.a.a aVar) {
+    protected org.anddev.andengine.c.a_.a b(org.anddev.andengine.e.a.a aVar) {
         return d();
     }
 
@@ -269,7 +269,7 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         return this.b;
     }
 
-    protected void b(org.anddev.andengine.c.a.a aVar, org.anddev.andengine.e.a.a aVar2) {
+    protected void b(org.anddev.andengine.c.a_.a aVar, org.anddev.andengine.e.a.a aVar2) {
         aVar.a(aVar2, this.c, this.d);
     }
 
@@ -327,7 +327,7 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
     }
 
     protected void b(GL10 gl10) {
-        org.anddev.andengine.c.a.a d = d();
+        org.anddev.andengine.c.a_.a d = d();
         this.b.a(gl10, d);
         d.a(gl10);
     }

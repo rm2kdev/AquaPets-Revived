@@ -17,6 +17,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.PlayerData;
+import com.bionicpanda.aquapets.utilities.TinidreamStatsHelper;
+import com.bionicpanda.aquapets.utilities.TinidreamStatsHelper;
+import com.bionicpanda.aquapets.utilities.TinidreamStatsHelper;
 import com.bionicpanda.aquapets.game.SalesDataModel;
 import com.bionicpanda.aquapets.game.RodDefinition;
 import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
@@ -54,7 +57,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     private ProgressBar f;
     private AnimationSet l;
     private PlayerData m;
-    private PlayerAchievementDefinition n;
+    private BPLauncherInitTask n;
     private HashMap<String, HashMap<String, SaleItem>> o;
 
     @Override // android.app.Activity
@@ -63,7 +66,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         super.onCreate(bundle);
         this.m = BPApplication.b();
         com.bionicpanda.aquapets.utilities.FlurryAnalytics.a(getApplicationContext(), "5d548df04a8be1ca360dce8aa3abc19d");
-        as.a(this, false);
+        TinidreamStatsHelper.a(this, false);
         FlurryAgent.onStartSession(this, "SF8WFZVDN8HF266R2TX9");
         f55a = false;
         g = false;
@@ -94,7 +97,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         this.l.start();
         this.b.setVisibility(0);
         PlayerData b = BPApplication.b();
-        this.n = new PlayerAchievementDefinition();
+        this.n = new BPLauncherInitTask();
         this.n.a((BPApplication) getApplication(), this);
         this.n.execute(new Object[0]);
         if (this.m.firstSessionEverRecorded == 0) {
@@ -107,9 +110,9 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
             } catch (JSONException e) {
                 e.printStackTrace();
             }
-            as.a();
+            TinidreamStatsHelper.a();
         } else {
-            as.b();
+            TinidreamStatsHelper.b();
         }
         c();
         d();

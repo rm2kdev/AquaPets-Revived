@@ -13,6 +13,12 @@ import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.bionicpanda.aquapets.R;
+import com.bionicpanda.aquapets.game.BaitDefinition;
+import com.bionicpanda.aquapets.game.GlScreenshotCapture;
+import com.bionicpanda.aquapets.game.BaitDefinition;
+import com.bionicpanda.aquapets.game.GlScreenshotCapture;
+import com.bionicpanda.aquapets.game.BaitDefinition;
+import com.bionicpanda.aquapets.game.GlScreenshotCapture;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPApplication;
@@ -28,7 +34,7 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class FishAchievementActivity extends ListActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener {
     private static boolean A;
-    private static ArrayList<com.bionicpanda.aquapets.game.CategoryAchievementDefinition> D;
+    static ArrayList<com.bionicpanda.aquapets.game.CategoryAchievementDefinition> D;
     private static ArrayList<com.bionicpanda.aquapets.game.CategoryFishRequirement> E;
     private static ArrayList<com.bionicpanda.aquapets.game.PlayerAchievementDefinition> H;
     private static ArrayList<com.bionicpanda.aquapets.game.FishDefinition> J;

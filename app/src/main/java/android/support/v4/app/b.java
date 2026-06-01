@@ -140,23 +140,23 @@ final class b extends j implements Runnable {
         this.d++;
     }
 
-    void a(int i) {
+    void a(int delta) {
         if (this.k) {
-            if (i.f28a) {
-                Log.v("BackStackEntry", "Bump nesting in " + this + " by " + i);
+            if (android.support.v4.app.android.support.v4.app.i.f28a) {
+                Log.v("BackStackEntry", "Bump nesting in " + this + " by " + delta);
             }
             for (c cVar = this.b; cVar != null; cVar = cVar.f25a) {
                 if (cVar.d != null) {
-                    cVar.d.mBackStackNesting += i;
-                    if (i.f28a) {
+                    cVar.d.mBackStackNesting += delta;
+                    if (android.support.v4.app.android.support.v4.app.i.f28a) {
                         Log.v("BackStackEntry", "Bump nesting of " + cVar.d + " to " + cVar.d.mBackStackNesting);
                     }
                 }
                 if (cVar.i != null) {
                     for (int size = cVar.i.size() - 1; size >= 0; size--) {
                         Fragment fragment = cVar.i.get(size);
-                        fragment.mBackStackNesting += i;
-                        if (i.f28a) {
+                        fragment.mBackStackNesting += delta;
+                        if (android.support.v4.app.android.support.v4.app.i.f28a) {
                             Log.v("BackStackEntry", "Bump nesting of " + fragment + " to " + fragment.mBackStackNesting);
                         }
                     }
@@ -168,7 +168,7 @@ final class b extends j implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         Fragment fragment;
-        if (i.f28a) {
+        if (android.support.v4.app.android.support.v4.app.i.f28a) {
             Log.v("BackStackEntry", "Run: " + this);
         }
         if (this.k && this.o < 0) {
@@ -186,9 +186,9 @@ final class b extends j implements Runnable {
                     Fragment fragment3 = cVar.d;
                     if (this.f24a.g != null) {
                         fragment = fragment3;
-                        for (int i = 0; i < this.f24a.g.size(); i++) {
-                            Fragment fragment4 = this.f24a.g.get(i);
-                            if (i.f28a) {
+                        for (int idx = 0; idx < this.f24a.g.size(); idx++) {
+                            Fragment fragment4 = this.f24a.g.get(idx);
+                            if (android.support.v4.app.android.support.v4.app.i.f28a) {
                                 Log.v("BackStackEntry", "OP_REPLACE: adding=" + fragment + " old=" + fragment4);
                             }
                             if (fragment == null || fragment4.mContainerId == fragment.mContainerId) {
@@ -203,7 +203,7 @@ final class b extends j implements Runnable {
                                     fragment4.mNextAnim = cVar.f;
                                     if (this.k) {
                                         fragment4.mBackStackNesting++;
-                                        if (i.f28a) {
+                                        if (android.support.v4.app.android.support.v4.app.i.f28a) {
                                             Log.v("BackStackEntry", "Bump nesting of " + fragment4 + " to " + fragment4.mBackStackNesting);
                                         }
                                     }
@@ -257,7 +257,7 @@ final class b extends j implements Runnable {
     }
 
     public void a(boolean z) {
-        if (i.f28a) {
+        if (android.support.v4.app.android.support.v4.app.i.f28a) {
             Log.v("BackStackEntry", "popFromBackStack: " + this);
         }
         a(-1);

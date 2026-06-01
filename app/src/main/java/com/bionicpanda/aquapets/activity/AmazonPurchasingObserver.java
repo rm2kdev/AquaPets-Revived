@@ -15,7 +15,7 @@ public class AmazonPurchasingObserver extends BasePurchasingObserver {
 
     /* renamed from: a, reason: collision with root package name */
     final /* synthetic */ CurrencyShopActivity f232a;
-    private final CurrencyShopActivity b;
+    final CurrencyShopActivity b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AmazonPurchasingObserver(CurrencyShopActivity currencyShopActivity, CurrencyShopActivity currencyShopActivity2) {

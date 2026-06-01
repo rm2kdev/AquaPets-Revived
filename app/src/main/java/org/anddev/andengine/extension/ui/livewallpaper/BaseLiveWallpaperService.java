@@ -48,6 +48,6 @@ public abstract class BaseLiveWallpaperService extends GLWallpaperService implem
     public void b(int i, int i2) {
     }
 
-    protected void a(org.anddev.andengine.c.c.a aVar) {
+    protected void a(org.anddev.andengine.c.c_.a aVar) {
     }
 }

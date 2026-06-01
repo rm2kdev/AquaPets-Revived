@@ -3,8 +3,8 @@ package org.anddev.andengine.ui.activity;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.widget.FrameLayout;
-import org.anddev.andengine.c.c.b;
-import org.anddev.andengine.c.c.e;
+import org.anddev.andengine.c.c_.b;
+import org.anddev.andengine.c.c_.e;
 import org.anddev.andengine.f.f.i;
 import org.anddev.andengine.g.c;
 import org.anddev.andengine.ui.a;
@@ -95,11 +95,11 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         }
     }
 
-    public org.anddev.andengine.a.b.b j() {
+    public org.anddev.andengine.a.b_.b j() {
         return this.i.f();
     }
 
-    public org.anddev.andengine.a.a.b k() {
+    public org.anddev.andengine.a.a_.b k() {
         return this.i.g();
     }
 
@@ -142,7 +142,7 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
 
     private void a(e eVar) {
         if (eVar == e.SCREEN_ON) {
-            org.anddev.andengine.g.a.b(this);
+            org.anddev.andengine.g.a_.b(this);
             return;
         }
         this.f663a = ((PowerManager) getSystemService("power")).newWakeLock(eVar.a() | 536870912, "AndEngine");
@@ -159,9 +159,9 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         }
     }
 
-    private void a(org.anddev.andengine.c.c.a aVar) {
+    private void a(org.anddev.andengine.c.c_.a aVar) {
         if (aVar.c()) {
-            org.anddev.andengine.g.a.a(this);
+            org.anddev.andengine.g.a_.a(this);
         }
         if (aVar.i() || aVar.h()) {
             setVolumeControlStream(3);

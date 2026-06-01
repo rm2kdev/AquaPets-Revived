@@ -558,7 +558,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         ((TextView) findViewById(R.id.textNicknameExplanation)).setTextColor(-1);
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI SUCCESS WITH CODE: " + i + "  " + str + "  " + jSONObject);
         com.bionicpanda.aquapets.utilities.LogUtil.d("RETURNED TO UI SUCCESS WITH CODE: " + i + " message:  " + str + "  " + jSONObject);
@@ -671,7 +671,7 @@ public class RegistrationActivity extends BPActivity implements DialogInterface.
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
         com.bionicpanda.aquapets.utilities.LogUtil.c("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);
         com.bionicpanda.aquapets.utilities.LogUtil.d("RETURNED TO UI FAILURE WITH CODE: " + i + "  " + str + "  " + jSONObject);

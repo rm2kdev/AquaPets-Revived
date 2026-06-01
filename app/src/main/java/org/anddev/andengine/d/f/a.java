@@ -34,7 +34,7 @@ public class a extends b {
     }
 
     @Override // org.anddev.andengine.d.f.b, org.anddev.andengine.d.d.b, org.anddev.andengine.d.d.c
-    protected void b(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void b(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         gl10.glDrawArrays(4, 0, this.d * 6);
     }
 }

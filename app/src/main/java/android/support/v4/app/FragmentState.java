@@ -80,7 +80,7 @@ final class FragmentState implements Parcelable {
         this.k.mRetainInstance = this.g;
         this.k.mDetached = this.h;
         this.k.mFragmentManager = fragmentActivity.b;
-        if (i.f28a) {
+        if (android.support.v4.app.i.f28a) {
             Log.v("FragmentManager", "Instantiated fragment " + this.k);
         }
         return this.k;

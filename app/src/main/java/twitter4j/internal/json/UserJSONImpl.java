@@ -2,7 +2,6 @@ package twitter4j.internal.json;
 
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.servercommunication.i;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import com.tapjoy.TapjoyConstants;
 import java.io.Serializable;
 import java.net.MalformedURLException;
@@ -88,7 +87,7 @@ final class UserJSONImpl extends TwitterResponseImpl implements Serializable, Us
             this.location = z_T4JInternalParseUtil.getRawString("location", jSONObject);
             this.descriptionURLEntities = getURLEntitiesFromJSON(jSONObject, "description");
             this.descriptionURLEntities = this.descriptionURLEntities == null ? new URLEntity[0] : this.descriptionURLEntities;
-            URLEntity[] uRLEntitiesFromJSON = getURLEntitiesFromJSON(jSONObject, FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL);
+            URLEntity[] uRLEntitiesFromJSON = getURLEntitiesFromJSON(jSONObject, "url");
             if (uRLEntitiesFromJSON != null && uRLEntitiesFromJSON.length > 0) {
                 this.urlEntity = uRLEntitiesFromJSON[0];
             }
@@ -99,7 +98,7 @@ final class UserJSONImpl extends TwitterResponseImpl implements Serializable, Us
             this.isContributorsEnabled = z_T4JInternalParseUtil.getBoolean("contributors_enabled", jSONObject);
             this.profileImageUrl = z_T4JInternalParseUtil.getRawString("profile_image_url", jSONObject);
             this.profileImageUrlHttps = z_T4JInternalParseUtil.getRawString("profile_image_url_https", jSONObject);
-            this.url = z_T4JInternalParseUtil.getRawString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL, jSONObject);
+            this.url = z_T4JInternalParseUtil.getRawString("url", jSONObject);
             this.isProtected = z_T4JInternalParseUtil.getBoolean("protected", jSONObject);
             this.isGeoEnabled = z_T4JInternalParseUtil.getBoolean("geo_enabled", jSONObject);
             this.isVerified = z_T4JInternalParseUtil.getBoolean("verified", jSONObject);

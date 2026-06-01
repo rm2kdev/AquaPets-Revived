@@ -1180,11 +1180,6 @@ public class Session implements Serializable {
     public final class OpenRequest extends AuthorizationRequest {
         private static final long serialVersionUID = 1;
 
-        @Override // com.facebook.Session.AuthorizationRequest
-        public /* bridge */ /* synthetic */ AuthorizationRequest setPermissions(List list) {
-            return setPermissions((List<String>) list);
-        }
-
         public OpenRequest(Activity activity) {
             super(activity);
         }

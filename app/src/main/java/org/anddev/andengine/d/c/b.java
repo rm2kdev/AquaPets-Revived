@@ -16,8 +16,8 @@ public class b extends org.anddev.andengine.d.a {
     private d h;
     private c i;
     protected h<e> c = new h<>(4);
-    private final org.anddev.andengine.c.b.a.a g = new org.anddev.andengine.c.b.a.a();
-    private org.anddev.andengine.d.c.a.c j = new org.anddev.andengine.d.c.a.b(0.0f, 0.0f, 0.0f);
+    private final org.anddev.andengine.c.b_.a_.a g = new org.anddev.andengine.c.b_.a_.a();
+    private org.anddev.andengine.d.c.a_.c j = new org.anddev.andengine.d.c.a_.b(0.0f, 0.0f, 0.0f);
     private boolean k = true;
     private boolean l = true;
     private boolean m = false;
@@ -25,7 +25,7 @@ public class b extends org.anddev.andengine.d.a {
     private boolean o = false;
     private final SparseArray<d> p = new SparseArray<>();
 
-    public void a(org.anddev.andengine.d.c.a.c cVar) {
+    public void a(org.anddev.andengine.d.c.a_.c cVar) {
         this.j = cVar;
     }
 
@@ -38,7 +38,7 @@ public class b extends org.anddev.andengine.d.a {
     }
 
     @Override // org.anddev.andengine.d.a
-    protected void a_(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void a_(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         b bVar = this.b;
         if (bVar == null || !this.d) {
             if (this.k) {

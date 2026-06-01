@@ -4,5 +4,5 @@ import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
 public interface a {
-    void a(GL10 gl10, org.anddev.andengine.c.a.a aVar);
+    void a(GL10 gl10, org.anddev.andengine.c.a_.a aVar);
 }

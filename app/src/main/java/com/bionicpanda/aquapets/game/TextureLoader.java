@@ -17,19 +17,19 @@ public class TextureLoader {
         throw new IllegalArgumentException("pAssetBasePath must end with '/' or be lenght zero.");
     }
 
-    public static org.anddev.andengine.f.c.d.b a(TextureAtlas textureAtlasVar, Context context, String str) {
-        return a(eVar, new org.anddev.andengine.f.c.a.a.a.a(context, f285a + str));
+    public static org.anddev.andengine.f.c.d_.b a(TextureAtlas textureAtlasVar, Context context, String str) {
+        return a(eVar, new org.anddev.andengine.f.c.a_.a_.a_.a(context, f285a + str));
     }
 
-    public static org.anddev.andengine.f.c.d.c a(TextureAtlas textureAtlasVar, Context context, String str, int i, int i2) {
-        return a(eVar, new org.anddev.andengine.f.c.a.a.a.a(context, f285a + str), i, i2);
+    public static org.anddev.andengine.f.c.d_.c a(TextureAtlas textureAtlasVar, Context context, String str, int i, int i2) {
+        return a(eVar, new org.anddev.andengine.f.c.a_.a_.a_.a(context, f285a + str), i, i2);
     }
 
-    public static org.anddev.andengine.f.c.d.b a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.PlayerAchievementCatalog playerAchievementCatalogVar) {
-        return org.anddev.andengine.f.c.a.b.c.a(eVar, bVar, b);
+    public static org.anddev.andengine.f.c.d_.b a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a_.a_.a_.b playerAchievementCatalogVar) {
+        return org.anddev.andengine.f.c.a_.b_.c.a(eVar, bVar, b);
     }
 
-    public static org.anddev.andengine.f.c.d.c a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a.a.a.PlayerAchievementCatalog playerAchievementCatalogVar, int i, int i2) {
-        return org.anddev.andengine.f.c.a.b.c.a(eVar, bVar, i, i2, b);
+    public static org.anddev.andengine.f.c.d_.c a(TextureAtlas textureAtlasVar, org.anddev.andengine.f.c.a_.a_.a_.b playerAchievementCatalogVar, int i, int i2) {
+        return org.anddev.andengine.f.c.a_.b_.c.a(eVar, bVar, i, i2, b);
     }
 }

@@ -17,7 +17,7 @@ class AmazonGetUserIdTask extends AsyncTask<GetUserIdResponse, Void, Boolean> {
         this.f233a = cVar;
     }
 
-    /* synthetic */ AmazonGetUserIdTask(AmazonPurchasingObserver cVar, CurrencyShopActivity.AnonymousClass1 anonymousClass1) {
+    /* synthetic */ AmazonGetUserIdTask(AmazonPurchasingObserver cVar, Object unused) {
         this(cVar);
     }
 

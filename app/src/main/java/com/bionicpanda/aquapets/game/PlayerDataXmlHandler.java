@@ -11,7 +11,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
     /* renamed from: a, reason: collision with root package name */
     String f270a;
     Attributes b;
-    com.google.b.RodCatalog c;
+    com.google.b.aq c;
     boolean d;
     String e;
     final /* synthetic */ PlayerData f;
@@ -23,7 +23,7 @@ class PlayerDataXmlHandler extends DefaultHandler {
 
     @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
     public void startDocument() {
-        this.c = new com.google.b.TankBackgroundDefinition().a(1.0319d).a();
+        this.c = new com.google.b.ar().a(1.0319d).a();
         this.d = true;
     }
 

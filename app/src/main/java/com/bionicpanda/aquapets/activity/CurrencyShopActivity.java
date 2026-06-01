@@ -105,37 +105,37 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
             boolean unused2 = CurrencyShopActivity.C = false;
             String a2 = anVar.a();
             if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][0])) {
-                CurrencyShopActivity.al.pearls += Integer.parseInt(CurrencyShopActivity.A[1][0]);
+                CurrencyShopActivity.playerData.pearls += Integer.parseInt(CurrencyShopActivity.A[1][0]);
                 CurrencyShopActivity.this.c(Integer.parseInt(CurrencyShopActivity.A[1][0]));
                 int unused3 = CurrencyShopActivity.x = 0;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][1])) {
-                CurrencyShopActivity.al.pearls += Integer.parseInt(CurrencyShopActivity.A[1][1]);
+                CurrencyShopActivity.playerData.pearls += Integer.parseInt(CurrencyShopActivity.A[1][1]);
                 CurrencyShopActivity.this.c(Integer.parseInt(CurrencyShopActivity.A[1][1]));
                 int unused4 = CurrencyShopActivity.x = 1;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][2])) {
-                CurrencyShopActivity.al.pearls += Integer.parseInt(CurrencyShopActivity.A[1][2]);
+                CurrencyShopActivity.playerData.pearls += Integer.parseInt(CurrencyShopActivity.A[1][2]);
                 CurrencyShopActivity.this.c(Integer.parseInt(CurrencyShopActivity.A[1][2]));
                 int unused5 = CurrencyShopActivity.x = 2;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][3])) {
-                CurrencyShopActivity.al.pearls += Integer.parseInt(CurrencyShopActivity.A[1][3]);
+                CurrencyShopActivity.playerData.pearls += Integer.parseInt(CurrencyShopActivity.A[1][3]);
                 CurrencyShopActivity.this.c(Integer.parseInt(CurrencyShopActivity.A[1][3]));
                 int unused6 = CurrencyShopActivity.x = 3;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][4])) {
-                CurrencyShopActivity.al.coins += Integer.parseInt(CurrencyShopActivity.A[1][4]);
+                CurrencyShopActivity.playerData.coins += Integer.parseInt(CurrencyShopActivity.A[1][4]);
                 CurrencyShopActivity.this.b(Integer.parseInt(CurrencyShopActivity.A[1][4]));
                 int unused7 = CurrencyShopActivity.x = 4;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][5])) {
-                CurrencyShopActivity.al.coins += Integer.parseInt(CurrencyShopActivity.A[1][5]);
+                CurrencyShopActivity.playerData.coins += Integer.parseInt(CurrencyShopActivity.A[1][5]);
                 CurrencyShopActivity.this.b(Integer.parseInt(CurrencyShopActivity.A[1][5]));
                 int unused8 = CurrencyShopActivity.x = 5;
                 z = true;
             } else if (a2.equalsIgnoreCase(CurrencyShopActivity.A[2][6])) {
-                CurrencyShopActivity.al.coins += Integer.parseInt(CurrencyShopActivity.A[1][6]);
+                CurrencyShopActivity.playerData.coins += Integer.parseInt(CurrencyShopActivity.A[1][6]);
                 CurrencyShopActivity.this.b(Integer.parseInt(CurrencyShopActivity.A[1][6]));
                 int unused9 = CurrencyShopActivity.x = 6;
                 z = true;
@@ -145,8 +145,8 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
             }
             if (z) {
                 CurrencyShopActivity.this.f(0);
-                CurrencyShopActivity.al.purchased = true;
-                ((BPApplication) CurrencyShopActivity.this.getApplication()).b(CurrencyShopActivity.al);
+                CurrencyShopActivity.playerData.purchased = true;
+                ((BPApplication) CurrencyShopActivity.this.getApplication()).b(CurrencyShopActivity.playerData);
                 com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Google In-App Billing", a2, CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
                 TinidreamStatsHelper.a(CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
             }

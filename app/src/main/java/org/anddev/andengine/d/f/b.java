@@ -11,7 +11,7 @@ public class b extends org.anddev.andengine.d.d.b {
     /* renamed from: a, reason: collision with root package name */
     protected final int f610a;
     protected final int b;
-    private final org.anddev.andengine.f.c.c.a c;
+    private final org.anddev.andengine.f.c.c_.a c;
     private String d;
     private String[] e;
     private int[] f;
@@ -22,7 +22,7 @@ public class b extends org.anddev.andengine.d.d.b {
         super(f, f2, 0.0f, 0.0f, new org.anddev.andengine.f.e.b(i, eVar, 35044, true));
         this.f610a = i;
         this.b = this.f610a * 6;
-        this.c = new org.anddev.andengine.f.c.c.a(this.b * 2, 35044, true);
+        this.c = new org.anddev.andengine.f.c.c_.a(this.b * 2, 35044, true);
         this.g = aVar;
         b(str);
         b();
@@ -72,7 +72,7 @@ public class b extends org.anddev.andengine.d.d.b {
     }
 
     @Override // org.anddev.andengine.d.d.b, org.anddev.andengine.d.d.c
-    protected void b(GL10 gl10, org.anddev.andengine.c.a.a aVar) {
+    protected void b(GL10 gl10, org.anddev.andengine.c.a_.a aVar) {
         gl10.glDrawArrays(4, 0, this.b);
     }
 

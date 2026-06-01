@@ -1,7 +1,6 @@
 package twitter4j.internal.json;
 
 import com.facebook.internal.ServerProtocol;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import java.util.HashMap;
 import java.util.Map;
 import twitter4j.MediaEntity;
@@ -33,7 +32,7 @@ public class MediaEntityJSONImpl extends EntityIndex implements MediaEntity {
             setStart(jSONArray.getInt(0));
             setEnd(jSONArray.getInt(1));
             this.id = z_T4JInternalParseUtil.getLong("id", jSONObject);
-            this.url = jSONObject.getString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL);
+            this.url = jSONObject.getString("url");
             this.expandedURL = jSONObject.getString("expanded_url");
             this.mediaURL = jSONObject.getString("media_url");
             this.mediaURLHttps = jSONObject.getString("media_url_https");

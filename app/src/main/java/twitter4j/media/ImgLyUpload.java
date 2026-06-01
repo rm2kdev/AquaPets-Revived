@@ -1,6 +1,5 @@
 package twitter4j.media;
 
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import twitter4j.TwitterException;
 import twitter4j.auth.OAuthAuthorization;
 import twitter4j.conf.Configuration;
@@ -22,8 +21,8 @@ class ImgLyUpload extends AbstractImageUploadImpl {
         String asString = this.httpResponse.asString();
         try {
             JSONObject jSONObject = new JSONObject(asString);
-            if (!jSONObject.isNull(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL)) {
-                return jSONObject.getString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL);
+            if (!jSONObject.isNull("url")) {
+                return jSONObject.getString("url");
             }
             throw new TwitterException("Unknown ImgLy response", this.httpResponse);
         } catch (JSONException e) {

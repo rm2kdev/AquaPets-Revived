@@ -14,7 +14,7 @@ final class cj implements ao {
     @Override // com.google.b.ao
     public String a(an anVar) {
         cg.a(anVar);
-        com.google.b.a.b bVar = (com.google.b.a.b) anVar.a(com.google.b.a.b.class);
+        com.google.b.a_.b bVar = (com.google.b.a_.b) anVar.a(com.google.b.a_.b.class);
         return bVar == null ? this.b.a(anVar) : f539a.a(bVar.a());
     }
 }

@@ -20,8 +20,6 @@ import com.facebook.model.GraphObject;
 import com.facebook.model.GraphObjectList;
 import com.facebook.model.GraphPlace;
 import com.facebook.model.GraphUser;
-import com.flurry.android.AdCreative;
-import com.flurry.android.FlurryFullscreenTakeoverActivity;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -211,7 +209,7 @@ public class Request {
         bundle.putString(ServerProtocol.DIALOG_PARAM_TYPE, "place");
         bundle.putInt("limit", i2);
         if (location != null) {
-            bundle.putString(AdCreative.kAlignmentCenter, String.format(Locale.US, "%f,%f", Double.valueOf(location.getLatitude()), Double.valueOf(location.getLongitude())));
+            bundle.putString("center", String.format(Locale.US, "%f,%f", Double.valueOf(location.getLatitude()), Double.valueOf(location.getLongitude())));
             bundle.putInt("distance", i);
         }
         if (!Utility.isNullOrEmpty(str)) {
@@ -736,8 +734,8 @@ public class Request {
                 processGraphObjectProperty(str, jSONObject.optString("id"), keyValueSerializer, z);
                 return;
             } else {
-                if (jSONObject.has(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL)) {
-                    processGraphObjectProperty(str, jSONObject.optString(FlurryFullscreenTakeoverActivity.EXTRA_KEY_URL), keyValueSerializer, z);
+                if (jSONObject.has("url")) {
+                    processGraphObjectProperty(str, jSONObject.optString("url"), keyValueSerializer, z);
                     return;
                 }
                 return;

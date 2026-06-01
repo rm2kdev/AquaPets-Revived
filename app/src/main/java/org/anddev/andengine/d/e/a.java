@@ -15,7 +15,7 @@ public class a extends e {
     private int i;
     private int[] j;
 
-    public a(float f, float f2, org.anddev.andengine.f.c.d.c cVar) {
+    public a(float f, float f2, org.anddev.andengine.f.c.d_.c cVar) {
         super(f, f2, cVar);
     }
 

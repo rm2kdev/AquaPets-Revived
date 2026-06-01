@@ -28,7 +28,7 @@ import com.bionicpanda.aquapets.utilities.NotificationService;
 import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class SettingsActivity extends BPActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, com.bionicpanda.aquapets.utilities.f {
+public class SettingsActivity extends BPActivity implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener, View.OnClickListener, com.bionicpanda.aquapets.utilities.ApiResponseCallback {
     private static boolean K = false;
     private Button A;
     private Button B;
@@ -631,7 +631,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject) {
         this.I.setVisibility(4);
         this.D.setVisibility(0);
@@ -651,7 +651,7 @@ public class SettingsActivity extends BPActivity implements DialogInterface.OnCa
         }
     }
 
-    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.f
+    @Override // com.bionicpanda.aquapets.utilities.BPActivity, com.bionicpanda.aquapets.utilities.ApiResponseCallback
     public void a(int i, String str, JSONObject jSONObject, String str2) {
         this.I.setVisibility(4);
         this.D.setVisibility(0);

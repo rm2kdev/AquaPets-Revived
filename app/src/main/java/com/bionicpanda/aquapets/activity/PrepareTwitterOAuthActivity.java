@@ -19,7 +19,7 @@ public class PrepareTwitterOAuthActivity extends Activity {
     public static String d = "fromSocialActivity";
     private static PlayerData g;
     private a.a.a.a e;
-    private a.a.a.HttpOAuthProvider f;
+    private a.a.oauth.HttpOAuthProvider f;
     private String h;
 
     @Override // android.app.Activity
@@ -27,7 +27,7 @@ public class PrepareTwitterOAuthActivity extends Activity {
         super.onCreate(bundle);
         try {
             this.e = new a.a.a.a("SkHu6LESTetaqdVv7MoZ9w", "ECEqPgFRl36VjuavHel7u9j1ZJLBeplsPk2HJoOao");
-            this.f = new a.a.a.HttpOAuthProvider("https://api.twitter.com/oauth/request_token", "https://api.twitter.com/oauth/access_token", "https://api.twitter.com/oauth/authorize");
+            this.f = new a.a.oauth.HttpOAuthProvider("https://api.twitter.com/oauth/request_token", "https://api.twitter.com/oauth/access_token", "https://api.twitter.com/oauth/authorize");
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("Error creating consumer / provider in PrepareRequestTokenActivity", new Object[0]);
         }
