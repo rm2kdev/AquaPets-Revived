@@ -694,7 +694,7 @@ class AuthorizationClient implements Serializable {
         }
     }
 
-    class Result implements Serializable {
+    static class Result implements Serializable {
         private static final long serialVersionUID = 1;
         final Code code;
         final String errorMessage;

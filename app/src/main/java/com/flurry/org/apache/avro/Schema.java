@@ -349,7 +349,7 @@ public abstract class Schema {
         return this.hashCode == schema.hashCode || this.hashCode == NO_HASHCODE || schema.hashCode == NO_HASHCODE;
     }
 
-    public class Field {
+    public static class Field {
         private Set<String> aliases;
         private final JsonNode defaultValue;
         private final String doc;

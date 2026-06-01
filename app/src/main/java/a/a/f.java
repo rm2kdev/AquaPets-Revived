@@ -1,10 +1,13 @@
 package a.a;
 
+import a.a.c.b;
+import a.a.c.c;
+
 /* loaded from: classes.dex */
 public interface f {
-    void a(a.a.c.b bVar);
+    void a(b bVar);
 
-    boolean a(a.a.c.b bVar, a.a.c.c cVar);
+    boolean a(b bVar, c cVar);
 
-    void b(a.a.c.b bVar);
+    void b(b bVar);
 }

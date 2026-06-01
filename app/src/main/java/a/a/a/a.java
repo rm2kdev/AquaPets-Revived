@@ -1,8 +1,9 @@
 package a.a.a;
 
+import a.a.AbstractOAuthConsumer;
+
 /* loaded from: classes.dex */
-public class a extends a.a.a {
-    public a(String str, String str2) {
+public class a extends AbstractOAuthConsumer {    public a(String str, String str2) {
         super(str, str2);
     }
 }

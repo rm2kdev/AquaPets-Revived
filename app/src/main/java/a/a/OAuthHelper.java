@@ -9,7 +9,7 @@ import java.net.URLDecoder;
 import twitter4j.conf.PropertyConfiguration;
 
 /* loaded from: classes.dex */
-public class c {
+public class OAuthHelper {
 
     /* renamed from: a, reason: collision with root package name */
     private static final com.google.a.a.a.a.a f10a = new com.google.a.a.a.a.a("-._~", false);

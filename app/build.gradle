@@ -38,5 +38,10 @@ android {
 }
 
 dependencies {
-    // some dependencies
+    // Signpost OAuth (a.a.*) + legacy Facebook helpers use Apache HttpClient
+    implementation "org.apache.httpcomponents:httpcore:4.4.16"
+    implementation("org.apache.httpcomponents:httpclient:4.5.14") {
+        exclude group: "commons-logging", module: "commons-logging"
+    }
+    implementation "commons-codec:commons-codec:1.15"
 }

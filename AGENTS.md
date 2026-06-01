@@ -154,6 +154,21 @@ Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps 
 
 **Status:** GMM dialog stubs gone; stale obfuscated refs in dialog blocks fixed. `com.bionicpanda.aquapets.*` reaches 0 errors in compile output (build still fails on third-party SDK 100-error cap).
 
+### Chunk 17 — asset extraction + compile-unblock — **partial (2026-05-31)**
+
+- **Branch:** `chunk17-assets-compile`
+- **Asset extraction:** `tools/chunk17_extract_assets.py` — unzips `aqua-pets1-3-22.apk` (repo root, gitignored) via Python `zipfile`; copies `res/drawable-*/*.png` → `app/src/main/res/drawable-*/` and `assets/**` → `app/src/main/assets/`. No apktool required. Idempotent re-run safe.
+- **Extracted counts (APK):** 1012 PNGs (5 drawable density folders), 637 asset files including `fonts/wonkers.ttf` and `gfx/**` game sprites.
+- **On-disk after extraction:** ~2010 PNGs (legacy `drawable-*-v4` folders from decompile plus APK `drawable-*` folders — both kept; Gradle merges them).
+- **Compile-unblock fixes:**
+  - OAuth Signpost (`a.a.*`): `tools/chunk17_fix_oauth_clash.py` renames parent types clashing with subpackages (`AbstractOAuthProvider`, `AbstractOAuthConsumer`, `OAuthHelper`, `OAuthConsumer`); `tools/chunk17_fix_oauth_imports.py` adds imports; renamed `HttpOAuthProvider`, `HmacSha1Signer`, `OAuthAuthorizationHeaderFormatter`.
+  - Apache HttpClient: `httpclient:4.5.14` + `httpcore:4.4.16` + `commons-codec` in `app/build.gradle`.
+  - Amazon IAP: minimal compile stubs under `com.amazon.android.framework.*`, `com.amazon.venezia.command.*` (15 classes).
+  - Facebook/Flurry: static inner classes for nested enums (`AuthorizationClient.Result`, `GraphObjectAdapter.SectionAndItem`, Avro/Jackson inner enums).
+  - Stale IAB imports: `CurrencyShopActivity`, `RegistrationActivity` (`IabHelper`, `StringUtil`, etc.).
+- **Compile result (`compileDebugJavaWithJavac`):** **100 errors** (javac cap) — **0 OAuth**, **0 Amazon**; ~37 `com.bionicpanda.*`, ~62 third-party/other, ~1 Facebook. `assembleDebug` still fails.
+- **Remaining blockers:** chunk-8/9 corruption in activities (`GameMainMenuActivity` missing `View` import, `animation.b`/`utilities.o` stale refs, `BaitShopRowWidget`→`FriendRowWidget`, Amazon task synthetic ctor refs), plus bundled SDK (`com.b.a.a`, Flurry/Jackson, `com.a.a.a` billing).
+
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
 Fixed chunk9 field-rename corruption in `GameMainMenuActivity`: `achievementButtonContainer(n)` → `f(n)`, `sideIconsContainer(3)` → `h(3)`, `notificationContainer(100)` → `g(100)`, `baitButtonImg()` → `j()`. Script: `tools/chunk14_gmm_showdialog_fix.py`. Dialog bodies restored in chunk 16 from APK.
@@ -219,3 +234,7 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `fix_chunk8_screenshot_corruption.py` — per-file `ScreenshotCaptureCallback` loop-index repair
 - `fix_constructor_names.py` — restore constructors whose name ≠ enclosing class
 - `chunk16_gmm_dialogs_from_apk.py` — restore GMM `onCreateDialog`/`onPrepareDialog` from APK JADX restructure output
+- `chunk17_extract_assets.py` — unzip APK drawables/assets into `app/src/main/res` and `assets/`
+- `chunk17_fix_oauth_clash.py` — rename Signpost OAuth parent types to fix package/class clashes
+- `chunk17_fix_oauth_imports.py` — add imports for ambiguous `a.a.*` FQN references
+- `chunk17_fix_stale_utility_imports.py` — fix missed chunk7 IAB utility import names

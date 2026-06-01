@@ -3,7 +3,7 @@ package a.a;
 import java.io.Serializable;
 
 /* loaded from: classes.dex */
-public interface d extends Serializable {
+public interface OAuthConsumer extends Serializable {
     a.a.c.b a(a.a.c.b bVar);
 
     String a();

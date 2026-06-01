@@ -76,7 +76,7 @@ public abstract class AnnotationIntrospector {
 
     public abstract boolean isIgnorableMethod(AnnotatedMethod annotatedMethod);
 
-    public class ReferenceProperty {
+    public static class ReferenceProperty {
         private final String _name;
         private final Type _type;
 

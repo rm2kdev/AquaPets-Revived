@@ -84,7 +84,7 @@ class GraphObjectAdapter<T extends GraphObject> extends BaseAdapter implements S
         $assertionsDisabled = !GraphObjectAdapter.class.desiredAssertionStatus() ? true : $assertionsDisabled;
     }
 
-    public class SectionAndItem<T extends GraphObject> {
+    public static class SectionAndItem<T extends GraphObject> {
         public T graphObject;
         public String sectionKey;
 

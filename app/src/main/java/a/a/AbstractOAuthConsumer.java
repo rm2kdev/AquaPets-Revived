@@ -7,7 +7,7 @@ import java.util.Random;
 import java.util.SortedSet;
 
 /* loaded from: classes.dex */
-public abstract class a implements d {
+public abstract class AbstractOAuthConsumer implements OAuthConsumer {
 
     /* renamed from: a, reason: collision with root package name */
     private String f3a;
@@ -19,11 +19,11 @@ public abstract class a implements d {
     private a.a.c.a g;
     private boolean h;
 
-    public a(String str, String str2) {
+    public AbstractOAuthConsumer(String str, String str2) {
         this.f3a = str;
         this.b = str2;
-        a(new a.a.d.b());
-        a(new a.a.d.a());
+        a(new a.a.d.HmacSha1Signer());
+        a(new a.a.d.OAuthAuthorizationHeaderFormatter());
     }
 
     public void a(a.a.d.c cVar) {
@@ -35,12 +35,12 @@ public abstract class a implements d {
         this.e = eVar;
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public void a(a.a.c.a aVar) {
         this.f = aVar;
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public a.a.c.b a(a.a.c.b bVar) {
         if (this.f3a == null) {
             throw new a.a.b.c("consumer key not set");
@@ -59,38 +59,38 @@ public abstract class a implements d {
             b(this.g);
             this.g.remove("oauth_signature");
             String a2 = this.d.a(bVar, this.g);
-            c.b("signature", a2);
+            OAuthHelper.b("signature", a2);
             this.e.a(a2, bVar, this.g);
-            c.b("Auth header", bVar.a("Authorization"));
-            c.b("Request URL", bVar.b());
+            OAuthHelper.b("Auth header", bVar.a("Authorization"));
+            OAuthHelper.b("Request URL", bVar.b());
             return bVar;
         } catch (IOException e) {
             throw new a.a.b.a(e);
         }
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public void a(String str, String str2) {
         this.c = str;
         this.d.b(str2);
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public String a() {
         return this.c;
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public String b() {
         return this.d.c();
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public String c() {
         return this.f3a;
     }
 
-    @Override // a.a.d
+    @Override // a.a.OAuthConsumer
     public String d() {
         return this.b;
     }
@@ -119,13 +119,13 @@ public abstract class a implements d {
     }
 
     protected void a(a.a.c.b bVar, a.a.c.a aVar) {
-        aVar.a((Map<? extends String, ? extends SortedSet<String>>) c.e(bVar.a("Authorization")), false);
+        aVar.a((Map<? extends String, ? extends SortedSet<String>>) OAuthHelper.e(bVar.a("Authorization")), false);
     }
 
     protected void b(a.a.c.b bVar, a.a.c.a aVar) {
         String c = bVar.c();
         if (c != null && c.startsWith("application/x-www-form-urlencoded")) {
-            aVar.a((Map<? extends String, ? extends SortedSet<String>>) c.a(bVar.d()), true);
+            aVar.a((Map<? extends String, ? extends SortedSet<String>>) OAuthHelper.a(bVar.d()), true);
         }
     }
 
@@ -133,7 +133,7 @@ public abstract class a implements d {
         String b = bVar.b();
         int indexOf = b.indexOf(63);
         if (indexOf >= 0) {
-            aVar.a((Map<? extends String, ? extends SortedSet<String>>) c.c(b.substring(indexOf + 1)), true);
+            aVar.a((Map<? extends String, ? extends SortedSet<String>>) OAuthHelper.c(b.substring(indexOf + 1)), true);
         }
     }
 

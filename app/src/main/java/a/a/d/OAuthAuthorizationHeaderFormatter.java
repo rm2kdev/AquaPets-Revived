@@ -1,8 +1,7 @@
 package a.a.d;
 
 /* loaded from: classes.dex */
-public class a implements e {
-    @Override // a.a.d.e
+public class OAuthAuthorizationHeaderFormatter implements e {    @Override // a.a.d.e
     public String a(String str, a.a.c.b bVar, a.a.c.a aVar) {
         StringBuilder sb = new StringBuilder();
         sb.append("OAuth ");
@@ -32,7 +31,7 @@ public class a implements e {
         sb.append(", ");
         sb.append(aVar.a("oauth_nonce"));
         sb.append(", ");
-        sb.append(a.a.c.a("oauth_signature", str));
+        sb.append(a("oauth_signature", str));
         String sb2 = sb.toString();
         bVar.a("Authorization", sb2);
         return sb2;

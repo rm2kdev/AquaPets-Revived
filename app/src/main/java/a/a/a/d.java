@@ -1,11 +1,12 @@
 package a.a.a;
 
+import a.a.c.c;
+
 import java.io.InputStream;
 import org.apache.http.HttpResponse;
 
 /* loaded from: classes.dex */
-public class d implements a.a.c.c {
-
+public class d implements c {
     /* renamed from: a, reason: collision with root package name */
     private HttpResponse f6a;
 

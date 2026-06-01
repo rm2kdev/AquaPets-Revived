@@ -20,7 +20,7 @@ public class BlockingBinaryEncoder extends BufferedBinaryEncoder {
         $assertionsDisabled = !BlockingBinaryEncoder.class.desiredAssertionStatus() ? true : $assertionsDisabled;
     }
 
-    class BlockedValue {
+    static class BlockedValue {
         static final /* synthetic */ boolean $assertionsDisabled;
         public long itemsLeftToWrite;
         public Schema.Type type = null;

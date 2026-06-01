@@ -18,7 +18,7 @@ class TwitterOAuthVerifierTask extends AsyncTask<String, Void, Void> {
     @Override // android.os.AsyncTask
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public Void doInBackground(String... strArr) {
-        a.a.a.b bVar;
+        a.a.a.HttpOAuthProvider bVar;
         a.a.a.a aVar;
         a.a.a.a aVar2;
         a.a.a.a aVar3;

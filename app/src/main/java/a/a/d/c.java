@@ -1,5 +1,8 @@
 package a.a.d;
 
+import a.a.c.a;
+import a.a.c.b;
+
 import java.io.Serializable;
 import org.apache.commons.codec.binary.Base64;
 
@@ -13,7 +16,7 @@ public abstract class c implements Serializable {
 
     public abstract String a();
 
-    public abstract String a(a.a.c.b bVar, a.a.c.a aVar);
+    public abstract String a(b bVar, a aVar);
 
     public String b() {
         return this.b;

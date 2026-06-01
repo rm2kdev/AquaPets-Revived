@@ -1,5 +1,7 @@
 package a.a.a;
 
+import a.a.c.b;
+
 import java.io.InputStream;
 import org.apache.http.Header;
 import org.apache.http.HttpEntity;
@@ -7,8 +9,7 @@ import org.apache.http.HttpEntityEnclosingRequest;
 import org.apache.http.client.methods.HttpUriRequest;
 
 /* loaded from: classes.dex */
-public class c implements a.a.c.b {
-
+public class c implements b {
     /* renamed from: a, reason: collision with root package name */
     private HttpUriRequest f5a;
     private HttpEntity b;

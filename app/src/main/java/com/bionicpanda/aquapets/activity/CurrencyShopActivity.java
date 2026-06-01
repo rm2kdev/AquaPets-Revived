@@ -25,12 +25,12 @@ import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TutorialTipState;
 import com.bionicpanda.aquapets.utilities.BPActivity;
 import com.bionicpanda.aquapets.utilities.BPApplication;
-import com.bionicpanda.aquapets.utilities.ag;
-import com.bionicpanda.aquapets.utilities.ah;
-import com.bionicpanda.aquapets.utilities.ai;
-import com.bionicpanda.aquapets.utilities.aj;
-import com.bionicpanda.aquapets.utilities.an;
-import com.bionicpanda.aquapets.utilities.as;
+import com.bionicpanda.aquapets.utilities.IabPurchaseFinishedListener;
+import com.bionicpanda.aquapets.utilities.IabSetupFinishedListener;
+import com.bionicpanda.aquapets.utilities.IabListener;
+import com.bionicpanda.aquapets.utilities.IabResult;
+import com.bionicpanda.aquapets.utilities.IabPurchaseInfo;
+import com.bionicpanda.aquapets.utilities.TinidreamStatsHelper;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import com.tapjoy.TapjoyConnect;
 import com.tinidream.ngage.nGage;
@@ -41,7 +41,7 @@ import java.util.HashMap;
 public class CurrencyShopActivity extends BPActivity implements DialogInterface.OnDismissListener, View.OnClickListener, Animation.AnimationListener, nGageListener {
     private static String[] H;
     private String E;
-    private com.bionicpanda.aquapets.utilities.ad F;
+    private com.bionicpanda.aquapets.utilities.IabHelper F;
     private HashMap<String, Item> G;
     private int I;
     private int J;
@@ -74,11 +74,11 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     private String k = "CurrencyShopActivity";
     private String t = "0";
     private String z = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA05U/wMQ/NZpguRk7J4eYD/rY/vt40cHcck52eJ70YceJGd5YNOrwTeG3rGQMXsnVmalIevW1X3ytVnsm8rgyv5S74YRzYKCxxDIf3xeMAlpXU59DWhC1rZmTevt0Oem0nBOWk/aiYA3dCjQrTnQRKxW0PbVfcq85fPI2PQ4Ck9l5tYRsm+h8AhocdXFnJ1tqtPveCIAGh4QaDnJKUivnPQjPfgFCDx+jSNO6Fz6Je3D6JdTv4sRKP6ULE8OnCUyQTEBdxIL7w3vjQWKOPX+AH4oTfwYKjeORAwU6Lq6yFnaPpC+1qrF/SAYHPQwFy9svdwPF5mRZJjUqSU+w7sUzBwIDAQAB";
-    ai h = new ai() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.2
+    IabListener h = new IabListener() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.2
     };
-    ag i = new ag() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.3
-        @Override // com.bionicpanda.aquapets.utilities.ag
-        public void a(aj ajVar, an anVar) {
+    IabPurchaseFinishedListener i = new IabPurchaseFinishedListener() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.3
+        @Override // com.bionicpanda.aquapets.utilities.IabPurchaseFinishedListener
+        public void a(IabResult ajVar, IabPurchaseInfo anVar) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("Purchase finished: " + ajVar + ", purchase: " + anVar, new Object[0]);
             if (ajVar.c()) {
                 boolean unused = CurrencyShopActivity.C = false;
@@ -97,9 +97,9 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
             }
         }
     };
-    com.bionicpanda.aquapets.utilities.ae j = new com.bionicpanda.aquapets.utilities.ae() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.4
-        @Override // com.bionicpanda.aquapets.utilities.ae
-        public void a(an anVar, aj ajVar) {
+    com.bionicpanda.aquapets.utilities.IabConsumeFinishedListener j = new com.bionicpanda.aquapets.utilities.IabConsumeFinishedListener() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.4
+        @Override // com.bionicpanda.aquapets.utilities.IabConsumeFinishedListener
+        public void a(IabPurchaseInfo anVar, IabResult ajVar) {
             boolean z;
             String unused = CurrencyShopActivity.an = ((TelephonyManager) CurrencyShopActivity.this.getSystemService("phone")).getDeviceId();
             boolean unused2 = CurrencyShopActivity.C = false;
@@ -148,7 +148,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
                 CurrencyShopActivity.al.purchased = true;
                 ((BPApplication) CurrencyShopActivity.this.getApplication()).b(CurrencyShopActivity.al);
                 com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Google In-App Billing", a2, CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
-                as.a(CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
+                TinidreamStatsHelper.a(CurrencyShopActivity.A[0][CurrencyShopActivity.x]);
             }
         }
     };
@@ -251,12 +251,12 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
     }
 
     private void q() {
-        this.F = new com.bionicpanda.aquapets.utilities.ad(this, this.z);
+        this.F = new com.bionicpanda.aquapets.utilities.IabHelper(this, this.z);
         this.F.a(false);
         com.bionicpanda.aquapets.utilities.LogUtil.a("Starting setup.", new Object[0]);
-        this.F.a(new ah() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.1
-            @Override // com.bionicpanda.aquapets.utilities.ah
-            public void a(aj ajVar) {
+        this.F.a(new IabSetupFinishedListener() { // from class: com.bionicpanda.aquapets.activity.CurrencyShopActivity.1
+            @Override // com.bionicpanda.aquapets.utilities.IabSetupFinishedListener
+            public void a(IabResult ajVar) {
                 com.bionicpanda.aquapets.utilities.LogUtil.a("Setup finished.", new Object[0]);
                 if (!ajVar.b()) {
                     com.bionicpanda.aquapets.utilities.LogUtil.a("Problem setting up in-app billing: " + ajVar, new Object[0]);
@@ -548,7 +548,7 @@ public class CurrencyShopActivity extends BPActivity implements DialogInterface.
         this.q.startAnimation(this.e);
     }
 
-    boolean a(an anVar) {
+    boolean a(IabPurchaseInfo anVar) {
         return anVar.b().equals(al.getDeviceInfo());
     }
 

@@ -1,5 +1,8 @@
 package a.a.d;
 
+import a.a.c.a;
+import a.a.c.b;
+
 import com.bionicpanda.aquapets.game.PlayerData;
 import java.net.URI;
 import java.util.Iterator;
@@ -8,17 +11,17 @@ import java.util.Iterator;
 public class d {
 
     /* renamed from: a, reason: collision with root package name */
-    private a.a.c.b f13a;
-    private a.a.c.a b;
+    private b f13a;
+    private a b;
 
-    public d(a.a.c.b bVar, a.a.c.a aVar) {
+    public d(b bVar, a aVar) {
         this.f13a = bVar;
         this.b = aVar;
     }
 
     public String a() {
         try {
-            return this.f13a.a() + '&' + a.a.c.a(b()) + '&' + a.a.c.a(c());
+            return this.f13a.a() + '&' + a(b()) + '&' + a(c());
         } catch (Exception e) {
             throw new a.a.b.d(e);
         }

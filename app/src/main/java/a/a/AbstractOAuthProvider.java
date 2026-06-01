@@ -7,7 +7,7 @@ import java.util.Map;
 import twitter4j.internal.http.HttpResponseCode;
 
 /* loaded from: classes.dex */
-public abstract class b implements e {
+public abstract class AbstractOAuthProvider implements e {
 
     /* renamed from: a, reason: collision with root package name */
     private String f7a;
@@ -22,23 +22,23 @@ public abstract class b implements e {
 
     protected abstract a.a.c.c a(a.a.c.b bVar);
 
-    public b(String str, String str2, String str3) {
+    public AbstractOAuthProvider(String str, String str2, String str3) {
         this.f7a = str;
         this.b = str2;
         this.c = str3;
     }
 
     @Override // a.a.e
-    public String a(d dVar, String str) {
+    public String a(OAuthConsumer dVar, String str) {
         dVar.a(null, null);
         a(dVar, this.f7a, "oauth_callback", str);
         String b = this.d.b("oauth_callback_confirmed");
         this.d.remove("oauth_callback_confirmed");
         this.f = Boolean.TRUE.toString().equals(b);
-        return this.f ? c.a(this.c, "oauth_token", dVar.a()) : c.a(this.c, "oauth_token", dVar.a(), "oauth_callback", str);
+        return this.f ? OAuthHelper.a(this.c, "oauth_token", dVar.a()) : OAuthHelper.a(this.c, "oauth_token", dVar.a(), "oauth_callback", str);
     }
 
-    public void b(d dVar, String str) {
+    public void b(OAuthConsumer dVar, String str) {
         if (dVar.a() == null || dVar.b() == null) {
             throw new a.a.b.c("Authorized request token or token secret not set. Did you retrieve an authorized request token before?");
         }
@@ -49,7 +49,7 @@ public abstract class b implements e {
         }
     }
 
-    protected void a(d dVar, String str, String... strArr) {
+    protected void a(OAuthConsumer dVar, String str, String... strArr) {
         a.a.c.b bVar;
         a.a.c.c cVar;
         a.a.c.c cVar2 = null;
@@ -89,7 +89,7 @@ public abstract class b implements e {
                                 if (b >= 300) {
                                     a(b, cVar);
                                 }
-                                a.a.c.a a3 = c.a(cVar.a());
+                                a.a.c.a a3 = OAuthHelper.a(cVar.a());
                                 String b2 = a3.b("oauth_token");
                                 String b3 = a3.b("oauth_token_secret");
                                 a3.remove("oauth_token");

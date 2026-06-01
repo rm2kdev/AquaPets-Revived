@@ -11,9 +11,9 @@ public class TwitterOAuthRequestTask extends AsyncTask<Void, Void, Void> {
     /* renamed from: a, reason: collision with root package name */
     private Context f268a;
     private a.a.e b;
-    private a.a.d c;
+    private a.a.OAuthConsumer c;
 
-    public TwitterOAuthRequestTask(Context context, a.a.a.a consumer, a.a.a.b provider) {
+    public TwitterOAuthRequestTask(Context context, a.a.a.a consumer, a.a.a.HttpOAuthProvider provider) {
         this.f268a = context;
         this.c = consumer;
         this.b = provider;
