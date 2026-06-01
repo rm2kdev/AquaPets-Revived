@@ -113,7 +113,7 @@ public class TiledAnimatedSprite extends org.anddev.andengine.d.e.e {
     }
 
     @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.a
-    public void a_(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
+    public void a_(GL10 gl10, org.anddev.andengine.c.a.a engine) {
         gl10.glPushMatrix();
         if (this.mirrorHorizontally) {
             float h = aVar.h();

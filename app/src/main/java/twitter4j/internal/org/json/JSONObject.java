@@ -510,7 +510,7 @@ public class JSONObject {
                     if (str.indexOf(46) > -1 || str.indexOf(MediaEntity.Size.CROP) > -1 || str.indexOf(69) > -1) {
                         str = Double.valueOf(str);
                     } else {
-                        ?? l = new Long(str);
+                        Long l = new Long(str);
                         str = l.longValue() == ((long) l.intValue()) ? Integer.valueOf(l.intValue()) : l;
                     }
                     return str;

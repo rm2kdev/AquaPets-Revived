@@ -18,8 +18,8 @@ public class PrepareTwitterOAuthActivity extends Activity {
     public static String c = "fromTankShare";
     public static String d = "fromSocialActivity";
     private static PlayerData g;
-    private PlayerAchievementDefinition.a.a.a e;
-    private PlayerAchievementDefinition.a.a.b f;
+    private a.a.a.a e;
+    private a.a.a.b f;
     private String h;
 
     @Override // android.app.Activity

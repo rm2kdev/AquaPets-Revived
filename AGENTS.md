@@ -140,11 +140,23 @@ Stale `game.*` FQN references updated project-wide; renamed `game/al`→`Twitter
 - **TankSceneController second pass:** parallax local vars in `setupParallaxLayers()`, `this.au` pearl-fish list (was `ParallaxLayer`), renamed `l/m/n` → `initializeSceneRuntime` / `setupParallaxLayers` / `spawnFishFromSlots`.
 - **Structural:** `GameCanvasActivity`, `LiveWallpaperActivity`, `GiftingActivity` extra braces; `AquaPetsDialogBuilder` assignment corruption.
 - **Build result:** `com.bionicpanda.aquapets.*` compiles cleanly; **45 errors remain** in bundled SDK sources (`com.facebook.*`, `com.flurry.*`, Jackson) — `??` JADX artifacts, pre-existing.
-- **Still blocked:** GMM `onCreateDialog` / `onPrepareDialog` stubs (no APK in repo); third-party `??` decompilation repair.
+- **Still blocked:** third-party `??` decompilation repair (OAuth, Amazon, Jackson, Flurry).
+
+### Chunk 16 — GMM dialogs from APK — **partial (2026-05-31)**
+
+Original APK `aqua-pets1-3-22.apk` (repo root, gitignored). JADX restructure decompiles GMM `onCreateDialog` / `onPrepareDialog` where default mode stubs them:
+
+```bat
+tools\jadx\bin\jadx.bat --single-class com.bionicpanda.aquapets.activity.GameMainMenuActivity -m restructure --show-bad-code -d tools\jadx_gmm_restructure aqua-pets1-3-22.apk
+```
+
+Script: `tools/chunk16_gmm_dialogs_from_apk.py` — merges dialog methods, maps widgets/server/game types, `playSoundEffect()` (GMM `Handler ar` shadows BPActivity sound player; script maps `ak.a(` / `ar.a(` → `playSoundEffect(`), `BPApplication.pendingPlayerAchievement` / `pendingCategoryAchievement`, `ApiClient` / `FriendRequestEvent` / `MessageEvent` / `SessionState`, `TutorialTipState` static tip methods, `FishingRodState` enum refs, `DailyTipDefinition` + `getDailyTipCatalog().getRandomTip()`. **Pitfall:** apply `f338a.b`→`name` before `f338a.n`→`isNew` or `name` becomes `isNewame`. **Also:** `BPApplication.v()` returns `FishingIconResolver` (`game.ah`), not IAB. Manual follow-up in GMM: removed dead `al = BPApplication.b()` in `onPrepareDialog`, `giftCatalog.a()` for gift case 29.
+
+**Status:** GMM dialog stubs gone; stale obfuscated refs in dialog blocks fixed. `com.bionicpanda.aquapets.*` reaches 0 errors in compile output (build still fails on third-party SDK 100-error cap).
 
 ### Chunk 14 — GMM showDialog corruption fix — **partial**
 
-Fixed chunk9 field-rename corruption in `GameMainMenuActivity`: `achievementButtonContainer(n)` → `f(n)`, `sideIconsContainer(3)` → `h(3)`, `notificationContainer(100)` → `g(100)`, `baitButtonImg()` → `j()`. Script: `tools/chunk14_gmm_showdialog_fix.py`. **`onCreateDialog` / `onPrepareDialog` still stubs** — were never decompiled in source (initial commit); need JADX re-decompile from original APK (`com.bionicpanda.aquapets` v1.3.22).
+Fixed chunk9 field-rename corruption in `GameMainMenuActivity`: `achievementButtonContainer(n)` → `f(n)`, `sideIconsContainer(3)` → `h(3)`, `notificationContainer(100)` → `g(100)`, `baitButtonImg()` → `j()`. Script: `tools/chunk14_gmm_showdialog_fix.py`. Dialog bodies restored in chunk 16 from APK.
 
 ### Chunk 13 — Core stubs + GL/referrer repair — **partial**
 
@@ -206,3 +218,4 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 - `chunk11_bpapplication_stubs.py` — BPApplication catalog fixes + stub method repair
 - `fix_chunk8_screenshot_corruption.py` — per-file `ScreenshotCaptureCallback` loop-index repair
 - `fix_constructor_names.py` — restore constructors whose name ≠ enclosing class
+- `chunk16_gmm_dialogs_from_apk.py` — restore GMM `onCreateDialog`/`onPrepareDialog` from APK JADX restructure output

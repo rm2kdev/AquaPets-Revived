@@ -16,7 +16,7 @@ public class GlScreenshotCapture extends org.anddev.andengine.d.a {
     private ScreenshotCaptureCallback callback;
 
     @Override // org.anddev.andengine.d.a
-    public void a_(GL10 gl10, org.anddev.andengine.c.a.PlayerAchievementDefinition playerAchievementDefinitionVar) {
+    public void a_(GL10 gl10, org.anddev.andengine.c.a.a engine) {
         if (this.capturePending) {
             try {
                 this.callback.onScreenshotCaptured(readPixels(this.readX, this.readY, this.readWidth, this.readHeight, gl10));

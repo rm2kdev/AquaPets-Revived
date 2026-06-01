@@ -37,7 +37,7 @@ public class EnumDeserializer extends StdScalarDeserializer<Enum<?>> {
     /* JADX WARN: Type inference failed for: r0v6, types: [java.lang.Enum<?>] */
     @Override // com.flurry.org.codehaus.jackson.map.JsonDeserializer
     public Enum<?> deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
-        ?? r0;
+        Enum<?> r0;
         JsonToken currentToken = jsonParser.getCurrentToken();
         if (currentToken == JsonToken.VALUE_STRING || currentToken == JsonToken.FIELD_NAME) {
             Object findEnum = this._resolver.findEnum(jsonParser.getText());

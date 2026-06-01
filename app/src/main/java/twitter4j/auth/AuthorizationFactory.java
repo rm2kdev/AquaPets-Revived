@@ -12,7 +12,7 @@ public final class AuthorizationFactory {
         String oAuthConsumerKey = configuration.getOAuthConsumerKey();
         String oAuthConsumerSecret = configuration.getOAuthConsumerSecret();
         if (oAuthConsumerKey != null && oAuthConsumerSecret != null) {
-            ?? oAuthAuthorization = new OAuthAuthorization(configuration);
+            OAuthAuthorization oAuthAuthorization = new OAuthAuthorization(configuration);
             String oAuthAccessToken = configuration.getOAuthAccessToken();
             String oAuthAccessTokenSecret = configuration.getOAuthAccessTokenSecret();
             basicAuthorization = oAuthAuthorization;

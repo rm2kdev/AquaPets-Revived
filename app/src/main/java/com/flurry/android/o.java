@@ -95,44 +95,31 @@ final class o {
         return b;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r2v1, types: [java.io.Closeable] */
-    /* JADX WARN: Type inference failed for: r2v3 */
     private static String b(Context context) {
         File fileStreamPath;
         DataInputStream dataInputStream;
+        String str = null;
         if (context != null && (fileStreamPath = context.getFileStreamPath(".flurryb.")) != null) {
-            ?? exists = fileStreamPath.exists();
-            try {
-                if (exists != 0) {
-                    try {
-                        dataInputStream = new DataInputStream(new FileInputStream(fileStreamPath));
-                    } catch (Throwable th) {
-                        th = th;
-                        dataInputStream = null;
-                    }
-                    try {
-                        r0 = 1 == dataInputStream.readInt() ? dataInputStream.readUTF() : null;
-                        fl.a(dataInputStream);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        cy.a(6, p, "Error when loading phoneId", th);
-                        fl.a(dataInputStream);
-                        return r0;
-                    }
+            boolean exists = fileStreamPath.exists();
+            if (exists) {
+                try {
+                    dataInputStream = new DataInputStream(new FileInputStream(fileStreamPath));
+                } catch (Throwable th) {
+                    cy.a(6, p, "Error when loading phoneId", th);
+                    return str;
                 }
-            } catch (Throwable th3) {
-                th = th3;
+                try {
+                    str = 1 == dataInputStream.readInt() ? dataInputStream.readUTF() : null;
+                    fl.a(dataInputStream);
+                } catch (Throwable th2) {
+                    cy.a(6, p, "Error when loading phoneId", th2);
+                    fl.a(dataInputStream);
+                }
             }
         }
-        return r0;
+        return str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r2v4, types: [java.io.Closeable] */
-    /* JADX WARN: Type inference failed for: r2v6 */
     private static String c(Context context) {
         File filesDir;
         String[] list;
@@ -140,30 +127,24 @@ final class o {
         DataInputStream dataInputStream;
         String str = null;
         if (context != null && (filesDir = context.getFilesDir()) != null && (list = filesDir.list(new fs())) != null && list.length != 0 && (fileStreamPath = context.getFileStreamPath(list[0])) != null) {
-            ?? exists = fileStreamPath.exists();
-            try {
-                if (exists != 0) {
-                    try {
-                        dataInputStream = new DataInputStream(new FileInputStream(fileStreamPath));
-                    } catch (Throwable th) {
-                        th = th;
-                        dataInputStream = null;
-                    }
-                    try {
-                        if (46586 == dataInputStream.readUnsignedShort() && 2 == dataInputStream.readUnsignedShort()) {
-                            dataInputStream.readUTF();
-                            str = dataInputStream.readUTF();
-                        }
-                        fl.a(dataInputStream);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        cy.a(6, p, "Error when loading phoneId", th);
-                        fl.a(dataInputStream);
-                        return str;
-                    }
+            boolean exists = fileStreamPath.exists();
+            if (exists) {
+                try {
+                    dataInputStream = new DataInputStream(new FileInputStream(fileStreamPath));
+                } catch (Throwable th) {
+                    cy.a(6, p, "Error when loading phoneId", th);
+                    return str;
                 }
-            } catch (Throwable th3) {
-                th = th3;
+                try {
+                    if (46586 == dataInputStream.readUnsignedShort() && 2 == dataInputStream.readUnsignedShort()) {
+                        dataInputStream.readUTF();
+                        str = dataInputStream.readUTF();
+                    }
+                    fl.a(dataInputStream);
+                } catch (Throwable th2) {
+                    cy.a(6, p, "Error when loading phoneId", th2);
+                    fl.a(dataInputStream);
+                }
             }
         }
         return str;

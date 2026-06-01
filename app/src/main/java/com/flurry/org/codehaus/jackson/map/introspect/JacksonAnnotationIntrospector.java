@@ -525,7 +525,7 @@ public class JacksonAnnotationIntrospector extends AnnotationIntrospector {
         if (typeIdResolverInstance != null) {
             typeIdResolverInstance.init(javaType);
         }
-        ?? init = _constructStdTypeResolverBuilder.init(jsonTypeInfo.use(), typeIdResolverInstance);
+        TypeResolverBuilder<?> init = _constructStdTypeResolverBuilder.init(jsonTypeInfo.use(), typeIdResolverInstance);
         JsonTypeInfo.As include = jsonTypeInfo.include();
         if (include == JsonTypeInfo.As.EXTERNAL_PROPERTY && (annotated instanceof AnnotatedClass)) {
             include = JsonTypeInfo.As.PROPERTY;

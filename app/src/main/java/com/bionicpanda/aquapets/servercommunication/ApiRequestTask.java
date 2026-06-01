@@ -34,7 +34,7 @@ import org.json.JSONObject;
 import twitter4j.internal.http.HttpResponseCode;
 
 /* loaded from: classes.dex */
-class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
+public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     public static final String JSON_BODY_TAG = "body";
     public static final String JSON_CODE_TAG = "code";
     public static final String JSON_DATA_TAG = "data";

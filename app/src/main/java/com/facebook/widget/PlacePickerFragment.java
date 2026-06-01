@@ -306,59 +306,24 @@ public class PlacePickerFragment extends PickerFragment<GraphPlace> {
                 /* JADX WARN: Type inference failed for: r1v2, types: [com.facebook.widget.PickerFragment, com.facebook.widget.PlacePickerFragment] */
                 @Override // java.lang.Runnable
                 public void run() {
-                    FacebookException facebookException = null;
-                    facebookException = null;
-                    facebookException = null;
-                    facebookException = null;
-                    facebookException = null;
-                    facebookException = null;
                     try {
-                        try {
-                            PlacePickerFragment.this.loadData(true);
-                            if (0 != 0) {
-                                PickerFragment.OnErrorListener onErrorListener = PlacePickerFragment.this.getOnErrorListener();
-                                if (onErrorListener != null) {
-                                    onErrorListener.onError(PlacePickerFragment.this, null);
-                                } else {
-                                    Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", null);
-                                }
-                            }
-                        } catch (FacebookException e) {
-                            if (e != null) {
-                                PickerFragment.OnErrorListener onErrorListener2 = PlacePickerFragment.this.getOnErrorListener();
-                                if (onErrorListener2 != null) {
-                                    onErrorListener2.onError(PlacePickerFragment.this, e);
-                                } else {
-                                    Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", e);
-                                }
+                        PlacePickerFragment.this.loadData(true);
+                    } catch (FacebookException e) {
+                            PickerFragment.OnErrorListener onErrorListener2 = PlacePickerFragment.this.getOnErrorListener();
+                            if (onErrorListener2 != null) {
+                                onErrorListener2.onError(PlacePickerFragment.this, e);
+                            } else {
+                                Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", e);
                             }
                         } catch (Exception e2) {
                             FacebookException facebookException2 = new FacebookException(e2);
-                            if (facebookException2 != null) {
-                                ?? onErrorListener3 = PlacePickerFragment.this.getOnErrorListener();
-                                if (onErrorListener3 != 0) {
-                                    ?? r1 = PlacePickerFragment.this;
-                                    onErrorListener3.onError(r1, facebookException2);
-                                    facebookException = r1;
-                                } else {
-                                    LoggingBehavior loggingBehavior = LoggingBehavior.REQUESTS;
-                                    ?? r12 = PlacePickerFragment.TAG;
-                                    Logger.log(loggingBehavior, PlacePickerFragment.TAG, "Error loading data : %s", facebookException2);
-                                    facebookException = r12;
-                                }
-                            }
-                        }
-                    } catch (Throwable th) {
-                        if (facebookException != null) {
-                            PickerFragment.OnErrorListener onErrorListener4 = PlacePickerFragment.this.getOnErrorListener();
-                            if (onErrorListener4 != null) {
-                                onErrorListener4.onError(PlacePickerFragment.this, facebookException);
+                            PickerFragment.OnErrorListener onErrorListener3 = PlacePickerFragment.this.getOnErrorListener();
+                            if (onErrorListener3 != null) {
+                                onErrorListener3.onError(PlacePickerFragment.this, facebookException2);
                             } else {
-                                Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", facebookException);
+                                Logger.log(LoggingBehavior.REQUESTS, PlacePickerFragment.TAG, "Error loading data : %s", facebookException2);
                             }
                         }
-                        throw th;
-                    }
                 }
             });
         } else {

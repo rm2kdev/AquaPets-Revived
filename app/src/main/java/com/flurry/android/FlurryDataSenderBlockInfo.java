@@ -58,7 +58,7 @@ public class FlurryDataSenderBlockInfo {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             cy.d("FlurryDataSenderBlockInfo", "setData(byte[]) running on the MAIN thread!");
         }
-        ?? r2 = "Writing FlurryDataSenderBlockInfo: " + this.au.getAbsolutePath();
+        String r2 = "Writing FlurryDataSenderBlockInfo: " + this.au.getAbsolutePath();
         cy.e("FlurryDataSenderBlockInfo", r2);
         try {
             try {
@@ -113,7 +113,7 @@ public class FlurryDataSenderBlockInfo {
             cy.d("FlurryDataSenderBlockInfo", "getData() running on the MAIN thread!");
         }
         if (this.au.exists()) {
-            ?? r2 = "Reading FlurryDataSenderBlockInfo: " + this.au.getAbsolutePath();
+            String r2 = "Reading FlurryDataSenderBlockInfo: " + this.au.getAbsolutePath();
             cy.e("FlurryDataSenderBlockInfo", r2);
             try {
                 try {

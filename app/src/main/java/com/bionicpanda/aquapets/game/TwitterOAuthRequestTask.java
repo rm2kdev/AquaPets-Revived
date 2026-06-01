@@ -10,13 +10,13 @@ public class TwitterOAuthRequestTask extends AsyncTask<Void, Void, Void> {
 
     /* renamed from: a, reason: collision with root package name */
     private Context f268a;
-    private PlayerAchievementDefinition.a.e b;
-    private PlayerAchievementDefinition.a.d c;
+    private a.a.e b;
+    private a.a.d c;
 
-    public TwitterOAuthRequestTask(Context context, a.a.TextureLoader textureLoaderVar, a.a.TextureAtlas textureAtlasVar) {
+    public TwitterOAuthRequestTask(Context context, a.a.a.a consumer, a.a.a.b provider) {
         this.f268a = context;
-        this.c = dVar;
-        this.b = eVar;
+        this.c = consumer;
+        this.b = provider;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

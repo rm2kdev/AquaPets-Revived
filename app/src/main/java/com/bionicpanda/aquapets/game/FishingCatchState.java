@@ -48,7 +48,7 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     }
 
     public void a(FishingRodState fishingRodStateVar) {
-        this.c = agVar;
+        this.c = fishingRodStateVar;
     }
 
     public FishingRodState c() {
@@ -129,24 +129,24 @@ public class FishingCatchState implements Comparable<FishingCatchState> {
     public String a(BPApplication bPApplication) {
         Resources resources = bPApplication.getResources();
         if (FishingRodState.BAIT.equals(this.c)) {
-            BaitDefinition a2 = bPApplication.getBaitCatalog().a("???");
+            BaitDefinition a2 = bPApplication.getBaitCatalog().a(this.f262a);
             if (a2 == null) {
-                return "???";
+                return this.f262a;
             }
             return a2.c;
         }
         if (FishingRodState.FISH.equals(this.c)) {
-            v a3 = bPApplication.getFishCatalog().a("???");
+            FishDefinition a3 = bPApplication.getFishCatalog().getFish(this.f262a);
             if (a3 == null) {
-                return "???";
+                return this.f262a;
             }
-            return a3.b;
+            return a3.name;
         }
         if (FishingRodState.COIN.equals(this.c)) {
             return resources.getString(R.string.gift_name_coin);
         }
         if (!FishingRodState.PEARL.equals(this.c)) {
-            return "???";
+            return this.f262a;
         }
         return resources.getString(R.string.gift_name_pearl);
     }

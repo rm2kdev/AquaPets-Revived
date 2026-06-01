@@ -41,10 +41,10 @@ final class cc extends fp {
                         file3 = this.eg.iz;
                         b = InstallReceiver.b(file3);
                         for (Map.Entry<String, List<String>> entry : InstallReceiver.h(b).entrySet()) {
-                            ?? append = new StringBuilder().append("entry: ").append(entry.getKey()).append("=");
-                            ?? value = entry.getValue();
+                            StringBuilder append = new StringBuilder().append("entry: ").append(entry.getKey()).append("=");
+                            java.util.List<String> value = entry.getValue();
                             append.append(value).toString();
-                            fileOutputStream2 = value;
+                            fileOutputStream2 = fileOutputStream3;
                         }
                         fl.a(fileOutputStream3);
                         fileOutputStream = fileOutputStream2;

@@ -42,6 +42,7 @@ public class BPApplication extends Application {
     private com.bionicpanda.aquapets.game.TankBackgroundCatalog tankBackgroundCatalog;
     private DailyTipCatalog dailyTipCatalog;
     private com.bionicpanda.aquapets.game.FishFoodCatalog D;
+    private com.bionicpanda.aquapets.game.FishingIconResolver fishingIconResolver;
     private com.bionicpanda.aquapets.utilities.IabSetupFinishedListener billingSetupListener;
     private int G;
     private int H;
@@ -116,7 +117,7 @@ public class BPApplication extends Application {
         setTankBackgroundCatalog(new com.bionicpanda.aquapets.game.TankBackgroundCatalog(resources));
         setDailyTipCatalog(new DailyTipCatalog(resources));
         a(new com.bionicpanda.aquapets.game.FishFoodCatalog(resources));
-        setBillingSetupListener(new com.bionicpanda.aquapets.utilities.IabSetupFinishedListener(this, resources));
+        this.fishingIconResolver = new com.bionicpanda.aquapets.game.FishingIconResolver(this, resources);
     }
 
     public static Typeface a() {
@@ -302,11 +303,15 @@ public class BPApplication extends Application {
         this.D = acVar;
     }
 
-    public com.bionicpanda.aquapets.utilities.IabSetupFinishedListener getBillingSetupListener() {
-        return this.billingSetupListener;
+    public com.bionicpanda.aquapets.game.FishingIconResolver v() {
+        return this.fishingIconResolver;
     }
 
-    public com.bionicpanda.aquapets.utilities.IabSetupFinishedListener v() {
+    public void setFishingIconResolver(com.bionicpanda.aquapets.game.FishingIconResolver fishingIconResolver) {
+        this.fishingIconResolver = fishingIconResolver;
+    }
+
+    public com.bionicpanda.aquapets.utilities.IabSetupFinishedListener getBillingSetupListener() {
         return this.billingSetupListener;
     }
 
