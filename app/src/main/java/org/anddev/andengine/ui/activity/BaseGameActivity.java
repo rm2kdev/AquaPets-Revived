@@ -2,6 +2,7 @@ package org.anddev.andengine.ui.activity;
 
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.util.Log;
 import android.widget.FrameLayout;
 import org.anddev.andengine.c.c_.b;
 import org.anddev.andengine.c.c_.e;
@@ -11,6 +12,7 @@ import org.anddev.andengine.ui.a;
 
 /* loaded from: classes.dex */
 public abstract class BaseGameActivity extends BaseActivity implements a {
+    private static final String TAG = "BaseGameActivity";
     private static /* synthetic */ int[] d;
 
     /* renamed from: a, reason: collision with root package name */
@@ -110,9 +112,12 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
     }
 
     private void e() {
+        Log.i(TAG, "startEngine loadComplete=" + this.c);
         if (!this.c) {
             a();
-            this.i.b(b());
+            org.anddev.andengine.d.c.b scene = b();
+            Log.i(TAG, "createScene returned sceneNull=" + (scene == null));
+            this.i.b(scene);
             c();
             this.c = true;
         }
@@ -122,6 +127,7 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         this.j.b();
         this.i.a();
         l();
+        Log.i(TAG, "startEngine done");
     }
 
     private void f() {
