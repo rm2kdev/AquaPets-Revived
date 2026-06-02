@@ -8,21 +8,21 @@ public class b extends a {
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float h() {
-        return this.e / this.f634a.a();
+        return (float) this.e / (float) this.f634a.a();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float i() {
-        return this.f / this.f634a.b();
+        return (float) this.f / (float) this.f634a.b();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float j() {
-        return (this.e + this.c) / this.f634a.a();
+        return (float) (this.e + this.c) / (float) this.f634a.a();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float k() {
-        return (this.f + this.d) / this.f634a.b();
+        return (float) (this.f + this.d) / (float) this.f634a.b();
     }
 }

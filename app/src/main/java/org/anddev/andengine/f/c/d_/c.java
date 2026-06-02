@@ -68,21 +68,21 @@ public class c extends a {
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float h() {
-        return p() / this.f634a.a();
+        return (float) p() / (float) this.f634a.a();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float i() {
-        return q() / this.f634a.b();
+        return (float) q() / (float) this.f634a.b();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float j() {
-        return (p() + n()) / this.f634a.a();
+        return (float) (p() + n()) / (float) this.f634a.a();
     }
 
     @Override // org.anddev.andengine.f.c.d_.a
     public float k() {
-        return (q() + o()) / this.f634a.b();
+        return (float) (q() + o()) / (float) this.f634a.b();
     }
 }
