@@ -13,6 +13,16 @@ public class RodCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, RodDefinition> f272a;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public RodDefinition a(String str) {
         if (str == null) {
             return null;
@@ -49,11 +59,11 @@ public class RodCatalog {
                         }
                         rodDefinitionVar = new RodDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        rodDefinitionVar.b = xml.nextText();
+                        rodDefinitionVar.b = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        rodDefinitionVar.p = Boolean.parseBoolean(xml.nextText());
+                        rodDefinitionVar.p = Boolean.parseBoolean(xml.nextText().trim());
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        rodDefinitionVar.o = xml.nextText();
+                        rodDefinitionVar.o = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
                         if (rodLootEntryVar == null) {
                             rodDefinitionVar.f271a = xml.nextText().trim();
@@ -61,22 +71,21 @@ public class RodCatalog {
                             rodLootEntryVar.f267a = xml.nextText().trim();
                         }
                     } else if (xml.getName().equalsIgnoreCase("weight")) {
-                        rodLootEntryVar.b = Integer.parseInt(xml.nextText());
+                        rodLootEntryVar.b = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        rodDefinitionVar.c = xml.nextText();
-                        rodDefinitionVar.c = rodDefinitionVar.c.substring(0, rodDefinitionVar.c.indexOf("."));
+                        rodDefinitionVar.c = trimIconBase(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("purchaseCurrency")) {
-                        rodDefinitionVar.n = xml.nextText();
+                        rodDefinitionVar.n = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
-                        rodDefinitionVar.k = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.k = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("maxBonus")) {
-                        rodDefinitionVar.m = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.m = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("meterSpeed")) {
-                        rodDefinitionVar.h = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.h = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("meterVariance")) {
-                        rodDefinitionVar.i = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.i = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("requiredLevel")) {
-                        rodDefinitionVar.j = Integer.parseInt(xml.nextText());
+                        rodDefinitionVar.j = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("lootTablesMorning")) {
                         c = 0;
                     } else if (xml.getName().equalsIgnoreCase("lootTablesDay")) {
@@ -129,6 +138,7 @@ public class RodCatalog {
             }
         } catch (Exception e) {
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD XML " + e.toString() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + e.getStackTrace().toString(), new Object[0]);
+            e.printStackTrace();
         }
     }
 }

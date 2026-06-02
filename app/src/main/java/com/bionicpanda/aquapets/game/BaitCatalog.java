@@ -12,6 +12,16 @@ public class BaitCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, BaitDefinition> f290a;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public BaitDefinition a(String str) {
         if (str == null) {
             return null;
@@ -47,32 +57,31 @@ public class BaitCatalog {
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
                         baitDefinitionVar.f289a = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        baitDefinitionVar.c = xml.nextText();
+                        baitDefinitionVar.c = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        baitDefinitionVar.d = xml.nextText();
+                        baitDefinitionVar.d = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        baitDefinitionVar.b = xml.nextText();
-                        baitDefinitionVar.b = baitDefinitionVar.b.substring(0, baitDefinitionVar.b.indexOf("."));
+                        baitDefinitionVar.b = trimIconBase(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("purchaseCurrency")) {
-                        baitDefinitionVar.i = xml.nextText();
+                        baitDefinitionVar.i = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
-                        baitDefinitionVar.f = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.f = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateCommon")) {
-                        baitDefinitionVar.j = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.j = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateUncommon")) {
-                        baitDefinitionVar.k = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.k = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateRare")) {
-                        baitDefinitionVar.l = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.l = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateLegendary")) {
-                        baitDefinitionVar.m = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.m = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("purchaseQuantity")) {
-                        baitDefinitionVar.h = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.h = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("requiredLevel")) {
-                        baitDefinitionVar.e = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.e = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("luckBonus")) {
-                        baitDefinitionVar.n = Integer.parseInt(xml.nextText());
+                        baitDefinitionVar.n = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        baitDefinitionVar.p = Boolean.parseBoolean(xml.nextText());
+                        baitDefinitionVar.p = Boolean.parseBoolean(xml.nextText().trim());
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN BAIT TABLE: " + xml.getName(), new Object[0]);
                     }

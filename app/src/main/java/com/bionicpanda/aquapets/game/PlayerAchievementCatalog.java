@@ -13,6 +13,16 @@ public class PlayerAchievementCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, PlayerAchievementDefinition> achievementsById;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public PlayerAchievementDefinition getAchievement(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.a("GET ROD " + str, new Object[0]);
         return this.achievementsById.get(str);
@@ -42,24 +52,23 @@ public class PlayerAchievementCatalog {
                         }
                         achievement = new PlayerAchievementDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        achievement.c = xml.nextText();
+                        achievement.c = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        achievement.id = xml.nextText();
+                        achievement.id = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("RewardType")) {
-                        achievement.f = xml.nextText();
+                        achievement.f = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Action")) {
-                        achievement.g = xml.nextText();
+                        achievement.g = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Type")) {
-                        achievement.i = xml.nextText();
+                        achievement.i = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Order")) {
-                        achievement.j = Integer.parseInt(xml.nextText());
+                        achievement.j = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("ActionQuantity")) {
-                        achievement.h = Integer.parseInt(xml.nextText());
+                        achievement.h = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("RewardQuantity")) {
-                        achievement.e = Integer.parseInt(xml.nextText());
+                        achievement.e = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        achievement.b = xml.nextText();
-                        achievement.b = achievement.b.substring(0, achievement.b.indexOf("."));
+                        achievement.b = trimIconBase(xml.nextText());
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN ACHIEVEMENT TABLE: " + xml.getName(), new Object[0]);
                     }

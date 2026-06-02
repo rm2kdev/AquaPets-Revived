@@ -13,6 +13,12 @@ public class DailyTipCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, DailyTipDefinition> tipsById;
 
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public DailyTipDefinition getRandomTip() {
         Random random = new Random();
         Object[] array = this.tipsById.values().toArray();
@@ -39,14 +45,13 @@ public class DailyTipCatalog {
                         }
                         tip = new DailyTipDefinition();
                     } else if (xml.getName().equalsIgnoreCase("title")) {
-                        tip.c = xml.nextText();
+                        tip.c = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        tip.id = xml.nextText();
+                        tip.id = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        tip.b = xml.nextText();
-                        tip.b = tip.b.substring(0, tip.b.indexOf("."));
+                        tip.b = trimIconBase(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        tip.d = xml.nextText();
+                        tip.d = xml.nextText().trim();
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN TIP TABLE: " + xml.getName(), new Object[0]);
                     }

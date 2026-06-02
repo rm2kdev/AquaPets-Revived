@@ -14,6 +14,16 @@ public class TankBackgroundCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, TankBackgroundDefinition> f274a;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public TankBackgroundDefinition a(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.a("GET TANK DATA " + str, new Object[0]);
         return this.f274a.get(str);
@@ -43,32 +53,31 @@ public class TankBackgroundCatalog {
                         }
                         tankBackgroundDefinitionVar = new TankBackgroundDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        tankBackgroundDefinitionVar.e = xml.nextText();
+                        tankBackgroundDefinitionVar.e = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        tankBackgroundDefinitionVar.k = xml.nextText();
+                        tankBackgroundDefinitionVar.k = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        tankBackgroundDefinitionVar.d = xml.nextText();
+                        tankBackgroundDefinitionVar.d = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        tankBackgroundDefinitionVar.f = xml.nextText();
-                        tankBackgroundDefinitionVar.f = tankBackgroundDefinitionVar.f.substring(0, tankBackgroundDefinitionVar.f.indexOf("."));
+                        tankBackgroundDefinitionVar.f = trimIconBase(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("currency")) {
-                        tankBackgroundDefinitionVar.j = xml.nextText();
+                        tankBackgroundDefinitionVar.j = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("cost")) {
-                        tankBackgroundDefinitionVar.h = Integer.parseInt(xml.nextText());
+                        tankBackgroundDefinitionVar.h = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("levelRequired")) {
-                        tankBackgroundDefinitionVar.g = Integer.parseInt(xml.nextText());
+                        tankBackgroundDefinitionVar.g = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase(ServerProtocol.DIALOG_PARAM_TYPE)) {
-                        tankBackgroundDefinitionVar.p = xml.nextText();
+                        tankBackgroundDefinitionVar.p = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("bgTop")) {
-                        tankBackgroundDefinitionVar.l = xml.nextText();
+                        tankBackgroundDefinitionVar.l = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("bgMid")) {
-                        tankBackgroundDefinitionVar.m = xml.nextText();
+                        tankBackgroundDefinitionVar.m = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("bgFront")) {
-                        tankBackgroundDefinitionVar.n = xml.nextText();
+                        tankBackgroundDefinitionVar.n = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("bgColor")) {
-                        tankBackgroundDefinitionVar.o = xml.nextText();
+                        tankBackgroundDefinitionVar.o = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        tankBackgroundDefinitionVar.r = Boolean.parseBoolean(xml.nextText());
+                        tankBackgroundDefinitionVar.r = Boolean.parseBoolean(xml.nextText().trim());
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN TANK STORETABLE: " + xml.getName(), new Object[0]);
                     }

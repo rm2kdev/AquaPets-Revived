@@ -14,6 +14,20 @@ public class FishCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, FishDefinition> fishById;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static float parseXmlFloat(String s) {
+        return Float.parseFloat(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public HashMap<String, FishDefinition> getAllFish() {
         return this.fishById;
     }
@@ -43,72 +57,71 @@ public class FishCatalog {
                         vVar3.acceptedFoodIds = new ArrayList<>();
                         vVar = vVar3;
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        vVar2.name = xml.nextText();
+                        vVar2.name = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("category")) {
-                        vVar2.category = xml.nextText();
+                        vVar2.category = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("accel")) {
-                        vVar2.acceleration = Float.parseFloat(xml.nextText());
+                        vVar2.acceleration = parseXmlFloat(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("maxspeed")) {
-                        vVar2.maxSpeed = Float.parseFloat(xml.nextText());
+                        vVar2.maxSpeed = parseXmlFloat(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("graphic")) {
-                        vVar2.graphicPath = xml.nextText();
+                        vVar2.graphicPath = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        vVar2.description = xml.nextText();
+                        vVar2.description = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        vVar2.id = xml.nextText();
+                        vVar2.id = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_DISPLAY_AD_SIZE)) {
-                        vVar2.displaySize = Integer.parseInt(xml.nextText());
+                        vVar2.displaySize = parseXmlInt(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        vVar2.iconName = xml.nextText();
-                        vVar2.iconName = vVar2.iconName.substring(0, vVar2.iconName.indexOf("."));
+                        vVar2.iconName = trimIconBase(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("parallaxHome")) {
-                        vVar2.parallaxLayer = 5 - Integer.parseInt(xml.nextText());
+                        vVar2.parallaxLayer = 5 - parseXmlInt(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("parallaxMoves")) {
-                        vVar2.isStationary = !Boolean.parseBoolean(xml.nextText());
+                        vVar2.isStationary = !Boolean.parseBoolean(xml.nextText().trim());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("tankZonePreferred")) {
-                        vVar2.tankZonePreferred = Float.parseFloat(xml.nextText());
+                        vVar2.tankZonePreferred = parseXmlFloat(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("tankZoneElasticity")) {
-                        vVar2.tankZoneElasticity = Float.parseFloat(xml.nextText());
+                        vVar2.tankZoneElasticity = parseXmlFloat(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("tankZoneAbove")) {
-                        vVar2.prefersUpperTankZone = Boolean.parseBoolean(xml.nextText());
+                        vVar2.prefersUpperTankZone = Boolean.parseBoolean(xml.nextText().trim());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("avoidID")) {
-                        vVar2.avoidFishId = xml.nextText();
+                        vVar2.avoidFishId = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("harassID")) {
-                        vVar2.harassFishId = xml.nextText();
+                        vVar2.harassFishId = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("rarity")) {
-                        vVar2.rarity = xml.nextText();
+                        vVar2.rarity = xml.nextText().trim();
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase(com.bionicpanda.aquapets.servercommunication.ApiRequestTask.JSON_DATA_TAG)) {
-                        for (String str : xml.nextText().split(",")) {
-                            vVar2.schoolMateIds.add(str);
+                        for (String str : xml.nextText().trim().split(",")) {
+                            vVar2.schoolMateIds.add(str.trim());
                         }
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("flocks")) {
-                        vVar2.flockSize = Integer.parseInt(xml.nextText());
+                        vVar2.flockSize = parseXmlInt(xml.nextText());
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("eatsFood")) {
-                        for (String str2 : xml.nextText().split(",")) {
-                            vVar2.acceptedFoodIds.add(str2);
+                        for (String str2 : xml.nextText().trim().split(",")) {
+                            vVar2.acceptedFoodIds.add(str2.trim());
                         }
                         vVar = vVar2;
                     } else if (xml.getName().equalsIgnoreCase("new")) {
-                        vVar2.isNew = Boolean.parseBoolean(xml.nextText());
+                        vVar2.isNew = Boolean.parseBoolean(xml.nextText().trim());
                         vVar = vVar2;
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN FISH TABLE: " + xml.getName(), new Object[0]);

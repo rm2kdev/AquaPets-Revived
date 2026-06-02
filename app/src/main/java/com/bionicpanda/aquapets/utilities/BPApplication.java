@@ -336,8 +336,26 @@ public class BPApplication extends Application {
             }
             rodDefinition = this.rodCatalog.a(PlayerData.DEFAULT_ROD);
         }
+        if (rodDefinition == null) {
+            LogUtil.a("Rod catalog missing " + PlayerData.DEFAULT_ROD + ", using synthetic fallback", new Object[0]);
+            rodDefinition = createFallbackRodDefinition();
+        }
         currentRod = rodDefinition;
         return rodDefinition;
+    }
+
+    private static RodDefinition createFallbackRodDefinition() {
+        RodDefinition rod = new RodDefinition();
+        rod.f271a = PlayerData.DEFAULT_ROD;
+        rod.c = PlayerData.DEFAULT_ROD;
+        rod.b = "wooden stick";
+        rod.h = 2000;
+        rod.i = 200;
+        rod.j = 1;
+        rod.k = 0;
+        rod.m = 0;
+        rod.n = "coins";
+        return rod;
     }
 
     public BaitDefinition resolveCurrentBait(PlayerData playerData) {

@@ -14,6 +14,16 @@ public class CategoryAchievementCatalog {
     CategoryFishRequirement currentFishScratch = null;
     private HashMap<String, CategoryAchievementDefinition> categoriesById;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public HashMap<String, CategoryAchievementDefinition> getAllCategories() {
         return this.categoriesById;
     }
@@ -43,57 +53,56 @@ public class CategoryAchievementCatalog {
                         str = str2;
                         category = new CategoryAchievementDefinition();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
-                        currentCategory.c = xml.nextText();
+                        currentCategory.c = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        currentCategory.id = xml.nextText();
+                        currentCategory.id = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("reward")) {
-                        currentCategory.g = Integer.parseInt(xml.nextText());
+                        currentCategory.g = parseXmlInt(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("RewardType")) {
-                        currentCategory.f = xml.nextText();
+                        currentCategory.f = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Action")) {
-                        currentCategory.i = xml.nextText();
+                        currentCategory.i = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Type")) {
-                        currentCategory.k = xml.nextText();
+                        currentCategory.k = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("Order")) {
-                        currentCategory.sortOrder = Integer.parseInt(xml.nextText());
+                        currentCategory.sortOrder = parseXmlInt(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("ActionQuantity")) {
-                        currentCategory.j = Integer.parseInt(xml.nextText());
+                        currentCategory.j = parseXmlInt(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("RewardQuantity")) {
-                        currentCategory.e = Integer.parseInt(xml.nextText());
+                        currentCategory.e = parseXmlInt(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("icon")) {
-                        currentCategory.b = xml.nextText();
-                        currentCategory.b = currentCategory.b.substring(0, currentCategory.b.indexOf("."));
+                        currentCategory.b = trimIconBase(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("description")) {
-                        currentCategory.m = xml.nextText();
+                        currentCategory.m = xml.nextText().trim();
                         str = str2;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("fishID")) {
-                        String nextText = xml.nextText();
+                        String nextText = xml.nextText().trim();
                         currentCategory.fishRequirements.put(nextText, new CategoryFishRequirement(nextText));
                         str = nextText;
                         category = currentCategory;
                     } else if (xml.getName().equalsIgnoreCase("count")) {
-                        currentCategory.fishRequirements.get(str2).b = Integer.parseInt(xml.nextText());
+                        currentCategory.fishRequirements.get(str2).b = parseXmlInt(xml.nextText());
                         str = str2;
                         category = currentCategory;
                     } else {

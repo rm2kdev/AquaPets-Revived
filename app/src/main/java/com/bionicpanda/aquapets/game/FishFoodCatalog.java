@@ -11,6 +11,20 @@ public class FishFoodCatalog {
     /* renamed from: a, reason: collision with root package name */
     private HashMap<String, FishFoodItem> foodById;
 
+    private static int parseXmlInt(String s) {
+        return Integer.parseInt(s.trim());
+    }
+
+    private static float parseXmlFloat(String s) {
+        return Float.parseFloat(s.trim());
+    }
+
+    private static String trimIconBase(String icon) {
+        String trimmed = icon.trim();
+        int dot = trimmed.indexOf('.');
+        return dot >= 0 ? trimmed.substring(0, dot) : trimmed;
+    }
+
     public FishFoodItem getFood(String str) {
         return this.foodById.get(str);
     }
@@ -40,36 +54,35 @@ public class FishFoodCatalog {
                         }
                         foodItem = new FishFoodItem();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        foodItem.id = xml.nextText();
+                        foodItem.id = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Name")) {
-                        foodItem.name = xml.nextText();
+                        foodItem.name = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Cost")) {
-                        foodItem.coinCost = Integer.parseInt(xml.nextText());
+                        foodItem.coinCost = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("CostCurrency")) {
-                        foodItem.currencyType = xml.nextText();
+                        foodItem.currencyType = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("MinNormalReturn")) {
-                        foodItem.minNormalReturn = Integer.parseInt(xml.nextText());
+                        foodItem.minNormalReturn = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("MaxNormalReturn")) {
-                        foodItem.maxNormalReturn = Integer.parseInt(xml.nextText());
+                        foodItem.maxNormalReturn = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("NormalReturnCurrency")) {
-                        foodItem.normalReturnCurrency = xml.nextText();
+                        foodItem.normalReturnCurrency = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("MinSpecialReturn")) {
-                        foodItem.minSpecialReturn = Integer.parseInt(xml.nextText());
+                        foodItem.minSpecialReturn = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("MaxSpecialReturn")) {
-                        foodItem.maxSpecialReturn = Integer.parseInt(xml.nextText());
+                        foodItem.maxSpecialReturn = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("SpecialReturnCurrency")) {
-                        foodItem.specialReturnCurrency = xml.nextText();
+                        foodItem.specialReturnCurrency = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Graphic")) {
-                        foodItem.graphicPath = xml.nextText();
+                        foodItem.graphicPath = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("Icon")) {
-                        foodItem.iconName = xml.nextText();
-                        foodItem.iconName = foodItem.iconName.substring(0, foodItem.iconName.indexOf("."));
+                        foodItem.iconName = trimIconBase(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("DailyPearlChance")) {
-                        foodItem.dailyPearlChance = Float.parseFloat(xml.nextText());
+                        foodItem.dailyPearlChance = parseXmlFloat(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("DailyPearlAmount")) {
-                        foodItem.dailyPearlAmount = Integer.parseInt(xml.nextText());
+                        foodItem.dailyPearlAmount = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("Description")) {
-                        foodItem.description = xml.nextText();
+                        foodItem.description = xml.nextText().trim();
                     } else {
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UNKNOWN TAG IN FOOD TABLE: " + xml.getName(), new Object[0]);
                     }
