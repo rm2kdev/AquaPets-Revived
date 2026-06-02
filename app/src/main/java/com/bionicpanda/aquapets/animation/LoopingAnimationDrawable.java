@@ -13,23 +13,33 @@ public class LoopingAnimationDrawable extends AnimationDrawable {
 
     @Override // android.graphics.drawable.AnimationDrawable, java.lang.Runnable
     public void run() {
-        super.run();
         this.f53a++;
-        if (this.f53a == getNumberOfFrames() - 1 && this.b > 0 && !isOneShot()) {
+        int lastFrameIndex = getNumberOfFrames() - 1;
+        boolean atLastFrame = this.f53a == lastFrameIndex;
+        super.run();
+        if (atLastFrame && this.b > 0 && !isOneShot()) {
             this.b--;
             if (this.b == 0) {
                 setOneShot(true);
             }
         }
-        if (this.f53a == getNumberOfFrames() - 1 && this.c != null) {
-            scheduleSelf(this.c, SystemClock.uptimeMillis() + getDuration(this.f53a));
+        if (atLastFrame && this.c != null) {
+            scheduleSelf(this.c, SystemClock.uptimeMillis() + getDuration(lastFrameIndex));
         }
     }
 
     @Override // android.graphics.drawable.AnimationDrawable, android.graphics.drawable.Drawable
     public void unscheduleSelf(Runnable runnable) {
         super.unscheduleSelf(runnable);
+        if (runnable == this) {
+            this.f53a = -1;
+        }
+    }
+
+    @Override // android.graphics.drawable.AnimationDrawable
+    public void start() {
         this.f53a = -1;
+        super.start();
     }
 
     public void a(Runnable runnable) {

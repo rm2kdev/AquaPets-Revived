@@ -22,6 +22,7 @@ import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
 import android.os.Vibrator;
+import android.util.Log;
 import android.text.format.Time;
 import android.view.WindowManager;
 import android.view.View;
@@ -183,6 +184,7 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     private boolean aD = false;
     private boolean aE = false;
     private boolean aF = false;
+    private static final String FISHING_LOG_TAG = "GameMainMenuFishing";
 
     void setFoodNotificationPending(boolean value) {
         this.aF = value;
@@ -1333,12 +1335,15 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aD() {
+        this.ar.removeCallbacks(this.bt);
+        Log.d(FISHING_LOG_TAG, "aD av=" + av + " ay=" + ay);
         switch (av) {
             case 1:
                 this.throwMeter.setVisibility(4);
                 a(2);
                 this.gameBar.setText(this.am.getString(R.string.wait_for_a_bite));
                 ay = 3;
+                Log.d(FISHING_LOG_TAG, "cast complete, waiting for bite ay=" + ay);
                 if (BPApplication.b.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT) && playerData.getBaitQuantity(BPApplication.b.f289a) >= 10) {
                     this.mainBaitTimer.setVisibility(0);
                     this.mainBaitTimer.setText(String.format(this.am.getString(R.string.mainmenu_baittimer), 4, 59));
@@ -1437,6 +1442,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     z = z2;
                 } else if (str2.equalsIgnoreCase("common")) {
                     break;
+                } else {
+                    Log.w(FISHING_LOG_TAG, "fish pick unknown rarity '" + str2 + "', falling back to common");
+                    str2 = "common";
+                    z = z2;
                 }
             }
             z = z2;
@@ -1782,12 +1791,14 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
     }
 
     public void g() {
+        Log.d(FISHING_LOG_TAG, "g av=" + av + " ay=" + ay);
         switch (av) {
             case 0:
                 BPApplication.f338a = c();
                 if (BPApplication.f338a == null) {
                     BPApplication.f338a = selectFallbackFish();
                 }
+                Log.d(FISHING_LOG_TAG, "picked fish=" + (BPApplication.f338a != null ? BPApplication.f338a.id : "null"));
                 a(1);
                 break;
             case 2:
@@ -1808,8 +1819,19 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.fishermanImg.invalidate();
         this.aq[av].stop();
         av = i;
-        this.fishermanImg.setBackgroundDrawable(this.aq[av]);
-        this.aq[av].start();
+        com.bionicpanda.aquapets.animation.LoopingAnimationDrawable anim = this.aq[av];
+        anim.setCallback(this.fishermanImg);
+        this.fishermanImg.setBackgroundDrawable(anim);
+        anim.start();
+        if (anim.isOneShot() && anim.getNumberOfFrames() > 0) {
+            long totalMs = 0;
+            for (int frame = 0; frame < anim.getNumberOfFrames(); frame++) {
+                totalMs += anim.getDuration(frame);
+            }
+            this.ar.removeCallbacks(this.bt);
+            this.ar.postDelayed(this.bt, totalMs + 50L);
+            Log.d(FISHING_LOG_TAG, "one-shot anim av=" + av + " durationMs=" + totalMs);
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
