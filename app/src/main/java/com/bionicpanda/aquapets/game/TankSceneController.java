@@ -16,6 +16,7 @@ import com.bionicpanda.aquapets.utilities.BPApplication;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -123,6 +124,7 @@ public class TankSceneController {
     private ArrayList<org.anddev.andengine.f.c.d_.c> g;
     private ArrayList<FishSprite> fishSprites;
     private HashMap<String, Integer> i;
+    private final HashSet<TextureAtlas> gpuPackedAtlases = new HashSet<>();
     private org.anddev.andengine.f.c.d_.b j;
     private org.anddev.andengine.f.c.d_.b k;
     private org.anddev.andengine.f.c.d_.b l;
@@ -372,8 +374,14 @@ public class TankSceneController {
         return region.b() + "x" + region.c();
     }
 
+    private String hudIconDiagnostic() {
+        return "back=" + regionSize(this.iconBackArrow)
+                + " shop=" + regionSize(this.iconTankShop)
+                + " storage=" + regionSize(this.iconStorage);
+    }
+
     private void loadBaseHudTextures() {
-        this.hudTexture = new TextureAtlas(this.aj, this.ak, org.anddev.andengine.f.c.f.f637a);
+        this.hudTexture = new TextureAtlas(this.aj, this.ak, org.anddev.andengine.f.c.f.i);
         TextureLoader.load("gfx/HUD/");
         this.iconBackArrow = loadHudIcon("button_back_arrow.png");
         this.iconLevelStar = loadHudIcon("icon_level_star.png");
@@ -449,7 +457,12 @@ public class TankSceneController {
     private org.anddev.andengine.f.c.d_.b loadHudIcon(String assetName) {
         org.anddev.andengine.f.c.d_.b region = TextureLoader.load(this.hudTexture, this.contextRef.get(), assetName);
         if (region == null) {
+            Log.w(TAG, "Missing HUD texture: gfx/HUD/" + assetName);
             com.bionicpanda.aquapets.utilities.LogUtil.a("Missing HUD texture: " + assetName, new Object[0]);
+        } else if (!isBackgroundRegionValid(region)) {
+            Log.w(TAG, "HUD icon has zero size: gfx/HUD/" + assetName);
+        } else {
+            Log.i(TAG, "Loaded HUD icon gfx/HUD/" + assetName + " " + region.b() + "x" + region.c());
         }
         return region;
     }
@@ -584,12 +597,15 @@ public class TankSceneController {
             return;
         }
         try {
-            textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
+            if (!this.gpuPackedAtlases.contains(textureAtlas)) {
+                textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
+                this.gpuPackedAtlases.add(textureAtlas);
+                Log.i(TAG, "uploadTexturesToGpu: packed " + label + " atlas");
+            }
             if (!textureManager.a(textureAtlas)) {
                 textureManager.b(textureAtlas);
-                textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 textureManager.a(textureAtlas);
-                Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas");
+                Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas (no repack)");
                 return;
             }
             Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
@@ -642,6 +658,7 @@ public class TankSceneController {
     }
 
     private void b(org.anddev.andengine.f.c.e textureManager) {
+        this.gpuPackedAtlases.clear();
         if (this.backgroundTexture != null) {
             this.backgroundTexture.g();
             textureManager.b(this.backgroundTexture);
@@ -1136,6 +1153,7 @@ public class TankSceneController {
         Log.i(TAG, "createScene done parallaxLayers=" + parallaxLayerCount
                 + " fishSpawned=" + fishSpawnCount
                 + " hudAttached=" + (this.hudSceneLayer != null)
+                + " hudIcons=" + hudIconDiagnostic()
                 + " bgColor=" + this.m + "," + this.n + "," + this.o);
         return scene;
     }
@@ -1485,6 +1503,8 @@ public class TankSceneController {
         this.hudSceneLayer.b((org.anddev.andengine.d.b) this.hudLevelText);
         this.hudSceneLayer.b((org.anddev.andengine.d.b) this.coinText);
         this.hudSceneLayer.b((org.anddev.andengine.d.b) this.pearlText);
+        Log.i(TAG, "setupHudBar sprites attached back=" + regionSize(this.iconBackArrow)
+                + " level=" + regionSize(this.iconLevelStar));
     }
 
     public void updateHudCounters(int i, int i2, int i3) {
