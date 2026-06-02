@@ -125,9 +125,9 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         this.b = false;
         a(this.i.c().j());
         this.i.k();
+        l();
         this.j.b();
         this.i.a();
-        l();
         Log.i(TAG, "startEngine done");
     }
 

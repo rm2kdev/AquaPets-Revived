@@ -80,8 +80,6 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         Log.i(TAG, "onLoadResources: tank background valid="
                 + this.tankSceneController.hasValidBackgroundRegions()
                 + " fishSlots=" + (c.getTank() != null ? c.getTank().size() : 0));
-        this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
-        Log.i(TAG, "onLoadResources: GPU texture upload queued before createScene");
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a

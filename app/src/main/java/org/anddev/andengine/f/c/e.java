@@ -1,5 +1,6 @@
 package org.anddev.andengine.f.c;
 
+import android.util.Log;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -8,6 +9,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
 public class e {
+    private static final String TAG = "TextureManager";
 
     /* renamed from: a, reason: collision with root package name */
     private final HashSet<a> f635a = new HashSet<>();
@@ -85,8 +87,16 @@ public class e {
                 if (!remove.c()) {
                     try {
                         remove.c(gl10);
+                        if (!remove.c()) {
+                            Log.e(TAG, "Texture load finished but not marked loaded; re-queuing");
+                            arrayList2.add(remove);
+                            continue;
+                        }
+                        Log.i(TAG, "Texture loaded on GL thread " + remove.a() + "x" + remove.b());
                     } catch (Exception e2) {
-                        org.anddev.andengine.g.c.a(e2);
+                        org.anddev.andengine.g.c.c("Failed loading texture to GPU", e2);
+                        arrayList2.add(remove);
+                        continue;
                     }
                 }
                 arrayList.add(remove);
