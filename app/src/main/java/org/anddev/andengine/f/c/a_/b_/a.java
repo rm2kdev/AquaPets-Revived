@@ -95,4 +95,21 @@ public class a<T extends org.anddev.andengine.f.c.e_.b, A extends org.anddev.and
         this.b.clear();
         this.f624a.b(true);
     }
+
+    public int pendingSourceCount() {
+        return this.b.size();
+    }
+
+    public int packedSourceCount() {
+        if (this.f624a instanceof org.anddev.andengine.f.c.a_.c) {
+            return ((org.anddev.andengine.f.c.a_.c<?>) this.f624a).packedSourceCount();
+        }
+        return 0;
+    }
+
+    public void clearPackedSources() {
+        if (this.f624a instanceof org.anddev.andengine.f.c.a_.c) {
+            ((org.anddev.andengine.f.c.a_.c<?>) this.f624a).clearPackedSources();
+        }
+    }
 }

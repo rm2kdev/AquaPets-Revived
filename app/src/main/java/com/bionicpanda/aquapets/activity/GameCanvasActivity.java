@@ -88,9 +88,9 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         if (a(this, "android.service.wallpaper.LIVE_WALLPAPER_CHOOSER")) {
             i = 1;
         }
-        Log.i(TAG, "createScene hudMode=" + i);
+        Log.i("com.bionicpanda.aquapets", "GameCanvasActivity createScene hudMode=" + i);
         org.anddev.andengine.d.c.b scene = this.tankSceneController.createScene(i);
-        Log.i(TAG, "createScene done sceneNull=" + (scene == null)
+        Log.i("com.bionicpanda.aquapets", "GameCanvasActivity createScene done sceneNull=" + (scene == null)
                 + " engineNull=" + (this.i == null));
         return scene;
     }

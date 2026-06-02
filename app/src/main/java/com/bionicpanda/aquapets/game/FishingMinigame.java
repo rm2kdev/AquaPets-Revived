@@ -31,6 +31,10 @@ public class FishingMinigame extends org.anddev.andengine.f.c.a_.c<org.anddev.an
             bitmap.recycle();
             uploaded++;
         }
+        if (this.i.size() > 0 && uploaded == 0) {
+            Log.e(TAG, "GPU upload uploaded zero bitmaps but had " + this.i.size() + " packed sources"
+                    + " texId=" + this.c + " size=" + this.g + "x" + this.h);
+        }
         Log.i(TAG, "GPU upload subImages=" + uploaded + "/" + this.i.size()
                 + " texId=" + this.c + " size=" + this.g + "x" + this.h);
     }

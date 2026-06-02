@@ -1,9 +1,12 @@
 package com.bionicpanda.aquapets.game;
 
+import android.util.Log;
 import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
 public class ParallaxLayer {
+    private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
+    private static boolean firstLayerDrawLogged;
 
     /* renamed from: a, reason: collision with root package name */
     final float f276a;
@@ -15,6 +18,19 @@ public class ParallaxLayer {
     }
 
     public void a(GL10 gl10, float f, org.anddev.andengine.c.a_.a aVar, float f2, float f3, boolean z) {
+        if (!firstLayerDrawLogged) {
+            firstLayerDrawLogged = true;
+            org.anddev.andengine.f.c.a atlas = this.b instanceof org.anddev.andengine.d.e.c
+                    ? ((org.anddev.andengine.d.e.c) this.b).y().f() : null;
+            String spriteSize = "unknown";
+            if (this.b instanceof org.anddev.andengine.d.d.b) {
+                org.anddev.andengine.d.d.b sprite = (org.anddev.andengine.d.d.b) this.b;
+                spriteSize = sprite.d_() + "x" + sprite.v();
+            }
+            Log.i(AQUAPETS_TAG, "ParallaxLayer first draw depth=" + this.f276a
+                    + " atlasLoaded=" + (atlas != null && atlas.c())
+                    + " spriteSize=" + spriteSize);
+        }
         float f4;
         float f5;
         float f6;

@@ -7,6 +7,7 @@ import android.util.Log;
 /* loaded from: classes.dex */
 public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
     private static final String TAG = "ParallaxScroller";
+    private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
     private static boolean firstDrawLogged;
 
     /* renamed from: a, reason: collision with root package name */
@@ -33,6 +34,7 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
     public void a(GL10 gl10, org.anddev.andengine.c.a_.a camera) {
         if (!firstDrawLogged) {
             firstDrawLogged = true;
+            Log.i(AQUAPETS_TAG, "ParallaxScroller first onDraw layers=" + this.c);
             Log.i(TAG, "first onDraw parallaxLayers=" + this.c);
         }
         super.a(gl10, camera);

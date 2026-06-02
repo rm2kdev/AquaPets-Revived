@@ -16,7 +16,6 @@ import com.bionicpanda.aquapets.utilities.BPApplication;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +24,7 @@ import java.util.Random;
 /* loaded from: classes.dex */
 public class TankSceneController {
     private static final String TAG = "TankSceneController";
+    private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
     private static final String DEFAULT_BG_COLOR = "2a6ab4";
     private static final String DEFAULT_BG_FAR = "tank01_top.png";
     private static final String DEFAULT_BG_MID = "tank01_mid.png";
@@ -124,7 +124,6 @@ public class TankSceneController {
     private ArrayList<org.anddev.andengine.f.c.d_.c> g;
     private ArrayList<FishSprite> fishSprites;
     private HashMap<String, Integer> i;
-    private final HashSet<TextureAtlas> gpuPackedAtlases = new HashSet<>();
     private org.anddev.andengine.f.c.d_.b j;
     private org.anddev.andengine.f.c.d_.b k;
     private org.anddev.andengine.f.c.d_.b l;
@@ -374,6 +373,14 @@ public class TankSceneController {
         return region.b() + "x" + region.c();
     }
 
+    private static String textureRegionUv(org.anddev.andengine.f.c.d_.b region) {
+        if (region == null) {
+            return "null";
+        }
+        return String.format("%.3f,%.3f-%.3f,%.3f", Float.valueOf(region.h()), Float.valueOf(region.i()),
+                Float.valueOf(region.j()), Float.valueOf(region.k()));
+    }
+
     private String hudIconDiagnostic() {
         return "back=" + regionSize(this.iconBackArrow)
                 + " shop=" + regionSize(this.iconTankShop)
@@ -571,7 +578,12 @@ public class TankSceneController {
     }
 
     public void uploadTexturesToGpu(org.anddev.andengine.f.c.e textureManager, org.anddev.andengine.f.b.c fontManager) {
-        Log.i(TAG, "uploadTexturesToGpu start validBg=" + areBackgroundRegionsValid());
+        Log.i(AQUAPETS_TAG, "uploadTexturesToGpu start validBg=" + areBackgroundRegionsValid());
+        packTextureAtlasIfNeeded(this.backgroundTexture, "background");
+        packTextureAtlasIfNeeded(this.hudTexture, "hud");
+        if (this.fishSheetTexture != null && this.i != null && this.i.size() > 0) {
+            packTextureAtlasIfNeeded(this.fishSheetTexture, "fish");
+        }
         uploadTextureAtlas(textureManager, this.backgroundTexture, "background");
         uploadTextureAtlas(textureManager, this.hudTexture, "hud");
         if (this.fontTexture != null) {
@@ -588,7 +600,40 @@ public class TankSceneController {
         if (this.i != null && this.i.size() > 0 && this.fishSheetTexture != null) {
             uploadTextureAtlas(textureManager, this.fishSheetTexture, "fish");
         }
-        Log.i(TAG, "uploadTexturesToGpu done");
+        Log.i(AQUAPETS_TAG, "uploadTexturesToGpu done");
+    }
+
+    private void packTextureAtlasIfNeeded(TextureAtlas textureAtlas, String label) {
+        if (textureAtlas == null) {
+            return;
+        }
+        int pending = textureAtlas.pendingSourceCount();
+        int packed = textureAtlas.packedSourceCount();
+        if (pending == 0) {
+            if (packed == 0) {
+                Log.w(TAG, "packTextureAtlas: skip " + label + " (no pending or packed sources)");
+            }
+            return;
+        }
+        if (packed > 0) {
+            textureAtlas.clearPackedSources();
+            Log.i(TAG, "packTextureAtlas: cleared prior packed sources for " + label);
+        }
+        textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
+        Log.i(AQUAPETS_TAG, "packTextureAtlas: packed " + label + " pending=" + pending
+                + " packedNow=" + textureAtlas.packedSourceCount()
+                + " size=" + textureAtlas.a() + "x" + textureAtlas.b());
+    }
+
+    private void packAllSceneAtlases() {
+        Log.i(AQUAPETS_TAG, "packAllSceneAtlases start");
+        packTextureAtlasIfNeeded(this.backgroundTexture, "background");
+        packTextureAtlasIfNeeded(this.hudTexture, "hud");
+        if (this.fishSheetTexture != null && this.i != null && this.i.size() > 0) {
+            packTextureAtlasIfNeeded(this.fishSheetTexture, "fish");
+        }
+        Log.i(AQUAPETS_TAG, "packAllSceneAtlases done validBg=" + areBackgroundRegionsValid()
+                + " hudIcons=" + hudIconDiagnostic());
     }
 
     private void uploadTextureAtlas(org.anddev.andengine.f.c.e textureManager, TextureAtlas textureAtlas, String label) {
@@ -596,14 +641,15 @@ public class TankSceneController {
             Log.w(TAG, "uploadTexturesToGpu: skip null " + label + " atlas");
             return;
         }
+        int packed = textureAtlas.packedSourceCount();
+        if (packed == 0) {
+            Log.e(TAG, "uploadTexturesToGpu: skip GPU queue for " + label
+                    + " (no packed sources; pending=" + textureAtlas.pendingSourceCount() + ")");
+            return;
+        }
         try {
-            if (!this.gpuPackedAtlases.contains(textureAtlas)) {
-                textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
-                this.gpuPackedAtlases.add(textureAtlas);
-                Log.i(TAG, "uploadTexturesToGpu: packed " + label + " atlas");
-            }
             if (textureManager.a(textureAtlas)) {
-                Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
+                Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas sources=" + packed);
                 return;
             }
             if (textureAtlas.c()) {
@@ -613,7 +659,7 @@ public class TankSceneController {
             }
             textureManager.b(textureAtlas);
             textureManager.a(textureAtlas);
-            Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas (pending, no repack)");
+            Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas sources=" + packed);
         } catch (Exception e) {
             Log.e(TAG, "FAILED TO LOAD " + label + " texture: " + e, e);
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
@@ -663,7 +709,6 @@ public class TankSceneController {
     }
 
     private void b(org.anddev.andengine.f.c.e textureManager) {
-        this.gpuPackedAtlases.clear();
         if (this.backgroundTexture != null) {
             this.backgroundTexture.g();
             textureManager.b(this.backgroundTexture);
@@ -1021,8 +1066,9 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
-        Log.i(TAG, "createScene start hudMode=" + i + " validBg=" + areBackgroundRegionsValid()
+        Log.i(AQUAPETS_TAG, "createScene start hudMode=" + i + " validBg=" + areBackgroundRegionsValid()
                 + " hudIcons=" + hudIconDiagnostic());
+        packAllSceneAtlases();
         initializeSceneRuntime();
         final org.anddev.andengine.d.c.b scene = new org.anddev.andengine.d.c.b();
         scene.e(this.touchScaleX);
@@ -1130,7 +1176,7 @@ public class TankSceneController {
             }
         });
         int parallaxLayerCount = setupParallaxLayers();
-        Log.i(TAG, "createScene setupParallaxLayers layers=" + parallaxLayerCount);
+        Log.i(AQUAPETS_TAG, "createScene setupParallaxLayers layers=" + parallaxLayerCount);
         int fishSpawnCount = spawnFishFromSlots();
         scene.a(this.finishListenerRef.get());
         scene.a((org.anddev.andengine.d.c.a_.c) this.parallaxScroller);
@@ -1157,7 +1203,7 @@ public class TankSceneController {
         scene.b(this.fishEntityLayer);
         scene.b(this.pelletEntityLayer);
         centerCamera();
-        Log.i(TAG, "createScene done parallaxLayers=" + parallaxLayerCount
+        Log.i(AQUAPETS_TAG, "createScene done parallaxLayers=" + parallaxLayerCount
                 + " fishSpawned=" + fishSpawnCount
                 + " hudAttached=" + (this.hudSceneLayer != null)
                 + " hudIcons=" + hudIconDiagnostic()
@@ -1216,7 +1262,8 @@ public class TankSceneController {
             this.parallaxScroller.b(3.0f);
             return 0;
         }
-        Log.i(TAG, "setupParallaxLayers: attaching 3 background layers");
+        Log.i(AQUAPETS_TAG, "setupParallaxLayers: attaching 3 background layers uvFar="
+                + textureRegionUv(this.backgroundFar));
         this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
         float c = this.screenHeight - (this.backgroundMid.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
         float c2 = this.screenHeight - (this.backgroundNear.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));

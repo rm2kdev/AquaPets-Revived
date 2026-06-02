@@ -52,6 +52,15 @@ public abstract class c<T extends org.anddev.andengine.f.c.e_.b> extends org.and
         this.e = true;
     }
 
+    public int packedSourceCount() {
+        return this.i.size();
+    }
+
+    public void clearPackedSources() {
+        this.i.clear();
+        this.e = true;
+    }
+
     private void b(T t, int i, int i2) {
         if (i < 0) {
             throw new IllegalArgumentException("Illegal negative pTexturePositionX supplied: '" + i + "'");
