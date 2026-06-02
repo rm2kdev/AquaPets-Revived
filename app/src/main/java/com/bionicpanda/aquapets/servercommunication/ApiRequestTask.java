@@ -36,6 +36,7 @@ import com.bionicpanda.aquapets.utilities.HttpResponseCode;
 import com.bionicpanda.aquapets.stubs.SocialUnavailableHelper;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 /* loaded from: classes.dex */
 public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
@@ -92,6 +93,7 @@ public class ApiRequestTask extends AsyncTask<Object, Integer, Object> {
     @Override // android.os.AsyncTask
     protected Object doInBackground(Object... objArr) {
         if (!SocialUnavailableHelper.CLOUD_API_ENABLED) {
+            Log.d("ApiRequestTask", "Cloud API disabled; skipping request: " + this.c);
             final BPApplication app = this.b != null ? this.b.get() : null;
             if (app != null) {
                 new Handler(Looper.getMainLooper()).post(new Runnable() {
