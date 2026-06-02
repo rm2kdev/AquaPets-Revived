@@ -271,11 +271,15 @@ public class TankSceneController {
     }
 
     public void loadTankBackground(TankBackgroundDefinition tankBackgroundDefinitionVar) {
+        if (tankBackgroundDefinitionVar == null) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("loadTankBackground: null definition, skipping", new Object[0]);
+            return;
+        }
         this.backgroundTexture = new TextureAtlas(this.B, this.C, org.anddev.andengine.f.c.f.i);
         TextureLoader.load("gfx/backgrounds/");
-        this.backgroundNear = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), tankBackgroundDefinitionVar.n);
-        this.backgroundMid = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), tankBackgroundDefinitionVar.m);
-        this.backgroundFar = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), tankBackgroundDefinitionVar.l);
+        this.backgroundNear = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.n));
+        this.backgroundMid = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.m));
+        this.backgroundFar = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.l));
         this.m = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(0, 2), 16) / 255.0f;
         this.n = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(2, 4), 16) / 255.0f;
         this.o = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(4, 6), 16) / 255.0f;
@@ -284,19 +288,31 @@ public class TankSceneController {
     private void loadBaseHudTextures() {
         this.hudTexture = new TextureAtlas(this.aj, this.ak, org.anddev.andengine.f.c.f.f637a);
         TextureLoader.load("gfx/HUD/");
-        this.iconBackArrow = TextureLoader.load(this.hudTexture, this.contextRef.get(), "button_back_arrow.png");
-        this.iconLevelStar = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_level_star.png");
-        this.iconPearl = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_pearl.png");
-        this.iconCoin = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_coin.png");
+        this.iconBackArrow = loadHudIcon("button_back_arrow.png");
+        this.iconLevelStar = loadHudIcon("icon_level_star.png");
+        this.iconPearl = loadHudIcon("icon_pearl.png");
+        this.iconCoin = loadHudIcon("icon_coin.png");
+    }
+
+    private static String trimAssetPath(String path) {
+        return path == null ? "" : path.trim();
+    }
+
+    private org.anddev.andengine.f.c.d_.b loadHudIcon(String assetName) {
+        org.anddev.andengine.f.c.d_.b region = TextureLoader.load(this.hudTexture, this.contextRef.get(), assetName);
+        if (region == null) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Missing HUD texture: " + assetName, new Object[0]);
+        }
+        return region;
     }
 
     public void loadOwnTankHudIcons() {
         j();
-        this.iconTankShop = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_tank_shop.png");
-        this.iconStorage = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_storage.png");
-        this.iconMessage = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_message.png");
-        this.iconCamera = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_camera.png");
-        this.iconWallpaper = TextureLoader.load(this.hudTexture, this.contextRef.get(), "icon_wallpaper.png");
+        this.iconTankShop = loadHudIcon("icon_tank_shop.png");
+        this.iconStorage = loadHudIcon("icon_storage.png");
+        this.iconMessage = loadHudIcon("icon_message.png");
+        this.iconCamera = loadHudIcon("icon_camera.png");
+        this.iconWallpaper = loadHudIcon("icon_wallpaper.png");
     }
 
     public void enterFishFoodMode(FishFoodItem foodItem) {
@@ -1090,6 +1106,10 @@ public class TankSceneController {
     }
 
     private void e(boolean z) {
+        if (this.iconTankShop == null || this.iconStorage == null || this.iconCamera == null || this.iconMessage == null || this.iconBackArrow == null) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Skipping own-tank HUD buttons: icons not loaded", new Object[0]);
+            return;
+        }
         org.anddev.andengine.d.e.d dVar = new org.anddev.andengine.d.e.d(14.0f, (this.screenHeight - this.iconStorage.c()) - 14, this.iconTankShop) { // from class: com.bionicpanda.aquapets.game.TankSceneController.15
             @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.c.e
             public boolean a(org.anddev.andengine.e.a.a touchArea, float f, float f2) {
@@ -1249,6 +1269,10 @@ public class TankSceneController {
     }
 
     private void p() {
+        if (this.iconBackArrow == null || this.iconLevelStar == null || this.iconPearl == null || this.iconCoin == null) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Skipping tank HUD bar: base icons not loaded", new Object[0]);
+            return;
+        }
         org.anddev.andengine.d.e.d dVar = new org.anddev.andengine.d.e.d(22.0f, 19.0f, this.iconBackArrow) { // from class: com.bionicpanda.aquapets.game.TankSceneController.8
             @Override // org.anddev.andengine.d.d.c, org.anddev.andengine.d.c.e
             public boolean a(org.anddev.andengine.e.a.a touchArea, float f, float f2) {

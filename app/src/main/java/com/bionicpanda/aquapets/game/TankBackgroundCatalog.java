@@ -26,6 +26,13 @@ public class TankBackgroundCatalog {
 
     public TankBackgroundDefinition a(String str) {
         com.bionicpanda.aquapets.utilities.LogUtil.a("GET TANK DATA " + str, new Object[0]);
+        if (str == null) {
+            return null;
+        }
+        TankBackgroundDefinition def = this.f274a.get(str.trim());
+        if (def != null) {
+            return def;
+        }
         return this.f274a.get(str);
     }
 

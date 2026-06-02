@@ -53,11 +53,18 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     public void a() {
         com.bionicpanda.aquapets.game.FishFoodItem foodItem;
         super.a();
-        TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(c.getCurrentTankBackground());
+        this.tankSceneController.loadOwnTankHudIcons();
+        String tankBackgroundId = c.getCurrentTankBackground();
+        if (tankBackgroundId != null) {
+            tankBackgroundId = tankBackgroundId.trim();
+        }
+        TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(tankBackgroundId);
         if (a2 == null) {
             TankBackgroundCatalog s = this.application.getTankBackgroundCatalog();
-            PlayerData playerData = c;
             a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
+            if (a2 != null && tankBackgroundId != null && !tankBackgroundId.equals(PlayerData.DEFAULT_TANK_BACKGROUND)) {
+                c.setCurrentTankBackground(PlayerData.DEFAULT_TANK_BACKGROUND);
+            }
         }
         if (c.getCurrentFood() != null) {
             foodItem = this.application.u().getFood(c.getCurrentFood());
