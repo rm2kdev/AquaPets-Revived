@@ -8,6 +8,10 @@ public class ParallaxLayer {
     private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
     private static boolean firstLayerDrawLogged;
 
+    public static void resetDrawDiagnostics() {
+        firstLayerDrawLogged = false;
+    }
+
     /* renamed from: a, reason: collision with root package name */
     final float f276a;
     final org.anddev.andengine.d.d.c b;

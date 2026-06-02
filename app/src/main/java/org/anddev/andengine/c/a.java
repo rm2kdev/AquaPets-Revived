@@ -277,6 +277,10 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         a(bVar);
     }
 
+    public org.anddev.andengine.d.c.b getScene() {
+        return this.b;
+    }
+
     void m() {
         if (this.f) {
             a(o());

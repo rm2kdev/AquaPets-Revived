@@ -92,6 +92,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     public org.anddev.andengine.d.c.b b() {
+        Log.e(TAG, "createScene hook not overridden — tank will render clear-color only");
         return null;
     }
 

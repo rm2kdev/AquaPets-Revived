@@ -579,11 +579,7 @@ public class TankSceneController {
 
     public void uploadTexturesToGpu(org.anddev.andengine.f.c.e textureManager, org.anddev.andengine.f.b.c fontManager) {
         Log.i(AQUAPETS_TAG, "uploadTexturesToGpu start validBg=" + areBackgroundRegionsValid());
-        packTextureAtlasIfNeeded(this.backgroundTexture, "background");
-        packTextureAtlasIfNeeded(this.hudTexture, "hud");
-        if (this.fishSheetTexture != null && this.i != null && this.i.size() > 0) {
-            packTextureAtlasIfNeeded(this.fishSheetTexture, "fish");
-        }
+        packAllSceneAtlases();
         uploadTextureAtlas(textureManager, this.backgroundTexture, "background");
         uploadTextureAtlas(textureManager, this.hudTexture, "hud");
         if (this.fontTexture != null) {
@@ -612,6 +608,8 @@ public class TankSceneController {
         if (pending == 0) {
             if (packed == 0) {
                 Log.w(TAG, "packTextureAtlas: skip " + label + " (no pending or packed sources)");
+            } else {
+                Log.i(AQUAPETS_TAG, "packTextureAtlas: already packed " + label + " sources=" + packed);
             }
             return;
         }
@@ -632,8 +630,45 @@ public class TankSceneController {
         if (this.fishSheetTexture != null && this.i != null && this.i.size() > 0) {
             packTextureAtlasIfNeeded(this.fishSheetTexture, "fish");
         }
+        refreshAllTextureRegionBuffers();
         Log.i(AQUAPETS_TAG, "packAllSceneAtlases done validBg=" + areBackgroundRegionsValid()
-                + " hudIcons=" + hudIconDiagnostic());
+                + " hudIcons=" + hudIconDiagnostic()
+                + " bgUv=" + textureRegionUv(this.backgroundFar));
+    }
+
+    private void refreshTextureRegionBuffer(org.anddev.andengine.f.c.d_.a region) {
+        if (region != null && region.g() != null) {
+            region.g().g();
+        }
+    }
+
+    private void refreshAllTextureRegionBuffers() {
+        refreshTextureRegionBuffer(this.backgroundFar);
+        refreshTextureRegionBuffer(this.backgroundMid);
+        refreshTextureRegionBuffer(this.backgroundNear);
+        refreshTextureRegionBuffer(this.iconBackArrow);
+        refreshTextureRegionBuffer(this.iconTankShop);
+        refreshTextureRegionBuffer(this.iconStorage);
+        refreshTextureRegionBuffer(this.iconMessage);
+        refreshTextureRegionBuffer(this.iconCamera);
+        refreshTextureRegionBuffer(this.iconWallpaper);
+        refreshTextureRegionBuffer(this.iconLevelStar);
+        refreshTextureRegionBuffer(this.iconPearl);
+        refreshTextureRegionBuffer(this.iconCoin);
+        refreshTextureRegionBuffer(this.ar);
+        refreshTextureRegionBuffer(this.j);
+        refreshTextureRegionBuffer(this.k);
+        refreshTextureRegionBuffer(this.l);
+        if (this.fishTextureRegions != null) {
+            for (int i = 0; i < this.fishTextureRegions.size(); i++) {
+                refreshTextureRegionBuffer(this.fishTextureRegions.get(i));
+            }
+        }
+        if (this.g != null) {
+            for (int i = 0; i < this.g.size(); i++) {
+                refreshTextureRegionBuffer(this.g.get(i));
+            }
+        }
     }
 
     private void uploadTextureAtlas(org.anddev.andengine.f.c.e textureManager, TextureAtlas textureAtlas, String label) {
@@ -1066,6 +1101,8 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
+        ParallaxScroller.resetDrawDiagnostics();
+        ParallaxLayer.resetDrawDiagnostics();
         Log.i(AQUAPETS_TAG, "createScene start hudMode=" + i + " validBg=" + areBackgroundRegionsValid()
                 + " hudIcons=" + hudIconDiagnostic());
         packAllSceneAtlases();

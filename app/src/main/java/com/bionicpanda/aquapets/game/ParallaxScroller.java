@@ -10,6 +10,10 @@ public class ParallaxScroller extends org.anddev.andengine.d.c.a_.b {
     private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
     private static boolean firstDrawLogged;
 
+    public static void resetDrawDiagnostics() {
+        firstDrawLogged = false;
+    }
+
     /* renamed from: a, reason: collision with root package name */
     protected float f275a;
     private final ArrayList<ParallaxLayer> b;

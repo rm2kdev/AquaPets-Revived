@@ -112,15 +112,23 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
     }
 
     private void e() {
-        Log.i(TAG, "startEngine loadComplete=" + this.c);
+        Log.i("com.bionicpanda.aquapets", "startEngine loadComplete=" + this.c
+                + " sceneNull=" + (this.i.getScene() == null));
         if (!this.c) {
             a();
+            Log.i("com.bionicpanda.aquapets", "startEngine onLoadResources done, calling createScene");
             Log.i(TAG, "createScene calling activity hook");
             org.anddev.andengine.d.c.b scene = b();
+            Log.i("com.bionicpanda.aquapets", "startEngine createScene done sceneNull=" + (scene == null));
             Log.i(TAG, "createScene returned sceneNull=" + (scene == null));
             this.i.b(scene);
             c();
             this.c = true;
+        } else if (this.i.getScene() == null) {
+            Log.w("com.bionicpanda.aquapets", "startEngine loadComplete=true but scene null — rebuilding scene");
+            org.anddev.andengine.d.c.b scene = b();
+            Log.i("com.bionicpanda.aquapets", "startEngine scene rebuild done sceneNull=" + (scene == null));
+            this.i.b(scene);
         }
         this.b = false;
         a(this.i.c().j());
