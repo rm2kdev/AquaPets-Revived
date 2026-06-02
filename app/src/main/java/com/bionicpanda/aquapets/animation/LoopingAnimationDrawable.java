@@ -42,6 +42,14 @@ public class LoopingAnimationDrawable extends AnimationDrawable {
         super.start();
     }
 
+    @Override // android.graphics.drawable.AnimationDrawable
+    public void stop() {
+        if (this.c != null) {
+            unscheduleSelf(this.c);
+        }
+        super.stop();
+    }
+
     public void a(Runnable runnable) {
         this.c = runnable;
     }
