@@ -114,6 +114,7 @@ public class e {
             }
         }
         if (size2 > 0 || size3 > 0) {
+            org.anddev.andengine.f.d.b.invalidateBindCaches();
             System.gc();
         }
     }

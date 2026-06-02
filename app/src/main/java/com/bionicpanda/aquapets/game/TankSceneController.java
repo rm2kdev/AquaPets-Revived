@@ -337,7 +337,7 @@ public class TankSceneController {
             Log.e(TAG, "loadBackgroundLayers: context is null");
             return;
         }
-        this.backgroundTexture = new TextureAtlas(this.B, this.C, org.anddev.andengine.f.c.f.i);
+        this.backgroundTexture = new TextureAtlas(this.B, this.C, org.anddev.andengine.f.c.f.f637a);
         TextureLoader.load("gfx/backgrounds/");
         this.backgroundFar = loadBackgroundRegion(context, farPath);
         this.backgroundMid = loadBackgroundRegion(context, midPath);
@@ -537,7 +537,7 @@ public class TankSceneController {
         }
         TextureLoader.load("gfx/fish/");
         this.fishTextureRegions = new ArrayList<>();
-        this.fishSheetTexture = new TextureAtlas(this.z, this.A, org.anddev.andengine.f.c.f.i);
+        this.fishSheetTexture = new TextureAtlas(this.z, this.A, org.anddev.andengine.f.c.f.f637a);
         this.fishSlotsByLayer = new ArrayList[5];
         for (int i = 0; i < 5; i++) {
             this.fishSlotsByLayer[i] = new ArrayList<>();
@@ -596,7 +596,9 @@ public class TankSceneController {
         if (this.i != null && this.i.size() > 0 && this.fishSheetTexture != null) {
             uploadTextureAtlas(textureManager, this.fishSheetTexture, "fish");
         }
-        Log.i(AQUAPETS_TAG, "uploadTexturesToGpu done");
+        refreshAllTextureRegionBuffers();
+        Log.i(AQUAPETS_TAG, "uploadTexturesToGpu done validBg=" + areBackgroundRegionsValid()
+                + " bgUv=" + textureRegionUv(this.backgroundFar));
     }
 
     private void packTextureAtlasIfNeeded(TextureAtlas textureAtlas, String label) {
@@ -1103,6 +1105,7 @@ public class TankSceneController {
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
         ParallaxScroller.resetDrawDiagnostics();
         ParallaxLayer.resetDrawDiagnostics();
+        org.anddev.andengine.d.e.c.resetDrawDiagnostics();
         Log.i(AQUAPETS_TAG, "createScene start hudMode=" + i + " validBg=" + areBackgroundRegionsValid()
                 + " hudIcons=" + hudIconDiagnostic());
         packAllSceneAtlases();

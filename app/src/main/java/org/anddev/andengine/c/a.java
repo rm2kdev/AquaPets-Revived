@@ -1,5 +1,6 @@
 package org.anddev.andengine.c;
 
+import android.util.Log;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -15,6 +16,8 @@ import org.anddev.andengine.f.c.e;
 
 /* loaded from: classes.dex */
 public class a implements SensorEventListener, LocationListener, View.OnTouchListener, d {
+    private static final String AQUAPETS_TAG = "com.bionicpanda.aquapets";
+    private static int drawFrameLogCount;
     private static final org.anddev.andengine.sensor.b e = org.anddev.andengine.sensor.b.GAME;
 
     /* renamed from: a, reason: collision with root package name */
@@ -329,6 +332,12 @@ public class a implements SensorEventListener, LocationListener, View.OnTouchLis
         this.r.a(gl10);
         if (org.anddev.andengine.f.d.b.f639a) {
             this.q.a((GL11) gl10);
+        }
+        if (drawFrameLogCount < 3) {
+            drawFrameLogCount++;
+            Log.i(AQUAPETS_TAG, "Engine onDraw frame=" + drawFrameLogCount
+                    + " sceneNull=" + (this.b == null)
+                    + " running=" + this.f);
         }
         b(gl10);
         bVar.b();

@@ -39,6 +39,7 @@ public class j implements g {
         gl10.glFrontFace(2305);
         gl10.glCullFace(1029);
         org.anddev.andengine.f.d.b.a(gl10, this.f645a.c().b());
+        org.anddev.andengine.f.d.b.f639a = false;
     }
 
     @Override // org.anddev.andengine.f.f.g

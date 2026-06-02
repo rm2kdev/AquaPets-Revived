@@ -117,6 +117,14 @@ public class b {
         c = false;
     }
 
+    /** Clears cached GL pointer/texture binds after atlas reload (Engine.k / GPU re-upload). */
+    public static void invalidateBindCaches() {
+        g = -1;
+        h = -1;
+        l = null;
+        m = null;
+    }
+
     public static void a(GL10 gl10) {
         g = -1;
         h = -1;
