@@ -922,11 +922,8 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             this.az = true;
         }
         this.aK = (BPApplication) getApplication();
-        if (BPApplication.b().purchased) {
-            setContentView(R.layout.main_game_menu);
-        } else {
-            setContentView(R.layout.main_game_menu_admob);
-        }
+        // Legacy main_game_menu_admob layout disabled — AdMob SDK (com.google.ads) removed.
+        setContentView(R.layout.main_game_menu);
         nGage.getInstance().setRewardListener(this);
         this.mainMenuLayout = (RelativeLayout) findViewById(R.id.main_menu_layout);
         this.mainMenuRoot = findViewById(R.id.main_menu_layout);
