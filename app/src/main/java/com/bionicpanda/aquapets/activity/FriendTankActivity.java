@@ -79,6 +79,7 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         if (this.n) {
             showDialog(1);
         }
+        this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a

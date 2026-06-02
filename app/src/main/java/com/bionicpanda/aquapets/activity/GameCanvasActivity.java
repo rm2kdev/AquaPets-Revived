@@ -80,6 +80,8 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         Log.i(TAG, "onLoadResources: tank background valid="
                 + this.tankSceneController.hasValidBackgroundRegions()
                 + " fishSlots=" + (c.getTank() != null ? c.getTank().size() : 0));
+        this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
+        Log.i(TAG, "onLoadResources: GPU texture upload queued before createScene");
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
@@ -89,7 +91,10 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             i = 1;
         }
         Log.i(TAG, "createScene hudMode=" + i);
-        return this.tankSceneController.createScene(i);
+        org.anddev.andengine.d.c.b scene = this.tankSceneController.createScene(i);
+        Log.i(TAG, "createScene done sceneNull=" + (scene == null)
+                + " engineNull=" + (this.i == null));
+        return scene;
     }
 
     public void onResume() {
@@ -108,6 +113,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
             System.gc();
             a();
             this.i.b(b());
+            this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
             c();
             this.pendingTankReload = false;
         }

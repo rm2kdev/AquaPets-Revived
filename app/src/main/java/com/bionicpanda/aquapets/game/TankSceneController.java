@@ -585,7 +585,13 @@ public class TankSceneController {
         }
         try {
             textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
-            textureManager.a(textureAtlas);
+            if (!textureManager.a(textureAtlas)) {
+                textureManager.b(textureAtlas);
+                textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
+                textureManager.a(textureAtlas);
+                Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas");
+                return;
+            }
             Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
         } catch (Exception e) {
             Log.e(TAG, "FAILED TO LOAD " + label + " texture: " + e, e);
@@ -1102,7 +1108,6 @@ public class TankSceneController {
         });
         int parallaxLayerCount = setupParallaxLayers();
         int fishSpawnCount = spawnFishFromSlots();
-        Log.i(TAG, "createScene parallaxLayers=" + parallaxLayerCount + " fishSpawned=" + fishSpawnCount);
         scene.a(this.finishListenerRef.get());
         scene.a((org.anddev.andengine.d.c.a_.c) this.parallaxScroller);
         b(i, str);
@@ -1128,6 +1133,10 @@ public class TankSceneController {
         scene.b(this.fishEntityLayer);
         scene.b(this.pelletEntityLayer);
         centerCamera();
+        Log.i(TAG, "createScene done parallaxLayers=" + parallaxLayerCount
+                + " fishSpawned=" + fishSpawnCount
+                + " hudAttached=" + (this.hudSceneLayer != null)
+                + " bgColor=" + this.m + "," + this.n + "," + this.o);
         return scene;
     }
 
