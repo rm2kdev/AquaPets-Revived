@@ -793,6 +793,16 @@ public final class PlayerData {
         }
     }
 
+    public boolean isBaitPurchased(String str) {
+        if (str == null) {
+            return false;
+        }
+        if (str.equalsIgnoreCase(DEFAULT_BAIT)) {
+            return true;
+        }
+        return this.baitOwned.containsKey(str);
+    }
+
     public boolean isBaitUnlocked(String str) {
         if (str.equalsIgnoreCase(DEFAULT_BAIT)) {
             return true;
@@ -942,11 +952,12 @@ public final class PlayerData {
 
     public void removeBaitFromInventory(String str, int i) {
         if (this.baitOwned.get(str) != null) {
-            Integer valueOf = Integer.valueOf(this.baitOwned.get(str).intValue() - 1);
+            int remaining = this.baitOwned.get(str).intValue() - i;
             this.baitOwned.remove(str);
-            if (valueOf.intValue() >= 1) {
-                this.baitOwned.put(str, valueOf);
-                return;
+            if (remaining >= 1) {
+                this.baitOwned.put(str, Integer.valueOf(remaining));
+            } else {
+                this.baitOwned.put(str, Integer.valueOf(0));
             }
             return;
         }

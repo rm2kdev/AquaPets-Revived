@@ -340,6 +340,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         g = true;
         if (str2.equalsIgnoreCase("bpapi_sales_success")) {
             k = true;
+            a((BPApplication) getApplication());
         }
         f();
     }
@@ -359,6 +360,9 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
     /* JADX INFO: Access modifiers changed from: private */
     public void a(BPApplication bPApplication) {
         if (g && k) {
+            if (this.o == null) {
+                return;
+            }
             Iterator<Map.Entry<String, RodDefinition>> it = ((BPApplication) getApplication()).p().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap = this.o.get(SalesDataModel.ROD_MAP);
             while (it.hasNext()) {
@@ -391,6 +395,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
                     value3.coinCost = saleItem3.purchaseCost;
                     value3.onSale = true;
                 }
+                value3.syncLegacyFieldAliases();
             }
             Iterator<Map.Entry<String, TankBackgroundDefinition>> it4 = ((BPApplication) getApplication()).getTankBackgroundCatalog().a().entrySet().iterator();
             HashMap<String, SaleItem> hashMap4 = this.o.get(SalesDataModel.TANK_MAP);

@@ -19,3 +19,4 @@ local.properties
 # Debug logs
 build_errors*.txt
 build_result*.txt
+/tools

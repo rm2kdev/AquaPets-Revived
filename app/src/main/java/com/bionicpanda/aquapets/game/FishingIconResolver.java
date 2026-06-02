@@ -35,19 +35,19 @@ public class FishingIconResolver {
             for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
                 if (eventType == 2) {
                     String name = xml.getName();
-                    if ("record".equals(name)) {
+                    if ("record".equalsIgnoreCase(name)) {
                         if (fishingCatchStateVar != null) {
                             a(fishingCatchStateVar, bPApplication, resources);
                             com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("Adding Gift: %s", fishingCatchStateVar), new Object[0]);
                             this.f264a.put(fishingCatchStateVar.f262a, fishingCatchStateVar);
                         }
                         fishingCatchStateVar = new FishingCatchState();
-                    } else if ("id".equals(name)) {
-                        fishingCatchStateVar.a(xml.nextText());
-                    } else if ("entry".equals(name)) {
-                        fishingCatchStateVar.b(xml.nextText());
-                    } else if (ServerProtocol.DIALOG_PARAM_TYPE.equals(name)) {
-                        String nextText = xml.nextText();
+                    } else if ("id".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.a(xml.nextText().trim());
+                    } else if ("entry".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.b(xml.nextText().trim());
+                    } else if (ServerProtocol.DIALOG_PARAM_TYPE.equalsIgnoreCase(name)) {
+                        String nextText = xml.nextText().trim();
                         if (FishingRodState.BAIT.toString().equalsIgnoreCase(nextText)) {
                             fishingCatchStateVar.a(FishingRodState.BAIT);
                         } else if (FishingRodState.FISH.toString().equalsIgnoreCase(nextText)) {
@@ -59,19 +59,19 @@ public class FishingIconResolver {
                         } else {
                             com.bionicpanda.aquapets.utilities.LogUtil.a(String.format("WARNING: Encountered invalid gift type: %s", nextText), new Object[0]);
                         }
-                    } else if ("level".equals(name)) {
-                        fishingCatchStateVar.a(Integer.parseInt(xml.nextText()));
-                    } else if (TapjoyConstants.TJC_EVENT_IAP_QUANTITY.equals(name)) {
-                        fishingCatchStateVar.c(Integer.parseInt(xml.nextText()));
-                    } else if ("refund_only".equals(name)) {
-                        fishingCatchStateVar.a(Boolean.parseBoolean(xml.nextText()));
-                    } else if ("is_visible".equals(name)) {
-                        fishingCatchStateVar.b(Boolean.parseBoolean(xml.nextText()));
-                    } else if ("currency_type".equals(name)) {
-                        fishingCatchStateVar.c(xml.nextText());
+                    } else if ("level".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.a(Integer.parseInt(xml.nextText().trim()));
+                    } else if (TapjoyConstants.TJC_EVENT_IAP_QUANTITY.equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.c(Integer.parseInt(xml.nextText().trim()));
+                    } else if ("refund_only".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.a(Boolean.parseBoolean(xml.nextText().trim()));
+                    } else if ("is_visible".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.b(Boolean.parseBoolean(xml.nextText().trim()));
+                    } else if ("currency_type".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.c(xml.nextText().trim());
                         b(fishingCatchStateVar, bPApplication, resources);
-                    } else if ("currency_amount".equals(name)) {
-                        fishingCatchStateVar.d(Integer.parseInt(xml.nextText()));
+                    } else if ("currency_amount".equalsIgnoreCase(name)) {
+                        fishingCatchStateVar.d(Integer.parseInt(xml.nextText().trim()));
                     }
                 }
             }

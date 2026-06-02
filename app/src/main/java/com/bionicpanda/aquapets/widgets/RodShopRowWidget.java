@@ -190,7 +190,7 @@ public class RodShopRowWidget extends RelativeLayout {
                 }
                 RelativeLayout.LayoutParams layoutParams13 = new RelativeLayout.LayoutParams(-2, -2);
                 layoutParams13.addRule(8, this.m.getId());
-                layoutParams13.addRule(1, PlatformUtil.IS_HONEYCOMB_OR_NEWER ? this.b.getId() : this.m.getId());
+                layoutParams13.addRule(1, (z && PlatformUtil.IS_HONEYCOMB_OR_NEWER) ? this.b.getId() : this.m.getId());
                 layoutParams13.setMargins(0, 0, 0, resources.getDimensionPixelOffset(R.dimen.store_text_margin_bottom));
                 this.h = new ImageView(context);
                 if (apVar.n.equalsIgnoreCase("pearls")) {

@@ -40,6 +40,10 @@ public class BaitShopRowWidget extends RelativeLayout {
         return this.d;
     }
 
+    public RelativeLayout c() {
+        return this.m;
+    }
+
     public ImageView b() {
         return this.c;
     }
@@ -95,6 +99,8 @@ public class BaitShopRowWidget extends RelativeLayout {
             layoutParams4.addRule(5);
             layoutParams4.addRule(15);
             this.m.setSoundEffectsEnabled(false);
+            this.m.setClickable(true);
+            this.m.setLongClickable(true);
             this.d = new ImageView(context);
             this.d.setImageResource(R.drawable.icon_blue_shop_square);
             this.d.setSoundEffectsEnabled(false);
@@ -181,7 +187,7 @@ public class BaitShopRowWidget extends RelativeLayout {
                 }
                 RelativeLayout.LayoutParams layoutParams14 = new RelativeLayout.LayoutParams(-2, -2);
                 layoutParams14.addRule(8, this.m.getId());
-                layoutParams14.addRule(1, PlatformUtil.IS_HONEYCOMB_OR_NEWER ? this.f379a.getId() : this.m.getId());
+                layoutParams14.addRule(1, (z && PlatformUtil.IS_HONEYCOMB_OR_NEWER) ? this.f379a.getId() : this.m.getId());
                 layoutParams14.setMargins(0, 0, 0, resources.getDimensionPixelOffset(R.dimen.store_text_margin_bottom));
                 this.g = new ImageView(context);
                 if (jVar.i.equalsIgnoreCase("pearls")) {

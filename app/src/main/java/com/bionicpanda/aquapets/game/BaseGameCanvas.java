@@ -12,6 +12,7 @@ import android.os.Debug;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -81,11 +82,12 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     public boolean a(org.anddev.andengine.d.c.b bVar, org.anddev.andengine.e.a.a aVar) {
         float b2 = aVar.b();
         float c2 = aVar.c();
-        if (aVar.e() == 0) {
+        int action = aVar.g().getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
             this.tankSceneController.onTouchFeed(b2, c2, aVar.g().getX());
-        } else if (aVar.e() == 2) {
+        } else if (action == MotionEvent.ACTION_MOVE) {
             this.tankSceneController.onTouchScroll(aVar.g().getX());
-        } else if (aVar.e() == 1) {
+        } else if (action == MotionEvent.ACTION_UP) {
             this.tankSceneController.onTouchFeedFish(b2, c2, c.getFoodLastFed());
         }
         return true;

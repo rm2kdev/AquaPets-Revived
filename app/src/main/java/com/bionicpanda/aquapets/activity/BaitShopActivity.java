@@ -5,6 +5,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
 import android.widget.ImageView;
@@ -150,12 +151,40 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
             dVar.setId(p + i);
             i++;
             this.i.addView(dVar, layoutParams);
-            dVar.a().setOnClickListener(this);
-            dVar.a().setOnLongClickListener(this);
+            dVar.c().setOnClickListener(this);
+            dVar.c().setOnLongClickListener(this);
             if (dVar.b() != null) {
                 dVar.b().setOnClickListener(this);
             }
         }
+    }
+
+    private com.bionicpanda.aquapets.widgets.BaitShopRowWidget k(View view) {
+        if (view == null) {
+            return null;
+        }
+        int id = view.getId();
+        if (id == 3000) {
+            ViewParent parent = view.getParent();
+            if (parent != null) {
+                ViewParent grandParent = parent.getParent();
+                if (grandParent instanceof com.bionicpanda.aquapets.widgets.BaitShopRowWidget) {
+                    return (com.bionicpanda.aquapets.widgets.BaitShopRowWidget) grandParent;
+                }
+            }
+            return null;
+        }
+        if (id >= 300000 && id < 400000) {
+            ViewParent parent = view.getParent();
+            if (parent instanceof com.bionicpanda.aquapets.widgets.BaitShopRowWidget) {
+                return (com.bionicpanda.aquapets.widgets.BaitShopRowWidget) parent;
+            }
+        }
+        return null;
+    }
+
+    private boolean l(View view) {
+        return view != null && (view.getId() == 3000 || (view.getId() >= 300000 && view.getId() < 400000));
     }
 
     @Override // android.view.View.OnClickListener
@@ -171,12 +200,18 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
             f(99);
             return;
         }
-        if (view.getId() == 3000) {
-            com.bionicpanda.aquapets.utilities.LogUtil.a(view.getId() + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + 300000, new Object[0]);
-            this.q = ((com.bionicpanda.aquapets.widgets.BaitShopRowWidget) view.getParent().getParent()).b;
-            if (playerData.getBaitQuantity(this.q.f289a) > 0 || this.q.f289a.equalsIgnoreCase(PlayerData.DEFAULT_BAIT)) {
-                this.r.setSelected(false);
-                this.r = (com.bionicpanda.aquapets.widgets.BaitShopRowWidget) view.getParent().getParent();
+        if (l(view)) {
+            playerData = BPApplication.b();
+            com.bionicpanda.aquapets.widgets.BaitShopRowWidget row = k(view);
+            if (row == null) {
+                return;
+            }
+            this.q = row.b;
+            if (playerData.isBaitPurchased(this.q.f289a)) {
+                if (this.r != null) {
+                    this.r.setSelected(false);
+                }
+                this.r = row;
                 playerData.currentBait = this.q.f289a;
                 this.r.setSelected(true);
                 this.ar.a(5);
@@ -273,16 +308,18 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
                                     BaitShopActivity.this.b(-BaitShopActivity.this.q.f);
                                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Bait Purchase", substring + "_" + trim, "Pearls", BaitShopActivity.this.q.f);
                                     z = true;
+                                } else {
+                                    z = false;
                                 }
-                                z = false;
                             } else {
                                 if (BaitShopActivity.this.q.f <= BaitShopActivity.playerData.coins) {
                                     BaitShopActivity.playerData.coins -= BaitShopActivity.this.q.f;
                                     BaitShopActivity.this.a(-BaitShopActivity.this.q.f);
                                     com.bionicpanda.aquapets.utilities.FlurryAnalytics.a("Bait Purchase", substring + "_" + trim, "Coins", BaitShopActivity.this.q.f);
                                     z = true;
+                                } else {
+                                    z = false;
                                 }
-                                z = false;
                             }
                             if (z) {
                                 BaitShopActivity.playerData.addBaitToInventory(BaitShopActivity.this.q.f289a, BaitShopActivity.this.q.h);
@@ -400,15 +437,13 @@ public class BaitShopActivity extends BPActivity implements DialogInterface.OnCa
 
     @Override // android.view.View.OnLongClickListener
     public boolean onLongClick(View view) {
-        if (view.getId() == 3000) {
-            try {
-                this.s = (com.bionicpanda.aquapets.widgets.BaitShopRowWidget) view.getParent().getParent();
-                this.q = this.s.b;
+        if (l(view)) {
+            com.bionicpanda.aquapets.widgets.BaitShopRowWidget row = k(view);
+            if (row != null) {
+                this.q = row.b;
                 f(2);
-                return true;
-            } catch (Exception e) {
-                return true;
             }
+            return true;
         }
         return true;
     }

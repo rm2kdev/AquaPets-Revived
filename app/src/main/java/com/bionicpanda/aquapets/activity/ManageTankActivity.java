@@ -396,7 +396,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.a(120);
+                a2.c(120);
                 break;
             case 5:
                 cVar.b(this.y.getString(R.string.managetank_confirmsale_title)).a(this.y.getString(this.J.rarity.equalsIgnoreCase("rare") ? R.string.managetank_confirmsale_rare : R.string.managetank_confirmsale_legendary)).a(this.y.getDrawable(this.y.getIdentifier(this.J.iconName, "drawable", getPackageName()))).a(this.y.getString(R.string.button_yes), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.4
@@ -415,7 +415,7 @@ public class ManageTankActivity extends ListActivity implements DialogInterface.
                     }
                 });
                 a2 = cVar.a();
-                a2.a(120);
+                a2.c(120);
                 break;
             case 99:
                 cVar.b(TutorialTipState.a()).a(TutorialTipState.b()).a(this.y.getDrawable(this.y.getIdentifier(TutorialTipState.c(), "drawable", getPackageName()))).a((Boolean) true).a(this.y.getString(R.string.button_next), new DialogInterface.OnClickListener() { // from class: com.bionicpanda.aquapets.activity.ManageTankActivity.2

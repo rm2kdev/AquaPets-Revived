@@ -61,7 +61,9 @@ public class AquaPetsDialog extends Dialog implements View.OnClickListener {
     }
 
     public void a(int i) {
-        this.c.setTextColor(i);
+        if (this.c != null) {
+            this.c.setTextColor(i);
+        }
     }
 
     public void b(String str) {

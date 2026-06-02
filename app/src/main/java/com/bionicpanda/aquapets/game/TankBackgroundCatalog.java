@@ -56,6 +56,7 @@ public class TankBackgroundCatalog {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
                         if (tankBackgroundDefinitionVar != null) {
+                            tankBackgroundDefinitionVar.i = tankBackgroundDefinitionVar.h;
                             this.f274a.put(tankBackgroundDefinitionVar.d, tankBackgroundDefinitionVar);
                         }
                         tankBackgroundDefinitionVar = new TankBackgroundDefinition();
@@ -71,6 +72,7 @@ public class TankBackgroundCatalog {
                         tankBackgroundDefinitionVar.j = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("cost")) {
                         tankBackgroundDefinitionVar.h = parseXmlInt(xml.nextText());
+                        tankBackgroundDefinitionVar.i = tankBackgroundDefinitionVar.h;
                     } else if (xml.getName().equalsIgnoreCase("levelRequired")) {
                         tankBackgroundDefinitionVar.g = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase(ServerProtocol.DIALOG_PARAM_TYPE)) {
@@ -91,6 +93,7 @@ public class TankBackgroundCatalog {
                 }
             }
             if (tankBackgroundDefinitionVar != null) {
+                tankBackgroundDefinitionVar.i = tankBackgroundDefinitionVar.h;
                 this.f274a.put(tankBackgroundDefinitionVar.d, tankBackgroundDefinitionVar);
             }
         } catch (Exception e) {

@@ -55,6 +55,7 @@ public class RodCatalog {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
                         if (rodDefinitionVar != null) {
+                            rodDefinitionVar.l = rodDefinitionVar.k;
                             this.f272a.put(rodDefinitionVar.f271a, rodDefinitionVar);
                         }
                         rodDefinitionVar = new RodDefinition();
@@ -78,6 +79,7 @@ public class RodCatalog {
                         rodDefinitionVar.n = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
                         rodDefinitionVar.k = parseXmlInt(xml.nextText());
+                        rodDefinitionVar.l = rodDefinitionVar.k;
                     } else if (xml.getName().equalsIgnoreCase("maxBonus")) {
                         rodDefinitionVar.m = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("meterSpeed")) {
@@ -134,6 +136,7 @@ public class RodCatalog {
                 }
             }
             if (rodDefinitionVar != null) {
+                rodDefinitionVar.l = rodDefinitionVar.k;
                 this.f272a.put(rodDefinitionVar.f271a, rodDefinitionVar);
             }
         } catch (Exception e) {

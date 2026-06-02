@@ -3,6 +3,7 @@ package net.rbgrn.opengl;
 import android.opengl.GLSurfaceView;
 import android.view.SurfaceHolder;
 import java.util.ArrayList;
+import javax.microedition.khronos.opengles.GL10;
 
 /* loaded from: classes.dex */
 class g extends Thread {
@@ -58,22 +59,101 @@ class g extends Thread {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0015, code lost:
-    
-        continue;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006b A[Catch: all -> 0x00d8, TryCatch #1 {, blocks: (B:9:0x0027, B:11:0x002b, B:12:0x002e, B:14:0x0032, B:16:0x0036, B:17:0x0042, B:91:0x0046, B:19:0x006b, B:89:0x006f, B:41:0x0076, B:21:0x0093, B:23:0x0097, B:25:0x009b, B:27:0x009f, B:29:0x00a3, B:31:0x00a7, B:33:0x00ab, B:36:0x00af, B:38:0x00bf, B:40:0x00c3, B:81:0x00d0, B:105:0x0052, B:107:0x0056, B:109:0x005e), top: B:8:0x0027, outer: #2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0046 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private void e() {
-        /*
-            Method dump skipped, instructions count: 301
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: net.rbgrn.opengl.g.e():void");
+    private void e() throws InterruptedException {
+        this.u = new f(this.e, this.f, this.g, this.h);
+        try {
+            GL10 gl10 = null;
+            boolean tellRendererSurfaceCreated = true;
+            boolean tellRendererSurfaceChanged = true;
+            while (!f()) {
+                int width = 0;
+                int height = 0;
+                boolean sizeChanged = false;
+                boolean needStart = false;
+                boolean eventsWaiting = false;
+                synchronized (this.c) {
+                    while (true) {
+                        if (this.r) {
+                            d();
+                        }
+                        if (!this.k) {
+                            if (!this.l) {
+                                d();
+                                this.l = true;
+                                this.c.notifyAll();
+                            }
+                        } else if (!this.m && this.c.b(this)) {
+                            this.m = true;
+                            this.u.a();
+                            this.i = true;
+                            needStart = true;
+                        }
+                        if (f()) {
+                            return;
+                        }
+                        if (this.q) {
+                            eventsWaiting = true;
+                            this.q = false;
+                            break;
+                        }
+                        if (!this.r && this.k && this.m && this.n > 0 && this.o > 0 && (this.i || this.p == 1)) {
+                            sizeChanged = this.j;
+                            width = this.n;
+                            height = this.o;
+                            this.j = false;
+                            this.i = false;
+                            if (this.k && this.l) {
+                                sizeChanged = true;
+                                this.l = false;
+                                this.c.notifyAll();
+                            }
+                            break;
+                        }
+                        this.c.wait();
+                    }
+                }
+                if (eventsWaiting) {
+                    Runnable event = g();
+                    while (event != null) {
+                        event.run();
+                        if (f()) {
+                            return;
+                        }
+                        event = g();
+                    }
+                    continue;
+                }
+                if (needStart) {
+                    tellRendererSurfaceCreated = true;
+                    sizeChanged = true;
+                }
+                if (sizeChanged) {
+                    gl10 = (GL10) this.u.a(this.f582a);
+                    tellRendererSurfaceChanged = true;
+                }
+                if (tellRendererSurfaceCreated) {
+                    this.s.a(gl10, this.u.f581a);
+                    tellRendererSurfaceCreated = false;
+                }
+                if (tellRendererSurfaceChanged) {
+                    this.s.a(gl10, width, height);
+                    tellRendererSurfaceChanged = false;
+                }
+                if (width > 0 && height > 0) {
+                    this.s.a(gl10);
+                    this.u.b();
+                    try {
+                        Thread.sleep(10L);
+                    } catch (InterruptedException e) {
+                    }
+                }
+            }
+        } finally {
+            synchronized (this.c) {
+                d();
+                this.u.d();
+            }
+        }
     }
 
     private boolean f() {
@@ -120,15 +200,15 @@ class g extends Thread {
 
     public void b() {
         synchronized (this.c) {
-            this.j = true;
+            this.r = true;
             this.c.notifyAll();
         }
     }
 
     public void c() {
         synchronized (this.c) {
-            this.j = false;
-            this.q = true;
+            this.r = false;
+            this.i = true;
             this.c.notifyAll();
         }
     }
@@ -137,7 +217,7 @@ class g extends Thread {
         synchronized (this.c) {
             this.n = i;
             this.o = i2;
-            this.i = true;
+            this.j = true;
             this.c.notifyAll();
         }
     }

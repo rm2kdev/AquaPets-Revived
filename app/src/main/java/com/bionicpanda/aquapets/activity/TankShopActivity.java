@@ -485,9 +485,12 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                                     this.f206a = -TankShopActivity.this.B.h;
                                     TankShopActivity.this.a(-TankShopActivity.this.B.h);
                                     z = true;
+                                } else {
+                                    z = false;
                                 }
+                            } else {
+                                z = false;
                             }
-                            z = false;
                         } else {
                             TankShopActivity.this.H = true;
                             if (TankShopActivity.playerData.pearls >= TankShopActivity.this.B.h) {
@@ -495,8 +498,9 @@ public class TankShopActivity extends BPActivity implements DialogInterface.OnCa
                                 this.b = -TankShopActivity.this.B.h;
                                 TankShopActivity.this.b(-TankShopActivity.this.B.h);
                                 z = true;
+                            } else {
+                                z = false;
                             }
-                            z = false;
                         }
                         com.bionicpanda.aquapets.utilities.LogUtil.a("UPGRADING TANK CAPACITY?!", new Object[0]);
                         if (PlatformUtil.IS_HONEYCOMB_OR_NEWER && !TankShopActivity.playerData.isTankUpgradeUnlocked(TankShopActivity.this.B.d)) {

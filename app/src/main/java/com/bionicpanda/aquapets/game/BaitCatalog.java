@@ -51,6 +51,7 @@ public class BaitCatalog {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("record")) {
                         if (baitDefinitionVar != null) {
+                            baitDefinitionVar.g = baitDefinitionVar.f;
                             this.f290a.put(baitDefinitionVar.f289a, baitDefinitionVar);
                         }
                         baitDefinitionVar = new BaitDefinition();
@@ -66,6 +67,7 @@ public class BaitCatalog {
                         baitDefinitionVar.i = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase("purchaseCost")) {
                         baitDefinitionVar.f = parseXmlInt(xml.nextText());
+                        baitDefinitionVar.g = baitDefinitionVar.f;
                     } else if (xml.getName().equalsIgnoreCase("rateCommon")) {
                         baitDefinitionVar.j = parseXmlInt(xml.nextText());
                     } else if (xml.getName().equalsIgnoreCase("rateUncommon")) {
@@ -88,6 +90,7 @@ public class BaitCatalog {
                 }
             }
             if (baitDefinitionVar != null) {
+                baitDefinitionVar.g = baitDefinitionVar.f;
                 this.f290a.put(baitDefinitionVar.f289a, baitDefinitionVar);
             }
         } catch (Exception e) {
