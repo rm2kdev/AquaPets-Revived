@@ -17,6 +17,7 @@ import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Date;
 
 /* loaded from: classes.dex */
@@ -355,6 +356,10 @@ public class BPApplication extends Application {
         rod.k = 0;
         rod.m = 0;
         rod.n = "coins";
+        RodLootEntry defaultLoot = new RodLootEntry();
+        defaultLoot.f267a = "loot_rod_01";
+        defaultLoot.b = 1;
+        rod.d.add(defaultLoot);
         return rod;
     }
 
@@ -375,13 +380,48 @@ public class BPApplication extends Application {
     }
 
     public void reloadLootTableForCurrentRod(Resources resources) {
-        if (currentRod == null || currentRod.d == null || currentRod.d.isEmpty()) {
+        reloadLootTableForCurrentRod(resources, "morning");
+    }
+
+    public void reloadLootTableForCurrentRod(Resources resources, String timeOfDay) {
+        if (currentRod == null) {
             return;
         }
-        RodLootEntry rodLootEntry = currentRod.d.get(0);
+        ArrayList<RodLootEntry> lootEntries = selectLootEntriesForTimeOfDay(currentRod, timeOfDay);
+        if (lootEntries == null || lootEntries.isEmpty()) {
+            return;
+        }
+        RodLootEntry rodLootEntry = lootEntries.get(0);
         if (rodLootEntry == null || rodLootEntry.f267a == null) {
             return;
         }
         getRodLootTableRegistry().loadLootTableForRod(resources, rodLootEntry.f267a.trim());
+    }
+
+    private static ArrayList<RodLootEntry> selectLootEntriesForTimeOfDay(RodDefinition rod, String timeOfDay) {
+        if (timeOfDay != null) {
+            if (timeOfDay.equalsIgnoreCase("day") && rod.e != null && !rod.e.isEmpty()) {
+                return rod.e;
+            }
+            if (timeOfDay.equalsIgnoreCase("evening") && rod.f != null && !rod.f.isEmpty()) {
+                return rod.f;
+            }
+            if (timeOfDay.equalsIgnoreCase("night") && rod.g != null && !rod.g.isEmpty()) {
+                return rod.g;
+            }
+        }
+        if (rod.d != null && !rod.d.isEmpty()) {
+            return rod.d;
+        }
+        if (rod.e != null && !rod.e.isEmpty()) {
+            return rod.e;
+        }
+        if (rod.f != null && !rod.f.isEmpty()) {
+            return rod.f;
+        }
+        if (rod.g != null && !rod.g.isEmpty()) {
+            return rod.g;
+        }
+        return null;
     }
 }

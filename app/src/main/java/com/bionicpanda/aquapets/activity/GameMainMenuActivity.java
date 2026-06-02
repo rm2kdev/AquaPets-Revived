@@ -1222,8 +1222,8 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         BPApplication app = (BPApplication) getApplication();
         app.resolveCurrentRod(playerData);
         app.resolveCurrentBait(playerData);
-        app.reloadLootTableForCurrentRod(getResources());
-        aH = "morning";
+        h();
+        app.reloadLootTableForCurrentRod(getResources(), aH);
         com.bionicpanda.aquapets.utilities.LogUtil.a("ON RESUME", new Object[0]);
         BPApplication.f338a = this.aK.m().getFish("anthias01").clone();
         BPApplication.pendingPlayerAchievement = this.aK.getAchievementCatalog().getAchievement("achievement01");
@@ -1436,23 +1436,50 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
                     str2 = "common";
                     z = z2;
                 } else if (str2.equalsIgnoreCase("common")) {
-                    return null;
+                    break;
                 }
             }
             z = z2;
         }
-        while (vVar == null) {
-            if (((ArrayList) arrayList.get(0)).size() > 0) {
-                vVar = ((com.bionicpanda.aquapets.game.FishDefinition) ((ArrayList) arrayList.get(0)).get(as.nextInt(((ArrayList) arrayList.get(0)).size()))).clone();
+        if (arrayList != null && !arrayList.isEmpty()) {
+            ArrayList<?> candidates = (ArrayList<?>) arrayList.get(0);
+            if (candidates != null && !candidates.isEmpty()) {
+                vVar = ((com.bionicpanda.aquapets.game.FishDefinition) candidates.get(as.nextInt(candidates.size()))).clone();
             }
         }
+        if (vVar == null) {
+            vVar = selectFallbackFish();
+        }
         return vVar;
+    }
+
+    private com.bionicpanda.aquapets.game.FishDefinition selectFallbackFish() {
+        BPApplication app = (BPApplication) getApplication();
+        com.bionicpanda.aquapets.game.FishDefinition fallback = app.m().getFish("anthias01");
+        if (fallback != null) {
+            return fallback.clone();
+        }
+        ArrayList<String> lootIds = app.getRodLootTableRegistry().getCurrentLootTable();
+        if (lootIds != null) {
+            Iterator<String> it = lootIds.iterator();
+            while (it.hasNext()) {
+                com.bionicpanda.aquapets.game.FishDefinition fish = app.m().getFish(it.next());
+                if (fish != null) {
+                    return fish.clone();
+                }
+            }
+        }
+        com.bionicpanda.aquapets.utilities.LogUtil.a("Fish selection failed; no fallback fish found", new Object[0]);
+        return null;
     }
 
     private ArrayList<com.bionicpanda.aquapets.game.FishDefinition> b(String str) {
         ArrayList<String> a2 = ((BPApplication) getApplication()).getRodLootTableRegistry().getCurrentLootTable();
         com.bionicpanda.aquapets.utilities.LogUtil.a("fishList = " + a2, new Object[0]);
         ArrayList<com.bionicpanda.aquapets.game.FishDefinition> arrayList = new ArrayList<>();
+        if (a2 == null) {
+            return arrayList;
+        }
         Iterator<String> it = a2.iterator();
         while (it.hasNext()) {
             com.bionicpanda.aquapets.game.FishDefinition a3 = ((BPApplication) getApplication()).m().getFish(it.next());
@@ -1758,6 +1785,9 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         switch (av) {
             case 0:
                 BPApplication.f338a = c();
+                if (BPApplication.f338a == null) {
+                    BPApplication.f338a = selectFallbackFish();
+                }
                 a(1);
                 break;
             case 2:

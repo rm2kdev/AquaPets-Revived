@@ -140,6 +140,13 @@ public class FishCatalog {
     }
 
     public FishDefinition getFish(String str) {
+        if (str == null) {
+            return null;
+        }
+        FishDefinition fish = this.fishById.get(str.trim());
+        if (fish != null) {
+            return fish;
+        }
         return this.fishById.get(str);
     }
 }

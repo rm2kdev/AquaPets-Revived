@@ -50,7 +50,18 @@ public class RodLootTableRegistry {
     }
 
     public void loadLootTableForRod(Resources resources, String str) {
-        this.b = parseLootTable(resources, this.lootTableXmlByRodId.get(str).intValue());
+        if (str == null || this.lootTableXmlByRodId == null) {
+            this.b = new ArrayList<>();
+            return;
+        }
+        String key = str.trim();
+        Integer xmlId = this.lootTableXmlByRodId.get(key);
+        if (xmlId == null) {
+            com.bionicpanda.aquapets.utilities.LogUtil.a("Unknown loot table id: " + key, new Object[0]);
+            this.b = new ArrayList<>();
+            return;
+        }
+        this.b = parseLootTable(resources, xmlId.intValue());
     }
 
     public ArrayList<String> parseLootTable(Resources resources, int i) {
@@ -61,6 +72,12 @@ public class RodLootTableRegistry {
                 if (eventType == 2) {
                     if (xml.getName().equalsIgnoreCase("id")) {
                         String nextText = xml.nextText();
+                        if (nextText != null) {
+                            nextText = nextText.trim();
+                        }
+                        if (nextText == null || nextText.isEmpty()) {
+                            continue;
+                        }
                         if (nextText.length() <= 1) {
                             com.bionicpanda.aquapets.utilities.LogUtil.a("=========SINGLE CHARACTER FISH ID IN LOOT TABLE: " + nextText + "  " + i, new Object[0]);
                         }
