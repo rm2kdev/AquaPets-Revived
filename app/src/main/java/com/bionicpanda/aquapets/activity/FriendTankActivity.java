@@ -8,8 +8,9 @@ import android.os.Bundle;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.BaseGameCanvas;
 import com.bionicpanda.aquapets.game.PlayerData;
+import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
 import com.bionicpanda.aquapets.game.TankData;
-import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
+import com.bionicpanda.aquapets.game.TankSceneController;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.flurry.org.apache.avro.file.DataFileConstants;
 import com.google.gson.GsonBuilder;
@@ -64,11 +65,9 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         this.n = false;
         super.a();
         this.n = this.tankSceneController.loadFishIntoTank(this.m.getFishInTank());
-        com.bionicpanda.aquapets.game.TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(this.m.getBackground());
-        if (a2 == null) {
-            TankBackgroundCatalog s = this.application.getTankBackgroundCatalog();
-            PlayerData playerData = c;
-            a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
+        TankBackgroundDefinition a2 = TankSceneController.resolveTankBackground(
+                this.application.getTankBackgroundCatalog(), this.m.getBackground());
+        if (a2 != null && this.m.getBackground() != null && !this.m.getBackground().trim().equals(a2.d)) {
             this.n = true;
         }
         this.tankSceneController.loadTankBackground(a2);

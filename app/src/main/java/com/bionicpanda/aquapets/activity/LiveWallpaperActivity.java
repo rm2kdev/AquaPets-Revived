@@ -10,6 +10,7 @@ import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
+import com.bionicpanda.aquapets.game.TankSceneController;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.tapjoy.TapjoyConstants;
 import java.util.Date;
@@ -61,7 +62,8 @@ public class LiveWallpaperActivity extends BaseLiveWallpaperService implements S
     @Override // org.anddev.andengine.ui.a
     public void a() {
         this.tankController.loadFishTexturesFromEngine(this.f615a.h());
-        this.tankController.loadTankBackground(this.f.a(c.getDefaultTankBackground()));
+        this.tankController.loadTankBackground(
+                TankSceneController.resolveTankBackground(this.f, c.getDefaultTankBackground()));
         this.tankController.loadFishIntoTank(c.getDefaultTank());
         this.tankController.a(this.f615a.h(), this.f615a.i());
     }

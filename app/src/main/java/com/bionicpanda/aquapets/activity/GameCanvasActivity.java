@@ -10,7 +10,7 @@ import com.bionicpanda.aquapets.game.BaseGameCanvas;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.EntityLayer;
 import com.bionicpanda.aquapets.game.TankBackgroundDefinition;
-import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
+import com.bionicpanda.aquapets.game.TankSceneController;
 import com.bionicpanda.aquapets.utilities.BPApplication;
 import com.bionicpanda.aquapets.utilities.StringUtil;
 import com.flurry.org.codehaus.jackson.util.MinimalPrettyPrinter;
@@ -55,16 +55,12 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         super.a();
         this.tankSceneController.loadOwnTankHudIcons();
         String tankBackgroundId = c.getCurrentTankBackground();
-        if (tankBackgroundId != null) {
-            tankBackgroundId = tankBackgroundId.trim();
-        }
-        TankBackgroundDefinition a2 = this.application.getTankBackgroundCatalog().a(tankBackgroundId);
-        if (a2 == null) {
-            TankBackgroundCatalog s = this.application.getTankBackgroundCatalog();
-            a2 = s.a(PlayerData.DEFAULT_TANK_BACKGROUND);
-            if (a2 != null && tankBackgroundId != null && !tankBackgroundId.equals(PlayerData.DEFAULT_TANK_BACKGROUND)) {
-                c.setCurrentTankBackground(PlayerData.DEFAULT_TANK_BACKGROUND);
-            }
+        TankBackgroundDefinition a2 = TankSceneController.resolveTankBackground(
+                this.application.getTankBackgroundCatalog(), tankBackgroundId);
+        if (a2 != null && tankBackgroundId != null
+                && !tankBackgroundId.trim().equals(a2.d)
+                && !tankBackgroundId.trim().equals(PlayerData.DEFAULT_TANK_BACKGROUND)) {
+            c.setCurrentTankBackground(a2.d);
         }
         if (c.getCurrentFood() != null) {
             foodItem = this.application.u().getFood(c.getCurrentFood());

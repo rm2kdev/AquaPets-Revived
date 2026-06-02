@@ -8,6 +8,7 @@ import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.hardware.SensorEvent;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.bionicpanda.aquapets.R;
@@ -22,6 +23,11 @@ import java.util.Random;
 
 /* loaded from: classes.dex */
 public class TankSceneController {
+    private static final String TAG = "TankSceneController";
+    private static final String DEFAULT_BG_COLOR = "2a6ab4";
+    private static final String DEFAULT_BG_FAR = "tank01_top.png";
+    private static final String DEFAULT_BG_MID = "tank01_mid.png";
+    private static final String DEFAULT_BG_NEAR = "tank01_front.png";
     private static final Random b = new Random();
     private static boolean bg;
     private int A;
@@ -270,19 +276,69 @@ public class TankSceneController {
         k();
     }
 
+    public static TankBackgroundDefinition resolveTankBackground(TankBackgroundCatalog catalog, String backgroundId) {
+        if (catalog == null) {
+            Log.w(TAG, "resolveTankBackground: catalog is null");
+            return null;
+        }
+        String id = backgroundId != null ? backgroundId.trim() : null;
+        TankBackgroundDefinition def = id != null ? catalog.a(id) : null;
+        if (!isRenderableBackground(def)) {
+            if (id != null && !id.equals(PlayerData.DEFAULT_TANK_BACKGROUND)) {
+                Log.w(TAG, "resolveTankBackground: unusable id '" + id + "', falling back to default");
+            }
+            def = catalog.a(PlayerData.DEFAULT_TANK_BACKGROUND);
+        }
+        if (!isRenderableBackground(def)) {
+            Log.w(TAG, "resolveTankBackground: default background missing or unusable in catalog");
+        }
+        return def;
+    }
+
     public void loadTankBackground(TankBackgroundDefinition tankBackgroundDefinitionVar) {
-        if (tankBackgroundDefinitionVar == null) {
-            com.bionicpanda.aquapets.utilities.LogUtil.a("loadTankBackground: null definition, skipping", new Object[0]);
+        if (!isRenderableBackground(tankBackgroundDefinitionVar)) {
+            Log.w(TAG, "loadTankBackground: invalid definition, using default tank01 assets");
+            loadDefaultTankBackgroundAssets();
+            return;
+        }
+        applyBackgroundColor(tankBackgroundDefinitionVar.o);
+        loadBackgroundLayers(
+                trimAssetPath(tankBackgroundDefinitionVar.l),
+                trimAssetPath(tankBackgroundDefinitionVar.m),
+                trimAssetPath(tankBackgroundDefinitionVar.n));
+        if (!areBackgroundRegionsValid()) {
+            Log.w(TAG, "loadTankBackground: texture load failed for id=" + tankBackgroundDefinitionVar.d + ", using default tank01 assets");
+            loadDefaultTankBackgroundAssets();
+        }
+    }
+
+    private void loadDefaultTankBackgroundAssets() {
+        applyBackgroundColor(DEFAULT_BG_COLOR);
+        loadBackgroundLayers(DEFAULT_BG_FAR, DEFAULT_BG_MID, DEFAULT_BG_NEAR);
+        if (!areBackgroundRegionsValid()) {
+            Log.e(TAG, "loadDefaultTankBackgroundAssets: failed to load gfx/backgrounds/tank01_*.png");
+        }
+    }
+
+    private void loadBackgroundLayers(String farPath, String midPath, String nearPath) {
+        Context context = this.contextRef.get();
+        if (context == null) {
+            Log.e(TAG, "loadBackgroundLayers: context is null");
             return;
         }
         this.backgroundTexture = new TextureAtlas(this.B, this.C, org.anddev.andengine.f.c.f.i);
         TextureLoader.load("gfx/backgrounds/");
-        this.backgroundNear = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.n));
-        this.backgroundMid = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.m));
-        this.backgroundFar = TextureLoader.load(this.backgroundTexture, this.contextRef.get(), trimAssetPath(tankBackgroundDefinitionVar.l));
-        this.m = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(0, 2), 16) / 255.0f;
-        this.n = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(2, 4), 16) / 255.0f;
-        this.o = Integer.parseInt(tankBackgroundDefinitionVar.o.substring(4, 6), 16) / 255.0f;
+        this.backgroundFar = loadBackgroundRegion(context, farPath);
+        this.backgroundMid = loadBackgroundRegion(context, midPath);
+        this.backgroundNear = loadBackgroundRegion(context, nearPath);
+    }
+
+    private org.anddev.andengine.f.c.d_.b loadBackgroundRegion(Context context, String assetName) {
+        org.anddev.andengine.f.c.d_.b region = TextureLoader.load(this.backgroundTexture, context, assetName);
+        if (!isBackgroundRegionValid(region)) {
+            Log.w(TAG, "Missing tank background texture: gfx/backgrounds/" + assetName);
+        }
+        return region;
     }
 
     private void loadBaseHudTextures() {
@@ -295,7 +351,68 @@ public class TankSceneController {
     }
 
     private static String trimAssetPath(String path) {
-        return path == null ? "" : path.trim();
+        if (path == null) {
+            return "";
+        }
+        String trimmed = path.trim();
+        if (trimmed.startsWith("gfx/backgrounds/")) {
+            trimmed = trimmed.substring("gfx/backgrounds/".length());
+        }
+        int slash = trimmed.lastIndexOf('/');
+        if (slash >= 0) {
+            trimmed = trimmed.substring(slash + 1);
+        }
+        return trimmed;
+    }
+
+    private static boolean isRenderableBackground(TankBackgroundDefinition def) {
+        if (def == null) {
+            return false;
+        }
+        if (def.p != null && !def.p.equalsIgnoreCase(TankBackgroundDefinition.b)) {
+            return false;
+        }
+        return hasAssetPath(def.l) && hasAssetPath(def.m) && hasAssetPath(def.n) && hasBgColor(def.o);
+    }
+
+    private static boolean hasAssetPath(String path) {
+        return path != null && path.trim().length() > 0;
+    }
+
+    private static boolean hasBgColor(String color) {
+        return color != null && color.trim().length() >= 6;
+    }
+
+    private void applyBackgroundColor(String bgColor) {
+        String normalized = bgColor != null ? bgColor.trim() : "";
+        if (normalized.startsWith("#")) {
+            normalized = normalized.substring(1);
+        }
+        if (normalized.length() < 6) {
+            normalized = DEFAULT_BG_COLOR;
+        }
+        try {
+            applyBackgroundColorComponents(normalized);
+        } catch (NumberFormatException e) {
+            Log.w(TAG, "Invalid bgColor '" + bgColor + "', using default", e);
+            applyBackgroundColorComponents(DEFAULT_BG_COLOR);
+        }
+    }
+
+    private void applyBackgroundColorComponents(String hexColor) {
+        this.m = Integer.parseInt(hexColor.substring(0, 2), 16) / 255.0f;
+        this.n = Integer.parseInt(hexColor.substring(2, 4), 16) / 255.0f;
+        this.o = Integer.parseInt(hexColor.substring(4, 6), 16) / 255.0f;
+    }
+
+    private boolean areBackgroundRegionsValid() {
+        return isBackgroundRegionValid(this.backgroundFar)
+                && isBackgroundRegionValid(this.backgroundMid)
+                && isBackgroundRegionValid(this.backgroundNear);
+    }
+
+    private static boolean isBackgroundRegionValid(org.anddev.andengine.f.c.d_.b region) {
+        return region != null && region.b() > 0 && region.c() > 0;
     }
 
     private org.anddev.andengine.f.c.d_.b loadHudIcon(String assetName) {
@@ -362,7 +479,7 @@ public class TankSceneController {
     public boolean loadFishIntoTank(Map<String, Integer> map) {
         FishDefinition a2;
         boolean z;
-        this.i = new HashMap<>(map);
+        this.i = new HashMap<>(map != null ? map : new HashMap<String, Integer>());
         this.bb = -1;
         if (this.i.size() <= 0) {
             return false;
@@ -406,25 +523,32 @@ public class TankSceneController {
     }
 
     public void a(org.anddev.andengine.f.c.e textureManager, org.anddev.andengine.f.b.c fontManager) {
-        try {
-            if (this.backgroundTexture != null) {
-                this.backgroundTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
-                textureManager.a(this.backgroundTexture);
-            }
-            if (this.hudTexture != null) {
-                this.hudTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
-                textureManager.a(this.hudTexture);
-            }
-            if (this.fontTexture != null) {
+        uploadTextureAtlas(textureManager, this.backgroundTexture, "background");
+        uploadTextureAtlas(textureManager, this.hudTexture, "hud");
+        if (this.fontTexture != null) {
+            try {
                 this.fontTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 textureManager.a(this.fontTexture);
                 fontManager.a(this.gameFont);
+            } catch (Exception e) {
+                Log.e(TAG, "FAILED TO LOAD font texture: " + e, e);
+                com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
             }
-            if (this.i.size() > 0 && this.fishSheetTexture != null) {
-                this.fishSheetTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
-                textureManager.a(this.fishSheetTexture);
-            }
+        }
+        if (this.i != null && this.i.size() > 0 && this.fishSheetTexture != null) {
+            uploadTextureAtlas(textureManager, this.fishSheetTexture, "fish");
+        }
+    }
+
+    private void uploadTextureAtlas(org.anddev.andengine.f.c.e textureManager, TextureAtlas textureAtlas, String label) {
+        if (textureAtlas == null) {
+            return;
+        }
+        try {
+            textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
+            textureManager.a(textureAtlas);
         } catch (Exception e) {
+            Log.e(TAG, "FAILED TO LOAD " + label + " texture: " + e, e);
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
         }
     }
@@ -1006,6 +1130,19 @@ public class TankSceneController {
     }
 
     private void setupParallaxLayers() {
+        if (!areBackgroundRegionsValid()) {
+            Log.w(TAG, "setupParallaxLayers: background regions invalid, reloading defaults");
+            loadDefaultTankBackgroundAssets();
+        }
+        if (this.m <= 0.0f && this.n <= 0.0f && this.o <= 0.0f) {
+            applyBackgroundColor(DEFAULT_BG_COLOR);
+        }
+        if (!areBackgroundRegionsValid()) {
+            Log.e(TAG, "setupParallaxLayers: unable to build parallax layers without background textures");
+            this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
+            this.parallaxScroller.b(3.0f);
+            return;
+        }
         this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
         float c = this.screenHeight - (this.backgroundMid.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
         float c2 = this.screenHeight - (this.backgroundNear.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
