@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Debug;
+import android.util.Log;
 import com.bionicpanda.aquapets.R;
 import com.bionicpanda.aquapets.game.BaseGameCanvas;
 import com.bionicpanda.aquapets.game.PlayerData;
@@ -25,6 +26,7 @@ import org.json.JSONObject;
 
 /* loaded from: classes.dex */
 public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpanda.aquapets.utilities.ApiResponseCallback, com.bionicpanda.aquapets.utilities.ScreenshotCaptureCallback, com.bionicpanda.aquapets.utilities.GameCanvasListener, com.bionicpanda.aquapets.utilities.OwnTankSceneListener {
+    private static final String TAG = "GameCanvasActivity";
 
     private static boolean isFeedCheckDue(Date today, Date previous) {
         if (today.getDate() > previous.getDate()) {
@@ -52,6 +54,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
     public void a() {
         com.bionicpanda.aquapets.game.FishFoodItem foodItem;
+        Log.i(TAG, "onLoadResources: building tank scene assets");
         super.a();
         this.tankSceneController.loadOwnTankHudIcons();
         String tankBackgroundId = c.getCurrentTankBackground();
@@ -74,7 +77,9 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         if (c.getNumTanks() > 1) {
             this.tankSceneController.loadFriendTankHudIcons();
         }
-        this.tankSceneController.a(this.i.h(), this.i.i());
+        Log.i(TAG, "onLoadResources: tank background valid="
+                + this.tankSceneController.hasValidBackgroundRegions()
+                + " fishSlots=" + (c.getTank() != null ? c.getTank().size() : 0));
     }
 
     @Override // com.bionicpanda.aquapets.game.BaseGameCanvas, org.anddev.andengine.ui.a
@@ -83,6 +88,7 @@ public class GameCanvasActivity extends BaseGameCanvas implements com.bionicpand
         if (a(this, "android.service.wallpaper.LIVE_WALLPAPER_CHOOSER")) {
             i = 1;
         }
+        Log.i(TAG, "createScene hudMode=" + i);
         return this.tankSceneController.createScene(i);
     }
 

@@ -242,6 +242,8 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.c.a createEngine(DisplayMetrics displayMetrics) {
+        Log.i(TAG, "createEngine");
+        applyBackgroundColorComponents(DEFAULT_BG_COLOR);
         org.anddev.andengine.c.c_.a engineOptions;
         int i = displayMetrics.widthPixels;
         int i2 = displayMetrics.heightPixels;
@@ -264,6 +266,8 @@ public class TankSceneController {
             this.wasLandscapeAtStart = false;
         }
         engineOptions.b().b();
+        Log.i(TAG, "createEngine size=" + i + "x" + i2 + " portrait=" + this.isPortraitLayout
+                + " clearColor=" + DEFAULT_BG_COLOR);
         return new org.anddev.andengine.c.a(engineOptions);
     }
 
@@ -296,6 +300,8 @@ public class TankSceneController {
     }
 
     public void loadTankBackground(TankBackgroundDefinition tankBackgroundDefinitionVar) {
+        Log.i(TAG, "loadTankBackground id="
+                + (tankBackgroundDefinitionVar != null ? tankBackgroundDefinitionVar.d : "null"));
         if (!isRenderableBackground(tankBackgroundDefinitionVar)) {
             Log.w(TAG, "loadTankBackground: invalid definition, using default tank01 assets");
             loadDefaultTankBackgroundAssets();
@@ -310,6 +316,7 @@ public class TankSceneController {
             Log.w(TAG, "loadTankBackground: texture load failed for id=" + tankBackgroundDefinitionVar.d + ", using default tank01 assets");
             loadDefaultTankBackgroundAssets();
         }
+        logBackgroundRegionState("loadTankBackground done");
     }
 
     private void loadDefaultTankBackgroundAssets() {
@@ -317,7 +324,10 @@ public class TankSceneController {
         loadBackgroundLayers(DEFAULT_BG_FAR, DEFAULT_BG_MID, DEFAULT_BG_NEAR);
         if (!areBackgroundRegionsValid()) {
             Log.e(TAG, "loadDefaultTankBackgroundAssets: failed to load gfx/backgrounds/tank01_*.png");
+        } else {
+            Log.i(TAG, "loadDefaultTankBackgroundAssets: tank01 layers loaded");
         }
+        logBackgroundRegionState("loadDefaultTankBackgroundAssets");
     }
 
     private void loadBackgroundLayers(String farPath, String midPath, String nearPath) {
@@ -337,8 +347,29 @@ public class TankSceneController {
         org.anddev.andengine.f.c.d_.b region = TextureLoader.load(this.backgroundTexture, context, assetName);
         if (!isBackgroundRegionValid(region)) {
             Log.w(TAG, "Missing tank background texture: gfx/backgrounds/" + assetName);
+        } else {
+            Log.i(TAG, "Loaded background asset gfx/backgrounds/" + assetName
+                    + " " + region.b() + "x" + region.c());
         }
         return region;
+    }
+
+    public boolean hasValidBackgroundRegions() {
+        return areBackgroundRegionsValid();
+    }
+
+    private void logBackgroundRegionState(String phase) {
+        Log.i(TAG, phase + " far=" + regionSize(this.backgroundFar)
+                + " mid=" + regionSize(this.backgroundMid)
+                + " near=" + regionSize(this.backgroundNear)
+                + " color=" + this.m + "," + this.n + "," + this.o);
+    }
+
+    private static String regionSize(org.anddev.andengine.f.c.d_.b region) {
+        if (region == null) {
+            return "null";
+        }
+        return region.b() + "x" + region.c();
     }
 
     private void loadBaseHudTextures() {
@@ -523,6 +554,11 @@ public class TankSceneController {
     }
 
     public void a(org.anddev.andengine.f.c.e textureManager, org.anddev.andengine.f.b.c fontManager) {
+        uploadTexturesToGpu(textureManager, fontManager);
+    }
+
+    public void uploadTexturesToGpu(org.anddev.andengine.f.c.e textureManager, org.anddev.andengine.f.b.c fontManager) {
+        Log.i(TAG, "uploadTexturesToGpu start validBg=" + areBackgroundRegionsValid());
         uploadTextureAtlas(textureManager, this.backgroundTexture, "background");
         uploadTextureAtlas(textureManager, this.hudTexture, "hud");
         if (this.fontTexture != null) {
@@ -530,6 +566,7 @@ public class TankSceneController {
                 this.fontTexture.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
                 textureManager.a(this.fontTexture);
                 fontManager.a(this.gameFont);
+                Log.i(TAG, "uploadTexturesToGpu: font OK");
             } catch (Exception e) {
                 Log.e(TAG, "FAILED TO LOAD font texture: " + e, e);
                 com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
@@ -538,15 +575,18 @@ public class TankSceneController {
         if (this.i != null && this.i.size() > 0 && this.fishSheetTexture != null) {
             uploadTextureAtlas(textureManager, this.fishSheetTexture, "fish");
         }
+        Log.i(TAG, "uploadTexturesToGpu done");
     }
 
     private void uploadTextureAtlas(org.anddev.andengine.f.c.e textureManager, TextureAtlas textureAtlas, String label) {
         if (textureAtlas == null) {
+            Log.w(TAG, "uploadTexturesToGpu: skip null " + label + " atlas");
             return;
         }
         try {
             textureAtlas.a(new org.anddev.andengine.f.c.a_.b_.a_.a(1));
             textureManager.a(textureAtlas);
+            Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
         } catch (Exception e) {
             Log.e(TAG, "FAILED TO LOAD " + label + " texture: " + e, e);
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
@@ -953,6 +993,7 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
+        Log.i(TAG, "createScene hudMode=" + i + " validBg=" + areBackgroundRegionsValid());
         initializeSceneRuntime();
         final org.anddev.andengine.d.c.b scene = new org.anddev.andengine.d.c.b();
         scene.e(this.touchScaleX);
@@ -1059,8 +1100,9 @@ public class TankSceneController {
                 }
             }
         });
-        setupParallaxLayers();
-        spawnFishFromSlots();
+        int parallaxLayerCount = setupParallaxLayers();
+        int fishSpawnCount = spawnFishFromSlots();
+        Log.i(TAG, "createScene parallaxLayers=" + parallaxLayerCount + " fishSpawned=" + fishSpawnCount);
         scene.a(this.finishListenerRef.get());
         scene.a((org.anddev.andengine.d.c.a_.c) this.parallaxScroller);
         b(i, str);
@@ -1129,20 +1171,18 @@ public class TankSceneController {
         setFriendTreasureMap(this.tankEventListenerRef.get().c_());
     }
 
-    private void setupParallaxLayers() {
-        if (!areBackgroundRegionsValid()) {
-            Log.w(TAG, "setupParallaxLayers: background regions invalid, reloading defaults");
-            loadDefaultTankBackgroundAssets();
-        }
+    private int setupParallaxLayers() {
         if (this.m <= 0.0f && this.n <= 0.0f && this.o <= 0.0f) {
             applyBackgroundColor(DEFAULT_BG_COLOR);
         }
         if (!areBackgroundRegionsValid()) {
-            Log.e(TAG, "setupParallaxLayers: unable to build parallax layers without background textures");
+            Log.e(TAG, "setupParallaxLayers: no background textures (color-only clear)");
+            logBackgroundRegionState("setupParallaxLayers");
             this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
             this.parallaxScroller.b(3.0f);
-            return;
+            return 0;
         }
+        Log.i(TAG, "setupParallaxLayers: attaching 3 background layers");
         this.parallaxScroller = new ParallaxScroller(this.m, this.n, this.o, this.virtualWorldWidth / 2.0f, this.touchScaleX, this.isPortraitLayout);
         float c = this.screenHeight - (this.backgroundMid.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
         float c2 = this.screenHeight - (this.backgroundNear.c() * (1.0f - ((1.0f - this.touchScaleY) / 2.0f)));
@@ -1159,9 +1199,10 @@ public class TankSceneController {
         this.parallaxScroller.a(parallaxLayerVar2);
         this.parallaxScroller.a(parallaxLayerVar3);
         this.parallaxScroller.b(3.0f);
+        return 3;
     }
 
-    private void spawnFishFromSlots() {
+    private int spawnFishFromSlots() {
         float f;
         float nextFloat;
         this.au = new ArrayList<>();
@@ -1217,10 +1258,11 @@ public class TankSceneController {
                     this.fishSprites.get(i9).wanderToRandomPoint();
                     i8 = i9 + 1;
                 } else {
-                    return;
+                    return this.fishSprites.size();
                 }
             }
         }
+        return 0;
     }
 
     private void b(int i, String str) {

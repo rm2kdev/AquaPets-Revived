@@ -76,7 +76,6 @@ public class FriendTankActivity extends BaseGameCanvas implements com.bionicpand
         } else {
             this.tankSceneController.loadGiftTankHudIcons();
         }
-        this.tankSceneController.a(this.i.h(), this.i.i());
         if (this.n) {
             showDialog(1);
         }

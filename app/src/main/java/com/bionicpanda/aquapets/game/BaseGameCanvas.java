@@ -10,6 +10,7 @@ import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.os.Debug;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.OrientationEventListener;
 import android.widget.TextView;
@@ -24,6 +25,7 @@ import org.anddev.andengine.ui.activity.BaseGameActivity;
 
 /* loaded from: classes.dex */
 public class BaseGameCanvas extends BaseGameActivity implements SensorEventListener, com.bionicpanda.aquapets.utilities.CoinListener, com.bionicpanda.aquapets.utilities.FinishListener, com.bionicpanda.aquapets.utilities.TankEventListener {
+    private static final String TAG = "BaseGameCanvas";
 
     /* renamed from: a, reason: collision with root package name */
     protected static ScreenshotHelper musicPlayer;
@@ -56,15 +58,23 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     @Override // org.anddev.andengine.ui.a
     public org.anddev.andengine.c.a b_() {
+        Log.i(TAG, "onLoadEngine");
         DisplayMetrics displayMetrics = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         return this.tankSceneController.createEngine(displayMetrics);
     }
 
     public void a() {
+        Log.i(TAG, "onLoadResources start");
         this.tankSceneController.setSceneActive(false);
         this.tankSceneController.loadFishTexturesFromEngine(this.i.h());
         this.tankSceneController.buildGameFont();
+    }
+
+    @Override // org.anddev.andengine.ui.activity.BaseGameActivity
+    public void l() {
+        Log.i(TAG, "onLoadEngineFinished: uploading tank textures after engine reload");
+        this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
     }
 
     @Override // org.anddev.andengine.d.c.d
@@ -175,6 +185,7 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
     }
 
     public void c() {
+        Log.i(TAG, "onLoadFinished");
         this.tankSceneController.setSceneActive(true);
     }
 
