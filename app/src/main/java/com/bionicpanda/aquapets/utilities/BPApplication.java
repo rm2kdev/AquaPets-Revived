@@ -6,9 +6,11 @@ import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.telephony.TelephonyManager;
 import com.bionicpanda.aquapets.R;
+import com.bionicpanda.aquapets.game.BaitDefinition;
 import com.bionicpanda.aquapets.game.PlayerData;
 import com.bionicpanda.aquapets.game.RodDefinition;
 import com.bionicpanda.aquapets.game.RodCatalog;
+import com.bionicpanda.aquapets.game.RodLootEntry;
 import com.bionicpanda.aquapets.game.TankBackgroundCatalog;
 import com.bionicpanda.aquapets.game.DailyTipCatalog;
 import com.flurry.org.apache.avro.file.DataFileConstants;
@@ -320,5 +322,48 @@ public class BPApplication extends Application {
 
     public void setBillingSetupListener(com.bionicpanda.aquapets.utilities.IabSetupFinishedListener listener) {
         this.billingSetupListener = listener;
+    }
+
+    public RodDefinition resolveCurrentRod(PlayerData playerData) {
+        RodDefinition rodDefinition = null;
+        if (this.rodCatalog != null && playerData != null && playerData.currentRod != null) {
+            rodDefinition = this.rodCatalog.a(playerData.currentRod);
+        }
+        if (rodDefinition == null && this.rodCatalog != null) {
+            if (playerData != null && !PlayerData.DEFAULT_ROD.equals(playerData.currentRod)) {
+                LogUtil.a("Unknown rod " + playerData.currentRod + ", falling back to " + PlayerData.DEFAULT_ROD, new Object[0]);
+                playerData.currentRod = PlayerData.DEFAULT_ROD;
+            }
+            rodDefinition = this.rodCatalog.a(PlayerData.DEFAULT_ROD);
+        }
+        currentRod = rodDefinition;
+        return rodDefinition;
+    }
+
+    public BaitDefinition resolveCurrentBait(PlayerData playerData) {
+        BaitDefinition baitDefinition = null;
+        if (this.z != null && playerData != null && playerData.currentBait != null) {
+            baitDefinition = this.z.a(playerData.currentBait);
+        }
+        if (baitDefinition == null && this.z != null) {
+            if (playerData != null && !PlayerData.DEFAULT_BAIT.equals(playerData.currentBait)) {
+                LogUtil.a("Unknown bait " + playerData.currentBait + ", falling back to " + PlayerData.DEFAULT_BAIT, new Object[0]);
+                playerData.currentBait = PlayerData.DEFAULT_BAIT;
+            }
+            baitDefinition = this.z.a(PlayerData.DEFAULT_BAIT);
+        }
+        b = baitDefinition;
+        return baitDefinition;
+    }
+
+    public void reloadLootTableForCurrentRod(Resources resources) {
+        if (currentRod == null || currentRod.d == null || currentRod.d.isEmpty()) {
+            return;
+        }
+        RodLootEntry rodLootEntry = currentRod.d.get(0);
+        if (rodLootEntry == null || rodLootEntry.f267a == null) {
+            return;
+        }
+        getRodLootTableRegistry().loadLootTableForRod(resources, rodLootEntry.f267a.trim());
     }
 }

@@ -970,8 +970,9 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         this.energyBar = (ProgressBar) findViewById(R.id.EnergyBar);
         this.luckBar = (ProgressBar) findViewById(R.id.LuckBar);
         com.bionicpanda.aquapets.utilities.LogUtil.a(playerData.level + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.coins + MinimalPrettyPrinter.DEFAULT_ROOT_VALUE_SEPARATOR + playerData.pearls, new Object[0]);
-        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
+        BPApplication app = (BPApplication) getApplication();
+        app.resolveCurrentRod(playerData);
+        app.resolveCurrentBait(playerData);
         this.rodButtonImg.setImageResource(this.am.getIdentifier(BPApplication.currentRod.c, "drawable", getPackageName()));
         this.baitButtonImg.setImageResource(this.am.getIdentifier(BPApplication.b.b, "drawable", getPackageName()));
         this.mainBaitQuantity = (TextView) findViewById(R.id.mainBaitQuantity);
@@ -1218,9 +1219,10 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
         if (!this.aB && !this.aC && !this.aD && !this.aE) {
             ay();
         }
-        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
-        ((BPApplication) getApplication()).getRodLootTableRegistry().loadLootTableForRod(getResources(), BPApplication.currentRod.d.get(0).f267a);
+        BPApplication app = (BPApplication) getApplication();
+        app.resolveCurrentRod(playerData);
+        app.resolveCurrentBait(playerData);
+        app.reloadLootTableForCurrentRod(getResources());
         aH = "morning";
         com.bionicpanda.aquapets.utilities.LogUtil.a("ON RESUME", new Object[0]);
         BPApplication.f338a = this.aK.m().getFish("anthias01").clone();
@@ -1231,8 +1233,8 @@ public class GameMainMenuActivity extends BPActivity implements DialogInterface.
             playerData.tipLastDisplayed = currentTimeMillis;
             f(9);
         }
-        BPApplication.currentRod = ((BPApplication) getApplication()).p().a(playerData.currentRod);
-        BPApplication.b = ((BPApplication) getApplication()).q().a(playerData.currentBait);
+        app.resolveCurrentRod(playerData);
+        app.resolveCurrentBait(playerData);
         this.coinText.setText(PlayerData.csf + playerData.coins);
         this.levelText.setText(PlayerData.csf + (playerData.level + 1));
         this.pearlText.setText(PlayerData.csf + playerData.pearls);

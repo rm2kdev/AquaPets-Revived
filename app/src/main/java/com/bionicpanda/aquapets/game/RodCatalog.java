@@ -14,8 +14,13 @@ public class RodCatalog {
     private HashMap<String, RodDefinition> f272a;
 
     public RodDefinition a(String str) {
-        com.bionicpanda.aquapets.utilities.LogUtil.a("GET ROD " + str, new Object[0]);
-        return this.f272a.get(str);
+        if (str == null) {
+            return null;
+        }
+        String trimmed = str.trim();
+        com.bionicpanda.aquapets.utilities.LogUtil.a("GET ROD " + trimmed, new Object[0]);
+        RodDefinition rodDefinition = this.f272a.get(trimmed);
+        return rodDefinition != null ? rodDefinition : this.f272a.get(str);
     }
 
     public HashMap<String, RodDefinition> a() {
@@ -51,9 +56,9 @@ public class RodCatalog {
                         rodDefinitionVar.o = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
                         if (rodLootEntryVar == null) {
-                            rodDefinitionVar.f271a = xml.nextText();
+                            rodDefinitionVar.f271a = xml.nextText().trim();
                         } else {
-                            rodLootEntryVar.f267a = xml.nextText();
+                            rodLootEntryVar.f267a = xml.nextText().trim();
                         }
                     } else if (xml.getName().equalsIgnoreCase("weight")) {
                         rodLootEntryVar.b = Integer.parseInt(xml.nextText());

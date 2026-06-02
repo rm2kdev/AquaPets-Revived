@@ -13,7 +13,12 @@ public class BaitCatalog {
     private HashMap<String, BaitDefinition> f290a;
 
     public BaitDefinition a(String str) {
-        return this.f290a.get(str);
+        if (str == null) {
+            return null;
+        }
+        String trimmed = str.trim();
+        BaitDefinition baitDefinition = this.f290a.get(trimmed);
+        return baitDefinition != null ? baitDefinition : this.f290a.get(str);
     }
 
     public HashMap<String, BaitDefinition> a() {
@@ -40,7 +45,7 @@ public class BaitCatalog {
                         }
                         baitDefinitionVar = new BaitDefinition();
                     } else if (xml.getName().equalsIgnoreCase("ID")) {
-                        baitDefinitionVar.f289a = xml.nextText();
+                        baitDefinitionVar.f289a = xml.nextText().trim();
                     } else if (xml.getName().equalsIgnoreCase(TapjoyConstants.TJC_EVENT_IAP_NAME)) {
                         baitDefinitionVar.c = xml.nextText();
                     } else if (xml.getName().equalsIgnoreCase("description")) {
