@@ -381,7 +381,7 @@ public class TankSceneController {
     }
 
     private void loadBaseHudTextures() {
-        this.hudTexture = new TextureAtlas(this.aj, this.ak, org.anddev.andengine.f.c.f.i);
+        this.hudTexture = new TextureAtlas(this.aj, this.ak, org.anddev.andengine.f.c.f.f637a);
         TextureLoader.load("gfx/HUD/");
         this.iconBackArrow = loadHudIcon("button_back_arrow.png");
         this.iconLevelStar = loadHudIcon("icon_level_star.png");
@@ -602,13 +602,18 @@ public class TankSceneController {
                 this.gpuPackedAtlases.add(textureAtlas);
                 Log.i(TAG, "uploadTexturesToGpu: packed " + label + " atlas");
             }
-            if (!textureManager.a(textureAtlas)) {
-                textureManager.b(textureAtlas);
-                textureManager.a(textureAtlas);
-                Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas (no repack)");
+            if (textureManager.a(textureAtlas)) {
+                Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
                 return;
             }
-            Log.i(TAG, "uploadTexturesToGpu: queued " + label + " atlas");
+            if (textureAtlas.c()) {
+                textureAtlas.b(true);
+                Log.i(TAG, "uploadTexturesToGpu: marked " + label + " atlas for GL reload (already on GPU)");
+                return;
+            }
+            textureManager.b(textureAtlas);
+            textureManager.a(textureAtlas);
+            Log.i(TAG, "uploadTexturesToGpu: re-queued " + label + " atlas (pending, no repack)");
         } catch (Exception e) {
             Log.e(TAG, "FAILED TO LOAD " + label + " texture: " + e, e);
             com.bionicpanda.aquapets.utilities.LogUtil.a("FAILED TO LOAD TEXTURE: " + e.toString(), new Object[0]);
@@ -1016,7 +1021,8 @@ public class TankSceneController {
     }
 
     public org.anddev.andengine.d.c.b createSceneWithParams(int i, String str, int i2, int i3, int i4) {
-        Log.i(TAG, "createScene hudMode=" + i + " validBg=" + areBackgroundRegionsValid());
+        Log.i(TAG, "createScene start hudMode=" + i + " validBg=" + areBackgroundRegionsValid()
+                + " hudIcons=" + hudIconDiagnostic());
         initializeSceneRuntime();
         final org.anddev.andengine.d.c.b scene = new org.anddev.andengine.d.c.b();
         scene.e(this.touchScaleX);
@@ -1124,6 +1130,7 @@ public class TankSceneController {
             }
         });
         int parallaxLayerCount = setupParallaxLayers();
+        Log.i(TAG, "createScene setupParallaxLayers layers=" + parallaxLayerCount);
         int fishSpawnCount = spawnFishFromSlots();
         scene.a(this.finishListenerRef.get());
         scene.a((org.anddev.andengine.d.c.a_.c) this.parallaxScroller);
@@ -1475,7 +1482,9 @@ public class TankSceneController {
     }
 
     private void p() {
+        Log.i(TAG, "setupHudBar start");
         if (this.iconBackArrow == null || this.iconLevelStar == null || this.iconPearl == null || this.iconCoin == null) {
+            Log.w(TAG, "setupHudBar: base icons not loaded " + hudIconDiagnostic());
             com.bionicpanda.aquapets.utilities.LogUtil.a("Skipping tank HUD bar: base icons not loaded", new Object[0]);
             return;
         }

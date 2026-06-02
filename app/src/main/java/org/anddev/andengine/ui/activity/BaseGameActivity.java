@@ -115,6 +115,7 @@ public abstract class BaseGameActivity extends BaseActivity implements a {
         Log.i(TAG, "startEngine loadComplete=" + this.c);
         if (!this.c) {
             a();
+            Log.i(TAG, "createScene calling activity hook");
             org.anddev.andengine.d.c.b scene = b();
             Log.i(TAG, "createScene returned sceneNull=" + (scene == null));
             this.i.b(scene);

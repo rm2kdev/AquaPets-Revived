@@ -73,7 +73,11 @@ public class BaseGameCanvas extends BaseGameActivity implements SensorEventListe
 
     @Override // org.anddev.andengine.ui.activity.BaseGameActivity
     public void l() {
-        Log.i(TAG, "onLoadEngineFinished: re-uploading tank textures after engine reload");
+        if (!this.wasPaused) {
+            Log.i(TAG, "onLoadEngineFinished: skip re-upload (cold start; textures queued in onLoadResources)");
+            return;
+        }
+        Log.i(TAG, "onLoadEngineFinished: re-uploading tank textures after resume/engine reload");
         this.tankSceneController.uploadTexturesToGpu(this.i.h(), this.i.i());
     }
 
