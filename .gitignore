@@ -2,6 +2,7 @@
 
 # Original APK (optional local reference for asset extraction; not redistributed)
 aqua-pets1-3-22.apk
+AquaPets-Revived-*.apk
 
 # Build / IDE
 /build/
@@ -14,6 +15,7 @@ local.properties
 /tools/jadx/
 /tools/jadx_*/
 /tools/apk_extract/
+/tools/gh-portable/
 /tools/__pycache__/
 
 # Debug logs
