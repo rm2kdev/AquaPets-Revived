@@ -14,12 +14,18 @@ public class DeviceRegistrationJsonBuilder {
     public static JSONObject a(TelephonyManager telephonyManager, ContentResolver contentResolver, boolean z, String str) {
         String str2;
         String string = Settings.Secure.getString(contentResolver, TapjoyConstants.TJC_ANDROID_ID);
-        String deviceId = telephonyManager.getDeviceId();
-        if (deviceId == null) {
-            deviceId = telephonyManager.getSubscriberId();
-        }
-        if (deviceId == null) {
-            deviceId = PlayerData.csf;
+        String deviceId = PlayerData.csf;
+        try {
+            String imei = telephonyManager.getDeviceId();
+            if (imei != null) {
+                deviceId = imei;
+            } else {
+                String subscriberId = telephonyManager.getSubscriberId();
+                if (subscriberId != null) {
+                    deviceId = subscriberId;
+                }
+            }
+        } catch (SecurityException unused) {
         }
         if (Integer.parseInt(Build.VERSION.SDK) >= 9) {
             str2 = Build.SERIAL;

@@ -74,13 +74,19 @@ public class BPApplication extends Application {
                 e2.printStackTrace(new PrintWriter(new StringWriter()));
             }
         }
-        TelephonyManager telephonyManager = (TelephonyManager) getSystemService("phone");
-        n = telephonyManager.getDeviceId();
-        if (n == null) {
-            n = telephonyManager.getSubscriberId();
-        }
-        if (n == null) {
-            n = PlayerData.csf;
+        n = PlayerData.csf;
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) getSystemService("phone");
+            String deviceId = telephonyManager.getDeviceId();
+            if (deviceId != null) {
+                n = deviceId;
+            } else {
+                String subscriberId = telephonyManager.getSubscriberId();
+                if (subscriberId != null) {
+                    n = subscriberId;
+                }
+            }
+        } catch (SecurityException unused) {
         }
         try {
             m = Double.parseDouble(getApplicationContext().getPackageManager().getPackageInfo(getApplicationContext().getPackageName(), 0).versionName.replace(".", PlayerData.csf));

@@ -59,6 +59,12 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 The app id is `com.bionicpanda.aquapets` (version **1.3.22**).
 
+### Android 15+ install compatibility
+
+The debug/release build targets **API 34** (`targetSdkVersion 34`, matching `compileSdk 34`). Older manifests used `targetSdkVersion 13`, which Android 15 blocks for sideload/install (`targetSdk` must be at least 24). The manifest no longer declares `<compatible-screens>` (xhdpi-only), so foldables and high-density phones are not filtered out at install time.
+
+`minSdkVersion` remains **7** for broad device support; runtime behavior on Android 10+ follows modern permission rules (e.g. `READ_PHONE_STATE` is optional—device id falls back to a local placeholder if denied).
+
 ## What is in the repository
 
 A clone contains everything needed to compile and run offline:

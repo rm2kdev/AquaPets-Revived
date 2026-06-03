@@ -9,7 +9,7 @@ android {
     defaultConfig {
         applicationId 'com.bionicpanda.aquapets'
         minSdkVersion 7
-        targetSdkVersion 13
+        targetSdkVersion 34
         versionCode 707010322
         versionName "1.3.22"
 
