@@ -277,7 +277,7 @@ public class BPLauncher extends Activity implements View.OnClickListener, Animat
         this.l = null;
         this.n = null;
         ((RelativeLayout) findViewById(R.id.loaderLayout)).setOnClickListener(null);
-        startActivity(new Intent(getApplicationContext(), (Class<?>) GameMainMenuActivity.class));
+        startActivity(new Intent(this, GameMainMenuActivity.class));
         finish();
     }
 

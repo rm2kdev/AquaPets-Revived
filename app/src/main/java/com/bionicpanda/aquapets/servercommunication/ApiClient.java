@@ -412,13 +412,21 @@ public class ApiClient {
         ContentResolver contentResolver = context.getContentResolver();
         TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
         String string = Settings.Secure.getString(contentResolver, TapjoyConstants.TJC_ANDROID_ID);
-        String deviceId = telephonyManager.getDeviceId();
-        String subscriberId = deviceId == null ? telephonyManager.getSubscriberId() : deviceId;
-        String str7 = subscriberId == null ? PlayerData.csf : subscriberId;
+        String str7 = PlayerData.csf;
+        try {
+            String deviceId = telephonyManager.getDeviceId();
+            String subscriberId = deviceId == null ? telephonyManager.getSubscriberId() : deviceId;
+            if (subscriberId != null) {
+                str7 = subscriberId;
+            }
+        } catch (SecurityException unused) {
+        }
+        str5 = PlayerData.csf;
         if (Integer.parseInt(Build.VERSION.SDK) >= 9) {
-            str5 = Build.SERIAL;
-        } else {
-            str5 = PlayerData.csf;
+            try {
+                str5 = Build.SERIAL;
+            } catch (SecurityException unused2) {
+            }
         }
         try {
             str6 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;

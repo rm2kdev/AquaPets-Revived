@@ -27,10 +27,12 @@ public class DeviceRegistrationJsonBuilder {
             }
         } catch (SecurityException unused) {
         }
+        str2 = PlayerData.csf;
         if (Integer.parseInt(Build.VERSION.SDK) >= 9) {
-            str2 = Build.SERIAL;
-        } else {
-            str2 = PlayerData.csf;
+            try {
+                str2 = Build.SERIAL;
+            } catch (SecurityException unused) {
+            }
         }
         JSONObject jSONObject = new JSONObject();
         try {

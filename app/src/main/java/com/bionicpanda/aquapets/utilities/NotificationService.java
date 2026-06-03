@@ -100,7 +100,7 @@ public class NotificationService extends Service {
             TapjoyConnect.getTapjoyConnectInstance().setUserID(c.getUUID());
         }
         j();
-        this.d = PendingIntent.getBroadcast(getApplicationContext(), 121314867, new Intent(getApplicationContext(), (Class<?>) NotificationReceiver.class), 134217728);
+        this.d = PendingIntent.getBroadcast(getApplicationContext(), 121314867, new Intent(getApplicationContext(), (Class<?>) NotificationReceiver.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         ((AlarmManager) getSystemService("alarm")).setInexactRepeating(3, SystemClock.elapsedRealtime(), this.e, this.d);
         h = true;
         LogUtil.b("****************", new Object[0]);
@@ -217,7 +217,7 @@ public class NotificationService extends Service {
             }
         }
         LogUtil.b("SEND NOTIFICATION TO STATUS BAR", new Object[0]);
-        PendingIntent activity = PendingIntent.getActivity(context, 0, new Intent(context, (Class<?>) BPLauncher.class), 0);
+        PendingIntent activity = PendingIntent.getActivity(context, 0, new Intent(context, (Class<?>) BPLauncher.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         LogUtil.b("APPENDING NOTIFICATION " + str, new Object[0]);
         Notification.Builder builder = new Notification.Builder(context)
                 .setSmallIcon(R.drawable.status_bar_icon)
