@@ -23,6 +23,10 @@ Set `sdk.dir` in `local.properties`, then:
 
 Full prerequisites, asset layout, troubleshooting, and limitation details are in **[BUILD.md](BUILD.md)**.
 
+## Download
+
+Pre-built debug APK (version **1.3.22**, offline revival build): **[Latest release](https://github.com/Dartagnanu/AquaPets-Revived/releases/latest)** — download `AquaPets-Revived-1.3.22-debug.apk`, enable **Install from unknown sources** on your device, then sideload the APK. To build from source instead, see [BUILD.md](BUILD.md).
+
 ## Project layout
 
 | Directory | Contents |
