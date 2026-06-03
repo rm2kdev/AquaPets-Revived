@@ -1,6 +1,6 @@
 # Aqua Pets Revived — local-only and generated files
 
-# APK (local only — do not publish)
+# Original APK (optional local reference for asset extraction; not redistributed)
 aqua-pets1-3-22.apk
 
 # Build / IDE
@@ -10,7 +10,7 @@ aqua-pets1-3-22.apk
 /.idea/
 local.properties
 
-# Tooling output
+# Tooling output (Python scripts under tools/ are tracked for replication)
 /tools/jadx/
 /tools/jadx_*/
 /tools/apk_extract/
@@ -19,4 +19,6 @@ local.properties
 # Debug logs
 build_errors*.txt
 build_result*.txt
-/tools
+tools/*.log
+tools/tsc_*.java
+tools/orig_*.java
