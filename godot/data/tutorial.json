@@ -1,0 +1,117 @@
+[
+ {
+  "icon": "icon_tip01.png",
+  "title": "The HELP icon",
+  "text": "Tap the help icon to access many useful tips!"
+ },
+ {
+  "icon": "icon_tip02.png",
+  "title": "Hitting the Target",
+  "text": "Each rod has a hidden bonus to finding more rare creatures.  Tap the screen when the lure is closest to the target for the maximum bonus!"
+ },
+ {
+  "icon": "icon_tip03.png",
+  "title": "Setting the Hook",
+  "text": "Tap the screen when you get a bite.  Avoid nibbles or waiting too long after a bite!"
+ },
+ {
+  "icon": "icon_tip04.png",
+  "title": "Landing the Catch",
+  "text": "Tap the screen when the fish icon is in the bowl.  Make sure it's all the way in!"
+ },
+ {
+  "icon": "icon_tip05.png",
+  "title": "The Rod Store",
+  "text": "Tap the Rod icon to go to the Rod Store.  What you can catch depends on the rod that you use!"
+ },
+ {
+  "icon": "icon_tip06.png",
+  "title": "The Bait Store",
+  "text": "Tap the Bait icon to go to the Bait Store.  Better bait gives better chances to catch both rare and legendary creatures!"
+ },
+ {
+  "icon": "icon_tip07.png",
+  "title": "Selecting Items",
+  "text": "Tap the icon of any owned item to select it for use."
+ },
+ {
+  "icon": "icon_tip08.png",
+  "title": "Item Descriptions",
+  "text": "Tap any unowned item's icon to read its description. If you own the item, you'll need to tap-and-hold to read its description"
+ },
+ {
+  "icon": "icon_tip09.png",
+  "title": "The Tank",
+  "text": "Tap the Tank icon to see your Tank."
+ },
+ {
+  "icon": "icon_tip10.png",
+  "title": "Full Tank",
+  "text": "Your tank has limited capacity!  Anything caught that's too big goes to Storage.  Tap the Tank icon then Storage icon to access it!"
+ },
+ {
+  "icon": "icon_tip11.png",
+  "title": "Tank Storage",
+  "text": "Tap the tank icon to put something into the tank.  Tap the storage box icon to put something in storage.  Size matters! You can also change the sort order of your storage."
+ },
+ {
+  "icon": "icon_tip12.png",
+  "title": "Tank Store",
+  "text": "You can upgrade the maximum capacity of your tank and buy different backgrounds!"
+ },
+ {
+  "icon": "icon_tip13.png",
+  "title": "Achievements",
+  "text": "Tap the Achievement icon to view your set of achievements.  You can also see what you have and haven't caught in the Fishopedia.  Tap-and-hold an icon of anything you've caught to see a description of it."
+ },
+ {
+  "icon": "icon_tip14.png",
+  "title": "Settings",
+  "text": "Tap the gear icon (or press Esc) to open Settings. You can change the window, graphics and sound volumes, and turn hints on or off."
+ },
+ {
+  "icon": "icon_tip15.png",
+  "title": "Trading Coins/Pearls",
+  "text": "If you don't have enough to buy something, tap the coin or pearl icons to trade at the Exchange. It sells up to 10 pearls a day."
+ },
+ {
+  "icon": "icon_tip16.png",
+  "title": "Take a Picture",
+  "text": "You can take a picture of your tank! Just tap the PHOTO (camera) button in the tank screen. A photo saved each day counts towards the Shared Tank goals."
+ },
+ {
+  "icon": "icon_tip17.png",
+  "title": "Live Wallpaper",
+  "text": "Turn your phone into your own customized aquarium by tapping this Live Wallpaper button!"
+ },
+ {
+  "icon": "icon_tip18.png",
+  "title": "Fish Food",
+  "text": "You can buy food in Food tab of the Tank Store.  Each purchase lasts the whole day!"
+ },
+ {
+  "icon": "icon_tip19.png",
+  "title": "Feed Your Fish",
+  "text": "Double-tap anywhere in the tank to feed your fish!  You can have up to five pieces of food in the tank at once!"
+ },
+ {
+  "icon": "icon_tip20.png",
+  "title": "Collect Rewards",
+  "text": "If you've fed your fish the previous day, they'll be glowing and happy!  Tap on them to get a reward!  Sometimes you can even get a pearl!"
+ },
+ {
+  "icon": "icon_tip21.png",
+  "title": "Link Your Account",
+  "text": "In the Settings screen, once you've linked your account to the game you will have access to new features (such as being able to save your game and load it to a different device!)."
+ },
+ {
+  "icon": "icon_tip22.png",
+  "title": "Energy and Luck",
+  "text": "Energy depletes every time you cast and regenerates every 5 mins.  If you catch 10 things in a row your next cast will have a nice bonus applied to its rarity roll!"
+ },
+ {
+  "icon": "icon_tip23.png",
+  "title": "Fish Collection",
+  "text": "Collection lets you complete different collections in the game and recieves pearls and coins in return. Tap a collection to get fish to be caught for the collection to be completed. Enjoy Fishing!!"
+ }
+]

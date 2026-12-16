@@ -1,0 +1,92 @@
+[
+ {
+  "id": "tip01",
+  "icon": "fish_icon_mermaid01.png",
+  "title": "Mermaids",
+  "description": "Mermaids and many other mythical creatures can only be caught with the Magic Sceptre."
+ },
+ {
+  "id": "tip02",
+  "icon": "icon_lightbulb.png",
+  "title": "Rarities",
+  "description": "All creatures are categorized into four rarities:  common, uncommon, rare, and legendary.  Better bait have better chances at landing rare and legendary creatures!"
+ },
+ {
+  "id": "tip03",
+  "icon": "icon_lightbulb.png",
+  "title": "Tank Photos",
+  "description": "Show off your awesome tank! Tap the PHOTO button in the tank screen to save a picture of it."
+ },
+ {
+  "id": "tip04",
+  "icon": "fish_icon_octopus03.png",
+  "title": "DJ Eight Arms",
+  "description": "DJ Eight Arms and many other dressed creatures can only be caught with the Giant Key."
+ },
+ {
+  "id": "tip05",
+  "icon": "bait_icon_pellet03.png",
+  "title": "The Rainbow Pellet",
+  "description": "This magical pellet will land you a rare creature 30% of the time and a legendary creature 30% of the time.  That's a 60% chance of landing something awesome!"
+ },
+ {
+  "id": "tip06",
+  "icon": "icon_lightbulb.png",
+  "title": "Rods and Baits",
+  "description": "A rod determines what kind of creatures you can catch.  Use different rods to collect different kinds of creatures!  And bait determines the probability of landing the rare or legendary creatures for a given rod."
+ },
+ {
+  "id": "tip07",
+  "icon": "bait_icon_bug01.png",
+  "title": "Black Bugs",
+  "description": "One black bug is found every 5 minutes, up to a maximum of 10.  While theoretically infinite in supply, they'll never be able to attract rare or legendary creatures."
+ },
+ {
+  "id": "tip08",
+  "icon": "icon_tank.png",
+  "title": "Tank Capacity",
+  "description": "You start off with a capacity of 20 but can upgrade your tank to a maximum capacity of 50.  Tanks look cool with a lot of fish!"
+ },
+ {
+  "id": "tip09",
+  "icon": "icon_tank_background04.png",
+  "title": "Coral Gardens",
+  "description": "Coral Gardens is just one of many tank themes you can purchase.  Collect them all and switch them out whenever you want!"
+ },
+ {
+  "id": "tip10",
+  "icon": "fish_icon_elephantfish01.png",
+  "title": "Aquaphant",
+  "description": "The mighty Aquaphant and many other animal fish can only be caught with the Furry Rod.  Try to catch them all to create an underwater savannah!"
+ },
+ {
+  "id": "tip11",
+  "icon": "fish_icon_sweetfish03.png",
+  "title": "Chocolate Popsiclefish",
+  "description": "The Chocolate Popsiclefish and other dessert-themed creatures can be caught only with the Giant Spoon.  Do you have a sweet tooth?"
+ },
+ {
+  "id": "tip12",
+  "icon": "fish_icon_goldfish03.png",
+  "title": "Afroranda",
+  "description": "The Afroranda and other fresh water fish can only be caught with the Wooden Rod.  You'll want to use pellets for the best chance of landing it!"
+ },
+ {
+  "id": "tip13",
+  "icon": "icon_lightbulb.png",
+  "title": "Shake It",
+  "description": "Press S in the tank to spook your fish!  Don't worry, they'll be fine."
+ },
+ {
+  "id": "tip14",
+  "icon": "icon_lightbulb.png",
+  "title": "Tap the Tank",
+  "description": "Fish will swim to the area where you tap.  However, if you tap on a fish they'll swim erratically."
+ },
+ {
+  "id": "tip16",
+  "icon": "food_icon_01.png",
+  "title": "Feed Your Fish!",
+  "description": "Feed your fish today and get rewards tomorrow!  See the Tank Store's Food tab!"
+ }
+]

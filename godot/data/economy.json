@@ -1,0 +1,11 @@
+{
+	"_comment": "Free-to-play economy knobs (no IAP). Loaded by Game (scripts/game.gd) and tools/economy_sim.py. Rationale and simulation results: docs/economy.md.",
+	"start": {"coins": 0, "pearls": 5},
+	"sell_values": {"common": 1, "uncommon": 5, "rare": 25, "legendary": 75, "gift": 0},
+	"glow_multiplier": 1.0,
+	"daily_pearl": {"min_chance": 1.0, "amount_bonus": 0},
+	"level_up": {"pearls": 1, "milestone_every": 10, "milestone_pearls": 5, "coins_per_level": 10},
+	"catch_pearls": {"common": 0.0, "uncommon": 0.0, "rare": 0.05, "legendary": 0.2},
+	"exchange": {"enabled": true, "coins_per_pearl": 50, "coins_per_pearl_sold": 25, "packs": [1, 5, 10, 25], "daily_buy_limit": 10},
+	"energy_refill_pearls": 1
+}

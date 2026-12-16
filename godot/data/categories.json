@@ -1,0 +1,251 @@
+{
+ "Angel Fish": {
+  "id": "Angel Fish",
+  "name": "Angel Fish",
+  "icon": "fish_icon_angelfish01.png",
+  "reward": 10,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "angelfish01",
+    "count": 1
+   },
+   {
+    "id": "angelfish02",
+    "count": 1
+   },
+   {
+    "id": "angelfish03",
+    "count": 1
+   },
+   {
+    "id": "angelfish04",
+    "count": 1
+   },
+   {
+    "id": "angelfish05",
+    "count": 1
+   },
+   {
+    "id": "angelfish06",
+    "count": 1
+   }
+  ]
+ },
+ "Bionic Panda Fish": {
+  "id": "Bionic Panda Fish",
+  "name": "Bionic Panda Fish",
+  "icon": "fish_icon_bionicpanda01.png",
+  "reward": 5,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "bionicpanda01",
+    "count": 1
+   }
+  ]
+ },
+ "Butterfly Fish": {
+  "id": "Butterfly Fish",
+  "name": "Butterfly Fish",
+  "icon": "fish_icon_butterflyfish01.png",
+  "reward": 10,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "butterflyfish01",
+    "count": 1
+   },
+   {
+    "id": "butterflyfish02",
+    "count": 1
+   },
+   {
+    "id": "butterflyfish03",
+    "count": 1
+   },
+   {
+    "id": "butterflyfish04",
+    "count": 1
+   },
+   {
+    "id": "butterflyfish05",
+    "count": 1
+   },
+   {
+    "id": "butterflyfish06",
+    "count": 1
+   }
+  ]
+ },
+ "Clown Fish": {
+  "id": "Clown Fish",
+  "name": "Clow Fish",
+  "icon": "fish_icon_clown01.png",
+  "reward": 10,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "clown01",
+    "count": 1
+   },
+   {
+    "id": "clown02",
+    "count": 1
+   },
+   {
+    "id": "clown03",
+    "count": 1
+   },
+   {
+    "id": "clown04",
+    "count": 1
+   },
+   {
+    "id": "clown05",
+    "count": 1
+   },
+   {
+    "id": "clown06",
+    "count": 1
+   }
+  ]
+ },
+ "Country Fish": {
+  "id": "Country Fish",
+  "name": "Country Fish",
+  "icon": "fish_icon_countryfish01.png",
+  "reward": 200,
+  "rewardType": "coins",
+  "fish": [
+   {
+    "id": "countryfish01",
+    "count": 1
+   },
+   {
+    "id": "countryfish02",
+    "count": 1
+   },
+   {
+    "id": "countryfish03",
+    "count": 1
+   },
+   {
+    "id": "countryfish04",
+    "count": 1
+   },
+   {
+    "id": "countryfish05",
+    "count": 1
+   },
+   {
+    "id": "countryfish06",
+    "count": 1
+   },
+   {
+    "id": "countryfish07",
+    "count": 1
+   },
+   {
+    "id": "countryfish08",
+    "count": 1
+   }
+  ]
+ },
+ "Goby Fish": {
+  "id": "Goby Fish",
+  "name": "Goby Fish",
+  "icon": "fish_icon_goby03.png",
+  "reward": 100,
+  "rewardType": "coins",
+  "fish": [
+   {
+    "id": "goby03",
+    "count": 1
+   },
+   {
+    "id": "goby05",
+    "count": 1
+   },
+   {
+    "id": "goby06",
+    "count": 1
+   }
+  ]
+ },
+ "Music Fish": {
+  "id": "Music Fish",
+  "name": "Music Fish",
+  "icon": "fish_icon_musicfish01.png",
+  "reward": 8,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "musicfish03",
+    "count": 1
+   },
+   {
+    "id": "musicfish06",
+    "count": 1
+   },
+   {
+    "id": "musicfish07",
+    "count": 1
+   },
+   {
+    "id": "musicfish11",
+    "count": 1
+   },
+   {
+    "id": "musicfish13",
+    "count": 1
+   }
+  ]
+ },
+ "Plant Fish": {
+  "id": "Plant Fish",
+  "name": "Plant Fish",
+  "icon": "fish_icon_plantfish06.png",
+  "reward": 10,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "plantfish06",
+    "count": 1
+   },
+   {
+    "id": "plantfish08",
+    "count": 1
+   },
+   {
+    "id": "plantfish25",
+    "count": 1
+   },
+   {
+    "id": "plantfish32",
+    "count": 1
+   }
+  ]
+ },
+ "Tang Fish": {
+  "id": "Tang Fish",
+  "name": "Tang Fish",
+  "icon": "fish_icon_tang01.png",
+  "reward": 1,
+  "rewardType": "pearls",
+  "fish": [
+   {
+    "id": "tang01",
+    "count": 1
+   },
+   {
+    "id": "tang02",
+    "count": 1
+   },
+   {
+    "id": "tang03",
+    "count": 1
+   }
+  ]
+ }
+}

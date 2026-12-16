@@ -1,0 +1,821 @@
+{
+ "rod_icon_wood": {
+  "id": "rod_icon_wood",
+  "name": "wooden stick",
+  "icon": "rod_icon_wood.png",
+  "meterSpeed": 2000,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 0,
+  "currency": "coins",
+  "maxBonus": 0,
+  "description": "Fresh water fish can only be caught with this rod.  Try to catch the rare Afroranda or the legendary Beefeater Angelfish!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_01",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_01",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_01",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_01",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_red": {
+  "id": "rod_icon_red",
+  "name": "thin red rod",
+  "icon": "rod_icon_red.png",
+  "meterSpeed": 1900,
+  "meterVariance": 200,
+  "level": 2,
+  "cost": 25,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This rod can catch small to medium-sized reef fish.  Try to catch the legendary Mooing Cowfish and Juvenile Emperor Angelfish!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_02",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_02",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_02",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_02",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_blue": {
+  "id": "rod_icon_blue",
+  "name": "long blue rod",
+  "icon": "rod_icon_blue.png",
+  "meterSpeed": 1800,
+  "meterVariance": 200,
+  "level": 5,
+  "cost": 100,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "Aside from a larger selection of reef fish, this rod can catch a few mammals as well!  Throw a party if you catch the legendary Celebration Grouper!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_03",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_03",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_03",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_03",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_purple": {
+  "id": "rod_icon_purple",
+  "name": "sturdy purple rod",
+  "icon": "rod_icon_purple.png",
+  "meterSpeed": 1700,
+  "meterVariance": 200,
+  "level": 10,
+  "cost": 250,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This rod can catch larger reef creatures such as rays, sharks, and maybe even a whale!  The legendary Night Sky Angler is known to be caught with this rod.",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_04",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_04",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_04",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_04",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_bamboo": {
+  "id": "rod_icon_bamboo",
+  "name": "bamboo rod",
+  "icon": "rod_icon_bamboo.png",
+  "meterSpeed": 1600,
+  "meterVariance": 200,
+  "level": 15,
+  "cost": 500,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This rod can catch all of the larger creatures such as the larger sharks and whales.  Can you catch the legendary Giant Sea Panda?  Use better bait for a better chance!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_05",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_05",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_05",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_05",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_spoon": {
+  "id": "rod_icon_spoon",
+  "name": "giant spoon",
+  "icon": "rod_icon_spoon.png",
+  "meterSpeed": 1600,
+  "meterVariance": 200,
+  "level": 20,
+  "cost": 750,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This giant spoon can catch fish that resemble food.  Weird, right?  But oh so cool!  Try to catch the Apple and Banana fish and top it off with a Sundae Turtle!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_06",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_06",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_06",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_06",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_snowflake": {
+  "id": "rod_icon_snowflake",
+  "name": "snowflake rod",
+  "icon": "rod_icon_snowflake.png",
+  "meterSpeed": 1600,
+  "meterVariance": 200,
+  "level": 25,
+  "cost": 1000,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This snowflake rod attracts creatures who live in cold places.  You may get lucky and land a polar bear friend or two!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_10",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_10",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_10",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_10",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_bone": {
+  "id": "rod_icon_bone",
+  "name": "large bone rod",
+  "icon": "rod_icon_bone.png",
+  "meterSpeed": 1600,
+  "meterVariance": 200,
+  "level": 30,
+  "cost": 1500,
+  "currency": "coins",
+  "maxBonus": 10,
+  "description": "This large bone rod attracts prehistoric creatures.  Be ready to reel in things like a Plesiosaurus!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_12",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_12",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_12",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_12",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_furry": {
+  "id": "rod_icon_furry",
+  "name": "furry rod",
+  "icon": "rod_icon_furry.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The furry rod can catch sea animals such as the Aquaphant and the Lion Fish.  Care to have an underwater savannah?",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_07",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_07",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_07",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_07",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_wand": {
+  "id": "rod_icon_wand",
+  "name": "magic sceptre",
+  "icon": "rod_icon_wand.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The magic sceptre attracts rare and mythical creatures.  Don't be surprised if you get really lucky and land yourself a Sea Unicorn or maybe even a Mermaid or two!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_08",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_08",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_08",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_08",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_key02": {
+  "id": "rod_icon_key02",
+  "name": "giant key",
+  "icon": "rod_icon_key02.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The giant wardrobe key can catch creatures known for wearing costumes.  Have you ever seen an octopus with headphones?  How about one with a ninja mask and sword?  Keep fishing and use high-quality bait for the best chances!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_09",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_09",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_09",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_09",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_musicnote": {
+  "id": "rod_icon_musicnote",
+  "name": "musical note",
+  "icon": "rod_icon_musicnote.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The musical note catches fish that are shaped like musical instruments such as the legendary Electric Guitar Fish!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_11",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_11",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_11",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_11",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_golf": {
+  "id": "rod_icon_golf",
+  "name": "golf club",
+  "icon": "rod_icon_golf.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The golf club catches fish that are shaped like sports equipment.  You can catch things like the Soccer Ball Fish!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_13",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_13",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_13",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_13",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_antenna": {
+  "id": "rod_icon_antenna",
+  "name": "metal antenna",
+  "icon": "rod_icon_antenna.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The metal antenna can catch interesting mechanical creatures.  A dinosaur shaped like a submarine?  Preposterous!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_14",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_14",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_14",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_14",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_vine": {
+  "id": "rod_icon_vine",
+  "name": "strong vine",
+  "icon": "rod_icon_vine.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 35,
+  "cost": 4000,
+  "currency": "coins",
+  "maxBonus": 15,
+  "description": "The strong vine can catch plant-like creatures.  Can you turn your tank into a garden?",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_15",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_15",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_15",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_15",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_catteaser": {
+  "id": "rod_icon_catteaser",
+  "name": "pet toy",
+  "icon": "rod_icon_catteaser.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The pet toy catches things that meow and bark.",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_16",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_16",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_16",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_16",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_scarybranch": {
+  "id": "rod_icon_scarybranch",
+  "name": "scary branch",
+  "icon": "rod_icon_scarybranch.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "The scary branch catches scary things! Boo!",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_17",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_17",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_17",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_17",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_candycane": {
+  "id": "rod_icon_candycane",
+  "name": "giant candy cane",
+  "icon": "rod_icon_candycane.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 10,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "This giant candy cane can catch creatures that love the holidays.",
+  "new": false,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_18",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_18",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_18",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_18",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_skeleton": {
+  "id": "rod_icon_skeleton",
+  "name": "skeleton rod",
+  "icon": "rod_icon_skeleton.png",
+  "meterSpeed": 1700,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 5,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "Care to complete the collection? This one is for you. Use different baits to complete the collection.",
+  "new": true,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_19",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_19",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_19",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_19",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_green": {
+  "id": "rod_icon_green",
+  "name": "sturdy green rod",
+  "icon": "rod_icon_green.png",
+  "meterSpeed": 1700,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 2,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "Care to complete the collection? This one is for you. Use different baits to complete the collection.",
+  "new": true,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_20",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_20",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_20",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_20",
+     "weight": 1
+    }
+   ]
+  }
+ },
+ "rod_icon_sniper": {
+  "id": "rod_icon_sniper",
+  "name": "snipper rod",
+  "icon": "rod_icon_sniper.png",
+  "meterSpeed": 1500,
+  "meterVariance": 200,
+  "level": 1,
+  "cost": 5,
+  "currency": "pearls",
+  "maxBonus": 15,
+  "description": "Care to complete the collection? This one is for you. Use different baits to complete the collection.",
+  "new": true,
+  "loot": {
+   "morning": [
+    {
+     "id": "loot_rod_21",
+     "weight": 1
+    }
+   ],
+   "day": [
+    {
+     "id": "loot_rod_21",
+     "weight": 1
+    }
+   ],
+   "evening": [
+    {
+     "id": "loot_rod_21",
+     "weight": 1
+    }
+   ],
+   "night": [
+    {
+     "id": "loot_rod_21",
+     "weight": 1
+    }
+   ]
+  }
+ }
+}

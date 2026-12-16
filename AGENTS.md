@@ -218,6 +218,10 @@ Fixed `animationctivity` package corruption (bad `a`→`animation` replace on `.
 | `org.anddev.andengine.*` | Skipped per roadmap (Section 12) |
 | Package name `com.bionicpanda.aquapets.a` | Renamed to `.animation` (chunk 9) |
 
+## Godot port (`godot/`)
+
+Godot 4.8 re-implementation (title, fishing loop, tank, shops, fishopedia) using the original assets/data. `python3 tools/godot_sync_assets.py` copies art/audio and converts XML to `godot/data/*.json`; `godot --path godot` plays; `godot --headless --path godot -- --run-tests` runs the smoke test. See `godot/README.md`.
+
 ## Verification
 
 1. Grep for stale short class names under `com.bionicpanda.aquapets.*`

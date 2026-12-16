@@ -1,0 +1,45 @@
+; Engine configuration file.
+; Aqua Pets Revived - Godot 4 port of the decompiled Android game.
+
+config_version=5
+
+[application]
+
+config/name="Aqua Pets Revived"
+config/description="Godot port of Aqua Pets (Bionic Panda, 2012)."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://assets/ui/icon.png"
+run/max_fps=60
+
+[autoload]
+
+Settings="*res://scripts/settings.gd"
+Game="*res://scripts/game.gd"
+
+[display]
+
+window/size/viewport_width=800
+window/size/viewport_height=1280
+window/size/window_width_override=540
+window/size/window_height_override=864
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/energy_saving/keep_screen_on=true
+window/handheld/orientation=6
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.164706, 0.415686, 0.705882, 1)

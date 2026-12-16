@@ -1,0 +1,164 @@
+{
+ "bait_icon_bug01": {
+  "id": "bait_icon_bug01",
+  "name": "black bug",
+  "icon": "bait_icon_bug01.png",
+  "level": 1,
+  "cost": 15,
+  "quantity": 0,
+  "currency": "coins",
+  "rates": [
+   900,
+   100,
+   0,
+   0
+  ],
+  "luckBonus": 100,
+  "new": false,
+  "description": "These little black bugs can be found everywhere.  Unfortunately, these bugs can't be used to catch Rare or Legendary creatures."
+ },
+ "bait_icon_bug02": {
+  "id": "bait_icon_bug02",
+  "name": "yellow bug",
+  "icon": "bait_icon_bug02.png",
+  "level": 1,
+  "cost": 20,
+  "quantity": 10,
+  "currency": "coins",
+  "rates": [
+   800,
+   195,
+   5,
+   0
+  ],
+  "luckBonus": 25,
+  "new": false,
+  "description": "Yellow bugs catch Uncommon creatures better than Black Bugs do (and sometimes even a Rare if you're lucky!)."
+ },
+ "bait_icon_bug03": {
+  "id": "bait_icon_bug03",
+  "name": "green bug",
+  "icon": "bait_icon_bug03.png",
+  "level": 3,
+  "cost": 25,
+  "quantity": 10,
+  "currency": "coins",
+  "rates": [
+   700,
+   285,
+   15,
+   0
+  ],
+  "luckBonus": 30,
+  "new": false,
+  "description": "Green bugs can catch Rare creatures 1.5% of the time."
+ },
+ "bait_icon_worm01": {
+  "id": "bait_icon_worm01",
+  "name": "orange worm",
+  "icon": "bait_icon_worm01.png",
+  "level": 6,
+  "cost": 35,
+  "quantity": 10,
+  "currency": "coins",
+  "rates": [
+   600,
+   370,
+   30,
+   0
+  ],
+  "luckBonus": 50,
+  "new": false,
+  "description": "Orange worms can catch Rare creatures 3% of the time."
+ },
+ "bait_icon_worm02": {
+  "id": "bait_icon_worm02",
+  "name": "spotted worm",
+  "icon": "bait_icon_worm02.png",
+  "level": 10,
+  "cost": 45,
+  "quantity": 10,
+  "currency": "coins",
+  "rates": [
+   520,
+   430,
+   50,
+   0
+  ],
+  "luckBonus": 80,
+  "new": false,
+  "description": "Spotted worms can catch Rare creatures 5% of the time."
+ },
+ "bait_icon_pellet01": {
+  "id": "bait_icon_pellet01",
+  "name": "blue glowing pellet",
+  "icon": "bait_icon_pellet01.png",
+  "level": 1,
+  "cost": 2,
+  "quantity": 10,
+  "currency": "pearls",
+  "rates": [
+   300,
+   400,
+   200,
+   100
+  ],
+  "luckBonus": 60,
+  "new": false,
+  "description": "Glowing blue pellets catch Rare creatures 20% of the time and Legendary creatures 10% of the time."
+ },
+ "bait_icon_pellet02": {
+  "id": "bait_icon_pellet02",
+  "name": "red glowing pellet",
+  "icon": "bait_icon_pellet02.png",
+  "level": 1,
+  "cost": 3,
+  "quantity": 10,
+  "currency": "pearls",
+  "rates": [
+   250,
+   300,
+   250,
+   200
+  ],
+  "luckBonus": 60,
+  "new": false,
+  "description": "Red glowing pellets catch Rare creatures 25% of the time and Legendary creatures 20% of the time."
+ },
+ "bait_icon_pellet03": {
+  "id": "bait_icon_pellet03",
+  "name": "rainbow glowing pellet",
+  "icon": "bait_icon_pellet03.png",
+  "level": 1,
+  "cost": 4,
+  "quantity": 10,
+  "currency": "pearls",
+  "rates": [
+   200,
+   200,
+   300,
+   300
+  ],
+  "luckBonus": 60,
+  "new": false,
+  "description": "Rainbow glowing pellets catch Rare creatures 30% of the time and Legendary creatures 30% of the time."
+ },
+ "bait_icon_pellet04": {
+  "id": "bait_icon_pellet04",
+  "name": "platinum glowing pellet",
+  "icon": "bait_icon_pellet04.png",
+  "level": 1,
+  "cost": 5,
+  "quantity": 10,
+  "currency": "pearls",
+  "rates": [
+   50,
+   100,
+   450,
+   400
+  ],
+  "luckBonus": 100,
+  "new": true,
+  "description": "Platinum glowing pellets catch Rare creatures 45% of the time and Legendary creatures 40% of the time."
+ }
+}
